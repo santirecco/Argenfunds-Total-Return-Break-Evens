@@ -27,3 +27,13 @@ python scripts/evolucion.py bases                             # rearmar bases.js
 ```
 
 Para correrla a mano: pestaña *Actions* → *Bases de Evolución* → *Run workflow* (conviene después de las 17).
+
+## Rutinas con Claude
+
+- **Mejora diaria** (7:03): toma la primera pendiente de `MEJORAS.md`, la hace en una rama `mejora/...` y la propone como pull request.
+- **Mantenimiento de bonos** (días hábiles, 7:53): saca los vencidos, agrega lo emitido en licitaciones y revisa que los bonos con pago ya conocido estén en tasa fija. Si no hay nada para hacer, no cambia nada.
+
+Antes de proponer un cambio, las dos corren `python scripts/verificar.py`, que abre la versión nueva y la de `main`,
+recorre todas las solapas y compara errores y números del modelo.
+
+**Importante:** antes de editar el HTML en tu compu, bajá el `index.html` de `main`, así no se pisan los cambios aceptados.
