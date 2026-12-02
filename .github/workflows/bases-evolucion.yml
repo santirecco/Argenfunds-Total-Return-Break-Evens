@@ -1,0 +1,44 @@
+name: Bases de Evolución
+
+# Cada día hábil a las 17:35 (hora Argentina), después del cierre, guarda la foto del
+# mercado que usa la solapa Evolución (evolucion/historial y evolucion/bases.json).
+on:
+  schedule:
+    - cron: '35 20 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bases-evolucion
+  cancel-in-progress: false
+
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar navegador
+        run: |
+          pip install "playwright>=1.48,<2"
+          python -m playwright install --with-deps chromium
+
+      - name: Capturar el cierre
+        run: |
+          python scripts/evolucion.py capturar || { echo "Reintento en 10 minutos"; sleep 600; python scripts/evolucion.py capturar; }
+
+      - name: Guardar en el repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evolucion
+          if git diff --cached --quiet; then echo "Sin cambios para guardar"; exit 0; fi
+          git commit -m "Base de Evolución $(TZ=America/Argentina/Buenos_Aires date +%d/%m/%Y) [skip netlify]"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

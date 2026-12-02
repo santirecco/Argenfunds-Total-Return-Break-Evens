@@ -6250,17 +6250,15 @@ TX26	753.40"></textarea>
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap">
     <!-- Selector izquierda -->
     <div class="evol-tabs" id="evol-selector" style="margin-bottom:0">
+      <button class="evol-tab" id="evol-tab-diario" onclick="setEvolBase('diario')"><span class="evol-tab-lbl">Diaria</span><span class="evol-tab-vs" id="evol-tab-diario-fecha"></span></button>
       <button class="evol-tab act" id="evol-tab-semanal" onclick="setEvolBase('semanal')"><span class="evol-tab-lbl">Semanal</span><span class="evol-tab-vs" id="evol-tab-semanal-fecha">vs 16/11/2026</span></button>
       <button class="evol-tab" id="evol-tab-mensual" onclick="setEvolBase('mensual')"><span class="evol-tab-lbl">Mensual</span><span class="evol-tab-vs" id="evol-tab-mensual-fecha">vs 31/08/2026</span></button>
       <button class="evol-tab" id="evol-tab-anual" onclick="setEvolBase('anual')"><span class="evol-tab-lbl">Anual</span><span class="evol-tab-vs" id="evol-tab-anual-fecha">vs 07/05/2026</span></button>
     </div>
     <!-- Botones derecha -->
-    <div class="evol-snap-group">
-      <span class="evol-snap-lbl">Actualizar base</span>
-      <button class="evol-snap-btn" onclick="guardarSnapshot('semanal')" title="Actualizar los lunes" style="border-color:rgba(91,160,242,.4)"><i style="background:var(--bl)"></i>Semanal</button>
-      <button class="evol-snap-btn" onclick="guardarSnapshot('mensual')" title="Actualizar el 1° del mes" style="border-color:rgba(160,100,240,.4)"><i style="background:#A064F0"></i>Mensual</button>
-      <button class="evol-snap-btn" onclick="guardarSnapshot('anual')" title="Actualizar a principio de año" style="border-color:rgba(231,179,60,.4)"><i style="background:var(--gd)"></i>Anual</button>
-      <div id="evol-snap-status"><span class="snap-date-badge">✓ Base semanal cargada · 16/11/2026</span></div>
+    <div class="evol-snap-group" title="Cada día hábil, después del cierre, se guarda la foto del mercado. Diaria compara contra el cierre anterior; Semanal, contra el último cierre de la semana pasada; Mensual, del mes pasado; Anual, del año pasado.">
+      <span class="evol-snap-lbl">Bases automáticas</span>
+      <div id="evol-snap-status"><span class="snap-date-badge">Cargando…</span></div>
     </div>
   </div>
 
@@ -13239,7 +13237,7 @@ function rkMonto(v){ var m=document.getElementById('monto'); if(m){m.value=v;} g
 var TAB_CTX={
   principal: {name:'Principal',              c:'#5BA0F2', d:'Tablero de mercado: precios, puntas, volumen y tasas de todos los bonos en pesos, con la variación del día.'},
   ranking:   {name:'Simulador de Retornos', c:'#5BA0F2', d:'Retorno total en pesos de cada bono al horizonte elegido, según tus proyecciones de inflación, TAMAR y depreciación.'},
-  evolucion: {name:'Evolución',              c:'#1FD4B4', d:'Cambio de precios y tasas de hoy contra una base guardada (semanal, mensual o anual).'},
+  evolucion: {name:'Evolución',              c:'#1FD4B4', d:'Cambio de precios y tasas de hoy contra el cierre del día, la semana, el mes o el año anterior.'},
   curvaunica:{name:'Curva Única',            c:'#5BA0F2', d:'Todos los instrumentos en una sola curva: CER, TAMAR y dólar linked convertidos a tasa fija equivalente con las proyecciones del modelo. El desvío a la curva fair muestra qué familia conviene en pesos bajo tu escenario.'},
   curvas:    {name:'Curvas',                 c:'#5BA0F2', d:'Curvas de rendimiento (TNA o TIR vs. plazo) de cada tipo de instrumento.'},
   arbitrajes:{name:'Arbitrajes',             c:'#5BA0F2', d:'Curva fair suavizada por regresión sobre la nube de puntos. Mide el desvío de cada bono a la curva y lo traduce a precio y ganancia/pérdida potencial si arbitra a la curva.'},
@@ -22446,18 +22444,68 @@ if(SNAPSHOT_DIARIO || SNAPSHOT_SEMANAL || SNAPSHOT_MENSUAL || SNAPSHOT_ANUAL){
             _evolTab.style.left = '';
             _evolTab.style.top = '';
             // Badge de status
-            var snap = SNAPSHOT_SEMANAL || SNAPSHOT_MENSUAL || SNAPSHOT_ANUAL;
-            var status = document.getElementById('evol-snap-status');
-            if(status && snap){
-              var label = SNAPSHOT_SEMANAL ? 'Base semanal' : SNAPSHOT_MENSUAL ? 'Base mensual' : 'Base anual';
-              status.innerHTML = '<span class="snap-date-badge">✓ '+label+' cargada · '+snap.fecha+'</span>';
-            }
+            // Estado de las bases: lo pinta el cargador de bases automáticas
+            if(AF_BASES_INFO) _afPintarFechasEvol();
           }, 200);
         });
       });
     }, 100);
   }
 }
+
+// ═══════════════════════════════════════════════════
+// BASES AUTOMÁTICAS DE EVOLUCIÓN
+// Una tarea de GitHub guarda cada día hábil, después del cierre, la foto del
+// mercado (buildSnapshot) en evolucion/bases.json. Al abrir la página se elige:
+//   Diaria  → último cierre anterior a hoy
+//   Semanal → último cierre de la semana pasada
+//   Mensual → último cierre del mes pasado
+//   Anual   → último cierre del año pasado
+// Si no hay conexión, quedan las bases que vienen guardadas en el HTML.
+// ═══════════════════════════════════════════════════
+var AF_BASES_URL='https://raw.githubusercontent.com/santirecco/Argenfunds-Total-Return-Break-Evens/main/evolucion/bases.json';
+var AF_BASES_INFO=null;
+function _afHoyAR(){ return new Date(Date.now()-3*3600e3).toISOString().slice(0,10); }
+function _afLunes(iso){ var d=new Date(iso+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7)); return d.toISOString().slice(0,10); }
+function elegirBasesAuto(cierres,hoy){
+  var orden=(cierres||[]).filter(function(c){return c&&c.fechaISO&&c.bonds;}).sort(function(a,b){return a.fechaISO<b.fechaISO?-1:a.fechaISO>b.fechaISO?1:0;});
+  function ultimoAntes(lim){ var r=null; orden.forEach(function(c){ if(c.fechaISO<lim) r=c; }); return r; }
+  return {
+    diario: ultimoAntes(hoy),
+    semanal: ultimoAntes(_afLunes(hoy)),
+    mensual: ultimoAntes(hoy.slice(0,7)+'-01'),
+    anual: ultimoAntes(hoy.slice(0,4)+'-01-01')
+  };
+}
+function _afPintarFechasEvol(){
+  [['diario',SNAPSHOT_DIARIO],['semanal',SNAPSHOT_SEMANAL],['mensual',SNAPSHOT_MENSUAL],['anual',SNAPSHOT_ANUAL]].forEach(function(x){
+    var el=document.getElementById('evol-tab-'+x[0]+'-fecha');
+    if(el) el.textContent = x[1] ? 'vs '+x[1].fecha : 'sin base';
+  });
+  var st=document.getElementById('evol-snap-status');
+  if(st){
+    if(AF_BASES_INFO&&AF_BASES_INFO.ultimo) st.innerHTML='<span class="snap-date-badge">✓ Último cierre guardado · '+AF_BASES_INFO.ultimo+'</span>';
+    else st.innerHTML='<span class="snap-date-badge" title="No se pudo leer evolucion/bases.json; se usan las bases guardadas en este archivo">Bases guardadas en el archivo</span>';
+  }
+}
+function cargarBasesAuto(){
+  if(typeof fetch!=='function'){ _afPintarFechasEvol(); return; }
+  fetch(AF_BASES_URL+'?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){
+      var b=elegirBasesAuto(j.cierres,_afHoyAR());
+      if(b.diario) SNAPSHOT_DIARIO=b.diario;
+      if(b.semanal) SNAPSHOT_SEMANAL=b.semanal;
+      if(b.mensual) SNAPSHOT_MENSUAL=b.mensual;
+      if(b.anual) SNAPSHOT_ANUAL=b.anual;
+      var u=(j.cierres||[]).map(function(c){return c.fechaISO;}).sort().pop();
+      AF_BASES_INFO={ultimo: u ? u.split('-').reverse().join('/') : null, actualizado: j.actualizado||null};
+      _afPintarFechasEvol();
+      try{ if(typeof _activeTab!=='undefined' && _activeTab==='evolucion') renderEvolucion(); }catch(e){}
+    })
+    .catch(function(e){ console.warn('Bases automáticas de Evolución no disponibles:',e&&e.message); _afPintarFechasEvol(); });
+}
+cargarBasesAuto();
 
 // ═══════════════════════════════════════════════════
 // SISTEMA DE EVOLUCIÓN / SNAPSHOTS
@@ -22531,7 +22579,7 @@ function guardarSnapshot(tipo){
 
 function setEvolBase(tipo){
   _evolBase = tipo;
-  ['semanal','mensual','anual'].forEach(function(t){
+  ['diario','semanal','mensual','anual'].forEach(function(t){
     var btn = document.getElementById('evol-tab-'+t);
     if(btn) btn.className = 'evol-tab' + (t===tipo?' act':'');
   });
@@ -22983,7 +23031,7 @@ function renderEvolucion(){
 
   if(!snap){
     el.innerHTML = '<div class="evol-no-snap">No hay base '+(_evolBase==='diario'?'diaria':_evolBase==='semanal'?'semanal':_evolBase==='mensual'?'mensual':'anual')+' guardada.<br>'
-      +'<span style="font-size:11px">Apretá el botón correspondiente para guardar la base actual.</span></div>';
+      +'<span style="font-size:11px">Se carga sola después del próximo cierre.</span></div>';
     return;
   }
 
