@@ -1,14 +1,15 @@
 # Mejoras del modelo
 
 Lista que usa la mejora diaria. Cada día se toma **la primera pendiente** (de arriba hacia abajo), se
-hace en una rama `mejora/AAAA-MM-DD-<tema>` y se propone como pull request. Para cambiar el orden,
-mové los ítems; para descartar uno, borralo o pasalo a "Descartadas". Se puede agregar cualquier idea
-al final de "Pendientes".
+hace, se controla con `scripts/verificar.py` y, si pasa, se publica directo en main (el sitio se
+actualiza solo). Para cambiar el orden, mové los ítems; para descartar uno, borralo o pasalo a
+"Descartadas". Se puede agregar cualquier idea al final de "Pendientes". Si una mejora no conviene,
+se deshace revirtiendo su commit.
 
 Reglas para cada mejora:
 - Una sola cosa por día, chica y completa.
 - No cambiar números del modelo salvo que la mejora sea justamente eso; `scripts/verificar.py` lo controla
-  y el pull request explica cada cambio que aparezca.
+  y el commit explica cada cambio que aparezca.
 - Sin errores nuevos en ninguna solapa.
 
 ## Pendientes
