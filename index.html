@@ -7886,13 +7886,6 @@ var REM_TC=[1445,1452,1455,1447.67,1408.97,1382.76,1381.1,1410.29,1483.02,1488.4
 // cupAnterior = fecha del cupón anterior (fuente: IAMC/MAE)
 // ═══════════════════════════════════════════════════
 var BONDS=[
-  {id:'S31G6',type:'TF',mat:'2026-08-31',P:126.816,vtMat:127.064},
-  {id:'S15S6',type:'TF',mat:'2026-09-15',P:107.151,vtMat:107.2104},
-  {id:'S30S6',type:'TF',mat:'2026-09-30',P:117.466,vtMat:117.536},
-  {id:'S16O6',type:'TF',mat:'2026-10-16',P:105.153,vtMat:105.2753},
-  {id:'S30O6',type:'TF',mat:'2026-10-30',P:135.13,vtMat:135.278},
-  {id:'S13N6',type:'TF',mat:'2026-11-13',P:108.862,vtMat:109.65},
-  {id:'S30N6',type:'TF',mat:'2026-11-30',P:129.675,vtMat:129.888},
   {id:'T15E7',type:'TF',mat:'2027-01-15',P:156.66,vtMat:161.104},
   {id:'S29E7',type:'TF',mat:'2027-01-29',P:107.45,vtMat:111.6849},
   {id:'S16F7',type:'TF',mat:'2027-02-16',P:100.35,vtMat:105.6677},
@@ -7902,10 +7895,6 @@ var BONDS=[
   {id:'TY30P',type:'TF',mat:'2027-05-31',P:99.82,flujos:[['2026-11-30',14.75],['2027-05-31',114.75]]},
   {id:'T30J7',type:'TF',mat:'2027-06-30',P:132.6,vtMat:156.037},
   {id:'S16L7',type:'TF',mat:'2027-07-16',P:100.8,vtMat:120.4444},
-  {id:'X30S6',type:'CER',mat:'2026-09-30',P:117.515,cupAnterior:'2026-03-16'},
-  {id:'TZXO6',type:'CER',mat:'2026-10-30',P:177.849,cupAnterior:'2024-10-31'},
-  {id:'TX26',type:'CER',mat:'2026-11-09',P:765.3,cupAnterior:'2026-05-09',cerOrig:112.72,cupFactor:1.01},
-  {id:'X30N6',type:'CER',mat:'2026-11-30',P:131.595,cupAnterior:'2025-12-15'},
   {id:'TZXD6',type:'CER',mat:'2026-12-15',P:320.95,cupAnterior:'2024-03-15'},
   {id:'X29E7',type:'CER',mat:'2027-01-29',P:106.868,cupAnterior:'2026-08-14'},
   {id:'TZXM7',type:'CER',mat:'2027-03-31',P:239.95,cupAnterior:'2024-05-20'},
@@ -7920,8 +7909,6 @@ var BONDS=[
   {id:'TZXS8',type:'CER',mat:'2028-09-29',P:99.15,cupAnterior:'2026-03-31'},
   {id:'TZXD8',type:'CER',mat:'2028-12-15',P:88.6,cupAnterior:'2026-06-30'},
   {id:'TZXM9',type:'CER',mat:'2029-03-28',P:95,cupAnterior:'2026-04-01'},
-  {id:'M31G6',type:'TAMAR',mat:'2026-08-31',P:129.655,emision:'2025-11-10',spread:5,isDual:false},
-  {id:'TTS26',type:'TAMAR',mat:'2026-09-15',P:170.173,emision:'2025-01-29',spread:0,isDual:true,tmFija:2.17},
   {id:'TTD26',type:'TAMAR',mat:'2026-12-15',P:179.25,emision:'2025-01-29',spread:0,isDual:true,tmFija:2.14},
   {id:'TMF27',type:'TAMAR',mat:'2027-02-26',P:129.64,emision:'2026-02-13',spread:6.5,isDual:false},
   {id:'M30A7',type:'TAMAR',mat:'2027-04-30',P:101.15,emision:'2026-11-13',spread:2.5,isDual:false},
@@ -7936,10 +7923,6 @@ var BONDS=[
   {id:'TXMJ9',type:'TAMAR',mat:'2029-06-29',P:95.08,emision:'2026-04-30',spread:3,isDual:true},
   {id:'TXMD9',type:'TAMAR',mat:'2029-12-14',P:89.35,emision:'2026-06-12',spread:3,isDual:true},
   {id:'TXMJ0',type:'TAMAR',mat:'2030-06-28',P:86.45,emision:'2026-06-12',spread:3,isDual:true},
-  {id:'D31G6',type:'DL',mat:'2026-08-31',P:151100},
-  {id:'D30S6',type:'DL',mat:'2026-09-30',P:152300},
-  {id:'D30O6',type:'DL',mat:'2026-10-30',P:153720},
-  {id:'D30N6',type:'DL',mat:'2026-11-30',P:160580},
   {id:'D15E7',type:'DL',mat:'2027-01-15',P:160320},
   {id:'D29E7',type:'DL',mat:'2027-01-29',P:159990},
   {id:'D12M7',type:'DL',mat:'2027-03-12',P:160900},
@@ -8034,9 +8017,6 @@ BONDS.forEach(function(b){
 });
 
 var BEI_PAIRS=[
-  {lb:'S30O6/TZXO6',tf:'S30O6',cer:'TZXO6',mat:'2026-10-30'},
-  {lb:'S13N6/TX26',tf:'S13N6',cer:'TX26',mat:'2026-11-09'},
-  {lb:'S30N6/X30N6',tf:'S30N6',cer:'X30N6',mat:'2026-11-30'},
   // T15E7/TZXD6 eliminado (15/10/2026): sin TF al 15/12 y el TZXD6 cobra con CER casi publicado (tramo proyectable ~11 días)
   {lb:'S29E7/X29E7',tf:'S29E7',cer:'X29E7',mat:'2027-01-29'},   // par de vto exacto (29/ene/27)
   {lb:'S26F7/TZXM7',tf:'S26F7',cer:'TZXM7',mat:'2027-03-31'},   // LECAP nueva (licitación 28/10): no hay TF a mar-27, la más cercana es la S26F7 (feb-27)
@@ -8045,18 +8025,11 @@ var BEI_PAIRS=[
   {lb:'T30J7/TZX27',tf:'T30J7',cer:'TZX27',mat:'2027-06-30'},
 ];
 var TBE_PAIRS=[
-  {lb:'S15S6/TTS26',tf:'S15S6',tm:'TTS26',matTF:'2026-09-15',matTM:'2026-09-15'},   // vto exacto (15/sep/26)
-  {lb:'S30N6/TTD26',tf:'S30N6',tm:'TTD26',matTF:'2026-11-30',matTM:'2026-12-15'},
   {lb:'S26F7/TMF27',tf:'S26F7',tm:'TMF27',matTF:'2027-02-26',matTM:'2027-02-26'},
   {lb:'T30A7/M30A7',tf:'T30A7',tm:'M30A7',matTF:'2027-04-30',matTM:'2027-04-30'},   // vto exacto (30/abr/27): LETAMAR de la licitación 11/11   // vto exacto (26/feb/27): reemplaza a S29E7/TMF27 desde la emisión de la S26F7
   {lb:'S16L7/TML27',tf:'S16L7',tm:'TML27',matTF:'2027-07-16',matTM:'2027-07-30'},   // reemplaza a T30J7/TML27 (30 días de diferencia) desde la emisión de la S16L7 (14 días)
 ];
 var DL_PAIRS=[
-  {lb:'S31L6/D31L6',tf:'S31L6',dl:'D31L6',mat:'2026-07-31'},
-  {lb:'S31G6/D31G6',tf:'S31G6',dl:'D31G6',mat:'2026-08-31'},
-  {lb:'S30S6/D30S6',tf:'S30S6',dl:'D30S6',mat:'2026-09-30'},
-  {lb:'S30O6/D30O6',tf:'S30O6',dl:'D30O6',mat:'2026-10-30'},
-  {lb:'S30N6/D30N6',tf:'S30N6',dl:'D30N6',mat:'2026-11-30'},   // par de vto exacto (30/nov/26)
   {lb:'T15E7/D15E7',tf:'T15E7',dl:'D15E7',mat:'2027-01-15'},
   {lb:'S29E7/D29E7',tf:'S29E7',dl:'D29E7',mat:'2027-01-29'},   // par de vto exacto (29/ene/27)
   {lb:'S26F7/D12M7',tf:'S26F7',dl:'D12M7',mat:'2027-03-12',matTF:'2027-02-26'},   // LELINK lic. 26/11: sin TF al 12/mar, la más cercana es la S26F7 (14 días antes)
@@ -8065,8 +8038,6 @@ var DL_PAIRS=[
   {lb:'T30J7/TZV27',tf:'T30J7',dl:'TZV27',mat:'2027-06-30'},
 ];
 var TR_PAIRS=[
-  {lb:'M31G6/X30S6',tm:'M31G6',cer:'X30S6',matTM:'2026-08-31',matCER:'2026-09-30'},
-  {lb:'TTS26/X30S6',tm:'TTS26',cer:'X30S6',matTM:'2026-09-15',matCER:'2026-09-30'},
   {lb:'TTD26/TZXD6',tm:'TTD26',cer:'TZXD6',matTM:'2026-12-15',matCER:'2026-12-15'},
   {lb:'TMF27/TZXM7',tm:'TMF27',cer:'TZXM7',matTM:'2027-02-26',matCER:'2027-03-31'},
   {lb:'M30A7/TZXA7',tm:'M30A7',cer:'TZXA7',matTM:'2027-04-30',matCER:'2027-04-30'},   // vto exacto (30/abr/27)
@@ -8080,9 +8051,6 @@ var TR_PAIRS=[
   {lb:'TXMJ9/TZXM9',tm:'TXMJ9',cer:'TZXM9',matTM:'2029-06-29',matCER:'2029-03-28'},
 ];
 var TCR_PAIRS=[
-  {lb:'D31L6/X31L6',dl:'D31L6',cer:'X31L6',matDL:'2026-07-31',matCER:'2026-07-31'},
-  {lb:'D30S6/X30S6',dl:'D30S6',cer:'X30S6',matDL:'2026-09-30',matCER:'2026-09-30'},
-  {lb:'D30N6/X30N6',dl:'D30N6',cer:'X30N6',matDL:'2026-11-30',matCER:'2026-11-30'},
   {lb:'D29E7/X29E7',dl:'D29E7',cer:'X29E7',matDL:'2027-01-29',matCER:'2027-01-29'},   // vto exacto (29/ene/27)
   {lb:'D12M7/TZXM7',dl:'D12M7',cer:'TZXM7',matDL:'2027-03-12',matCER:'2027-03-31'},   // LELINK lic. 26/11: sin CER al 12/mar, la más cercana es la TZXM7 (19 días después)
   {lb:'D31M7/TZXM7',dl:'D31M7',cer:'TZXM7',matDL:'2027-03-31',matCER:'2027-03-31'},
