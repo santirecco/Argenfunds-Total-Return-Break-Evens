@@ -42,6 +42,9 @@ Reglas para cada mejora:
 
 ## Hechas
 
+- **2026-12-03 · Evolución: detalle ordenado por vencimiento.** TZXD6 y TTD26 (pago ya conocido, van
+  como tasa fija) aparecían al final y en gris, como vencidos. Ahora cada tabla se ordena por vencimiento
+  y los cortos se ven normales; el aviso queda en el tooltip.
 - **2026-12-03 · Predictor IPC: diseño de «Rubro por rubro».** Se recuperaron las mejoras estéticas que
   habían quedado en una versión exportada aparte: cuenta explícita historia → relevado → efecto →
   pronóstico, fila de nivel general, recorrido en escala común, tabla más compacta y modo claro más legible.
