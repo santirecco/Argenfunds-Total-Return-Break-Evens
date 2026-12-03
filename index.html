@@ -8175,6 +8175,55 @@ var TAMAR_ULTIMO_HIST=(function(){
   return keys.length?new Date(keys[keys.length-1]+'T00:00:00'):new Date('2026-03-20T00:00:00');
 })();
 
+// ═══════════════════════════════════════════════════
+// TAMAR CON PAGO FINAL YA CONOCIDO → TASA FIJA (automático)
+// Mismo criterio que los CER (reclasificarCERconocidos): el pago de un bono TAMAR sale del
+// promedio de la TAMAR desde 10 hábiles antes de la emisión hasta 10 hábiles antes del vto.
+// Cuando todos los días hábiles de esa ventana ya tienen dato publicado en TAMAR_HIST, el pago
+// en pesos queda fijo y el bono se comporta como una LECAP: vtMat = getVpvTamar(b), type 'TF',
+// y sale de los pares de break-even TAMAR. Si falta algún dato, vuelve a TAMAR.
+// Duales TAMAR/TF (tmFija): entran, las dos patas quedan conocidas. Duales con CER o con tipo de
+// cambio (tcIni) quedan afuera: su pago todavía depende de un dato que no está.
+// Al guardar el HTML se sigue escribiendo como TAMAR: la reclasificación se rehace en cada carga.
+// ═══════════════════════════════════════════════════
+var TAMAR_A_TF=[];   // ids reclasificados en el último chequeo
+function _tamarVentanaCompleta(b){
+  if(!b||!b.mat||!b.emision) return false;
+  var fin=restarHabiles(new Date(b.mat+'T00:00:00'),10);
+  var d=restarHabiles(new Date(b.emision+'T00:00:00'),10);
+  while(d<=fin){
+    if(isHabil(d)&&TAMAR_HIST[d.toISOString().slice(0,10)]===undefined) return false;
+    d.setDate(d.getDate()+1);
+  }
+  return true;
+}
+function _tamarFijoSnaps(b){
+  [typeof SNAPSHOT_DIARIO!=='undefined'?SNAPSHOT_DIARIO:null,typeof SNAPSHOT_SEMANAL!=='undefined'?SNAPSHOT_SEMANAL:null,
+   typeof SNAPSHOT_MENSUAL!=='undefined'?SNAPSHOT_MENSUAL:null,typeof SNAPSHOT_ANUAL!=='undefined'?SNAPSHOT_ANUAL:null].forEach(function(s){
+    var sb=s&&s.bonds&&s.bonds[b.id];
+    if(sb&&sb.type==='TAMAR'&&sb.P>0&&sb.d>0&&b.vtMat){ sb.tna=(b.vtMat/sb.P-1)*365/sb.d*100; sb.type='TF'; sb._tamarFijo=true; }
+  });
+}
+function reclasificarTAMARconocidos(){
+  var out=[];
+  BONDS.forEach(function(b){
+    if(b.type!=='TAMAR'&&!b.tamarFijo) return;
+    var ok=!(b.isDual&&b.tmFija==null)&&b.tcIni==null;   // duales con CER o con TC: afuera
+    var vt=null;
+    if(ok&&_tamarVentanaCompleta(b)){ try{ vt=getVpvTamar(b); }catch(e){ vt=null; } }
+    if(vt>0){
+      b.tamarFijo=true; b.type='TF'; b.vtMat=vt;
+      try{ _tamarFijoSnaps(b); }catch(e){}
+      out.push(b.id);
+    } else if(b.tamarFijo){
+      b.tamarFijo=false; b.type='TAMAR'; delete b.vtMat;
+    }
+  });
+  TAMAR_A_TF=out;
+  return out;
+}
+try{ reclasificarTAMARconocidos(); }catch(e){}
+
 // Última TAMAR publicada (último valor de la serie histórica)
 function tamarUltima(){
   var keys=Object.keys(TAMAR_HIST).sort();
@@ -8899,6 +8948,7 @@ function calcTBE(){
   for(var i=0;i<TBE_PAIRS.length;i++){
     var p=TBE_PAIRS[i];
     var bTF=getBond(p.tf),bTM=getBond(p.tm);
+    if(bTM&&bTM.tamarFijo) continue;   // pago ya conocido: es tasa fija, no hay TAMAR que despejar
     if(!bTF||!bTM){res.push({p:p,valid:false});continue;}
     var dTF=daysTo(p.matTF),dTM=daysTo(p.matTM);
     var nTF=tnaTF(bTF.P,bTF.vtMat,dTF);
@@ -13313,6 +13363,7 @@ function syncQuickPanel(){
 }
 function go(){
   try{ reclasificarCERconocidos(); }catch(e){}   // CER con pago final conocido → tasa fija
+  try{ reclasificarTAMARconocidos(); }catch(e){} // TAMAR con pago final conocido → tasa fija
   M=+document.getElementById('monto').value||10000000;
   syncLabels();
   renderRanking();renderHeatmaps();renderDetailTables();syncPriceRetCells();
@@ -20363,7 +20414,7 @@ var LIC8_TC_A3500=1608.6204;               // A3500 de cierre del 25/11/2026 (Co
 var LIC8_TMVE8_TCINI=1499.8387;            // A3500 28/jul/2026: TC inicial de la emisión original del TMVE8
 var LIC8_LLAMADO_URL='https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-17';
 // Bonos TF que se sacan de la curva SÓLO en esta licitación (gráfico y curva ajustada del fair de las LECAP nuevas).
-// Además se sacan los CER que el modelo trata como tasa fija (cerFijo), como el TX26 del 28/10.
+// Además se sacan los CER y TAMAR que el modelo trata como tasa fija (cerFijo / tamarFijo), como el TX26 del 28/10.
 var LIC8_EXCL_TF=['TY30P'];                // TY30P: bono con cupón, no es una LECAP
 // DL que se sacan de su propia curva para el fair value: la D10Y7 tiene como último precio una sola operación de
 // VN USD 1.005 a $160.000 con la venta en 0 (26/11), que le da una TNA de ~0%. Sacarla cuando opere normal.
@@ -20377,7 +20428,7 @@ function lic8Days(vtoISO){
 }
 function lic8TcSus(){ return (LIC8_TC_A3500>0)?LIC8_TC_A3500:TC_SPOT_DISPLAY; }
 function _lic8TcTxt(){ return 'TC ref. A3500 ('+LIC8_TC_LBL+')'+(LIC8_TC_A3500>0?'':' · spot del modelo hasta que se publique'); }
-function _lic8TfCurveBond(b){ return b.type==='TF'&&!b.hidden&&!b.cerFijo&&daysTo(b.mat)>0&&LIC8_EXCL_TF.indexOf(b.id)<0&&LIC8_NUEVAS.indexOf(b.id)<0; }
+function _lic8TfCurveBond(b){ return b.type==='TF'&&!b.hidden&&!b.cerFijo&&!b.tamarFijo&&daysTo(b.mat)>0&&LIC8_EXCL_TF.indexOf(b.id)<0&&LIC8_NUEVAS.indexOf(b.id)<0; }
 
 // Valor técnico CER (base 100) a la liquidación 30/nov, con referencia de 10 días hábiles previos
 function vtCER8liq(b){
@@ -22060,9 +22111,9 @@ function buildUpdatedHTML(){
   html=html.replace('<!-- BUILD: 2026-05-04T14:02:49.525Z -->','<!-- BUILD: '+ts+' -->');
   var q="'";
   var bondsLines=BONDS.map(function(b){
-    var s='{id:'+q+b.id+q+',type:'+q+(b.cerFijo?'CER':b.type)+q+',mat:'+q+b.mat+q+',P:'+b.P;
+    var s='{id:'+q+b.id+q+',type:'+q+(b.cerFijo?'CER':b.tamarFijo?'TAMAR':b.type)+q+',mat:'+q+b.mat+q+',P:'+b.P;
     if(b.flujos) s+=',flujos:'+JSON.stringify(b.flujos).replace(/"/g,q);
-    else if(b.vtMat!=null&&!b.cerFijo) s+=',vtMat:'+b.vtMat;
+    else if(b.vtMat!=null&&!b.cerFijo&&!b.tamarFijo) s+=',vtMat:'+b.vtMat;
     if(b.cupAnterior) s+=',cupAnterior:'+q+b.cupAnterior+q;
     if(b.cerOrig!=null) s+=',cerOrig:'+b.cerOrig;
     if(b.cupFactor!=null) s+=',cupFactor:'+b.cupFactor;
@@ -22183,9 +22234,9 @@ function exportHTML(){
 
   // 1. Reemplazar BONDS con precios actuales
   var bondsLines=BONDS.map(function(b){
-    var s='{id:'+q+b.id+q+',type:'+q+(b.cerFijo?'CER':b.type)+q+',mat:'+q+b.mat+q+',P:'+b.P;
+    var s='{id:'+q+b.id+q+',type:'+q+(b.cerFijo?'CER':b.tamarFijo?'TAMAR':b.type)+q+',mat:'+q+b.mat+q+',P:'+b.P;
     if(b.flujos) s+=',flujos:'+JSON.stringify(b.flujos).replace(/"/g,q);
-    else if(b.vtMat!=null&&!b.cerFijo) s+=',vtMat:'+b.vtMat;
+    else if(b.vtMat!=null&&!b.cerFijo&&!b.tamarFijo) s+=',vtMat:'+b.vtMat;
     if(b.cupAnterior) s+=',cupAnterior:'+q+b.cupAnterior+q;
     if(b.cerOrig!=null) s+=',cerOrig:'+b.cerOrig;
     if(b.cupFactor!=null) s+=',cupFactor:'+b.cupFactor;
@@ -22498,6 +22549,8 @@ function cargarBasesAuto(){
       if(b.semanal) SNAPSHOT_SEMANAL=b.semanal;
       if(b.mensual) SNAPSHOT_MENSUAL=b.mensual;
       if(b.anual) SNAPSHOT_ANUAL=b.anual;
+      // Bonos CER/TAMAR con pago ya conocido: pasar también sus datos en las bases nuevas a tasa fija
+      try{ reclasificarCERconocidos(); reclasificarTAMARconocidos(); }catch(e){}
       var u=(j.cierres||[]).map(function(c){return c.fechaISO;}).sort().pop();
       AF_BASES_INFO={ultimo: u ? u.split('-').reverse().join('/') : null, actualizado: j.actualizado||null};
       _afPintarFechasEvol();
