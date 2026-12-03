@@ -42,6 +42,9 @@ Reglas para cada mejora:
 
 ## Hechas
 
+- **2026-12-03 · Predictor IPC: diseño de «Rubro por rubro».** Se recuperaron las mejoras estéticas que
+  habían quedado en una versión exportada aparte: cuenta explícita historia → relevado → efecto →
+  pronóstico, fila de nivel general, recorrido en escala común, tabla más compacta y modo claro más legible.
 - **2026-12-03 · TAMAR con pago ya conocido → tasa fija.** Nueva `reclasificarTAMARconocidos` (misma
   lógica que la de CER): si toda la ventana de promedio de la TAMAR ya está publicada, el bono pasa a la
   curva de tasa fija con su pago final, sale de los break-even TAMAR y sus datos en las bases de
