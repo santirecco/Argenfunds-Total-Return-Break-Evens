@@ -23337,7 +23337,8 @@ function renderEvolucion(){
   tipos.forEach(function(t){t.fn=_evTnaFn(t.type);});
 
   function buildTipoHTML(t){
-    var bonds=BONDS.filter(function(b){return b.type===t.type&&daysTo(b.mat)>0;});
+    var bonds=BONDS.filter(function(b){return b.type===t.type&&daysTo(b.mat)>0;})
+      .sort(function(a,b){return a.mat<b.mat?-1:a.mat>b.mat?1:0;});   // por vencimiento (los CER/TAMAR con pago fijo quedan en su lugar)
     if(!bonds.length) return '';
     var _mxP=0;
     bonds.forEach(function(b){
@@ -23372,7 +23373,11 @@ function renderEvolucion(){
         var r=Math.round(val), flat=Math.abs(val)<2, col=flat?'var(--mu)':val<0?'var(--gr)':'var(--rd)';
         return '<td class="evol-bps" style="color:'+col+'"><span>'+(flat?'•':val<0?'▼':'▲')+'</span>'+(r>0?'+':'')+r+' pb</td>';
       }
-      out+='<tr'+(d<_EVOL_SHORT_D?' class="evol-short" title="Menos de 30 días al vencimiento"':'')+'>'
+      // Sin atenuar los cortos: son bonos vigentes. Solo se avisa en el tooltip.
+      var _fijo=b.cerFijo?'CER':b.tamarFijo?'TAMAR':null;
+      var _tt=(_fijo?'Bono '+_fijo+' con pago final ya conocido: se compara como tasa fija. ':'')
+        +(d<_EVOL_SHORT_D?'Menos de 30 días al vencimiento: la TNA se mueve mucho con poco cambio de precio.':'');
+      out+='<tr'+(_tt?' title="'+_tt+'"':'')+'>'
         +'<td>'+b.id+'</td>'
         +'<td style="color:var(--mu)">'+d+'d</td>'
         +'<td style="color:var(--mu)">'+(sb?(sb.P>999?Math.round(sb.P):sb.P.toFixed(3)):'--')+'</td>'
