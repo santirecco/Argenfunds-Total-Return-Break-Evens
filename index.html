@@ -8251,6 +8251,21 @@ var TCR_PAIRS=[
   {lb:'TZV28/TZX28',dl:'TZV28',cer:'TZX28',matDL:'2028-06-30',matCER:'2028-06-30'},
   {lb:'TZVD8/TZXD8',dl:'TZVD8',cer:'TZXD8',matDL:'2028-12-15',matCER:'2028-12-15'},
 ];
+// Pares con alguna pata vencida: se omiten solos en todos los cálculos de break-even (BEI, TAMAR,
+// devaluación, TAMAR real y TCR), así no queda una fila vacía cuando vence un bono antes de que se
+// limpie la lista a mano. Mira las fechas del par (mat, matTF, matTM, matCER, matDL) y el vto de cada
+// bono que siga en BONDS; vencido = vto anterior a hoy.
+function _hoyISO(){
+  var h=new Date();
+  return h.getFullYear()+'-'+('0'+(h.getMonth()+1)).slice(-2)+'-'+('0'+h.getDate()).slice(-2);
+}
+function parVencido(p){
+  if(!p) return false;
+  var hoy=_hoyISO(), f=[p.mat,p.matTF,p.matTM,p.matCER,p.matDL];
+  [p.tf,p.cer,p.tm,p.dl].forEach(function(id){ var b=id?getBond(id):null; if(b&&b.mat) f.push(b.mat); });
+  for(var i=0;i<f.length;i++) if(f[i]&&f[i]<hoy) return true;
+  return false;
+}
 
 var H=30,M=10000000,tfSh=0,infM=1.9,tamR=23.3125,devA=24,cerSh=0,tamSh=0,dlSh=0,_preset='custom';
 var DEV_MODE='rem', DEV_MANUAL={2026:21,2027:18,2028:15};
@@ -8955,6 +8970,7 @@ function calcBEI(){
   var res=[];
   for(var i=0;i<BEI_PAIRS.length;i++){
     var p=BEI_PAIRS[i];
+    if(parVencido(p)) continue;   // alguna pata ya venció
     var bTF=getBond(p.tf),bCER=getBond(p.cer);
     if(!bTF||!bCER){res.push({p:p,valid:false});continue;}
     // Cada bono usa sus propios días al vencimiento real
@@ -9107,6 +9123,7 @@ function calcTBE(){
   TAM_MODE='avg'; // TBE siempre usa TAMAR promedio, independiente del modo manual
   for(var i=0;i<TBE_PAIRS.length;i++){
     var p=TBE_PAIRS[i];
+    if(parVencido(p)) continue;   // alguna pata ya venció
     var bTF=getBond(p.tf),bTM=getBond(p.tm);
     if(bTM&&bTM.tamarFijo) continue;   // pago ya conocido: es tasa fija, no hay TAMAR que despejar
     if(!bTF||!bTM){res.push({p:p,valid:false});continue;}
@@ -9137,6 +9154,7 @@ function calcDLBE(){
   var res=[];
   for(var i=0;i<DL_PAIRS.length;i++){
     var p=DL_PAIRS[i];
+    if(parVencido(p)) continue;   // alguna pata ya venció
     var bTF=getBond(p.tf),bDL=getBond(p.dl);
     if(!bTF||!bDL){res.push({p:p,valid:false});continue;}
     var d=daysTo(p.mat);
@@ -9174,6 +9192,7 @@ function calcTR(){
   var res=[];
   for(var i=0;i<TR_PAIRS.length;i++){
     var p=TR_PAIRS[i];
+    if(parVencido(p)) continue;   // alguna pata ya venció
     var bTM=getBond(p.tm),bCER=getBond(p.cer);
     if(!bTM||!bCER)continue;
     var dTM=daysTo(bTM.mat),dC=daysTo(bCER.mat);
@@ -9241,6 +9260,7 @@ function calcTCR(){
   var res=[];
   for(var i=0;i<TCR_PAIRS.length;i++){
     var p=TCR_PAIRS[i];
+    if(parVencido(p)) continue;   // alguna pata ya venció
     var bDL=getBond(p.dl),bCER=getBond(p.cer);
     if(!bDL||!bCER){res.push({p:p,valid:false});continue;}
     var dDL=daysTo(p.matDL),dCER=daysTo(p.matCER);

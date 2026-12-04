@@ -14,34 +14,34 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Pares de break-even con bonos vencidos.** `BEI_PAIRS` todavía tiene S30O6/TZXO6, S13N6/TX26 y
-   S30N6/X30N6, ya vencidos. Hacer que los pares con alguna pata vencida se omitan solos (además de
-   limpiarlos), para que no haya que acordarse a mano.
-2. **El botón "Guardar en GitHub" apunta a un repo que no existe.** `GH_CONFIG` dice repo `argenfunds`,
+1. **El botón "Guardar en GitHub" apunta a un repo que no existe.** `GH_CONFIG` dice repo `argenfunds`,
    archivo `argenfunds_v3.html`; el sitio vive en `Argenfunds-Total-Return-Break-Evens/index.html`.
    Corregirlo y probarlo: con eso se deja de subir el HTML a mano.
-3. **Exportar HTML arrastra restos del visor de Claude.** Cada exportación desde el visor agrega otro par
+2. **Exportar HTML arrastra restos del visor de Claude.** Cada exportación desde el visor agrega otro par
    `<style>/<script data-omelette-injected>` (ya hay 3 copias). Que `exportHTML` y `buildUpdatedHTML`
    los quiten.
-4. **Evolución: tabla de mayores movimientos.** En cada solapa (Diaria, Semanal…), arriba de los
+3. **Evolución: tabla de mayores movimientos.** En cada solapa (Diaria, Semanal…), arriba de los
    gráficos, los 5 bonos que más subieron y bajaron de tasa, con precio y variación.
-5. **Evolución: base a una fecha elegida.** Además de las cuatro fijas, un selector de fecha que lea
+4. **Evolución: base a una fecha elegida.** Además de las cuatro fijas, un selector de fecha que lea
    `evolucion/historial/AAAA-MM-DD.json` desde GitHub (por ejemplo, "desde la última licitación").
-6. **Aviso de precio viejo.** Marcar en la tabla principal los bonos cuyo precio de data912 no tuvo
+5. **Aviso de precio viejo.** Marcar en la tabla principal los bonos cuyo precio de data912 no tuvo
    operaciones hoy (volumen 0 o sin cambio desde ayer), para no leer tasas de precios del día anterior.
-7. **Carga más liviana.** Plotly 3D (1,7 MB de los 4,2 MB del archivo) solo se usa en Matriz 3D.
+6. **Carga más liviana.** Plotly 3D (1,7 MB de los 4,2 MB del archivo) solo se usa en Matriz 3D.
    Cargarlo desde la CDN al abrir esa solapa y dejar el embebido como respaldo si no hay conexión.
-8. **Resumen de cambios de la licitación.** En la solapa Licitaciones, marcar qué instrumentos son
+7. **Resumen de cambios de la licitación.** En la solapa Licitaciones, marcar qué instrumentos son
    nuevos desde la licitación anterior y cuáles se reabrieron.
-9. **Evolución en celular.** Revisar la solapa en pantallas angostas (selector de bases, gráficos de
+8. **Evolución en celular.** Revisar la solapa en pantallas angostas (selector de bases, gráficos de
    a uno por fila, etiquetas que no se pisen).
-10. **TAMAR real con pares ya fijos.** En Break-Evens → Tasa de Interés Real TAMAR, el par corto
-    TTD26/TZXD6 tiene las dos patas con pago ya conocido (las dos se tratan como tasa fija), así que la
-    «TAMAR real» que muestra no despeja nada y es la que ancla el tramo corto. Omitir de `TR_PAIRS` los
-    pares con `tamarFijo` o `cerFijo`, igual que se hizo con los break-even TAMAR.
+9. **TAMAR real con pares ya fijos.** En Break-Evens → Tasa de Interés Real TAMAR, el par corto
+   TTD26/TZXD6 tiene las dos patas con pago ya conocido (las dos se tratan como tasa fija), así que la
+   «TAMAR real» que muestra no despeja nada y es la que ancla el tramo corto. Omitir de `TR_PAIRS` los
+   pares con `tamarFijo` o `cerFijo`, igual que se hizo con los break-even TAMAR.
 
 ## Hechas
 
+- **2026-12-04 · Pares de break-even con bonos vencidos.** Nueva `parVencido`: los pares con
+  alguna pata vencida (por las fechas del par o el vto del bono) se omiten solos en BEI, TAMAR,
+  devaluación, TAMAR real y TCR. Además se limpiaron los pares y bonos ya vencidos.
 - **2026-12-03 · Evolución: detalle ordenado por vencimiento.** TZXD6 y TTD26 (pago ya conocido, van
   como tasa fija) aparecían al final y en gris, como vencidos. Ahora cada tabla se ordena por vencimiento
   y los cortos se ven normales; el aviso queda en el tooltip.
