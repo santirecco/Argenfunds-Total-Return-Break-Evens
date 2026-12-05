@@ -1418,7 +1418,7 @@ table td{font-size:11.5px}
     <button class="h-btn" onclick="printGraficos()" title="Imprimir gráficos en vista limpia">Imprimir</button>
     <button id="pdf-btn" class="h-btn acc-gd" onclick="exportPDF()" title="Descargar PDF para compartir">PDF</button>
     <span id="gh-status" style="font-size:8px;color:var(--mu)"></span>
-    <button id="gh-save-btn" onclick="saveToGitHub()" style="display:none"></button>
+    <button id="gh-save-btn" class="h-btn acc-gr" onclick="saveToGitHub()" style="display:none" title="Guardar en GitHub los datos actuales: el sitio se actualiza solo en un par de minutos">↑ GitHub</button>
     <button id="theme-btn" class="h-btn" onclick="toggleTheme()" style="padding: 6px 9px; font-size: 13px; line-height: 1; color: rgb(104, 136, 160);" title="Cambiar tema claro/oscuro">☀</button>
   </div>
   <div style="display:none"><span id="kp-tf" style="color: var(--bl);">+2,39%</span><span id="kp-cer" style="color: var(--cer);">+2,54%</span><span id="kp-tam" style="color: var(--ta);">+2,90%</span><span id="kp-dl" style="color: var(--gr);">+2,72%</span><span id="kp-top" style="color: var(--ta);">TMG28 +2,90%</span><span id="hx-preset">Personalizado</span><span id="hx-hor">30 d</span><span id="hx-monto">$10,0 M</span><span id="hx-inf">1,9%</span><span id="hx-tam">23,3%</span><span id="hx-dev">24,0%</span><span id="hx-tc">1.617,00</span></div>
@@ -22273,136 +22273,116 @@ function switchTab(name){
 // ═══════════════════════════════════════════════════
 // GUARDAR EN GITHUB → AUTO-DEPLOY EN NETLIFY
 // ═══════════════════════════════════════════════════
+var GH_BTN_HTML='<button id="gh-save-btn" class="h-btn acc-gr" onclick="saveToGitHub()" style="display:none" title="Guardar en GitHub los datos actuales: el sitio se actualiza solo en un par de minutos">↑ GitHub</button>';
 var GH_CONFIG={
-  token: localStorage.getItem('gh_token')||'',
+  token: (function(){try{return localStorage.getItem('gh_token')||'';}catch(e){return '';}})(),
   owner:'santirecco',
-  repo:'argenfunds',
-  file:'argenfunds_v3.html',
+  repo:'Argenfunds-Total-Return-Break-Evens',
+  file:'index.html',
   branch:'main'
 };
 
-function buildUpdatedHTML(){
-  // Leer valores actuales de los inputs antes de capturar el HTML
-  var tcInput=document.getElementById('tc-spot-input');
-  if(tcInput&&parseFloat(tcInput.value)>0){TC_SPOT_DISPLAY=parseFloat(tcInput.value);TC_SPOT=TC_SPOT_DISPLAY*100;}
-  var html=document.documentElement.outerHTML;
-  // Inyectar timestamp para evitar caché
-  var ts=new Date().toISOString();
-  html=html.replace('<!-- BUILD: 2026-05-04T14:02:49.525Z -->','<!-- BUILD: '+ts+' -->');
-  var q="'";
-  var bondsLines=BONDS.map(function(b){
-    var s='{id:'+q+b.id+q+',type:'+q+(b.cerFijo?'CER':b.tamarFijo?'TAMAR':b.type)+q+',mat:'+q+b.mat+q+',P:'+b.P;
-    if(b.flujos) s+=',flujos:'+JSON.stringify(b.flujos).replace(/"/g,q);
-    else if(b.vtMat!=null&&!b.cerFijo&&!b.tamarFijo) s+=',vtMat:'+b.vtMat;
-    if(b.cupAnterior) s+=',cupAnterior:'+q+b.cupAnterior+q;
-    if(b.cerOrig!=null) s+=',cerOrig:'+b.cerOrig;
-    if(b.cupFactor!=null) s+=',cupFactor:'+b.cupFactor;
-    if(b.emision) s+=',emision:'+q+b.emision+q;
-    if(b.spread!=null&&b.spread!==undefined) s+=',spread:'+b.spread;
-    if(b.isDual!=null) s+=',isDual:'+b.isDual;
-    if(b.tmFija!=null) s+=',tmFija:'+b.tmFija;
-    if(b.vtb!=null) s+=',vtb:'+b.vtb;
-    if(b.tcIni!=null) s+=',tcIni:'+b.tcIni;
-    if(b.feedId) s+=',feedId:'+q+b.feedId+q;
-    s+='}'; return '  '+s;
+// El botón solo se muestra a quien edita: si este navegador ya tiene el token guardado o si la
+// página se abre con ?editar en la dirección. Al abrirla así, se anota la versión de index.html
+// que se cargó, para avisar si en GitHub cambió antes de guardar (y no pisar esos cambios).
+var _ghShaAbierta=null;
+function _ghBlobSha(buf){
+  // Mismo identificador que usa git para un archivo: SHA-1 de "blob <bytes>\0" + contenido
+  var cab=new TextEncoder().encode('blob '+buf.byteLength+'\0');
+  var todo=new Uint8Array(cab.length+buf.byteLength);
+  todo.set(cab,0);todo.set(new Uint8Array(buf),cab.length);
+  return crypto.subtle.digest('SHA-1',todo).then(function(h){
+    return Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
   });
-  html=html.replace(/var BONDS=\[[\s\S]*?\];(?=\s*var DEFAULTS)/,'var BONDS=[\n'+bondsLines.join(',\n')+'\n];');
-  html=html.replace(/var TC_SPOT=[\d.]+,\s*TC_SPOT_DISPLAY=[\d.]+;/,'var TC_SPOT='+TC_SPOT.toFixed(1)+', TC_SPOT_DISPLAY='+TC_SPOT_DISPLAY.toFixed(2)+';');
-  html=html.replace(/var H=\d+,M=\d+,tfSh=[\d.-]+,infM=[\d.]+,tamR=[\d.]+,devA=[\d.]+,cerSh=[\d.-]+,tamSh=[\d.-]+,dlSh=[\d.-]+,_preset='[^']+';/,'var H='+H+',M='+M+',tfSh='+tfSh+',infM='+infM+',tamR='+tamR+',devA='+devA+',cerSh='+cerSh+',tamSh='+tamSh+',dlSh='+dlSh+',_preset='+q+_preset+q+';');
-  var tamarEntries=Object.keys(TAMAR_HIST).sort().map(function(k){return q+k+q+':'+TAMAR_HIST[k];});
-  var tamarLines=[],chunk=[];
-  tamarEntries.forEach(function(e,i){chunk.push(e);if(chunk.length===8||i===tamarEntries.length-1){tamarLines.push(chunk.join(','));chunk=[];}});
-  // TAMAR: reemplazar todo entre marcadores @@TAMAR_START y @@TAMAR_END
-  var tamarNew='var TAMAR_HIST={//@@TAMAR_START\n'+tamarLines.join(',\n')+'\n};//@@TAMAR_END';
-  html=html.replace(/var TAMAR_HIST=\{.*?@@TAMAR_END/s,tamarNew);
-  var cerOverrides=[];
-  Object.keys(CER_DATA).forEach(function(k){cerOverrides.push('CER_DATA['+q+k+q+']='+CER_DATA[k]+';');});
-  // CER: reemplazar entre marcadores @@CER_START y @@CER_END
-  var cerBlock='//@@CER_START';
-  if(cerOverrides.length) cerBlock+='\n'+cerOverrides.join('\n');
-  cerBlock+='\n//@@CER_END';
-  html=html.replace(/\/\/@@CER_START[\s\S]*?\/\/@@CER_END/,cerBlock);
-  html=html.replace(/var REM_INF=\[[\d.,\s]+\];/,'var REM_INF=['+REM_INF.join(',')+'];');
-  html=html.replace(/var REM_TAM=\[[\d.,\s]+\];/,'var REM_TAM=['+REM_TAM.join(',')+'];');
-  html=html.replace(/var REM_TC=\[[\d.,\s]+\];/,'var REM_TC=['+REM_TC.join(',')+'];');
-  // Persistir el limite de CER real cargado a mano (si no hay, se deriva del anchor)
-  html=html.replace(/\n?window\._ultimoCerReal='[0-9-]+';/g,'');
-  if(window._ultimoCerReal) html=html.replace(/(var CER_ANCHOR_VAL\s*=\s*[\d.]+;)/, "$1\nwindow._ultimoCerReal='"+window._ultimoCerReal+"';");
-  // TC Spot: reemplazar value directamente (el input tiene salto de línea entre atributos)
-  html=html.replace(/id="tc-spot-input" value="[^"]*"/, 'id="tc-spot-input" value="'+TC_SPOT_DISPLAY.toFixed(4)+'"');
-  html=html.replace(/(<input[^>]*id="s-tf"[^>]*value=")[^"]*(")/,'$1'+tfSh+'$2');
-  html=html.replace(/(<input[^>]*id="s-inf"[^>]*value=")[^"]*(")/,'$1'+infM+'$2');
-  html=html.replace(/(<input[^>]*id="s-tam"[^>]*value=")[^"]*(")/,'$1'+tamR+'$2');
-  html=html.replace(/(<input[^>]*id="s-dev"[^>]*value=")[^"]*(")/,'$1'+devA+'$2');
-  html=html.replace(/(<input[^>]*id="s-cer-sh"[^>]*value=")[^"]*(")/,'$1'+cerSh+'$2');
-  html=html.replace(/(<input[^>]*id="s-tam-sh"[^>]*value=")[^"]*(")/,'$1'+tamSh+'$2');
-  html=html.replace(/(<input[^>]*id="s-dl-sh"[^>]*value=")[^"]*(")/,'$1'+dlSh+'$2');
-  html=html.split('\n').map(function(l){ return (l.indexOf('var VOL_LOG =')===0&&l.indexOf('//@@VOL_LOG')>=0)?'var VOL_LOG = '+JSON.stringify(VOL_LOG)+'; //@@VOL_LOG':l; }).join('\n');
-  return html;
 }
+(function(){
+  var editar=/[?&]editar\b/.test(location.search);
+  if(!GH_CONFIG.token&&!editar) return;
+  var btn=document.getElementById('gh-save-btn');
+  if(btn) btn.style.display='';
+  if(window.crypto&&crypto.subtle&&/^https?:$/.test(location.protocol)){
+    _ghShaAbierta=fetch(location.pathname,{cache:'no-store'})
+      .then(function(r){return r.ok?r.arrayBuffer():null;})
+      .then(function(buf){return buf?_ghBlobSha(buf):null;})
+      .catch(function(){return null;});
+  }
+})();
 
 function saveToGitHub(){
   var btn=document.getElementById('gh-save-btn');
   var status=document.getElementById('gh-status');
   if(!GH_CONFIG.token){
-    var t=prompt('Ingresá tu GitHub Personal Access Token (se guarda solo en este browser):');
+    var t=prompt('Ingresá tu token de GitHub (con permiso de escritura en '+GH_CONFIG.repo+'; se guarda solo en este navegador):');
     if(!t)return;
     GH_CONFIG.token=t.trim();
-    localStorage.setItem('gh_token',GH_CONFIG.token);
+    try{localStorage.setItem('gh_token',GH_CONFIG.token);}catch(e){}
   }
+  var etiqueta=btn.textContent;
   btn.textContent='Guardando...';btn.disabled=true;
   status.textContent='Conectando con GitHub...';status.style.color='var(--mu)';
 
   var apiBase='https://api.github.com/repos/'+GH_CONFIG.owner+'/'+GH_CONFIG.repo+'/contents/'+GH_CONFIG.file;
   var headers={'Authorization':'token '+GH_CONFIG.token,'Content-Type':'application/json','Accept':'application/vnd.github.v3+json'};
+  var cancelado=false;
 
   // Paso 1: obtener el SHA actual del archivo (necesario para actualizarlo)
-  fetch(apiBase+'?ref='+GH_CONFIG.branch,{headers:headers})
-  .then(function(r){
-    if(r.status===404) return {sha:null}; // archivo nuevo
-    if(!r.ok) throw new Error('Error al leer archivo: '+r.status);
-    return r.json();
-  })
-  .then(function(data){
+  Promise.all([
+    fetch(apiBase+'?ref='+GH_CONFIG.branch,{headers:headers,cache:'no-store'}).then(function(r){
+      if(r.status===401) throw new Error('el token no es válido');
+      if(r.status===404) throw new Error('no se encontró '+GH_CONFIG.repo+'/'+GH_CONFIG.file+' (o el token no tiene acceso)');
+      if(!r.ok) throw new Error('al leer el archivo: '+r.status);
+      return r.json();
+    }),
+    _ghShaAbierta||Promise.resolve(null)
+  ])
+  .then(function(res){
+    var data=res[0],abierta=res[1];
+    // Paso 2: si index.html cambió en GitHub desde que se abrió la página, avisar antes de pisarlo
+    var aviso=abierta?(abierta!==data.sha?'El index.html de GitHub cambió desde que abriste la página (por ejemplo, la actualización diaria de bonos). Si guardás, esos cambios se pierden.\n\nConviene recargar la página y volver a hacer tus cambios. ¿Guardar igual?':'')
+      :'No se pudo comprobar si el index.html de GitHub cambió desde que abriste la página. ¿Guardar igual?';
+    if(aviso&&!confirm(aviso)){cancelado=true;return null;}
     status.textContent='Preparando archivo...';
-    var htmlContent=buildUpdatedHTML();
+    var htmlContent=buildExportHTML();
     // Codificar en base64 (GitHub API requiere base64)
     var b64=btoa(unescape(encodeURIComponent(htmlContent)));
     var now=new Date().toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'});
     var body={
-      message:'Update argenfunds · '+now,
+      message:'Guardado desde la página · '+now,
       content:b64,
-      branch:GH_CONFIG.branch
+      branch:GH_CONFIG.branch,
+      sha:data.sha
     };
-    if(data.sha) body.sha=data.sha; // necesario para actualizar
     status.textContent='Subiendo a GitHub...';
     return fetch(apiBase,{method:'PUT',headers:headers,body:JSON.stringify(body)});
   })
   .then(function(r){
+    if(cancelado) return null;
     if(!r.ok) return r.json().then(function(e){throw new Error(e.message||r.status);});
     return r.json();
   })
-  .then(function(){
+  .then(function(d){
+    if(cancelado){status.textContent='Guardado cancelado';setTimeout(function(){status.textContent='';},5000);return;}
+    // Lo guardado pasa a ser la versión abierta: un segundo guardado no avisa de más
+    if(d&&d.content&&d.content.sha) _ghShaAbierta=Promise.resolve(d.content.sha);
     var now=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
     status.textContent='✓ Guardado '+now+' · Netlify actualizando...';
     status.style.color='#2FD68C';
-    btn.textContent='Guardar';
-    // Limpiar mensaje después de 8 segundos
     setTimeout(function(){status.textContent='';},8000);
   })
   .catch(function(err){
     console.error('GitHub save error:',err);
     status.textContent='✗ Error: '+err.message;
     status.style.color='var(--rd)';
-    btn.textContent='Guardar';
+    if(/token/.test(err.message)){GH_CONFIG.token='';try{localStorage.removeItem('gh_token');}catch(e){}}
   })
-  .finally(function(){btn.disabled=false;});
+  .finally(function(){btn.textContent=etiqueta;btn.disabled=false;});
 }
 
 // ═══════════════════════════════════════════════════
 // EXPORTAR HTML CON DATOS ACTUALES
 // ═══════════════════════════════════════════════════
-function exportHTML(){
+// Arma el HTML con los datos actuales (lo usan ↓ HTML y Guardar en GitHub)
+function buildExportHTML(){
   // Leer valores actuales de los inputs antes de capturar el HTML
   var tcInput=document.getElementById('tc-spot-input');
   if(tcInput&&parseFloat(tcInput.value)>0){TC_SPOT_DISPLAY=parseFloat(tcInput.value);TC_SPOT=TC_SPOT_DISPLAY*100;}
@@ -22559,8 +22539,14 @@ function exportHTML(){
     }
   }
   html = _linesVol.join('\n');
+  // El botón de GitHub y su estado se guardan como al cargar (ocultos y vacíos), no como se ven ahora
+  html=html.replace(/<span id="gh-status"[^>]*>[^<]*<\/span>/,'<span id="gh-status" style="font-size:8px;color:var(--mu)"></span>');
+  html=html.replace(/<button id="gh-save-btn"[^>]*>[^<]*<\/button>/,GH_BTN_HTML);
+  return html;
+}
 
-
+function exportHTML(){
+  var html=buildExportHTML();
   // Descargar
   var fecha=new Date().toISOString().slice(0,10);
   var blob=new Blob([html],{type:'text/html;charset=utf-8'});

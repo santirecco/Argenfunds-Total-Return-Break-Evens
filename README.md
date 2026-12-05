@@ -28,6 +28,14 @@ python scripts/evolucion.py bases                             # rearmar bases.js
 
 Para correrla a mano: pestaña *Actions* → *Bases de Evolución* → *Run workflow* (conviene después de las 17).
 
+## Guardar cambios desde la página
+
+Abrí el sitio con `?editar` al final de la dirección: aparece el botón **↑ GitHub** al lado de «↓ HTML».
+La primera vez pide un token de GitHub con permiso de escritura en este repo (se guarda solo en ese
+navegador; desde ahí el botón aparece siempre en él). Guarda en `index.html` de `main` lo mismo que
+descargaría «↓ HTML», y Netlify publica solo. Si el archivo cambió en GitHub desde que abriste la página
+(por ejemplo, por la actualización diaria de bonos), avisa antes: lo mejor es recargar y rehacer el cambio.
+
 ## Rutinas con Claude
 
 - **Mejora diaria** (7:03): toma la primera pendiente de `MEJORAS.md`, la hace en una rama `mejora/...` y la propone como pull request.
