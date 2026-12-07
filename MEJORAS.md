@@ -14,28 +14,31 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Evolución: tabla de mayores movimientos.** En cada solapa (Diaria, Semanal…), arriba de los
-   gráficos, los 5 bonos que más subieron y bajaron de tasa, con precio y variación.
-2. **Evolución: base a una fecha elegida.** Además de las cuatro fijas, un selector de fecha que lea
+1. **Evolución: base a una fecha elegida.** Además de las cuatro fijas, un selector de fecha que lea
    `evolucion/historial/AAAA-MM-DD.json` desde GitHub (por ejemplo, "desde la última licitación").
-3. **Aviso de precio viejo.** Marcar en la tabla principal los bonos cuyo precio de data912 no tuvo
+2. **Aviso de precio viejo.** Marcar en la tabla principal los bonos cuyo precio de data912 no tuvo
    operaciones hoy (volumen 0 o sin cambio desde ayer), para no leer tasas de precios del día anterior.
-4. **Carga más liviana.** Plotly 3D (1,7 MB de los 4,2 MB del archivo) solo se usa en Matriz 3D.
+3. **Carga más liviana.** Plotly 3D (1,7 MB de los 4,2 MB del archivo) solo se usa en Matriz 3D.
    Cargarlo desde la CDN al abrir esa solapa y dejar el embebido como respaldo si no hay conexión.
-5. **Resumen de cambios de la licitación.** En la solapa Licitaciones, marcar qué instrumentos son
+4. **Resumen de cambios de la licitación.** En la solapa Licitaciones, marcar qué instrumentos son
    nuevos desde la licitación anterior y cuáles se reabrieron.
-6. **Evolución en celular.** Revisar la solapa en pantallas angostas (selector de bases, gráficos de
+5. **Evolución en celular.** Revisar la solapa en pantallas angostas (selector de bases, gráficos de
    a uno por fila, etiquetas que no se pisen).
-7. **TAMAR real con pares ya fijos.** En Break-Evens → Tasa de Interés Real TAMAR, el par corto
+6. **TAMAR real con pares ya fijos.** En Break-Evens → Tasa de Interés Real TAMAR, el par corto
    TTD26/TZXD6 tiene las dos patas con pago ya conocido (las dos se tratan como tasa fija), así que la
    «TAMAR real» que muestra no despeja nada y es la que ancla el tramo corto. Omitir de `TR_PAIRS` los
    pares con `tamarFijo` o `cerFijo`, igual que se hizo con los break-even TAMAR.
-8. **Página sin `<!DOCTYPE html>`.** index.html empieza directo en `<html>` y `buildExportHTML` usa
+7. **Página sin `<!DOCTYPE html>`.** index.html empieza directo en `<html>` y `buildExportHTML` usa
    `outerHTML`, que no incluye el doctype, así que el navegador la dibuja en «modo compatibilidad». Agregarlo
    (en el archivo y al exportar) y revisar con capturas que no se mueva nada del diseño en ninguna solapa.
 
 ## Hechas
 
+- **2026-12-07 · Evolución: mayores movimientos.** Arriba de los gráficos, en cada base (Diaria, Semanal…),
+  dos tablas con los 5 bonos cuya TNA más bajó y más subió (todas las familias juntas, misma cuenta que el
+  detalle por bono), con precio, variación de precio, TNA y cambio en pb. Respeta «Menos de 30 días: Ocultar»
+  e ignora movimientos de menos de 2 pb. En celular quedan Bono, Δ precio, TNA y Δ TNA, sin scroll. No cambia
+  ningún número.
 - **2026-12-06 · Exportar HTML sin restos del visor de Claude.** `buildExportHTML` (la usan «↓ HTML» y
   «↑ GitHub») ahora quita los `<style>/<script data-omelette-injected>` que agrega el visor, y se borraron
   las 3 copias que ya había en index.html (26 KB menos). No cambia nada visible ni ningún número.

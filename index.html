@@ -1253,6 +1253,8 @@ body.light-mode #tab-evolucion .evol-sec-h{border-top-color:#DCE5EF}
 @media (max-width:560px){
   #tab-evolucion .evol-sum-k{grid-template-columns:1fr 1fr}
   #tab-evolucion .evol-sum-kv{font-size:16px}
+  #tab-evolucion .evol-mv-opt{display:none}   /* Mayores movimientos: en celular, sin días ni precio */
+  #tab-evolucion .evol-mv-tbl{min-width:0}     /* …y así entra sin scroll */
 }
 
 
@@ -23225,6 +23227,55 @@ function buildNarrativa(snap){
     +'</tr></thead><tbody>'+cards.join('')+'</tbody></table></div>';
 }
 
+// Bonos con mayor cambio de TNA contra la base (todas las familias). Misma cuenta que el detalle
+// por bono: TNA de hoy con la función de su familia contra la TNA guardada en la base.
+function _evTopMov(snap){
+  var out=[];
+  ['TF','CER','TAMAR','DL'].forEach(function(t){
+    var fn=_evTnaFn(t);
+    BONDS.forEach(function(b){
+      if(b.type!==t) return;
+      var d=daysTo(b.mat); if(d<=0) return;
+      if(_evolHideShort&&d<_EVOL_SHORT_D) return;
+      var sb=snap.bonds[b.id]; if(!sb||sb.tna==null||!(sb.P>0)) return;
+      var tna=null; try{ tna=fn(b,d); }catch(e){ tna=null; }
+      if(tna==null||!isFinite(tna)) return;
+      var dt=(tna-sb.tna)*100;
+      if(Math.abs(dt)<2) return;   // ±2 pb: sin cambio, igual que en los gráficos
+      out.push({id:b.id,type:t,d:d,P:b.P,dp:(b.P-sb.P)/sb.P*100,tna:tna,dt:dt});
+    });
+  });
+  return {
+    bajan:out.filter(function(x){return x.dt<0;}).sort(function(a,b){return a.dt-b.dt;}).slice(0,5),
+    suben:out.filter(function(x){return x.dt>0;}).sort(function(a,b){return b.dt-a.dt;}).slice(0,5)
+  };
+}
+function _evTopMovHTML(snap){
+  var m=_evTopMov(snap);
+  function tabla(lista,titulo,col,vacio){
+    var s='<div class="evol-section" style="--fam:'+col+'"><div class="evol-hdr"><span class="evol-sum-dot"></span><span style="color:'+col+'">'+titulo+'</span>'
+      +'<span class="evol-hdr-n">'+(lista.length?lista.length+' bono'+(lista.length===1?'':'s'):'')+'</span></div>';
+    if(!lista.length) return s+'<div class="evol-body"><div class="evol-no-snap" style="padding:16px">'+vacio+'</div></div></div>';
+    s+='<div class="evol-body"><table class="evol-table evol-mv-tbl"><thead><tr><th>Bono</th><th class="evol-mv-opt">Días</th><th class="evol-mv-opt">Precio hoy</th><th>Δ precio</th>'
+      +'<th class="tna-sep">TNA hoy</th><th>Δ TNA</th></tr></thead><tbody>';
+    lista.forEach(function(x){
+      var fam=_EVOL_FAM[x.type], pc=Math.abs(x.dp)<0.005?'var(--mu)':x.dp>0?'var(--gr)':'var(--rd)', r=Math.round(x.dt);
+      s+='<tr title="'+fam.lbl+'"><td><span class="evol-sum-dot" style="background:'+fam.col+'"></span>'+x.id+'</td>'
+        +'<td class="evol-mv-opt" style="color:var(--mu)">'+x.d+'d</td>'
+        +'<td class="evol-mv-opt">'+(x.P>999?Math.round(x.P):x.P.toFixed(3))+'</td>'
+        +'<td style="color:'+pc+'">'+(x.dp>=0?'+':'')+x.dp.toFixed(2)+'%</td>'
+        +'<td class="tna-sep">'+x.tna.toFixed(2)+'%</td>'
+        +'<td class="evol-bps" style="color:'+(x.dt<0?'var(--gr)':'var(--rd)')+'"><span>'+(x.dt<0?'▼':'▲')+'</span>'+(r>0?'+':'')+r+' pb</td>'
+        +'</tr>';
+    });
+    return s+'</tbody></table></div></div>';
+  }
+  return '<div class="evol-grid2">'
+    +'<div>'+tabla(m.bajan,'La tasa bajó más','var(--gr)','Ningún bono bajó de tasa más de 2 pb.')+'</div>'
+    +'<div>'+tabla(m.suben,'La tasa subió más','var(--rd)','Ningún bono subió de tasa más de 2 pb.')+'</div>'
+    +'</div>';
+}
+
 function renderEvolCharts(snap, _baseLabel){
   var baseLabel=(_baseLabel||'Base')+' ('+snap.fecha+')';
   [['evol-ch-tf','TF'],['evol-ch-cer','CER'],['evol-ch-tam','TAMAR'],['evol-ch-dl','DL']].forEach(function(c){
@@ -23260,6 +23311,11 @@ function renderEvolucion(){
       +(sub?'<span class="evol-sec-s">'+sub+'</span>':'')+'</div>'+(right?'<div class="evol-sec-r">'+right+'</div>':'')+'</div>';
   }
 
+
+  // ── 1. Mayores movimientos: los 5 bonos cuya tasa más bajó y más subió contra la base ──
+  html2 += secHead('Movimientos','Los bonos que más se movieron contra '+_baseCorto,
+    'Cambio de TNA de todas las familias juntas'+(_evolHideShort?', sin los de menos de 30 días':'')+'. Solo cuentan movimientos de 2 pb o más.');
+  html2 += _evTopMovHTML(snap);
 
   // ── 2. Curvas de rendimiento ──
   var ctrls='<span class="evol-ctl"><span class="evol-ctl-l">Eje X</span><span class="pp-seg">'
