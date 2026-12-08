@@ -1137,6 +1137,9 @@ body.nav-hint .tabs-nav .tab-nav-btn .tab-i{opacity:0}
 #tab-evolucion .evol-tab.act .evol-tab-vs{color:#fff;opacity:.72}
 body.light-mode #tab-evolucion .evol-tabs{background:#F1F6FB;border-color:#D2DEEA}
 body.light-mode #tab-evolucion .evol-tab.act{background:#1560A8!important;border-color:#1560A8!important}
+/* Evolución · base a una fecha elegida */
+#tab-evolucion .evol-fecha-sel{background:var(--c2);border:1px solid var(--bd);border-radius:7px;color:var(--tx);font:600 12px 'Inter',sans-serif;padding:7px 10px;cursor:pointer;margin-right:auto}
+body.light-mode #tab-evolucion .evol-fecha-sel{background:#FFFFFF;border-color:#B9C7D9;color:#0E2040}
 
 .evol-snap-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--c2);border:1px solid var(--bd-soft);border-radius:10px;padding:5px 9px}
 body.light-mode .evol-snap-group{background:#F7FAFD;border-color:#D2DEEA}
@@ -1255,6 +1258,8 @@ body.light-mode #tab-evolucion .evol-sec-h{border-top-color:#DCE5EF}
   #tab-evolucion .evol-sum-kv{font-size:16px}
   #tab-evolucion .evol-mv-opt{display:none}   /* Mayores movimientos: en celular, sin días ni precio */
   #tab-evolucion .evol-mv-tbl{min-width:0}     /* …y así entra sin scroll */
+  #tab-evolucion #evol-selector{max-width:100%;overflow-x:auto!important;scrollbar-width:none}  /* las 5 bases se deslizan dentro de su caja, sin correr la página */
+  #tab-evolucion #evol-selector .evol-tab{flex:0 0 auto}
 }
 
 
@@ -6439,7 +6444,9 @@ TX26	753.40"></textarea>
       <button class="evol-tab act" id="evol-tab-semanal" onclick="setEvolBase('semanal')"><span class="evol-tab-lbl">Semanal</span><span class="evol-tab-vs" id="evol-tab-semanal-fecha">vs 16/11/2026</span></button>
       <button class="evol-tab" id="evol-tab-mensual" onclick="setEvolBase('mensual')"><span class="evol-tab-lbl">Mensual</span><span class="evol-tab-vs" id="evol-tab-mensual-fecha">vs 31/08/2026</span></button>
       <button class="evol-tab" id="evol-tab-anual" onclick="setEvolBase('anual')"><span class="evol-tab-lbl">Anual</span><span class="evol-tab-vs" id="evol-tab-anual-fecha">vs 07/05/2026</span></button>
+      <button class="evol-tab" id="evol-tab-fecha" onclick="setEvolBase('fecha')" title="Comparar contra el cierre guardado de cualquier día (por ejemplo, el de la última licitación)"><span class="evol-tab-lbl">Otra fecha</span><span class="evol-tab-vs" id="evol-tab-fecha-fecha">elegir</span></button>
     </div>
+    <select id="evol-fecha-sel" class="evol-fecha-sel" style="display:none" onchange="elegirBaseFecha(this.value)" aria-label="Fecha del cierre contra el que se compara"></select>
     <!-- Botones derecha -->
     <div class="evol-snap-group" title="Cada día hábil, después del cierre, se guarda la foto del mercado. Diaria compara contra el cierre anterior; Semanal, contra el último cierre de la semana pasada; Mensual, del mes pasado; Anual, del año pasado.">
       <span class="evol-snap-lbl">Bases automáticas</span>
@@ -8149,7 +8156,8 @@ function _cerPagoConocido(b){
 }
 function _cerFijoSnaps(b){
   [typeof SNAPSHOT_DIARIO!=='undefined'?SNAPSHOT_DIARIO:null,typeof SNAPSHOT_SEMANAL!=='undefined'?SNAPSHOT_SEMANAL:null,
-   typeof SNAPSHOT_MENSUAL!=='undefined'?SNAPSHOT_MENSUAL:null,typeof SNAPSHOT_ANUAL!=='undefined'?SNAPSHOT_ANUAL:null].forEach(function(s){
+   typeof SNAPSHOT_MENSUAL!=='undefined'?SNAPSHOT_MENSUAL:null,typeof SNAPSHOT_ANUAL!=='undefined'?SNAPSHOT_ANUAL:null,
+   typeof SNAPSHOT_FECHA!=='undefined'?SNAPSHOT_FECHA:null].forEach(function(s){
     var sb=s&&s.bonds&&s.bonds[b.id];
     if(sb&&sb.type==='CER'&&sb.P>0&&sb.d>0&&b.vtMat){ sb.tna=(b.vtMat/sb.P-1)*365/sb.d*100; sb.type='TF'; sb._cerFijo=true; }
   });
@@ -8367,7 +8375,8 @@ function _tamarVentanaCompleta(b){
 }
 function _tamarFijoSnaps(b){
   [typeof SNAPSHOT_DIARIO!=='undefined'?SNAPSHOT_DIARIO:null,typeof SNAPSHOT_SEMANAL!=='undefined'?SNAPSHOT_SEMANAL:null,
-   typeof SNAPSHOT_MENSUAL!=='undefined'?SNAPSHOT_MENSUAL:null,typeof SNAPSHOT_ANUAL!=='undefined'?SNAPSHOT_ANUAL:null].forEach(function(s){
+   typeof SNAPSHOT_MENSUAL!=='undefined'?SNAPSHOT_MENSUAL:null,typeof SNAPSHOT_ANUAL!=='undefined'?SNAPSHOT_ANUAL:null,
+   typeof SNAPSHOT_FECHA!=='undefined'?SNAPSHOT_FECHA:null].forEach(function(s){
     var sb=s&&s.bonds&&s.bonds[b.id];
     if(sb&&sb.type==='TAMAR'&&sb.P>0&&sb.d>0&&b.vtMat){ sb.tna=(b.vtMat/sb.P-1)*365/sb.d*100; sb.type='TF'; sb._tamarFijo=true; }
   });
@@ -10621,7 +10630,7 @@ function toggleTheme(){
     try{drawLicCurveCER();}catch(e){}
     try{drawLicCurveTAMAR();}catch(e){}
     try{drawLicCurveDL();}catch(e){}
-    try{ if(typeof getSnapActivo==='function'&&getSnapActivo()&&document.getElementById('evol-ch-tf')) renderEvolCharts(getSnapActivo(), _evolBase==='diario'?'Día anterior':_evolBase==='semanal'?'Semana anterior':_evolBase==='mensual'?'Mes anterior':'Año anterior'); }catch(e){}
+    try{ if(typeof getSnapActivo==='function'&&getSnapActivo()&&document.getElementById('evol-ch-tf')) renderEvolCharts(getSnapActivo(), _evBaseLbl()); }catch(e){}
     try{drawLic2CurveTF();}catch(e){}
     try{drawLic2CurveCER();}catch(e){}
     try{drawLic2CurveDL();}catch(e){}
@@ -15748,7 +15757,7 @@ function _doPrint(){
   function printEvolCurvas(snap, labelSnap){
     if(!snap) return;
     // Renderizar los 4 charts de evolución en su canvas existente
-    renderEvolCharts(snap, _evolBase==='diario'?'Día anterior':_evolBase==='semanal'?'Semana anterior':_evolBase==='mensual'?'Mes anterior':'Año anterior');
+    renderEvolCharts(snap, _evBaseLbl());
     setTimeout(function(){
       var ids=['evol-ch-tf','evol-ch-cer','evol-ch-tam','evol-ch-dl'];
       var titles=['Evolución TF · '+labelSnap,'Evolución CER · '+labelSnap,
@@ -22708,6 +22717,7 @@ function cargarBasesAuto(){
   fetch(AF_BASES_URL+'?t='+Date.now(),{cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
     .then(function(j){
+      AF_BASES_CIERRES=j.cierres||[];
       var b=elegirBasesAuto(j.cierres,_afHoyAR());
       if(b.diario) SNAPSHOT_DIARIO=b.diario;
       if(b.semanal) SNAPSHOT_SEMANAL=b.semanal;
@@ -22723,6 +22733,97 @@ function cargarBasesAuto(){
     .catch(function(e){ console.warn('Bases automáticas de Evolución no disponibles:',e&&e.message); _afPintarFechasEvol(); });
 }
 cargarBasesAuto();
+
+// ── Base a una fecha elegida ──
+// Cada cierre queda en evolucion/historial/AAAA-MM-DD.json. Al elegir «Otra fecha» se lista esa
+// carpeta (API de GitHub) y se baja el cierre del día elegido. Si la API no responde, se ofrecen
+// los cierres de bases.json.
+var AF_HIST_API='https://api.github.com/repos/santirecco/Argenfunds-Total-Return-Break-Evens/contents/evolucion/historial';
+var AF_HIST_RAW='https://raw.githubusercontent.com/santirecco/Argenfunds-Total-Return-Break-Evens/main/evolucion/historial/';
+var AF_BASES_CIERRES=[];
+var SNAPSHOT_FECHA=null;
+var _evFechas=null, _evFechasCargando=false, _evFechaMsg='', _evFechaPedida='';
+// Al abrir (también una copia exportada con «Otra fecha» elegida): sin base elegida y con el selector oculto
+(function(){
+  var sel=document.getElementById('evol-fecha-sel'); if(sel){ sel.style.display='none'; sel.innerHTML=''; }
+  var vs=document.getElementById('evol-tab-fecha-fecha'); if(vs) vs.textContent='elegir';
+  var bt=document.getElementById('evol-tab-fecha'); if(bt&&_evolBase!=='fecha') bt.className='evol-tab';
+})();
+function _evFechaTxt(iso){
+  var d=new Date(iso+'T12:00:00Z'), dias=['dom','lun','mar','mié','jue','vie','sáb'];
+  return dias[d.getUTCDay()]+' '+iso.split('-').reverse().join('/');
+}
+function _evPintarFechas(){
+  var sel=document.getElementById('evol-fecha-sel'); if(!sel) return;
+  var elegida=SNAPSHOT_FECHA?SNAPSHOT_FECHA.fechaISO:_evFechaPedida;
+  var h='';
+  if(_evFechasCargando) h='<option value="">Cargando fechas…</option>';
+  else if(!_evFechas||!_evFechas.length) h='<option value="">Sin cierres guardados</option>';
+  else {
+    h='<option value=""'+(elegida?'':' selected')+'>Elegí una fecha…</option>';
+    _evFechas.forEach(function(f){ h+='<option value="'+f+'"'+(f===elegida?' selected':'')+'>'+_evFechaTxt(f)+'</option>'; });
+  }
+  sel.innerHTML=h;
+}
+function _evFechasDeBases(){
+  var hoy=_afHoyAR(), v=[];
+  (AF_BASES_CIERRES||[]).forEach(function(c){ if(c&&c.fechaISO&&c.fechaISO<hoy&&v.indexOf(c.fechaISO)<0) v.push(c.fechaISO); });
+  return v.sort().reverse();
+}
+function cargarFechasHistorial(){
+  if(_evFechas||_evFechasCargando){ _evPintarFechas(); return; }
+  if(typeof fetch!=='function'){ _evFechas=_evFechasDeBases(); _evPintarFechas(); return; }
+  _evFechasCargando=true; _evPintarFechas();
+  fetch(AF_HIST_API,{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(lista){
+      var hoy=_afHoyAR(), v=[];
+      (lista||[]).forEach(function(x){ var m=x&&x.name&&x.name.match(/^(\d{4}-\d{2}-\d{2})\.json$/); if(m&&m[1]<hoy) v.push(m[1]); });
+      _evFechas=v.sort().reverse();
+    })
+    .catch(function(e){ console.warn('Historial de Evolución no disponible:',e&&e.message); _evFechas=_evFechasDeBases(); })
+    .then(function(){ _evFechasCargando=false; _evPintarFechas(); });
+}
+// Mismo arreglo que reciben las bases automáticas: pago ya conocido → tasa fija y TBE exacto
+function _evPrepararBase(sn){
+  BONDS.forEach(function(b){
+    try{ if(b.cerFijo) _cerFijoSnaps(b); }catch(e){}
+    try{ if(b.tamarFijo) _tamarFijoSnaps(b); }catch(e){}
+  });
+  try{ tbeUpgradeSnap(sn); }catch(e){}
+}
+function _evUsarBaseFecha(sn){
+  SNAPSHOT_FECHA=sn; _evFechaMsg='';
+  _evPrepararBase(sn);
+  var vs=document.getElementById('evol-tab-fecha-fecha'); if(vs) vs.textContent='vs '+sn.fecha;
+  _evPintarFechas();
+  if(_evolBase==='fecha') renderEvolucion();
+}
+function elegirBaseFecha(iso){
+  if(!iso) return;
+  _evFechaPedida=iso;
+  var local=null;
+  (AF_BASES_CIERRES||[]).forEach(function(c){ if(c&&c.fechaISO===iso&&c.bonds) local=c; });
+  SNAPSHOT_FECHA=null;
+  var vs=document.getElementById('evol-tab-fecha-fecha'); if(vs) vs.textContent='elegir';
+  _evFechaMsg='Cargando el cierre del '+iso.split('-').reverse().join('/')+'…';
+  if(_evolBase==='fecha') renderEvolucion();
+  if(typeof fetch!=='function'){ if(local) _evUsarBaseFecha(local); return; }
+  fetch(AF_HIST_RAW+iso+'.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(sn){
+      if(_evFechaPedida!==iso) return;          // ya se eligió otra fecha
+      if(!sn||!sn.bonds) throw new Error('archivo sin bonos');
+      _evUsarBaseFecha(sn);
+    })
+    .catch(function(e){
+      if(_evFechaPedida!==iso) return;
+      if(local){ _evUsarBaseFecha(local); return; }
+      console.warn('Cierre de '+iso+' no disponible:',e&&e.message);
+      _evFechaMsg='No se pudo leer el cierre del '+iso.split('-').reverse().join('/')+'. Probá con otra fecha.';
+      if(_evolBase==='fecha') renderEvolucion();
+    });
+}
 
 // ═══════════════════════════════════════════════════
 // SISTEMA DE EVOLUCIÓN / SNAPSHOTS
@@ -22796,10 +22897,13 @@ function guardarSnapshot(tipo){
 
 function setEvolBase(tipo){
   _evolBase = tipo;
-  ['diario','semanal','mensual','anual'].forEach(function(t){
+  ['diario','semanal','mensual','anual','fecha'].forEach(function(t){
     var btn = document.getElementById('evol-tab-'+t);
     if(btn) btn.className = 'evol-tab' + (t===tipo?' act':'');
   });
+  var sel = document.getElementById('evol-fecha-sel');
+  if(sel) sel.style.display = tipo==='fecha' ? '' : 'none';
+  if(tipo==='fecha') cargarFechasHistorial();
   renderEvolucion();
 }
 
@@ -22807,7 +22911,14 @@ function getSnapActivo(){
   if(_evolBase === 'diario') return SNAPSHOT_DIARIO;
   if(_evolBase === 'semanal') return SNAPSHOT_SEMANAL;
   if(_evolBase === 'mensual') return SNAPSHOT_MENSUAL;
+  if(_evolBase === 'fecha') return SNAPSHOT_FECHA;
   return SNAPSHOT_ANUAL;
+}
+function _evBaseLbl(){
+  return _evolBase==='diario'?'Día anterior':_evolBase==='semanal'?'Semana anterior':_evolBase==='mensual'?'Mes anterior':_evolBase==='fecha'?'Base elegida':'Año anterior';
+}
+function _evBaseCorto(){
+  return _evolBase==='diario'?'el día anterior':_evolBase==='semanal'?'la semana anterior':_evolBase==='mensual'?'el mes anterior':_evolBase==='fecha'?'el cierre elegido':'el año anterior';
 }
 
 // ── Opciones de los gráficos de la solapa Evolución ──
@@ -23295,14 +23406,18 @@ function renderEvolucion(){
   var el = document.getElementById('evol-content');
   if(!el) return;
 
+  if(!snap&&_evolBase==='fecha'){
+    el.innerHTML = '<div class="evol-no-snap">'+(_evFechaMsg||'Elegí arriba la fecha del cierre contra el que querés comparar.')+'</div>';
+    return;
+  }
   if(!snap){
     el.innerHTML = '<div class="evol-no-snap">No hay base '+(_evolBase==='diario'?'diaria':_evolBase==='semanal'?'semanal':_evolBase==='mensual'?'mensual':'anual')+' guardada.<br>'
       +'<span style="font-size:11px">Se carga sola después del próximo cierre.</span></div>';
     return;
   }
 
-  var _baseLbl = _evolBase==='diario'?'Día anterior':_evolBase==='semanal'?'Semana anterior':_evolBase==='mensual'?'Mes anterior':'Año anterior';
-  var _baseCorto = _evolBase==='diario'?'el día anterior':_evolBase==='semanal'?'la semana anterior':_evolBase==='mensual'?'el mes anterior':'el año anterior';
+  var _baseLbl = _evBaseLbl();
+  var _baseCorto = _evBaseCorto();
   var hoy = new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
   var html2 = '';
 
