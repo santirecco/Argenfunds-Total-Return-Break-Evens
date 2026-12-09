@@ -1545,6 +1545,9 @@ body.light-mode .pp-tbl tbody tr:nth-child(even) td{background:rgba(30,60,100,.0
 .pp-none{grid-column:1 / -1;text-align:center;color:var(--mu);font-size:10px;font-style:italic}
 .pp-used{font-weight:700}
 .pp-fb{border-bottom:1px dotted var(--mu)}
+/* Precio viejo: el bono no operó hoy y el «Último» es de una rueda anterior */
+.pp-old{color:var(--mu)}
+.pp-old-t{font-size:8.5px;font-weight:700;color:var(--mu);border:1px dashed var(--mu);border-radius:4px;padding:0 3px;margin-left:5px;vertical-align:1px;white-space:nowrap;cursor:help}
 .pp-vol{display:inline-flex;align-items:center;gap:8px;justify-content:flex-end}
 .pp-vol>span:first-child{font-weight:700;color:var(--txt);font-size:11.5px;min-width:46px;text-align:right}
 .pp-vol i{display:block;height:100%;border-radius:3px;background:var(--fc);opacity:.9;min-width:2px}
@@ -9731,6 +9734,10 @@ function _ppRows(fam,shift,todayISO){
 
     var vol=(q&&q.v>0)?q.v:null, ops=(q&&q.ops>0)?q.ops:null;
     var thinDia=!bid&&!ask&&!vol&&!ops;
+    // Precio viejo: data912 informa el papel pero hoy no tuvo volumen, así que el último es el cierre
+    // de una rueda anterior. Se mide con el volumen del día del feed (no con q_op, que antes de la
+    // apertura sigue mostrando las operaciones de la rueda anterior).
+    var oldPx=!!q&&!(q.v>0);
     if(_PP_VOLR){ var vx=_PP_VOLR.sum[(b.feedId||b.id).toUpperCase()]; vol=(vx&&vx[0]>0)?vx[0]:null; ops=(vx&&vx[1]>0)?vx[1]:null; }
     rows.push({
       b:b, tk:b.id, d:c.d, mat:b.mat, last:last, bid:bid, ask:ask, qb:q?q.qb:null, qa:q?q.qa:null,
@@ -9741,7 +9748,7 @@ function _ppRows(fam,shift,todayISO){
       sp:(bid&&ask)?(ask-bid)/((bid+ask)/2)*10000:null,   // spread de precio: (offer − bid) / precio medio, en pb de precio
       spB:(rB&&rA)?(rB.tna-rA.tna)*100:null,             // spread de tasa (TNA bid − TNA offer), en pb: sólo en el tooltip
       vol:vol, ops:ops,
-      thin:thinDia,
+      thin:thinDia, old:oldPx,
       dual:!!(b.isDual||b.feedId)
     });
   });
@@ -9758,13 +9765,13 @@ function _ppFamHTML(fam,rows){
     if(a==null&&b==null) return x.d-y.d; if(a==null) return 1; if(b==null) return -1;
     return st.dir*(a-b);
   });
-  var mxP=0,mxQ=0,mxV=0,totV=0,totO=0,sps=[],nP=0;
+  var mxP=0,mxQ=0,mxV=0,totV=0,totO=0,sps=[],nP=0,nOld=0;
   rows.forEach(function(r){
     if(r.dPct!=null) mxP=Math.max(mxP,Math.abs(r.dPct));
     if(r.qb>0) mxQ=Math.max(mxQ,r.qb); if(r.qa>0) mxQ=Math.max(mxQ,r.qa);
     if(r.vol){ mxV=Math.max(mxV,r.vol); totV+=r.vol; }
     if(r.ops) totO+=r.ops;
-    if(r.sp!=null){ sps.push(r.sp); } if(r.bid||r.ask) nP++;
+    if(r.sp!=null){ sps.push(r.sp); } if(r.bid||r.ask) nP++; if(r.old) nOld++;
   });
   var med=_ppMedian(sps);
   var shown=rows.filter(function(r){return !(PP_STATE.hideThin&&r.thin);});
@@ -9776,7 +9783,7 @@ function _ppFamHTML(fam,rows){
   var pxSuf=' '+PP_PX_LBL[PP_STATE.px].toLowerCase();
   var h='<div class="pp-fam" style="--fc:'+fam.col+'">'
     +'<div class="pp-fam-h"><span class="pp-fam-t">'+fam.name+'</span><span class="pp-fam-u">'+fam.u+'</span>'
-    +'<span class="pp-fam-st"><span><b>'+rows.length+'</b> bonos</span><span><b>'+nP+'</b> con puntas</span>'
+    +'<span class="pp-fam-st"><span><b>'+rows.length+'</b> bonos</span><span><b>'+nP+'</b> con puntas</span>'+(nOld?'<span title="Bonos que hoy no operaron: su último precio es de una rueda anterior"><b>'+nOld+'</b> sin operar hoy</span>':'')
     +'<span>spread mediano <b>'+(med!=null?_ppN(med,0)+' pb':'—')+'</b></span>'
     +'<span>volumen'+(_PP_VOLR?' '+PP_VOLP_LBL[PP_STATE.volP]:'')+' <b>'+_ppBig(totV)+'</b></span><span>operaciones <b>'+(totO?_ppN(totO,0):'—')+'</b></span></span></div>'
     +'<div class="pp-scroll"><table class="pp-tbl"><thead><tr>'
@@ -9840,7 +9847,7 @@ function _ppFamHTML(fam,rows){
       +'<td class="tk">'+r.tk+(r.dual?'<span class="pp-tag">'+(b.feedId?'pata DL':'dual')+'</span>':'')+'</td>'
       +'<td class="mu">'+r.d+'</td>'
       +'<td class="mu" style="text-align:left">'+_ppDate(r.mat)+'</td>'
-      +'<td style="font-weight:600">'+_ppPx(b,r.last)+'</td>'
+      +'<td style="font-weight:600">'+(r.old?'<span class="pp-old">'+_ppPx(b,r.last)+'</span><span class="pp-old-t" title="Sin operaciones hoy: el último precio es el cierre de una rueda anterior, así que la tasa al último, la variación y la Δ tasa pueden no reflejar el mercado de hoy">sin op.</span>':_ppPx(b,r.last))+'</td>'
       +'<td>'+chg+'</td>'
       +'<td class="grp" style="color:var(--hi)">'+(r.tnaB!=null?_ppN(r.tnaB,2)+'%':'<span class="mu">—</span>')+'</td>'
       +'<td style="text-align:center">'+book+'</td>'
@@ -9961,6 +9968,7 @@ function renderPrincipal(){
     +'<span class="pp-key"><i style="background:var(--bar-bg);border:1px solid var(--ta)"></i>spread de más de '+PP_WIDE_PB+' pb de precio</span><br>'
     +'<b>El selector de precio solo cambia las tasas de esta solapa</b>; curvas, breakevens, carry y el resto del modelo siguen usando el último operado. Si un bono no tiene la punta elegida, se usa el último y la tasa queda subrayada con puntos.<br>'
     +'<b>Spread</b> de precio entre puntas, en pb: (offer − bid) / precio medio × 10.000 (100 pb = 1% de precio). Es comparable entre plazos (en tasa, un tick de precio en un papel corto se ve enorme). Pasá el mouse sobre las puntas para ver las cantidades y el spread equivalente en pb de TNA. Las barras de cantidad están en escala raíz, relativas a la familia.<br>'
+    +'<b>sin op.</b> al lado del último: ese bono no tuvo operaciones hoy según data912, así que su precio (y la tasa, la variación y la Δ tasa que salen de él) es de una rueda anterior.<br>'
     +'<b>Var. día</b> contra el cierre anterior que informa data912. <b>Δ tasa</b> es la TNA al último menos la TNA al cierre anterior, medida con los días al vencimiento de ese día.'
     +(usedSnap?' Las filas con * no tenían variación en el feed y se comparan contra la base diaria guardada del '+SNAPSHOT_DIARIO.fecha+'.':'')+'<br>'
     +'Las tasas usan la misma metodología que el resto del modelo (liquidación T+1, CER t−10, VPV TAMAR proyectado, DL al mayorista). data912 es una fuente pública con cache: las puntas pueden no ser las del momento.'
