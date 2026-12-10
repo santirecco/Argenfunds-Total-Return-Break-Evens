@@ -23618,7 +23618,8 @@ function renderEvolucion(){
 // La proyección por tipo: CER=inflación mensual · TAMAR=TNA promedio ·
 // DL=devaluación anual. Reusa los motores reales del simulador con
 // override plano temporal, respetando shocks de curva.
-// Plotly va EMBEBIDO en el archivo (offline).
+// Plotly (1,7 MB) se carga recién al abrir la solapa: desde la CDN, o desde la copia
+// embebida (#plotly-respaldo) si la CDN no responde (sin conexión).
 // ═══════════════════════════════════════════════════
 var _m3dReady=false, _m3dCam=null, _m3dMode='curva', _m3dType='TAMAR', _m3dCams={};
 
@@ -23734,19 +23735,66 @@ function setM3DMode(mode){
   renderMatriz3D();
 }
 
+// Carga de Plotly a pedido (la primera vez que se abre Matriz 3D).
+// 1) CDN (queda en la caché del navegador para las próximas visitas);
+// 2) si falla, no hay conexión o tarda más de 8 s: la copia embebida #plotly-respaldo.
+// Los <script> que se agregan se sacan después de ejecutarse, así «↓ HTML» no los copia.
+var _m3dPlotlyEstado='', _m3dPlotlyEspera=[], _m3dPlotlyResp=null;
+var M3D_PLOTLY_CDN='https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.7.0/plotly-gl3d.min.js';
+var M3D_PLOTLY_SRI='sha512-aYGOY06WW24nDlrbHvw2AQu+M+At4oGZ9o1wv4zAUU2a2sTdCRt0az09+5dBAOdbHq1KciATiubiqPPsvnh1Jg==';
+function _m3dCargarPlotly(cb){
+  if(typeof Plotly!=='undefined'){ cb(true); return; }
+  _m3dPlotlyEspera.push(cb);
+  if(_m3dPlotlyEstado) return;   // ya se está cargando
+  _m3dPlotlyEstado='cdn';
+  function listo(){
+    var ok=typeof Plotly!=='undefined', l=_m3dPlotlyEspera; _m3dPlotlyEspera=[];
+    if(!ok) _m3dPlotlyEstado='';   // se puede reintentar al volver a la solapa
+    l.forEach(function(f){ try{ f(ok); }catch(e){} });
+  }
+  function respaldo(){
+    if(_m3dPlotlyEstado!=='cdn') return;
+    _m3dPlotlyEstado='respaldo';
+    var r=document.getElementById('plotly-respaldo');
+    if(r&&typeof Plotly==='undefined'){
+      try{
+        var sc=document.createElement('script'); sc.text=r.textContent;
+        document.head.appendChild(sc); document.head.removeChild(sc);
+      }catch(e){}
+      if(typeof Plotly!=='undefined') _m3dPlotlyResp=Plotly;
+    }
+    listo();
+  }
+  if(navigator.onLine===false){ respaldo(); return; }
+  var t=setTimeout(respaldo,8000);
+  var s=document.createElement('script');
+  s.src=M3D_PLOTLY_CDN; s.integrity=M3D_PLOTLY_SRI; s.crossOrigin='anonymous';
+  s.onload=function(){
+    clearTimeout(t); if(s.parentNode) s.parentNode.removeChild(s);
+    if(_m3dPlotlyEstado==='cdn'){ _m3dPlotlyEstado='cdn-ok'; listo(); }
+    else if(_m3dPlotlyResp) window.Plotly=_m3dPlotlyResp;   // llegó tarde: se sigue con el respaldo ya en uso
+  };
+  s.onerror=function(){ clearTimeout(t); if(s.parentNode) s.parentNode.removeChild(s); respaldo(); };
+  document.head.appendChild(s);
+}
+
 function initMatriz3D(){
   _m3dCams=_m3dCams||{}; _m3dType=_m3dType||'TAMAR'; _m3dMode=_m3dMode||'curva';
   _m3dFillBonos();
   var fb=document.getElementById('m3d-fallback'), pl=document.getElementById('m3d-plot');
-  if(typeof Plotly!=='undefined'){
-    _m3dReady=true;
-    if(fb)fb.style.display='none';
-    if(pl)pl.style.display='block';
-    setM3DType(_m3dType);
+  if(typeof Plotly==='undefined'){
+    if(fb){ fb.style.display='block'; fb.textContent='Cargando el motor 3D…'; }
+    if(pl)pl.style.display='none';
+    _m3dCargarPlotly(function(ok){
+      if(ok){ if(_activeTab==='matriz3d') initMatriz3D(); return; }
+      if(fb){ fb.style.display='block'; fb.textContent='No se pudo inicializar el motor 3D (Plotly).'; }
+    });
     return;
   }
-  if(fb){ fb.style.display='block'; fb.textContent='No se pudo inicializar el motor 3D (Plotly).'; }
-  if(pl)pl.style.display='none';
+  _m3dReady=true;
+  if(fb)fb.style.display='none';
+  if(pl)pl.style.display='block';
+  setM3DType(_m3dType);
 }
 
 function renderMatriz3D(){
@@ -23992,7 +24040,8 @@ function renderMatriz3D_curva(){
 
 </script><div id="tab-tip" style="display: none;"><span class="tt-name"></span><span class="tt-desc"></span></div>
 
-<script>/* Plotly gl3d embebido (offline) */
+<script type="text/plain" id="plotly-respaldo">/* Plotly gl3d 3.7.0 embebido como RESPALDO: no se ejecuta al abrir la página.
+   Matriz 3D lo carga desde la CDN al abrirse y usa esta copia solo si la CDN no responde (ver _m3dCargarPlotly). */
 /**
 * plotly.js (gl3d - minified) v3.7.0
 * Copyright 2012-2026, Plotly, Inc.
@@ -25973,6 +26022,8 @@ object-assign/index.js:
 window.Plotly = Plotly;
 return Plotly;
 }));
+</script>
+<script>
 window.addEventListener('load',function(){try{syncHdrCtx();}catch(e){}
   try{var d=document.getElementById('m3d-desc');if(d)d.innerHTML=_m3dDesc(_m3dMode||'curva');}catch(e){}});
 // Al abrir, siempre arranca en Principal (tablero de mercado).
