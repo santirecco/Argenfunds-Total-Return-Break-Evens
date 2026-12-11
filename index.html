@@ -21638,42 +21638,6 @@ function _lic9VtTEM(tem,vtoISO){
   var tCap=dias30360(LIC9_LIQ,vtoISO)/30;
   return 1000*Math.pow(1+tem/100,tCap);
 }
-// TEM de mercado de los bonos vecinos al plazo d (los mismos de la curva, en TEM como el gráfico):
-// interpolación lineal entre los dos que lo rodean o, fuera de rango, el más cercano.
-// Sirve para avisar cuando la curva ajustada (logarítmica) se aparta del mercado en ese tramo.
-function _lic9TFvecinos(d){
-  try{
-    var pts=BONDS.filter(_lic9TfCurveBond)
-      .map(function(b){var x=daysTo(b.mat);var t=tnaTF(b.P,b.vtMat,x);var q=(t!=null&&isFinite(t)&&x>=LIC_CH_MIN_DIAS)?_licTEMpt({x:x,y:t}):null;return q?{x:x,y:q.y,id:b.id}:null;})
-      .filter(Boolean).sort(function(a,b){return a.x-b.x;});
-    if(!pts.length||!(d>0)) return null;
-    var last=pts[pts.length-1];
-    if(d>=last.x) return {tem:last.y, txt:'el bono TF más largo, '+last.id};
-    if(d<=pts[0].x) return {tem:pts[0].y, txt:'el bono TF más corto, '+pts[0].id};
-    for(var i=0;i<pts.length-1;i++){
-      var a=pts[i], b=pts[i+1];
-      if(d>=a.x&&d<=b.x) return {tem:a.y+(d-a.x)/(b.x-a.x)*(b.y-a.y), txt:'interp. '+a.id+' y '+b.id};
-    }
-    return null;
-  }catch(e){ return null; }
-}
-// Aviso visible en la tarjeta de la LECAP nueva si el fair (curva ajustada) se aparta 3 pb o más de los vecinos
-function _lic9AvisoTF(o){
-  var res=document.getElementById('lic9-'+o.key+'-res'); if(!res) return;
-  var el=document.getElementById('lic9-'+o.key+'-aviso');
-  if(!el){
-    el=document.createElement('div'); el.id='lic9-'+o.key+'-aviso'; el.className='lic-context';
-    el.style.cssText='font-size:10px;margin-top:2px;margin-bottom:6px;color:var(--gd);border-left:2px solid var(--gd)';
-    res.parentNode.insertBefore(el,res);
-  }
-  var f=_lic9Fair(o.key), v=_lic9TFvecinos(lic9Days(o.vto));
-  var gap=(f!=null&&v)?(f-v.tem)*100:null;
-  if(gap==null||Math.abs(gap)<3){ el.style.display='none'; el.textContent=''; return; }
-  el.style.display='';
-  el.textContent='Ojo: hoy la curva TF no sigue una forma logarítmica y el fair value (curva ajustada, '+f.toFixed(2)+'%) queda '
-    +Math.abs(gap).toFixed(0)+' pb '+(gap>0?'por encima':'por debajo')+' de lo que paga el mercado en ese tramo ('
-    +v.tem.toFixed(2)+'% TEM, '+v.txt+'). Tomá el premio contra el fair value con cuidado.';
-}
 function lic9LecapTEMcard(tem,vtoISO){
   var d3036=dias30360(LIC9_LIQ,vtoISO);
   var tCap=d3036/30;
@@ -21684,7 +21648,6 @@ function lic9LecapTEMcard(tem,vtoISO){
   var cf=_lic9TFfit(dAct);
   var curva=cf?cf.tna:null;
   var temCurva=(cf&&tCap>0)?(Math.pow(cf.f,1/tCap)-1)*100:null;
-  var vec=_lic9TFvecinos(dAct);
   var tirOf=tireaOficial(vtMat,1000,d3036);
   return licRow('TEM de corte',tem.toFixed(2)+'% m.','var(--bl)')
     +licRow('VtMat por VNO $1.000','$'+vtMat.toFixed(4),'var(--txt)')
@@ -21693,7 +21656,6 @@ function lic9LecapTEMcard(tem,vtoISO){
     +licRow('TEA efectiva (desde emisión '+LIC9_LIQ_LBL+')',tea.toFixed(2)+'%','var(--bl)')
     +(curva!=null?licRow('TNA curva modelo (ajustada)',curva.toFixed(2)+'%','var(--mu)'):'')
     +(temCurva!=null?licRow('TEM equivalente a la curva',temCurva.toFixed(2)+'% m.','var(--mu)'):'')
-    +(vec?licRow('TEM de mercado en ese tramo ('+vec.txt+')',vec.tem.toFixed(2)+'% m.','var(--mu)'):'')
     +licRow('Meses capitalización (30/360)',tCap.toFixed(4)+' m · '+d3036+'d 30/360','var(--mu)')
     +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',dAct+'d / '+vtoISO,'var(--mu)');
 }
@@ -21783,11 +21745,10 @@ function lic9DualCERTAMcard(p,vtoISO,emisionISO,sp,bondId,fechaEm){
   var vtBase=Math.max(vtTAM,vtCER), ganaCER=vtCER>=vtTAM;
   var tirBase=(Math.pow(vtBase/p,365/d)-1)*100;
   var ret=(Math.pow(vtBase/p,H/d)-1)*100;
-  var tnaReal=null, teaReal=null, tirOfCER=null;
+  var tnaReal=null, teaReal=null;
   if(cl.vtLiq!=null){
     tnaReal=(cl.vtLiq/p-1)*365/d*100;                     // TNA real lineal (misma convención que la curva CER)
     teaReal=(Math.pow(cl.vtLiq/p,365/d)-1)*100;
-    tirOfCER=tireaOficial(cl.vtLiq,p,dias30360(LIC9_LIQ,vtoISO));   // la TIREA que informa el comunicado (pata CER)
   }
   var curvaT=licCurveTNA('TAMAR',d,bondId), curvaC=licCurveTNA('CER',d,null);
   var bM=getBond(bondId), pMod=(bM&&bM.P)?bM.P*10:null;
@@ -21798,7 +21759,6 @@ function lic9DualCERTAMcard(p,vtoISO,emisionISO,sp,bondId,fechaEm){
     +licRow('TIR pata TAMAR+'+sp+'% (proy. '+tamMode+')',tirTAM.toFixed(2)+'%','var(--ta)')
     +licRow('TNA 32/365 pata TAMAR+'+sp+'% (convención TAMAR)',((Math.pow(vtTAM/p,32/d)-1)*(365/32)*100).toFixed(2)+'%','var(--ta)')
     +licRow('TIR pata CER (proy. infl. '+infMode+')',tirCER.toFixed(2)+'%','var(--cer)')
-    +(tirOfCER!=null?licRow('TIREA real pata CER (convención comunicado)',tirOfCER.toFixed(2)+'%','var(--cer)'):'')
     +(tnaReal!=null?licRow('TNA real CER (lineal, desde liq. '+LIC9_LIQ_LBL+')',tnaReal.toFixed(2)+'%','var(--cer)'):'')
     +(teaReal!=null?licRow('TEA real CER (efectiva, desde liq. '+LIC9_LIQ_LBL+')',teaReal.toFixed(2)+'%','var(--cer)'):'')
     +licRow('TIR base (gana '+(ganaCER?'CER':'TAMAR+'+sp+'%')+')',tirBase.toFixed(2)+'%',ganaCER?'var(--cer)':'var(--ta)')
@@ -21914,7 +21874,6 @@ function lic9Calc(key){
   html=html.replace(/(Precio USD|Precio|TEM) de corte/,function(m,a){ return lici!=null?a+' de licitación':a+' (fair value)'; });
   if(extra){ var cut=html.indexOf('<div class="lic-row"',1); html=(cut>0)?html.slice(0,cut)+extra+html.slice(cut):html+extra; }
   res.innerHTML=html;
-  if(o.tipo==='TFN'){ try{ _lic9AvisoTF(o); }catch(e){} }
   try{
     if(o.tipo==='TFN')          drawLic9CurveTF();
     else if(o.tipo==='CER')     drawLic9CurveCER();
