@@ -5103,7 +5103,7 @@ TX26	753.40"></textarea>
         <div style="font-size:11px;color:var(--mu);margin-top:3px">Cada tarjeta muestra el <strong>fair value</strong> fijo (curva de mercado de hoy llevada a la liquidación del 15/dic) y una casilla para el <strong>precio de licitación</strong>: al cargarlo, la tarjeta recalcula con ese precio y muestra el <strong>premio</strong> en % de precio contra el fair value. Vacía, las métricas son las del fair value. Las dos <strong>LECAP nuevas licitan TEM</strong> (precio fijo $1.000); el resto licita <strong>precio</strong>, sin precio mínimo ni máximo.</div>
       </div>
       <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
-        <button id="lic9-res-btn" class="lic-calc-btn" onclick="lic9ToggleResultado()" style="background:rgba(240,185,60,.2);color:#F0B93C;opacity:.45;cursor:not-allowed" title="El resultado se publica el 11/12 a la tarde: se habilita cuando se cargue" disabled>Ver resultado</button>
+        <button id="lic9-res-btn" class="lic-calc-btn" onclick="lic9ToggleResultado()" style="background:rgba(240,185,60,.2);color:#F0B93C" title="Carga los cortes oficiales en las casillas de precio de licitación y muestra los premios contra el modelo">Ver resultado</button>
         <button id="lic9-fair-btn" class="lic-calc-btn" onclick="lic9ResetFair()" style="background:rgba(91,160,242,.18);color:var(--bl)" title="Recalcula el fair value con la curva actual y vacía los precios de licitación cargados">↺ Recargar fair value</button>
         <div style="font-size:10px;color:var(--mu);text-align:right;line-height:1.6">
           Liquidación / Emisión: <strong>15/dic/2026</strong> (T+2)<br>
@@ -5122,7 +5122,7 @@ TX26	753.40"></textarea>
             <div class="lic-badge" style="background:rgba(91,160,242,.15);color:var(--bl)">a · TF · Nueva</div>
             <div class="lic-title">LECAP S16A7 · vto 16/abr/2027</div>
             <div class="lic-sub">LECAP <strong>nueva</strong> · Emisión 15/dic/2026 · Precio fijo <strong>$1.000</strong> por VNO $1.000 · <strong>Licita TEM</strong> con dos decimales (capitaliza mensualmente, base 30/360) · Amortiza íntegra al vto</div>
-            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Ticker S16A7 por convención (se confirma con el resultado)</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Ticker S16A7 confirmado en el resultado del 11/12</div>
             <div class="lic-inputs">
               <span class="lic-fv-lbl">TEM fair value:</span>
               <span class="lic-fv" id="lic9-lecS16A7-fv" title="Fair value del modelo: curva TF ajustada de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
@@ -5136,7 +5136,7 @@ TX26	753.40"></textarea>
             <div class="lic-badge" style="background:rgba(91,160,242,.15);color:var(--bl)">b · TF · Nueva</div>
             <div class="lic-title">LECAP S31G7 · vto 31/ago/2027</div>
             <div class="lic-sub">LECAP <strong>nueva</strong> · Emisión 15/dic/2026 · Precio fijo <strong>$1.000</strong> por VNO $1.000 · <strong>Licita TEM</strong> con dos decimales (capitaliza mensualmente, base 30/360) · Amortiza íntegra al vto · El tramo de tasa fija más largo del menú</div>
-            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Ticker S31G7 por convención (se confirma con el resultado) · Vence después de la LECAP más larga que cotiza: el fair value extiende la curva ajustada</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Ticker S31G7 confirmado en el resultado del 11/12 · Vence después de la LECAP más larga que cotiza: el fair value extiende la curva ajustada</div>
             <div class="lic-inputs">
               <span class="lic-fv-lbl">TEM fair value:</span>
               <span class="lic-fv" id="lic9-lecS31G7-fv" title="Fair value del modelo: curva TF ajustada de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
@@ -5273,7 +5273,7 @@ TX26	753.40"></textarea>
             <div class="lic-badge" style="background:rgba(47,214,140,.15);color:var(--gr)">h · DL · Nueva</div>
             <div class="lic-title">LELINK D30N7 · vto 30/nov/2027</div>
             <div class="lic-sub">LELINK cero cupón <strong>nueva</strong> · Emisión 15/dic/2026 · Precio en USD por cada <strong>VNO USD 1.000</strong> con dos decimales · Suscripción <strong>en pesos</strong> al TC A3500 del 10/dic (T-1) · Amortiza íntegra al vto</div>
-            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO USD 1.000 · No comp.: min VNO USD 1.000 / max VNO USD 50.000 por CUIL/CUIT · Paga en pesos al TC A3500 del tercer día hábil previo al pago · Ticker D30N7 por convención (se confirma con el resultado)</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO USD 1.000 · No comp.: min VNO USD 1.000 / max VNO USD 50.000 por CUIL/CUIT · Paga en pesos al TC A3500 del tercer día hábil previo al pago · Ticker D30N7 confirmado en el resultado del 11/12</div>
             <div class="lic-inputs">
               <span class="lic-fv-lbl">Fair value USD:</span>
               <span class="lic-fv" id="lic9-dlD30N7-fv" title="Fair value del modelo: curva DL de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
@@ -5304,7 +5304,7 @@ TX26	753.40"></textarea>
         <strong style="color:var(--txt)">Tramo no competitivo</strong>: min VNO $10.000 en pesos (múltiplos de VNO $1) y max VNO $50.000.000 por inversor; min VNO USD 1.000 (múltiplos de VNO USD 1) y max VNO USD 50.000 en las LELINK. Una sola oferta por CUIL/CUIT — la segunda se da de baja automáticamente. Sólo se ingresa el valor nominal. Quedan excluidos FCI, fondos públicos, compañías de seguro, depositarias y cualquier entidad relacionada con el mercado financiero, que son considerados agentes especializados.<br>
         <strong style="color:var(--txt)">Tramo competitivo</strong>: personas físicas o jurídicas por montos mayores a VNO $50.000.000 (VNO USD 50.000 en dólares); para el resto de los inversores, oferta mínima de VNO $1.000.000 (VNO USD 1.000) y sin límite máximo. Las ofertas se ingresan a través de agentes de liquidación y compensación o de negociación registrados en la CNV.<br>
         <strong style="color:var(--txt)">Integración</strong>: LECAP, BONCER y duales en pesos. LELINK en pesos al TC de referencia de la Comunicación "A" 3500 del día hábil previo a la licitación, <strong style="color:var(--txt)">10/12/2026</strong> (T-1): $1.628,0915 según el BCRA. La LELINK nueva paga en pesos al TC A3500 del tercer día hábil previo a la fecha de pago.<br>
-        Montos máximos: en los ocho instrumentos, hasta el máximo autorizado por la normativa vigente. <strong style="color:var(--txt)">Supuestos del modelo</strong>: tickers de las nuevas por convención (S16A7, S31G7, D30N7) hasta que los confirme el resultado. El resultado oficial se publica el 11/12 después del cierre.
+        Montos máximos: en los ocho instrumentos, hasta el máximo autorizado por la normativa vigente. Tickers de las nuevas (S16A7, S31G7, D30N7) confirmados en el resultado. <strong style="color:var(--txt)">Resultado oficial publicado</strong>: con el botón <em>Ver resultado</em> se cargan los cortes en las casillas de precio de licitación y aparece el bloque de premios contra el modelo.
         <a href="https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18" target="_blank" rel="noopener" style="color:var(--bl);text-decoration:none;font-weight:700">Ver llamado ↗</a>
       </div>
     </div></details>
@@ -21574,7 +21574,7 @@ function lic8ToggleResultado(force){
 //   h) LELINK D30N7 vto 30/nov/2027 (NUEVA)        · precio en USD / VNO USD 1.000
 //   g-h integran en pesos al A3500 del 10/dic (T-1): $1.628,0915 (BCRA, serie 5 «Tipo de cambio mayorista
 //   de referencia»; la misma serie da los $1.608,6204 del 25/11 que usa la licitación anterior).
-// Tickers de las nuevas (S16A7, S31G7, D30N7): por convención; se confirman con el resultado.
+// Tickers de las nuevas (S16A7, S31G7, D30N7): asignados por convención y confirmados en el resultado del 11/12.
 // Todas las tasas se anualizan desde la LIQUIDACIÓN (15/dic), no desde T+1.
 // Metodología, sin cambios respecto de las licitaciones anteriores:
 //   LECAP nueva (TEM)  → igual que el 26/11 (lic8LecapTEMcard, fair sobre la curva TF ajustada)
@@ -22067,9 +22067,10 @@ function _lic9FairPts(tipo){
 }
 
 // ══════════════════════════════════════════════════════════════════════════
-// RESULTADO OFICIAL · Licitación 11/12/2026 (se publica el 11/12 después del cierre)
-// Para cargarlo: completar LIC9_RES_URL, LIC9_RES_TOT y LIC9_RES (y corregir los tickers de las nuevas
-// si el comunicado trae otros). El botón «Ver resultado» se habilita solo cuando LIC9_RES tiene filas.
+// RESULTADO OFICIAL · Licitación 11/12/2026 (comunicado de Finanzas del 11/12/2026, publicado 17:06)
+// El botón «Ver resultado» se habilita solo cuando LIC9_RES tiene filas.
+// Control: con los cortes oficiales el modelo reproduce las 8 TIREA del comunicado (incluida la pata CER
+// de los duales TXMD8 y TXMJ9, que confirma sus emisiones del 12/06 y 30/04).
 // Misma metodología que el resultado del 26/11 (LIC8_RES) y, para los duales, el del 28/10 (LIC6_RES):
 //   · TIREA del comunicado en base 30/360 → tireaOficial()
 //   · Referencia = secundario llevado a la liquidación con su propia tasa; las nuevas no cotizan →
@@ -22082,9 +22083,29 @@ function _lic9FairPts(tipo){
 //   {key:'dualTXMD8', id:'TXMD8', tipo:'DUALCT', bond:'TXMD8', vto:'2028-12-15', emision:'2026-06-12', sp:3,
 //    nom:'DUAL CER/TAMAR TXMD8 · 15/dic/28', reap:true, corte:965.00, tirea:6.00, tireaLbl:'pata CER', ...}
 // ══════════════════════════════════════════════════════════════════════════
-var LIC9_RES_URL='';
-var LIC9_RES_TOT=null;
-var LIC9_RES=[];
+var LIC9_RES_URL='https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-19';
+// Totales del comunicado (columna TOTAL, VE de los instrumentos en USD en pesos al A3500 10/12). Montos en millones.
+var LIC9_RES_TOT={ofertas:4783, veOfertado:14525833, veAdjudicado:13588773, vnoOfertado:14297592, vnoAdjudicado:13442544, tcA3500:1628.0915};
+// Por instrumento (montos en millones; los de USD en millones de USD salvo veAdj, en pesos al A3500 10/12).
+// corte = TEM (TFN) o precio por VNO 1.000 ($ o USD). Sin prorrateo en ningún instrumento.
+var LIC9_RES=[
+  {key:'lecS16A7', id:'S16A7', tipo:'TFN', bond:null, vto:'2027-04-16', nom:'LECAP S16A7 · 16/abr/27', reap:false,
+   corte:2.36, tirea:32.30, vnoOf:3870022, vnoAdj:3723549, veAdj:3723549, circ:3723549},
+  {key:'lecS31G7', id:'S31G7', tipo:'TFN', bond:null, vto:'2027-08-31', nom:'LECAP S31G7 · 31/ago/27', reap:false,
+   corte:2.60, tirea:36.07, vnoOf:1910049, vnoAdj:1863839, veAdj:1863839, circ:1863839},
+  {key:'cerTZXY7', id:'TZXY7', tipo:'CER', bond:'TZXY7', vto:'2027-05-31', base:'2025-12-15', nom:'BONCER TZXY7 · 31/may/27', reap:true,
+   corte:1296.50, tirea:5.93, vnoOf:868699, vnoAdj:836646, veAdj:1084712, circ:5858334},
+  {key:'cerTZXO7', id:'TZXO7', tipo:'CER', bond:'TZXO7', vto:'2027-10-29', base:'2026-06-30', nom:'BONCER TZXO7 · 29/oct/27', reap:true,
+   corte:1038.50, tirea:7.90, vnoOf:2368587, vnoAdj:2294290, veAdj:2382620, circ:3617478},
+  {key:'dualTXMD8', id:'TXMD8', tipo:'DUALCT', bond:'TXMD8', vto:'2028-12-15', emision:'2026-06-12', sp:3, nom:'DUAL CER/TAMAR TXMD8 · 15/dic/28', reap:true,
+   corte:962.00, tirea:8.20, tireaLbl:'pata CER', vnoOf:2784917, vnoAdj:2703409, veAdj:2600680, circ:10173867},
+  {key:'dualTXMJ9', id:'TXMJ9', tipo:'DUALCT', bond:'TXMJ9', vto:'2029-06-29', emision:'2026-04-30', sp:3, nom:'DUAL CER/TAMAR TXMJ9 · 29/jun/29', reap:true,
+   corte:955.00, tirea:8.57, tireaLbl:'pata CER', vnoOf:1317420, vnoAdj:1265812, veAdj:1208851, circ:5187451},
+  {key:'dlD31M7', id:'D31M7', tipo:'DL', bond:'D31M7', vto:'2027-03-31', nom:'LELINK D31M7 · 31/mar/27', reap:true,
+   corte:984.57, tirea:5.42, usd:true, vnoOf:391, vnoAdj:256, veAdj:409805, circ:1197},
+  {key:'dlD30N7', id:'D30N7', tipo:'DL', bond:null, vto:'2027-11-30', nom:'LELINK D30N7 · 30/nov/27', reap:false,
+   corte:929.00, tirea:7.99, usd:true, vnoOf:332, vnoAdj:208, veAdj:314718, circ:208}
+];
 function _lic9ResInput(r){ return 'lic9-'+r.key+'-p'; }
 // Valor final por VNO 1.000 en la moneda del precio de corte
 function _lic9VtFinal(r){
