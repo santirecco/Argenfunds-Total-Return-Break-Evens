@@ -1457,7 +1457,8 @@ table td{font-size:11.5px}
   <button class="tab-nav-btn" data-tab="matriz3d" onclick="switchTab('matriz3d')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 17.5 6.5v7L10 17.5 2.5 13.5v-7Z"></path><path d="M2.5 6.5 10 10.5l7.5-4"></path><path d="M10 10.5v7"></path></svg></span>Matriz 3D<i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="licitacion" onclick="switchTab('licitacion')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h10v15H5Z"></path><path d="M8 6.5h4"></path><path d="M8 10h4"></path><path d="M8 13.5h2.5"></path></svg></span>Licitaciones<i class="tab-i">ⓘ</i><span class="lic-nav-caret" id="lic-nav-caret" onclick="event.stopPropagation();toggleLicNav()" title="Ver licitaciones">▾</span></button>
   <div class="lic-nav-sub" id="lic-nav-sub">
-    <button class="lic-nav-item act" id="lic-navitem-2611" onclick="goLic('2611')">26/11/2026<span class="lic-nav-tag">vigente</span></button>
+    <button class="lic-nav-item act" id="lic-navitem-1112" onclick="goLic('1112')">11/12/2026<span class="lic-nav-tag">vigente</span></button>
+    <button class="lic-nav-item" id="lic-navitem-2611" onclick="goLic('2611')">26/11/2026</button>
     <button class="lic-nav-item" id="lic-navitem-1111" onclick="goLic('1111')">11/11/2026</button>
     <button class="lic-nav-item" id="lic-navitem-2810" onclick="goLic('2810')">28/10/2026</button>
     <button class="lic-nav-item" id="lic-navitem-1410" onclick="goLic('1410')">14/10/2026</button>
@@ -5092,8 +5093,226 @@ TX26	753.40"></textarea>
     <button id="lic-pdf-btn" class="lic-calc-btn" onclick="exportLicPanePDF()" style="margin-left:auto;background:rgba(91,160,242,.18);color:var(--bl)" title="Descargar en PDF las tarjetas de corte y los gráficos de esta licitación">PDF de esta licitación</button>
   </div>
 
+  <!-- ══════════════ PANE: Licitación 11/12/2026 ══════════════ -->
+  <div id="lic-pane-1112" style="display: block;">
+
+    <!-- Header -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:15px;font-weight:800;color:var(--txt)">Calculadoras · Licitación 11 de diciembre de 2026</div>
+        <div style="font-size:11px;color:var(--mu);margin-top:3px">Cada tarjeta muestra el <strong>fair value</strong> fijo (curva de mercado de hoy llevada a la liquidación del 15/dic) y una casilla para el <strong>precio de licitación</strong>: al cargarlo, la tarjeta recalcula con ese precio y muestra el <strong>premio</strong> en % de precio contra el fair value. Vacía, las métricas son las del fair value. Las dos <strong>LECAP nuevas licitan TEM</strong> (precio fijo $1.000); el resto licita <strong>precio</strong>, sin precio mínimo ni máximo.</div>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+        <button id="lic9-res-btn" class="lic-calc-btn" onclick="lic9ToggleResultado()" style="background:rgba(240,185,60,.2);color:#F0B93C;opacity:.45;cursor:not-allowed" title="El resultado se publica el 11/12 a la tarde: se habilita cuando se cargue" disabled>Ver resultado</button>
+        <button id="lic9-fair-btn" class="lic-calc-btn" onclick="lic9ResetFair()" style="background:rgba(91,160,242,.18);color:var(--bl)" title="Recalcula el fair value con la curva actual y vacía los precios de licitación cargados">↺ Recargar fair value</button>
+        <div style="font-size:10px;color:var(--mu);text-align:right;line-height:1.6">
+          Liquidación / Emisión: <strong>15/dic/2026</strong> (T+2)<br>
+          Oferta: <strong>11/dic 10:00-15:00hs</strong><br>
+          TC A3500 dólar linked: <strong>10/dic/2026</strong> (T-1)
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TASA FIJA ── -->
+    <div style="margin-bottom:16px">
+      <div style="font-size:12.5px;font-weight:800;color:var(--bl);margin-bottom:9px;padding-bottom:5px;border-bottom:2px solid rgba(91,160,242,.5)">TASA FIJA (LECAP)</div>
+      <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:16px;align-items:start">
+        <div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(91,160,242,.15);color:var(--bl)">a · TF · Nueva</div>
+            <div class="lic-title">LECAP S16A7 · vto 16/abr/2027</div>
+            <div class="lic-sub">LECAP <strong>nueva</strong> · Emisión 15/dic/2026 · Precio fijo <strong>$1.000</strong> por VNO $1.000 · <strong>Licita TEM</strong> con dos decimales (capitaliza mensualmente, base 30/360) · Amortiza íntegra al vto</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Ticker S16A7 por convención (se confirma con el resultado)</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">TEM fair value:</span>
+              <span class="lic-fv" id="lic9-lecS16A7-fv" title="Fair value del modelo: curva TF ajustada de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">TEM licitación (%):</span>
+              <input class="lic-inp" id="lic9-lecS16A7-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('lecS16A7')" style="background:rgba(91,160,242,.2);color:var(--bl)">Calcular</button>
+            </div>
+            <div id="lic9-lecS16A7-res" class="lic-results" style="display:none"></div>
+          </div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(91,160,242,.15);color:var(--bl)">b · TF · Nueva</div>
+            <div class="lic-title">LECAP S31G7 · vto 31/ago/2027</div>
+            <div class="lic-sub">LECAP <strong>nueva</strong> · Emisión 15/dic/2026 · Precio fijo <strong>$1.000</strong> por VNO $1.000 · <strong>Licita TEM</strong> con dos decimales (capitaliza mensualmente, base 30/360) · Amortiza íntegra al vto · El tramo de tasa fija más largo del menú</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Ticker S31G7 por convención (se confirma con el resultado) · Vence después de la LECAP más larga que cotiza: el fair value extiende la curva ajustada</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">TEM fair value:</span>
+              <span class="lic-fv" id="lic9-lecS31G7-fv" title="Fair value del modelo: curva TF ajustada de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">TEM licitación (%):</span>
+              <input class="lic-inp" id="lic9-lecS31G7-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('lecS31G7')" style="background:rgba(91,160,242,.2);color:var(--bl)">Calcular</button>
+            </div>
+            <div id="lic9-lecS31G7-res" class="lic-results" style="display:none"></div>
+          </div>
+        </div>
+        <div style="background:var(--c1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px">
+          <div>
+            <div class="evol-chart-ttl" style="color:var(--bl)">TF · S16A7 S31G7</div>
+            <div style="position:relative;height:360px"><canvas id="lic9-ch-tf" style="box-sizing: border-box; display: block; height: 0px; width: 0px;" width="0" height="0"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CER ── -->
+    <div style="margin-bottom:16px">
+      <div style="font-size:12.5px;font-weight:800;color:var(--cer);margin-bottom:9px;padding-bottom:5px;border-bottom:2px solid rgba(70,187,212,.5)">AJUSTE POR CER (BONCER)</div>
+      <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:16px;align-items:start">
+        <div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(70,187,212,.15);color:var(--cer)">c · CER · Reapertura</div>
+            <div class="lic-title">BONCER TZXY7 · vto 31/may/2027</div>
+            <div class="lic-sub">BONCER cero cupón · Reapertura · Precio en pesos por cada <strong>VNO $1.000</strong> con dos decimales · Licita precio · Ajusta por CER desde la emisión original (base 15/dic/2025)</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · También se reabrió el 26/11 (corte $1.287,00)</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">Fair value:</span>
+              <span class="lic-fv" id="lic9-cerTZXY7-fv" title="Fair value del modelo: curva de mercado de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">Precio licitación:</span>
+              <input class="lic-inp" id="lic9-cerTZXY7-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('cerTZXY7')" style="background:rgba(70,187,212,.2);color:var(--cer)">Calcular</button>
+            </div>
+            <div id="lic9-cerTZXY7-res" class="lic-results" style="display:none"></div>
+          </div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(70,187,212,.15);color:var(--cer)">d · CER · Reapertura</div>
+            <div class="lic-title">BONCER TZXO7 · vto 29/oct/2027</div>
+            <div class="lic-sub">BONCER cero cupón · Reapertura · Precio en pesos por cada <strong>VNO $1.000</strong> con dos decimales · Licita precio · Ajusta por CER desde la emisión original (base 30/jun/2026)</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Última reapertura en la página: 28/10 (corte $1.017,00)</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">Fair value:</span>
+              <span class="lic-fv" id="lic9-cerTZXO7-fv" title="Fair value del modelo: curva de mercado de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">Precio licitación:</span>
+              <input class="lic-inp" id="lic9-cerTZXO7-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('cerTZXO7')" style="background:rgba(70,187,212,.2);color:var(--cer)">Calcular</button>
+            </div>
+            <div id="lic9-cerTZXO7-res" class="lic-results" style="display:none"></div>
+          </div>
+        </div>
+        <div style="background:var(--c1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px">
+          <div>
+            <div class="evol-chart-ttl" style="color:var(--cer)">CER · TZXY7 TZXO7</div>
+            <div style="position:relative;height:360px"><canvas id="lic9-ch-cer" style="box-sizing: border-box; display: block; height: 0px; width: 0px;" width="0" height="0"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DUALES CER / TAMAR ── -->
+    <div style="margin-bottom:16px">
+      <div style="font-size:12.5px;font-weight:800;color:var(--ta);margin-bottom:9px;padding-bottom:5px;border-bottom:2px solid rgba(240,165,62,.5)">BONOS DUALES (CER / TAMAR + 3%)</div>
+      <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:16px;align-items:start">
+        <div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(240,165,62,.15);color:var(--ta)">e · Dual CER/TAMAR · Reapertura</div>
+            <div class="lic-title">BONO DUAL TXMD8 · vto 15/dic/2028</div>
+            <div class="lic-sub">Dual · Paga <strong>MAX(pata CER, pata TAMAR+3%)</strong> · Precio en pesos por cada <strong>VNO $1.000</strong> con dos decimales · Reapertura (emisión original 12/jun/2026) · Licita precio</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT · Última reapertura en la página: 28/10 (corte $964,50)</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">Fair value:</span>
+              <span class="lic-fv" id="lic9-dualTXMD8-fv" title="Fair value del modelo: cada pata sobre su curva, llevada a la liquidación (15/dic), y el mayor precio. Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">Precio licitación:</span>
+              <input class="lic-inp" id="lic9-dualTXMD8-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('dualTXMD8')" style="background:rgba(240,165,62,.2);color:var(--ta)">Calcular</button>
+            </div>
+            <div id="lic9-dualTXMD8-res" class="lic-results" style="display:none"></div>
+          </div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(240,165,62,.15);color:var(--ta)">f · Dual CER/TAMAR · Reapertura</div>
+            <div class="lic-title">BONO DUAL TXMJ9 · vto 29/jun/2029</div>
+            <div class="lic-sub">Dual · Paga <strong>MAX(pata CER, pata TAMAR+3%)</strong> · Precio en pesos por cada <strong>VNO $1.000</strong> con dos decimales · Reapertura (emitido en la licitación del 28/04, liq. 30/abr/2026) · Licita precio · El plazo más largo del menú</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO $1.000.000 · No comp.: min VNO $10.000 / max VNO $50.000.000 por CUIL/CUIT</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">Fair value:</span>
+              <span class="lic-fv" id="lic9-dualTXMJ9-fv" title="Fair value del modelo: cada pata sobre su curva, llevada a la liquidación (15/dic), y el mayor precio. Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">Precio licitación:</span>
+              <input class="lic-inp" id="lic9-dualTXMJ9-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('dualTXMJ9')" style="background:rgba(240,165,62,.2);color:var(--ta)">Calcular</button>
+            </div>
+            <div id="lic9-dualTXMJ9-res" class="lic-results" style="display:none"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:var(--c1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px">
+            <div>
+              <div class="evol-chart-ttl" style="color:var(--ta)">Pata TAMAR+3% · TXMD8 TXMJ9</div>
+              <div style="position:relative;height:300px"><canvas id="lic9-ch-dtam" style="box-sizing: border-box; display: block; height: 0px; width: 0px;" width="0" height="0"></canvas></div>
+            </div>
+          </div>
+          <div style="background:var(--c1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px">
+            <div>
+              <div class="evol-chart-ttl" style="color:var(--cer)">Pata CER · TXMD8 TXMJ9</div>
+              <div style="position:relative;height:300px"><canvas id="lic9-ch-dcer" style="box-sizing: border-box; display: block; height: 0px; width: 0px;" width="0" height="0"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DOLLAR-LINKED ── -->
+    <div style="margin-bottom:16px">
+      <div style="font-size:12.5px;font-weight:800;color:var(--gr);margin-bottom:9px;padding-bottom:5px;border-bottom:2px solid rgba(47,214,140,.5)">DÓLAR LINKED (LELINK)</div>
+      <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:16px;align-items:start">
+        <div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(47,214,140,.15);color:var(--gr)">g · DL · Reapertura</div>
+            <div class="lic-title">LELINK D31M7 · vto 31/mar/2027</div>
+            <div class="lic-sub">LELINK cero cupón · Reapertura · Precio en USD por cada <strong>VNO USD 1.000</strong> con dos decimales · Suscripción <strong>en pesos</strong> al TC A3500 del 10/dic (T-1)</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO USD 1.000 · No comp.: min VNO USD 1.000 / max VNO USD 50.000 por CUIL/CUIT · Pago en pesos al TC A3500 aplicable al vto</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">Fair value USD:</span>
+              <span class="lic-fv" id="lic9-dlD31M7-fv" title="Fair value del modelo: curva DL de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">Precio USD licitación:</span>
+              <input class="lic-inp" id="lic9-dlD31M7-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('dlD31M7')" style="background:rgba(47,214,140,.2);color:var(--gr)">Calcular</button>
+            </div>
+            <div id="lic9-dlD31M7-res" class="lic-results" style="display:none"></div>
+          </div>
+          <div class="lic-card">
+            <div class="lic-badge" style="background:rgba(47,214,140,.15);color:var(--gr)">h · DL · Nueva</div>
+            <div class="lic-title">LELINK D30N7 · vto 30/nov/2027</div>
+            <div class="lic-sub">LELINK cero cupón <strong>nueva</strong> · Emisión 15/dic/2026 · Precio en USD por cada <strong>VNO USD 1.000</strong> con dos decimales · Suscripción <strong>en pesos</strong> al TC A3500 del 10/dic (T-1) · Amortiza íntegra al vto</div>
+            <div class="lic-context" style="font-size:10px;color:var(--mu);margin-top:2px">Tramo comp.: min VNO USD 1.000 · No comp.: min VNO USD 1.000 / max VNO USD 50.000 por CUIL/CUIT · Paga en pesos al TC A3500 del tercer día hábil previo al pago · Ticker D30N7 por convención (se confirma con el resultado)</div>
+            <div class="lic-inputs">
+              <span class="lic-fv-lbl">Fair value USD:</span>
+              <span class="lic-fv" id="lic9-dlD30N7-fv" title="Fair value del modelo: curva DL de hoy llevada a la liquidación (15/dic). Fijo, no se edita.">—</span>
+              <span class="lic-inp-lbl">Precio USD licitación:</span>
+              <input class="lic-inp" id="lic9-dlD30N7-p" type="number" value="" placeholder="" step="0.01">
+              <button class="lic-calc-btn" onclick="lic9Calc('dlD30N7')" style="background:rgba(47,214,140,.2);color:var(--gr)">Calcular</button>
+            </div>
+            <div id="lic9-dlD30N7-res" class="lic-results" style="display:none"></div>
+          </div>
+        </div>
+        <div style="background:var(--c1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px">
+          <div>
+            <div class="evol-chart-ttl" style="color:var(--gr)">DL · D31M7 D30N7</div>
+            <div style="position:relative;height:360px"><canvas id="lic9-ch-dl" style="box-sizing: border-box; display: block; height: 0px; width: 0px;" width="0" height="0"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Resultado oficial de la licitación (se completa cuando se publique) ── -->
+    <div id="lic9-resultado" style="display:none;margin-bottom:26px"></div>
+
+    <!-- ── Nota de condiciones ── -->
+    <details class="af-fold" data-key="lic-cond" data-af-l="1"><summary>Condiciones de la licitación</summary><div style="background:var(--c1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:26px">
+      <div style="font-size:9.5px;color:var(--mu);line-height:1.75">
+        Recepción de ofertas: <strong style="color:var(--txt)">viernes 11/12/2026 de 10:00 a 15:00hs</strong> (T). Liquidación de todo lo adjudicado: <strong style="color:var(--txt)">martes 15/12/2026</strong> (T+2). Licitación por efectivo de ocho instrumentos (tres nuevos y cinco reaperturas). No se pagan comisiones. Llamado publicado el 09/12/2026 (procedimiento de la Resolución Conjunta 9/2019 de las Secretarías de Finanzas y Hacienda).<br>
+        <strong style="color:var(--txt)">LECAP nuevas</strong> (vto 16/04/2027 y 31/08/2027, emisión 15/12/2026): se licitan por <strong style="color:var(--txt)">tasa efectiva mensual</strong> con dos decimales (incrementos de 0,01), a precio fijo de $1.000 por VNO $1.000; capitalizan mensualmente con base 30/360, amortizan íntegras al vencimiento y tienen denominación mínima de VNO $1. <strong style="color:var(--txt)">BONCER TZXY7 y TZXO7</strong> y <strong style="color:var(--txt)">duales CER/TAMAR+3% TXMD8 y TXMJ9</strong> (reaperturas): precio en pesos por cada VNO $1.000 con dos decimales. <strong style="color:var(--txt)">LELINK D31M7</strong> (reapertura) y <strong style="color:var(--txt)">LELINK nueva</strong> (vto 30/11/2027, emisión 15/12/2026, denominada en dólares, cero cupón): precio en dólares por cada VNO USD 1.000 con dos decimales. Todos sin precio mínimo ni máximo.<br>
+        <strong style="color:var(--txt)">Tramo no competitivo</strong>: min VNO $10.000 en pesos (múltiplos de VNO $1) y max VNO $50.000.000 por inversor; min VNO USD 1.000 (múltiplos de VNO USD 1) y max VNO USD 50.000 en las LELINK. Una sola oferta por CUIL/CUIT — la segunda se da de baja automáticamente. Sólo se ingresa el valor nominal. Quedan excluidos FCI, fondos públicos, compañías de seguro, depositarias y cualquier entidad relacionada con el mercado financiero, que son considerados agentes especializados.<br>
+        <strong style="color:var(--txt)">Tramo competitivo</strong>: personas físicas o jurídicas por montos mayores a VNO $50.000.000 (VNO USD 50.000 en dólares); para el resto de los inversores, oferta mínima de VNO $1.000.000 (VNO USD 1.000) y sin límite máximo. Las ofertas se ingresan a través de agentes de liquidación y compensación o de negociación registrados en la CNV.<br>
+        <strong style="color:var(--txt)">Integración</strong>: LECAP, BONCER y duales en pesos. LELINK en pesos al TC de referencia de la Comunicación "A" 3500 del día hábil previo a la licitación, <strong style="color:var(--txt)">10/12/2026</strong> (T-1): $1.628,0915 según el BCRA. La LELINK nueva paga en pesos al TC A3500 del tercer día hábil previo a la fecha de pago.<br>
+        Montos máximos: en los ocho instrumentos, hasta el máximo autorizado por la normativa vigente. <strong style="color:var(--txt)">Supuestos del modelo</strong>: tickers de las nuevas por convención (S16A7, S31G7, D30N7) hasta que los confirme el resultado. El resultado oficial se publica el 11/12 después del cierre.
+        <a href="https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18" target="_blank" rel="noopener" style="color:var(--bl);text-decoration:none;font-weight:700">Ver llamado ↗</a>
+      </div>
+    </div></details>
+
+  </div>
+
   <!-- ══════════════ PANE: Licitación 26/11/2026 ══════════════ -->
-  <div id="lic-pane-2611" style="display: block;">
+  <div id="lic-pane-2611" style="display: none;">
 
     <!-- Header -->
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
@@ -8627,7 +8846,7 @@ function tamarAutoBCRA(manual){
       try{ if(typeof syncLabels==='function') syncLabels(); }catch(e){}
       try{ go(); }catch(e){}
       try{ if(_activeTab==='principal') renderPrincipal(); }catch(e){}
-      try{ lic8OnPricesUpdated(); lic7OnPricesUpdated(); lic6OnPricesUpdated(); lic5OnPricesUpdated(); lic4OnPricesUpdated(); }catch(e){}
+      try{ lic9OnPricesUpdated(); lic8OnPricesUpdated(); lic7OnPricesUpdated(); lic6OnPricesUpdated(); lic5OnPricesUpdated(); lic4OnPricesUpdated(); }catch(e){}
     }
     if(st){
       var p=ult.split('-');
@@ -9501,6 +9720,7 @@ function fetchLivePrecios(){
       try{lic6OnPricesUpdated();}catch(e){}
       try{lic7OnPricesUpdated();}catch(e){}
       try{lic8OnPricesUpdated();}catch(e){}
+      try{lic9OnPricesUpdated();}catch(e){}
         }
       })
       .catch(function(e){
@@ -9527,6 +9747,7 @@ function fetchLivePrecios(){
       try{lic6OnPricesUpdated();}catch(e){}
       try{lic7OnPricesUpdated();}catch(e){}
       try{lic8OnPricesUpdated();}catch(e){}
+      try{lic9OnPricesUpdated();}catch(e){}
     } else {
       setStatus('✗ '+totalItems+' items recibidos, 0 matches. API devuelve: '+tickersRecibidos,'var(--rd)');
     }
@@ -21339,9 +21560,708 @@ function lic8ToggleResultado(force){
 }
 
 // ══════════════════════════════════════════════════════════════════════════
+// LICITACIÓN 11/12/2026
+// Oferta: viernes 11/dic 10:00-15:00hs (T) · Liquidación / emisión: martes 15/dic/2026 (T+2)
+// Fuente: comunicado del llamado de la Secretaría de Finanzas (09/12/2026, comunicado_llamado_20261211.pdf)
+// Ocho instrumentos:
+//   a) LECAP  S16A7 vto 16/abr/2027 (NUEVA)        · licita TEM (precio fijo $1.000)
+//   b) LECAP  S31G7 vto 31/ago/2027 (NUEVA)        · licita TEM (precio fijo $1.000)
+//   c) BONCER TZXY7 vto 31/may/2027 (reapertura)   · precio en $ / VNO 1.000 · base CER 15/dic/2025
+//   d) BONCER TZXO7 vto 29/oct/2027 (reapertura)   · precio en $ / VNO 1.000 · base CER 30/jun/2026
+//   e) DUAL CER/TAMAR+3% TXMD8 vto 15/dic/2028 (reap.) · precio en $ / VNO 1.000 · emisión original 12/jun/2026
+//   f) DUAL CER/TAMAR+3% TXMJ9 vto 29/jun/2029 (reap.) · precio en $ / VNO 1.000 · emisión original 30/abr/2026
+//   g) LELINK D31M7 vto 31/mar/2027 (reapertura)   · precio en USD / VNO USD 1.000
+//   h) LELINK D30N7 vto 30/nov/2027 (NUEVA)        · precio en USD / VNO USD 1.000
+//   g-h integran en pesos al A3500 del 10/dic (T-1): $1.628,0915 (BCRA, serie 5 «Tipo de cambio mayorista
+//   de referencia»; la misma serie da los $1.608,6204 del 25/11 que usa la licitación anterior).
+// Tickers de las nuevas (S16A7, S31G7, D30N7): por convención; se confirman con el resultado.
+// Todas las tasas se anualizan desde la LIQUIDACIÓN (15/dic), no desde T+1.
+// Metodología, sin cambios respecto de las licitaciones anteriores:
+//   LECAP nueva (TEM)  → igual que el 26/11 (lic8LecapTEMcard, fair sobre la curva TF ajustada)
+//   BONCER y LELINK    → igual que el 26/11 (lic8CERcard / lic8DLcard)
+//   Dual CER/TAMAR     → igual que el TXMD8 del 28/10 (lic6DualCERTAMcard): ambas patas desde la emisión original
+// ══════════════════════════════════════════════════════════════════════════
+var LIC9_LIQ='2026-12-15';                 // liquidación / emisión (T+2)
+var LIC9_LIQ_LBL='15/dic';
+var LIC9_TC_LBL='10/dic/2026';             // A3500 T-1 para integrar D31M7 y D30N7
+var LIC9_TC_A3500=1628.0915;               // A3500 del 10/12/2026 (Com. "A" 3500)
+var LIC9_LLAMADO_URL='https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18';
+// Bonos TF que se sacan de la curva SÓLO en esta licitación (gráfico y curva ajustada del fair de las LECAP nuevas).
+// Además se sacan los CER y TAMAR que el modelo trata como tasa fija (cerFijo / tamarFijo).
+var LIC9_EXCL_TF=['TY30P'];                // TY30P: bono con cupón, no es una LECAP
+// DL que se sacan de su propia curva para el fair value (ninguno por ahora).
+var LIC9_EXCL_DL=[];
+// Emitidas en esta licitación (liq. 15/12): cuando entren al modelo se sacan de las curvas de esta solapa,
+// para que el fair value siga siendo el de antes de licitar (van como estrella, no en la línea).
+var LIC9_NUEVAS=['S16A7','S31G7','D30N7'];
+
+function lic9Days(vtoISO){
+  return Math.round((new Date(vtoISO+'T00:00:00')-new Date(LIC9_LIQ+'T00:00:00'))/86400000);
+}
+function lic9TcSus(){ return (LIC9_TC_A3500>0)?LIC9_TC_A3500:TC_SPOT_DISPLAY; }
+function _lic9TcTxt(){ return 'TC ref. A3500 ('+LIC9_TC_LBL+')'+(LIC9_TC_A3500>0?'':' · spot del modelo hasta que se publique'); }
+function _lic9TfCurveBond(b){ return b.type==='TF'&&!b.hidden&&!b.cerFijo&&!b.tamarFijo&&daysTo(b.mat)>0&&LIC9_EXCL_TF.indexOf(b.id)<0&&LIC9_NUEVAS.indexOf(b.id)<0; }
+
+// Valor técnico CER (base 100) a la liquidación 15/dic, con referencia de 10 días hábiles previos
+function vtCER9liq(b){
+  try{
+    var cerOrig=getCERorigen(b); if(!cerOrig) return null;
+    var refLiq=restarHabiles(new Date(LIC9_LIQ+'T00:00:00'),10);
+    var cerLiq=getCERproyectado(refLiq);
+    if(cerLiq==null) return null;
+    return 100*cerLiq/cerOrig*(b.cupFactor||1);
+  }catch(e){return null;}
+}
+function _lic9CERobj(o){
+  var bM=getBond(o.bond);
+  var bb={type:'CER',mat:o.vto,cupAnterior:o.base};
+  if(bM&&bM.cerOrig!=null) bb.cerOrig=bM.cerOrig;
+  if(bM&&bM.cupFactor!=null) bb.cupFactor=bM.cupFactor;
+  return bb;
+}
+
+// ── LECAP nueva (TEM) ──────────────────────────────────────────────────────
+// Curva TF ajustada del gráfico evaluada al plazo de la LECAP nueva (igual que _lic8TFfit)
+function _lic9TFfit(d){
+  try{
+    var pts=BONDS.filter(_lic9TfCurveBond)
+      .map(function(b){var x=daysTo(b.mat);return{x:x,y:tnaTF(b.P,b.vtMat,x)};})
+      .filter(function(p){return p.y!=null&&isFinite(p.y)&&p.x>=LIC_CH_MIN_DIAS;})
+      .map(_licTEMpt).filter(Boolean);
+    var fit=_evFit(pts); if(!fit||!(d>0)) return null;
+    var temC=fit(d);
+    var f=Math.pow(1+temC/100,_licD360(d)/30);
+    return {tem:temC, f:f, tna:(f-1)*365/d*100};
+  }catch(e){ return null; }
+}
+function _lic9VtTEM(tem,vtoISO){
+  var tCap=dias30360(LIC9_LIQ,vtoISO)/30;
+  return 1000*Math.pow(1+tem/100,tCap);
+}
+// TEM de mercado de los bonos vecinos al plazo d (los mismos de la curva, en TEM como el gráfico):
+// interpolación lineal entre los dos que lo rodean o, fuera de rango, el más cercano.
+// Sirve para avisar cuando la curva ajustada (logarítmica) se aparta del mercado en ese tramo.
+function _lic9TFvecinos(d){
+  try{
+    var pts=BONDS.filter(_lic9TfCurveBond)
+      .map(function(b){var x=daysTo(b.mat);var t=tnaTF(b.P,b.vtMat,x);var q=(t!=null&&isFinite(t)&&x>=LIC_CH_MIN_DIAS)?_licTEMpt({x:x,y:t}):null;return q?{x:x,y:q.y,id:b.id}:null;})
+      .filter(Boolean).sort(function(a,b){return a.x-b.x;});
+    if(!pts.length||!(d>0)) return null;
+    var last=pts[pts.length-1];
+    if(d>=last.x) return {tem:last.y, txt:'el bono TF más largo, '+last.id};
+    if(d<=pts[0].x) return {tem:pts[0].y, txt:'el bono TF más corto, '+pts[0].id};
+    for(var i=0;i<pts.length-1;i++){
+      var a=pts[i], b=pts[i+1];
+      if(d>=a.x&&d<=b.x) return {tem:a.y+(d-a.x)/(b.x-a.x)*(b.y-a.y), txt:'interp. '+a.id+' y '+b.id};
+    }
+    return null;
+  }catch(e){ return null; }
+}
+// Aviso visible en la tarjeta de la LECAP nueva si el fair (curva ajustada) se aparta 3 pb o más de los vecinos
+function _lic9AvisoTF(o){
+  var res=document.getElementById('lic9-'+o.key+'-res'); if(!res) return;
+  var el=document.getElementById('lic9-'+o.key+'-aviso');
+  if(!el){
+    el=document.createElement('div'); el.id='lic9-'+o.key+'-aviso'; el.className='lic-context';
+    el.style.cssText='font-size:10px;margin-top:2px;margin-bottom:6px;color:var(--gd);border-left:2px solid var(--gd)';
+    res.parentNode.insertBefore(el,res);
+  }
+  var f=_lic9Fair(o.key), v=_lic9TFvecinos(lic9Days(o.vto));
+  var gap=(f!=null&&v)?(f-v.tem)*100:null;
+  if(gap==null||Math.abs(gap)<3){ el.style.display='none'; el.textContent=''; return; }
+  el.style.display='';
+  el.textContent='Ojo: hoy la curva TF no sigue una forma logarítmica y el fair value (curva ajustada, '+f.toFixed(2)+'%) queda '
+    +Math.abs(gap).toFixed(0)+' pb '+(gap>0?'por encima':'por debajo')+' de lo que paga el mercado en ese tramo ('
+    +v.tem.toFixed(2)+'% TEM, '+v.txt+'). Tomá el premio contra el fair value con cuidado.';
+}
+function lic9LecapTEMcard(tem,vtoISO){
+  var d3036=dias30360(LIC9_LIQ,vtoISO);
+  var tCap=d3036/30;
+  var dAct=lic9Days(vtoISO);
+  var vtMat=1000*Math.pow(1+tem/100,tCap);
+  var tnaSimple=(vtMat/1000-1)*365/dAct*100;
+  var tea=(Math.pow(vtMat/1000,365/dAct)-1)*100;
+  var cf=_lic9TFfit(dAct);
+  var curva=cf?cf.tna:null;
+  var temCurva=(cf&&tCap>0)?(Math.pow(cf.f,1/tCap)-1)*100:null;
+  var vec=_lic9TFvecinos(dAct);
+  var tirOf=tireaOficial(vtMat,1000,d3036);
+  return licRow('TEM de corte',tem.toFixed(2)+'% m.','var(--bl)')
+    +licRow('VtMat por VNO $1.000','$'+vtMat.toFixed(4),'var(--txt)')
+    +(tirOf!=null?licRow('TIREA (convención comunicado)',tirOf.toFixed(2)+'%','var(--bl)'):'')
+    +licRow('TNA simple (desde emisión '+LIC9_LIQ_LBL+')',tnaSimple.toFixed(2)+'%','var(--bl)')
+    +licRow('TEA efectiva (desde emisión '+LIC9_LIQ_LBL+')',tea.toFixed(2)+'%','var(--bl)')
+    +(curva!=null?licRow('TNA curva modelo (ajustada)',curva.toFixed(2)+'%','var(--mu)'):'')
+    +(temCurva!=null?licRow('TEM equivalente a la curva',temCurva.toFixed(2)+'% m.','var(--mu)'):'')
+    +(vec?licRow('TEM de mercado en ese tramo ('+vec.txt+')',vec.tem.toFixed(2)+'% m.','var(--mu)'):'')
+    +licRow('Meses capitalización (30/360)',tCap.toFixed(4)+' m · '+d3036+'d 30/360','var(--mu)')
+    +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',dAct+'d / '+vtoISO,'var(--mu)');
+}
+
+// ── BONCER (igual que lic8CERcard) ─────────────────────────────────────────
+function lic9CERcard(p1000,vtoISO,baseISO,bondId){
+  var p100=p1000/10;
+  var bMod=getBond(bondId);
+  var b={type:'CER',mat:vtoISO,cupAnterior:baseISO};
+  if(bMod&&bMod.cerOrig!=null) b.cerOrig=bMod.cerOrig;
+  if(bMod&&bMod.cupFactor!=null) b.cupFactor=bMod.cupFactor;
+  var d=lic9Days(vtoISO);
+  var vtLiq100=vtCER9liq(b);
+  var vtLiq1000=(vtLiq100!=null)?vtLiq100*10:null;
+  var tea=(vtLiq100!=null&&d>0)?(Math.pow(vtLiq100/p100,365/d)-1)*100:null;
+  var tnaLin=(vtLiq100!=null&&d>0)?(vtLiq100/p100-1)*365/d*100:null;
+  var tirNom=tirNomCER(b,p100,d);
+  var curva=licCurveTNA('CER',d,bondId);
+  var infMode=INF_MODE==='rem'?'REM':INF_MODE==='avg'?'manual constante':'manual';
+  var pMod=(bMod&&bMod.P)?bMod.P*10:null;
+  var diff=(pMod!=null&&pMod>0)?(p1000-pMod)/pMod*100:null;
+  var tirOf=(vtLiq100!=null&&p100>0)?tireaOficial(vtLiq100,p100,dias30360(LIC9_LIQ,vtoISO)):null;
+  return licRow('Precio de corte','$'+p1000.toFixed(2)+' / VNO 1.000  ($'+p100.toFixed(3)+'/VNO 100)','var(--txt)')
+    +(tirOf!=null?licRow('TIREA real (convención comunicado)',tirOf.toFixed(2)+'%','var(--cer)'):'')
+    +(tea!=null?licRow('TEA 365 real (efectiva)',tea.toFixed(2)+'%','var(--cer)'):'')
+    +(vtLiq1000!=null?licRow('Valor técnico a liq. '+LIC9_LIQ_LBL,'$'+vtLiq1000.toFixed(2)+' / VNO 1.000','var(--mu)'):'')
+    +(tnaLin!=null?licRow('TNA real lineal (s/ CER)',tnaLin.toFixed(2)+'%','var(--mu)'):'')
+    +(tirNom!=null?licRow('TIREA nominal (proy. infl. '+infMode+')',tirNom.toFixed(2)+'%','var(--cer)'):'')
+    +(curva!=null?licRow('TNA real curva modelo (interp., s/ este bono)',curva.toFixed(2)+'%','var(--mu)'):'')
+    +(diff!=null?licRow('vs precio modelo T+1 ($'+pMod.toFixed(2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):'')
+    +licRow('Base CER','emisión original '+baseISO+' (ref. -10 hábiles)','var(--mu)')
+    +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',d+'d / '+vtoISO,'var(--mu)');
+}
+
+// ── Patas del dual CER/TAMAR (todo por VNO $1.000) — igual que _lic6TamLeg / _lic6CerLeg ──
+// TAMAR + sp capitalizada desde la emisión original: [VPV al vto, devengado a la liq.]
+function _lic9TamLeg(emisionISO,vtoISO,sp){
+  var out={vpv:null,dev:1};
+  try{
+    var vp=getVpvTamar({type:'TAMAR',mat:vtoISO,emision:emisionISO,spread:sp,isDual:false,tmFija:null});
+    if(vp!=null&&isFinite(vp)) out.vpv=vp*10;
+  }catch(e){}
+  try{
+    var liqD=new Date(LIC9_LIQ+'T00:00:00');
+    var ini=restarHabiles(new Date(emisionISO+'T00:00:00'),10);
+    var vals=[],dd=new Date(ini.getTime());
+    while(dd<liqD){
+      if(isHabil(dd)){
+        var k=dd.toISOString().slice(0,10);
+        var v=(TAMAR_HIST[k]!==undefined)?TAMAR_HIST[k]:(dd>TAMAR_ULTIMO_HIST?getTamForDate(dd):null);
+        if(v!==null) vals.push(v);
+      }
+      dd.setDate(dd.getDate()+1);
+    }
+    if(vals.length){
+      var avg=vals.reduce(function(a,v){return a+v;},0)/vals.length;
+      var f=vpvTAMAR(avg,sp,emisionISO,LIC9_LIQ)/100;
+      if(isFinite(f)&&f>0) out.dev=f;
+    }
+  }catch(e){}
+  return out;
+}
+// CER desde la emisión original: VT al vto (proyectado) y VT a la liq. 15/dic
+function _lic9CerLeg(emisionISO,vtoISO){
+  var out={vtVto:null,vtLiq:null};
+  try{
+    var cerEm=getCERorigen({cupAnterior:emisionISO}); if(!cerEm) return out;
+    var cLiq=getCERproyectado(restarHabiles(new Date(LIC9_LIQ+'T00:00:00'),10));
+    var cVto=getCERproyectado(restarHabiles(new Date(vtoISO+'T00:00:00'),10));
+    if(typeof cLiq==='number') out.vtLiq=1000*cLiq/cerEm;
+    if(typeof cVto==='number') out.vtVto=1000*cVto/cerEm;
+  }catch(e){}
+  return out;
+}
+
+// ── Dual CER / TAMAR+sp (TXMD8, TXMJ9), reapertura — igual que lic6DualCERTAMcard ──
+// El precio de corte ya incorpora lo devengado desde la emisión original: ambas patas
+// pagan desde la emisión, así que las TIR salen directo de payoff / precio pagado.
+function lic9DualCERTAMcard(p,vtoISO,emisionISO,sp,bondId,fechaEm){
+  var d=lic9Days(vtoISO); if(!(d>0)) return '';
+  var meses=d/30.4375;
+  var tl=_lic9TamLeg(emisionISO,vtoISO,sp), cl=_lic9CerLeg(emisionISO,vtoISO);
+  var vtTAM=tl.vpv!=null?tl.vpv:1000*tl.dev*Math.pow(1+(tamR+sp)/100,meses/12);
+  var vtCER=cl.vtVto!=null?cl.vtVto:1000*Math.pow(1+infM/100,meses);
+  var tirTAM=(Math.pow(vtTAM/p,365/d)-1)*100;
+  var tirCER=(Math.pow(vtCER/p,365/d)-1)*100;
+  var vtBase=Math.max(vtTAM,vtCER), ganaCER=vtCER>=vtTAM;
+  var tirBase=(Math.pow(vtBase/p,365/d)-1)*100;
+  var ret=(Math.pow(vtBase/p,H/d)-1)*100;
+  var tnaReal=null, teaReal=null, tirOfCER=null;
+  if(cl.vtLiq!=null){
+    tnaReal=(cl.vtLiq/p-1)*365/d*100;                     // TNA real lineal (misma convención que la curva CER)
+    teaReal=(Math.pow(cl.vtLiq/p,365/d)-1)*100;
+    tirOfCER=tireaOficial(cl.vtLiq,p,dias30360(LIC9_LIQ,vtoISO));   // la TIREA que informa el comunicado (pata CER)
+  }
+  var curvaT=licCurveTNA('TAMAR',d,bondId), curvaC=licCurveTNA('CER',d,null);
+  var bM=getBond(bondId), pMod=(bM&&bM.P)?bM.P*10:null;
+  var diff=(pMod!=null&&pMod>0)?(p-pMod)/pMod*100:null;
+  var infMode=INF_MODE==='rem'?'REM':INF_MODE==='avg'?'manual constante':'manual';
+  var tamMode=TAM_MODE==='rem'?'REM':TAM_MODE==='avg'?'manual constante':'manual';
+  return licRow('Precio de corte','$'+p.toFixed(2)+' / VNO $1.000','var(--txt)')
+    +licRow('TIR pata TAMAR+'+sp+'% (proy. '+tamMode+')',tirTAM.toFixed(2)+'%','var(--ta)')
+    +licRow('TNA 32/365 pata TAMAR+'+sp+'% (convención TAMAR)',((Math.pow(vtTAM/p,32/d)-1)*(365/32)*100).toFixed(2)+'%','var(--ta)')
+    +licRow('TIR pata CER (proy. infl. '+infMode+')',tirCER.toFixed(2)+'%','var(--cer)')
+    +(tirOfCER!=null?licRow('TIREA real pata CER (convención comunicado)',tirOfCER.toFixed(2)+'%','var(--cer)'):'')
+    +(tnaReal!=null?licRow('TNA real CER (lineal, desde liq. '+LIC9_LIQ_LBL+')',tnaReal.toFixed(2)+'%','var(--cer)'):'')
+    +(teaReal!=null?licRow('TEA real CER (efectiva, desde liq. '+LIC9_LIQ_LBL+')',teaReal.toFixed(2)+'%','var(--cer)'):'')
+    +licRow('TIR base (gana '+(ganaCER?'CER':'TAMAR+'+sp+'%')+')',tirBase.toFixed(2)+'%',ganaCER?'var(--cer)':'var(--ta)')
+    +licRow('Retorno a '+H+'d (proyectado)',(ret>=0?'+':'')+ret.toFixed(2)+'%',ret>2?'var(--gr)':ret>0?'var(--gd)':'var(--rd)')
+    +(curvaT!=null?licRow('TEA curva TAMAR modelo (interp., s/ este bono)',curvaT.toFixed(2)+'%','var(--mu)'):'')
+    +(curvaC!=null?licRow('TNA real curva CER modelo (interp.)',curvaC.toFixed(2)+'%','var(--mu)'):'')
+    +(diff!=null?licRow('vs precio modelo T+1 ($'+pMod.toFixed(2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):'')
+    +licRow('Emisión original',fechaEm+' (CER ref. -10 hábiles)','var(--mu)')
+    +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',d+'d / '+vtoISO,'var(--mu)');
+}
+
+// ── LELINK (igual que lic8DLcard) ──────────────────────────────────────────
+function lic9DLcard(p,vtoISO,bondId,exclId){
+  var d=lic9Days(vtoISO);
+  var tea=d>0?(Math.pow(1000/p,365/d)-1)*100:null;
+  var tnaLin=d>0?(1000/p-1)*365/d*100:null;
+  var tcSus=lic9TcSus(), pARS=p*tcSus;
+  var curva=licCurveTNA('DL',d,exclId||bondId);
+  var bMod=bondId?getBond(bondId):null;
+  var pMod=(bMod&&bMod.P&&TC_SPOT_DISPLAY>0)?bMod.P/TC_SPOT_DISPLAY*10:null;
+  var diff=(pMod!=null&&pMod>0)?(p-pMod)/pMod*100:null;
+  var tirOf=(p>0)?tireaOficial(1000,p,dias30360(LIC9_LIQ,vtoISO)):null;
+  return licRow('Precio USD de corte','USD '+p.toFixed(2)+' / VNO USD 1.000','var(--txt)')
+    +(tirOf!=null?licRow('TIREA USD (convención comunicado)',tirOf.toFixed(2)+'%','var(--gr)'):'')
+    +(tea!=null?licRow('TEA 365 USD (efectiva)',tea.toFixed(2)+'%','var(--gr)'):'')
+    +(tnaLin!=null?licRow('TNA USD lineal',tnaLin.toFixed(2)+'%','var(--mu)'):'')
+    +(curva!=null?licRow('TNA USD curva modelo (interp., s/ este bono)',curva.toFixed(2)+'%','var(--mu)'):'')
+    +(diff!=null?licRow('vs precio modelo T+1 (USD '+pMod.toFixed(2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):licRow('Precio de secundario','sin cotización (instrumento nuevo)','var(--mu)'))
+    +licRow(_lic9TcTxt(),'$'+tcSus.toFixed(4),'var(--mu)')
+    +licRow('Suscripción aprox. en ARS / VNO USD 1.000','$'+Math.round(pARS).toLocaleString('es-AR'),'var(--mu)')
+    +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',d+'d / '+vtoISO,'var(--mu)');
+}
+
+// ── Instrumentos del menú ──────────────────────────────────────────────────
+// TFN = LECAP nueva que licita TEM · DUALCT = dual CER/TAMAR+sp (reapertura, licita precio)
+var LIC9_INST=[
+  {key:'lecS16A7',  tipo:'TFN',    bond:null,    vto:'2027-04-16', lbl:'S16A7', fb:'2.30'},
+  {key:'lecS31G7',  tipo:'TFN',    bond:null,    vto:'2027-08-31', lbl:'S31G7', fb:'2.40'},
+  {key:'cerTZXY7',  tipo:'CER',    bond:'TZXY7', vto:'2027-05-31', lbl:'TZXY7', fb:'1300.00', base:'2025-12-15'},
+  {key:'cerTZXO7',  tipo:'CER',    bond:'TZXO7', vto:'2027-10-29', lbl:'TZXO7', fb:'1040.00', base:'2026-06-30'},
+  {key:'dualTXMD8', tipo:'DUALCT', bond:'TXMD8', vto:'2028-12-15', lbl:'TXMD8', fb:'965.00',
+   emision:'2026-06-12', sp:3, fechaEm:'12/jun/2026'},
+  {key:'dualTXMJ9', tipo:'DUALCT', bond:'TXMJ9', vto:'2029-06-29', lbl:'TXMJ9', fb:'950.00',
+   emision:'2026-04-30', sp:3, fechaEm:'30/abr/2026'},
+  {key:'dlD31M7',   tipo:'DL',     bond:'D31M7', vto:'2027-03-31', lbl:'D31M7', fb:'985.00'},
+  {key:'dlD30N7',   tipo:'DL',     bond:null,    vto:'2027-11-30', lbl:'D30N7', fb:'950.00'}
+];
+function _lic9Inst(key){
+  for(var i=0;i<LIC9_INST.length;i++) if(LIC9_INST[i].key===key) return LIC9_INST[i];
+  return null;
+}
+function _lic9Ok(o,v){ return isFinite(v)&&v>0; }
+function _lic9Fmt(o,v){
+  if(o.tipo==='TFN') return v.toFixed(2)+'%';
+  return (o.tipo==='DL'?'USD ':'$')+v.toFixed(2);
+}
+var _lic9FairCache={};
+function lic9RefreshFair(){
+  _lic9FairCache=Object.assign({},LIC9_FALLBACK,lic9FairDefaults());
+  LIC9_INST.forEach(function(o){
+    var v=parseFloat(_lic9FairCache['lic9-'+o.key+'-p']);
+    var box=document.getElementById('lic9-'+o.key+'-fv'), inp=document.getElementById('lic9-'+o.key+'-p');
+    if(box) box.textContent=isFinite(v)?_lic9Fmt(o,v):'—';
+    if(inp) inp.placeholder=isFinite(v)?v.toFixed(2):'';
+  });
+}
+function _lic9Fair(key){ var o=_lic9Inst(key), v=parseFloat(_lic9FairCache['lic9-'+key+'-p']); return _lic9Ok(o,v)?v:null; }
+function _lic9Lici(key){
+  var o=_lic9Inst(key), el=document.getElementById('lic9-'+key+'-p');
+  var raw=el?String(el.value).trim():'';
+  if(raw==='') return null;
+  var v=parseFloat(raw);
+  return _lic9Ok(o,v)?v:null;
+}
+function _lic9AnyLici(){ return LIC9_INST.some(function(o){return _lic9Lici(o.key)!=null;}); }
+function _lic9Price(key){
+  var o=_lic9Inst(key); if(!o) return null;
+  var v=_lic9Lici(key);
+  if(v==null) v=_lic9Fair(key);
+  if(v==null) v=parseFloat(o.fb);
+  return _lic9Ok(o,v)?v:null;
+}
+// Premio en % de precio: (fair − licitación) / licitación. Positivo = favorece al que compra en la licitación.
+// LECAP nueva: 1.000 × VtMat(TEM lici) / VtMat(TEM fair) contra los $1.000 pagados.
+function _lic9Premio(o,lici,fair){
+  if(lici==null||fair==null) return null;
+  if(o.tipo==='TFN') return (_lic9VtTEM(lici,o.vto)/_lic9VtTEM(fair,o.vto)-1)*100;
+  return (fair-lici)/lici*100;
+}
+function _lic9PremioRows(o,lici,fair){
+  var pr=_lic9Premio(o,lici,fair); if(pr==null||!isFinite(pr)) return '';
+  var fTxt=o.tipo==='TFN'?_lic9Fmt(o,fair)+' TEM':_lic9Fmt(o,fair);
+  var col=pr>=0?'var(--gr)':'var(--rd)';
+  return licRow('Premio vs fair value (% precio)',(pr>=0?'+':'')+pr.toFixed(2)+'%',col)
+    +licRow('Fair value del modelo (liq. '+LIC9_LIQ_LBL+')',fTxt,'var(--mu)');
+}
+
+// ── Dispatcher de cálculo ──────────────────────────────────────────────────
+function lic9Calc(key){
+  var res=document.getElementById('lic9-'+key+'-res');
+  var o=_lic9Inst(key);
+  if(!res||!o) return;
+  res.style.display='block';
+  res.innerHTML='';
+  var p=_lic9Price(key);
+  if(p==null) return;
+  var html='';
+  if(o.tipo==='TFN')          html=lic9LecapTEMcard(p,o.vto);
+  else if(o.tipo==='CER')     html=lic9CERcard(p,o.vto,o.base,o.bond);
+  else if(o.tipo==='DUALCT')  html=lic9DualCERTAMcard(p,o.vto,o.emision,o.sp,o.bond,o.fechaEm);
+  else if(o.tipo==='DL')      html=lic9DLcard(p,o.vto,o.bond,LIC9_NUEVAS.indexOf(o.lbl)>=0?o.lbl:null);
+  var lici=_lic9Lici(key), extra=_lic9PremioRows(o,lici,_lic9Fair(key));
+  html=html.replace(/(Precio USD|Precio|TEM) de corte/,function(m,a){ return lici!=null?a+' de licitación':a+' (fair value)'; });
+  if(extra){ var cut=html.indexOf('<div class="lic-row"',1); html=(cut>0)?html.slice(0,cut)+extra+html.slice(cut):html+extra; }
+  res.innerHTML=html;
+  if(o.tipo==='TFN'){ try{ _lic9AvisoTF(o); }catch(e){} }
+  try{
+    if(o.tipo==='TFN')          drawLic9CurveTF();
+    else if(o.tipo==='CER')     drawLic9CurveCER();
+    else if(o.tipo==='DUALCT'){ drawLic9CurveDualTAM(); drawLic9CurveDualCER(); }
+    else if(o.tipo==='DL')      drawLic9CurveDL();
+  }catch(e){}
+}
+
+// ── Curvas con estrellas de la licitación 11/12 ────────────────────────────
+//   TF y DL → TNA lineal   CER → TNA real lineal   TAMAR → TEA proyectada (en pesos)
+function _lic9TamCurvePts(){
+  var pts=[];
+  BONDS.filter(function(b){return b.type==='TAMAR'&&!b.hidden&&daysTo(b.mat)>0;}).forEach(function(b){
+    var d=daysTo(b.mat),vp=null;
+    try{vp=getVpvTamar(b);}catch(e){}
+    if(vp!=null&&isFinite(vp)&&d>0&&b.P>0){
+      var y=(Math.pow(vp/b.P,365/d)-1)*100;
+      if(isFinite(y)) pts.push({x:d,y:y,id:b.id});
+    }
+  });
+  pts.sort(function(a,b){return a.x-b.x;});
+  return pts;
+}
+function _lic9CerCurvePts(){
+  var bonds=BONDS.filter(function(b){return b.type==='CER'&&!b.hidden&&daysTo(b.mat)>0;});
+  var pts=bonds.map(function(b){var d=daysTo(b.mat);var t=tnaCER(b,d);return{x:d,y:t,id:b.id};}).filter(function(p){return p.y!=null&&isFinite(p.y);});
+  pts.sort(function(a,b){return a.x-b.x;});
+  return pts;
+}
+function _lic9DlCurvePts(){
+  var bonds=BONDS.filter(function(b){return b.type==='DL'&&!b.hidden&&daysTo(b.mat)>0&&LIC9_NUEVAS.indexOf(b.id)<0;});
+  var pts=bonds.map(function(b){var d=daysTo(b.mat);var t=tnaDL(b.P,getVtb(b),d);return{x:d,y:t,id:b.id};}).filter(function(p){return p.y!=null&&isFinite(p.y);});
+  pts.sort(function(a,b){return a.x-b.x;});
+  return pts;
+}
+function drawLic9CurveTF(){
+  var pts=BONDS.filter(_lic9TfCurveBond).map(function(b){var d=daysTo(b.mat);return{x:d,y:tnaTF(b.P,b.vtMat,d),id:b.id};}).filter(function(p){return p.y!=null&&isFinite(p.y);});
+  pts.sort(function(a,b){return a.x-b.x;});
+  var newPts=[];
+  LIC9_INST.filter(function(o){return o.tipo==='TFN';}).forEach(function(o){
+    var tem=_lic9Price(o.key); if(tem==null) return;
+    var d=lic9Days(o.vto); if(d<=0) return;
+    var t=(_lic9VtTEM(tem,o.vto)/1000-1)*365/d*100;
+    if(isFinite(t)) newPts.push({x:d,y:t,id:o.lbl});
+  });
+  _makeLicChart2('lic9-ch-tf',pts,newPts,_lic9FairPts('TFN'),'#5BA0F2','TNA %');
+}
+function drawLic9CurveCER(){
+  var newPts=[];
+  LIC9_INST.filter(function(o){return o.tipo==='CER';}).forEach(function(o){
+    var p=_lic9Price(o.key); if(p==null) return;
+    var d=lic9Days(o.vto); if(d<=0) return;
+    var vt=vtCER9liq(_lic9CERobj(o)); if(vt==null) return;
+    var t=(vt/(p/10)-1)*365/d*100;
+    if(isFinite(t)) newPts.push({x:d,y:t,id:o.lbl});
+  });
+  _makeLicChart2('lic9-ch-cer',_lic9CerCurvePts(),newPts,_lic9FairPts('CER'),'#46BBD4','TNA real %');
+}
+// Pata TAMAR+3% de los duales, en pesos: TEA proyectada sobre el precio pagado
+function drawLic9CurveDualTAM(){
+  var newPts=[];
+  LIC9_INST.filter(function(o){return o.tipo==='DUALCT';}).forEach(function(o){
+    var p=_lic9Price(o.key); if(p==null) return;
+    var d=lic9Days(o.vto); if(d<=0) return;
+    var tl=_lic9TamLeg(o.emision,o.vto,o.sp); if(tl.vpv==null) return;
+    var t=(Math.pow(tl.vpv/p,365/d)-1)*100;
+    if(isFinite(t)) newPts.push({x:d,y:t,id:o.lbl});
+  });
+  _makeLicChart2('lic9-ch-dtam',_lic9TamCurvePts(),newPts,[],'#F0A53E','TEA pata TAMAR %');
+}
+// Pata CER de los duales: TNA real lineal desde la liquidación, consistente con la línea CER
+function drawLic9CurveDualCER(){
+  var newPts=[];
+  LIC9_INST.filter(function(o){return o.tipo==='DUALCT';}).forEach(function(o){
+    var p=_lic9Price(o.key); if(p==null) return;
+    var d=lic9Days(o.vto); if(d<=0) return;
+    var cl=_lic9CerLeg(o.emision,o.vto); if(cl.vtLiq==null) return;
+    var t=(cl.vtLiq/p-1)*365/d*100;
+    if(isFinite(t)) newPts.push({x:d,y:t,id:o.lbl});
+  });
+  _makeLicChart2('lic9-ch-dcer',_lic9CerCurvePts(),newPts,_lic9FairPts('DUALCT'),'#46BBD4','TNA real %');
+}
+function drawLic9CurveDL(){
+  var newPts=[];
+  LIC9_INST.filter(function(o){return o.tipo==='DL';}).forEach(function(o){
+    var p=_lic9Price(o.key); if(p==null) return;
+    var d=lic9Days(o.vto); if(d<=0) return;
+    var t=(1000/p-1)*365/d*100;
+    if(isFinite(t)) newPts.push({x:d,y:t,id:o.lbl});
+  });
+  _makeLicChart2('lic9-ch-dl',_lic9DlCurvePts(),newPts,_lic9FairPts('DL'),'#2FD68C','TNA USD %');
+}
+
+// ── Defaults "fair value" sobre la curva del modelo, a la liquidación 15/dic ──
+// LECAP nueva: TEM sobre la curva TF ajustada del gráfico (como el 26/11).
+// BONCER y LELINK: flujo final descontado con la tasa de la curva de su tipo al plazo (TNA lineal).
+// Dual CER/TAMAR: cada pata sobre su curva y se toma el MAYOR precio (como el 28/10).
+function lic9FairDefaults(){
+  var out={};
+  LIC9_INST.forEach(function(o){
+    try{
+      var d=lic9Days(o.vto); if(d<=0) return;
+      var id='lic9-'+o.key+'-p';
+      if(o.tipo==='TFN'){
+        var tCap=dias30360(LIC9_LIQ,o.vto)/30, cf=_lic9TFfit(d);
+        if(cf&&tCap>0) out[id]=((Math.pow(cf.f,1/tCap)-1)*100).toFixed(2);
+      } else if(o.tipo==='CER'){
+        var vt=vtCER9liq(_lic9CERobj(o)), tc=licCurveTNA('CER',d,null);
+        if(vt!=null&&tc!=null) out[id]=(vt*10/(1+tc/100*d/365)).toFixed(2);
+      } else if(o.tipo==='DUALCT'){
+        var tl=_lic9TamLeg(o.emision,o.vto,o.sp), cl=_lic9CerLeg(o.emision,o.vto);
+        var tT=licCurveTNA('TAMAR',d,null), tC=licCurveTNA('CER',d,null), pT=0, pC=0;
+        if(tl.vpv!=null&&tT!=null) pT=tl.vpv/Math.pow(1+tT/100,d/365);
+        if(cl.vtLiq!=null&&tC!=null) pC=cl.vtLiq/(1+tC/100*d/365);
+        var pm=Math.max(pT,pC); if(pm>0) out[id]=pm.toFixed(2);
+      } else if(o.tipo==='DL'){
+        var td=licCurveTNA('DL',d,(o.bond&&LIC9_EXCL_DL.indexOf(o.bond)>=0)?o.bond:(LIC9_NUEVAS.indexOf(o.lbl)>=0?o.lbl:null));
+        if(td!=null) out[id]=(1000/(1+td/100*d/365)).toFixed(2);
+      }
+    }catch(e){}
+  });
+  return out;
+}
+
+var LIC9_FALLBACK=(function(){
+  var o={};
+  LIC9_INST.forEach(function(x){ o['lic9-'+x.key+'-p']=x.fb; });
+  return o;
+})();
+var LIC9_KEYS=LIC9_INST.map(function(x){return x.key;});
+var _lic9Inited=false;
+var _lic9ResMode=false;
+
+function _lic9WatchInputs(){
+  LIC9_INST.forEach(function(o){
+    var el=document.getElementById('lic9-'+o.key+'-p');
+    if(el&&!el._lic9Watched){
+      el._lic9Watched=true;
+      el.addEventListener('change',function(){ try{lic9Calc(o.key);}catch(e){} });
+      el.addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ try{lic9Calc(o.key);}catch(e){} } });
+    }
+  });
+}
+function lic9DrawAll(){
+  try{drawLic9CurveTF();}catch(e){}
+  try{drawLic9CurveCER();}catch(e){}
+  try{drawLic9CurveDualTAM();}catch(e){}
+  try{drawLic9CurveDualCER();}catch(e){}
+  try{drawLic9CurveDL();}catch(e){}
+}
+function lic9OnPricesUpdated(){
+  if(!_lic9Inited) return;
+  try{
+    lic9RefreshFair();
+    LIC9_KEYS.forEach(function(k){ try{lic9Calc(k);}catch(e){} });
+    setTimeout(lic9DrawAll,120);
+  }catch(e){}
+}
+function initLicitacion9(force){
+  if(force){ LIC9_INST.forEach(function(o){ var el=document.getElementById('lic9-'+o.key+'-p'); if(el) el.value=''; }); }
+  lic9RefreshFair(); _lic9Inited=true;
+  _lic9WatchInputs(); _lic9ResBtnSync();
+  LIC9_KEYS.forEach(function(k){ try{lic9Calc(k);}catch(e){} });
+  setTimeout(lic9DrawAll,200);
+}
+function lic9ResetFair(){
+  if(_lic9ResMode){
+    _lic9ResMode=false;
+    var bx=document.getElementById('lic9-resultado'); if(bx) bx.style.display='none';
+    var bt=document.getElementById('lic9-res-btn');
+    if(bt){ bt.innerHTML='Ver resultado'; bt.style.background='rgba(240,185,60,.2)'; bt.style.color='#F0B93C'; }
+  }
+  initLicitacion9(true);
+}
+// Puntos fair value de los gráficos: sólo con precio de licitación cargado o resultado oficial
+function _lic9FairPts(tipo){
+  if(!_lic9ResMode&&!_lic9AnyLici()) return [];
+  var out=[];
+  LIC9_INST.forEach(function(o){
+    if(o.tipo!==tipo) return;
+    if(!_lic9ResMode&&_lic9Lici(o.key)==null) return;
+    var d=lic9Days(o.vto), pF=_lic9Fair(o.key), y=null;
+    if(pF==null||!(d>0)) return;
+    if(tipo==='TFN') y=(_lic9VtTEM(pF,o.vto)/1000-1)*365/d*100;
+    else if(tipo==='CER'){ var vt=vtCER9liq(_lic9CERobj(o)); if(vt!=null) y=(vt*10/pF-1)*365/d*100; }
+    else if(tipo==='DUALCT'){ var cl=_lic9CerLeg(o.emision,o.vto); if(cl.vtLiq!=null) y=(cl.vtLiq/pF-1)*365/d*100; }
+    else if(tipo==='DL') y=(1000/pF-1)*365/d*100;
+    if(y!=null&&isFinite(y)) out.push({x:d,y:y});
+  });
+  return out;
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+// RESULTADO OFICIAL · Licitación 11/12/2026 (se publica el 11/12 después del cierre)
+// Para cargarlo: completar LIC9_RES_URL, LIC9_RES_TOT y LIC9_RES (y corregir los tickers de las nuevas
+// si el comunicado trae otros). El botón «Ver resultado» se habilita solo cuando LIC9_RES tiene filas.
+// Misma metodología que el resultado del 26/11 (LIC8_RES) y, para los duales, el del 28/10 (LIC6_RES):
+//   · TIREA del comunicado en base 30/360 → tireaOficial()
+//   · Referencia = secundario llevado a la liquidación con su propia tasa; las nuevas no cotizan →
+//     referencia sobre la curva del modelo (fair value, celda CURVA)
+//   · Duales CER/TAMAR: el premio de tasa se mide sobre la pata TAMAR+3% (como el TXMD8 del 28/10)
+//   · Premio y premio de tasa con signo POSITIVO = a favor del que compró
+// Formato de cada fila (montos en millones, tal cual el comunicado; corte = TEM en TFN):
+//   {key:'lecS16A7', id:'S16A7', tipo:'TFN', bond:null, vto:'2027-04-16', nom:'LECAP S16A7 · 16/abr/27',
+//    reap:false, corte:2.30, tirea:31.00, vnoOf:0, vnoAdj:0, veAdj:0, circ:0}
+//   {key:'dualTXMD8', id:'TXMD8', tipo:'DUALCT', bond:'TXMD8', vto:'2028-12-15', emision:'2026-06-12', sp:3,
+//    nom:'DUAL CER/TAMAR TXMD8 · 15/dic/28', reap:true, corte:965.00, tirea:6.00, tireaLbl:'pata CER', ...}
+// ══════════════════════════════════════════════════════════════════════════
+var LIC9_RES_URL='';
+var LIC9_RES_TOT=null;
+var LIC9_RES=[];
+function _lic9ResInput(r){ return 'lic9-'+r.key+'-p'; }
+// Valor final por VNO 1.000 en la moneda del precio de corte
+function _lic9VtFinal(r){
+  if(r.tipo==='DL') return 1000;
+  if(r.tipo==='TFN') return _lic9VtTEM(r.corte,r.vto);
+  if(r.tipo==='CER'){ var vt=vtCER9liq(_lic9CERobj(r)); return (vt!=null)?vt*10:null; }
+  if(r.tipo==='DUALCT'){ var tl=_lic9TamLeg(r.emision,r.vto,r.sp); return tl.vpv; }   // pata TAMAR+3%
+  return null;
+}
+function _lic9PrecioCorte(r){ return r.tipo==='TFN'?1000:r.corte; }
+// Precio del secundario llevado a la liquidación 15/dic con la tasa a la que cotiza hoy
+function _lic9PrecioMercadoLiq(r){
+  if(r.tipo==='TFN') return null;                               // nuevas: no cotizan
+  var b=getBond(r.bond); if(!b||!b.P) return null;
+  var dMkt=daysTo(b.mat), dLiq=lic9Days(r.vto);
+  if(!(dMkt>0)||!(dLiq>0)) return null;
+  var p=null;
+  if(r.tipo==='CER'){
+    var tc=tnaCER(b,dMkt), v=vtCER9liq(_lic9CERobj(r));
+    if(tc!=null&&v!=null) p=v*10/(1+tc/100*dLiq/365);
+  } else if(r.tipo==='DUALCT'){
+    var vp=null; try{vp=getVpvTamar(b);}catch(e){}
+    if(vp!=null&&isFinite(vp)){
+      var tea=Math.pow(vp/b.P,365/dMkt)-1, vtR=_lic9VtFinal(r);
+      if(vtR!=null) p=vtR/Math.pow(1+tea,dLiq/365);
+    }
+  } else if(r.tipo==='DL'){
+    var td=tnaDL(b.P,getVtb(b),dMkt);
+    if(td!=null) p=1000/(1+td/100*dLiq/365);
+  }
+  return (p!=null&&isFinite(p))?p:null;
+}
+function lic9RenderResultado(){
+  var box=document.getElementById('lic9-resultado'); if(!box||!LIC9_RES.length||!LIC9_RES_TOT) return;
+  lic9RefreshFair();
+  var T=LIC9_RES_TOT, rows='';
+  LIC9_RES.forEach(function(r){
+    var m=dias30360(LIC9_LIQ,r.vto), vt=_lic9VtFinal(r), pCorte=_lic9PrecioCorte(r);
+    var tirCorte=(vt!=null)?tireaOficial(vt,pCorte,m):null;
+    var pRef=r.refCurva?null:_lic9PrecioMercadoLiq(r), refCurva=false;
+    if(!(pRef>0)){
+      refCurva=true;
+      var fv=_lic9Fair(r.key);
+      if(r.refCurva&&r.tipo==='DL'){ var tX=licCurveTNA('DL',lic9Days(r.vto),r.bond); if(tX!=null) fv=1000/(1+tX/100*lic9Days(r.vto)/365); }
+      if(r.tipo==='TFN') pRef=(fv!=null)?1000*_lic9VtTEM(r.corte,r.vto)/_lic9VtTEM(fv,r.vto):null;
+      else pRef=fv;
+    }
+    var tirRef=(pRef>0&&vt!=null)?tireaOficial(vt,pRef,m):null;
+    var premioPr=(pRef>0&&pCorte>0)?(pRef-pCorte)/pCorte*100:null;
+    var premioBps=(tirCorte!=null&&tirRef!=null)?(tirCorte-tirRef)*100:null;
+    var usd=(r.tipo==='DL');
+    var corteTxt=(r.tipo==='TFN')?('TEM '+r.corte.toFixed(2).replace('.',',')+'%'):(usd?('USD '+r.corte.toFixed(2)):('$'+r.corte.toFixed(2)));
+    var refTxt=(pRef>0)?((usd?'USD ':'$')+pRef.toFixed(2)):'—';
+    if(refCurva) refTxt+='<span style="font-size:8px;font-weight:800;color:var(--mu);background:var(--c2);padding:1px 5px;border-radius:20px;margin-left:5px" title="'+(r.refCurva?'El precio del secundario no es representativo: la referencia sale de la curva del modelo sin el propio bono':'No cotiza en el secundario: la referencia sale de la curva del modelo (fair value)')+'">CURVA</span>';
+    var un=usd?'USD ':'$';
+    rows+='<tr style="border-bottom:1px solid var(--bd)">'
+      +'<td style="padding:7px 8px;font-weight:700;color:var(--txt);white-space:nowrap">'+r.nom
+        +(r.reap?'':'<span style="font-size:8px;font-weight:800;color:var(--gr);background:rgba(47,214,140,.15);padding:1px 5px;border-radius:20px;margin-left:5px">NUEVA</span>')+(r.prorrateo?'<span style="font-size:8px;font-weight:800;color:#F0B93C;background:rgba(240,185,60,.15);padding:1px 5px;border-radius:20px;margin-left:5px" title="A las ofertas al corte se les aplicó un factor de prorrateo de '+r.prorrateo.toFixed(2).replace('.',',')+'%">PRORRATEO '+r.prorrateo.toFixed(2).replace('.',',')+'%</span>':'')+'</td>'
+      +'<td style="padding:7px 8px;text-align:right;font-weight:800;color:#F0B93C;white-space:nowrap">'+corteTxt+'</td>'
+      +'<td style="padding:7px 8px;text-align:right;font-weight:700;color:var(--txt);white-space:nowrap">'+(r.tirea!=null?r.tirea.toFixed(2)+'%':'—')+(r.tireaLbl?'<span style="color:var(--mu);font-size:8.5px;margin-left:4px">'+r.tireaLbl+'</span>':'')+'</td>'
+      +'<td style="padding:7px 8px;text-align:right;color:var(--mu);white-space:nowrap">'+refTxt+'</td>'
+      +'<td style="padding:7px 8px;text-align:right">'+_lic2Sign(premioPr,2,'%')+'</td>'
+      +'<td style="padding:7px 8px;text-align:right;white-space:nowrap">'+_lic2Sign(premioBps,0,' bps')+'<span style="color:var(--mu);font-size:8.5px;margin-left:5px">'+lic9Days(r.vto)+'d</span></td>'
+      +'<td style="padding:7px 8px;text-align:right;color:var(--mu)">'+un+_lic2Num(r.vnoOf)+'</td>'
+      +'<td style="padding:7px 8px;text-align:right;color:var(--txt);font-weight:600">'+un+_lic2Num(r.vnoAdj)+'</td>'
+      +'<td style="padding:7px 8px;text-align:right;color:var(--mu)">$'+_lic2Num(r.veAdj)+'</td>'
+      +'<td style="padding:7px 8px;text-align:right;color:var(--mu)">'+un+_lic2Num(r.circ)+'</td>'
+      +'</tr>';
+  });
+  var chip=function(lbl,val,col){
+    return '<div style="background:var(--c1);border:1px solid var(--bd);border-radius:8px;padding:8px 12px">'
+      +'<div style="font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mu);font-weight:700">'+lbl+'</div>'
+      +'<div style="font-size:14px;font-weight:800;color:'+(col||'var(--txt)')+';margin-top:2px">'+val+'</div></div>';
+  };
+  var ratio=(T.veOfertado>0)?(T.veAdjudicado/T.veOfertado*100):null;
+  var th=function(txt,al,tip){
+    return '<th style="padding:8px;text-align:'+(al||'right')+';font-size:8.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mu)"'+(tip?' title="'+tip+'"':'')+'>'+txt+'</th>';
+  };
+  box.innerHTML=
+    '<div style="font-size:13px;font-weight:800;color:#F0B93C;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid rgba(240,185,60,.5)">RESULTADO OFICIAL · Licitación 11/12/2026</div>'
+   +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">'
+     +chip('Ofertas recibidas',_lic2Num(T.ofertas))
+     +chip('VE ofertado','$'+(T.veOfertado/1e6).toFixed(2)+' bn')
+     +chip('VE adjudicado','$'+(T.veAdjudicado/1e6).toFixed(2)+' bn','#F0B93C')
+     +(ratio!=null?chip('Ratio adjudicado / ofertado',ratio.toFixed(1)+'%'):'')
+     +chip('TC A3500 (10/dic)','$'+(T.tcA3500||lic9TcSus()).toFixed(4))
+   +'</div>'
+   +'<div style="overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--c1)">'
+   +'<table style="width:100%;border-collapse:collapse;font-size:10.5px;font-family:\'Inter\',sans-serif;min-width:1060px">'
+   +'<thead><tr style="border-bottom:2px solid var(--bd)">'
+     +th('Instrumento','left')+th('Corte')+th('TIREA')
+     +th('Referencia 15/dic','right','Precio del secundario llevado a la fecha de liquidación (15/dic). Las nuevas no cotizan: salen de la curva del modelo')
+     +th('Premio','right','Cuánto más vale el papel al 15/dic que lo que se pagó en la licitación')
+     +th('Premio de tasa','right','El mismo premio anualizado. Ojo al comparar plazos: anualizar pocos días agranda mucho el número')
+     +th('VNO ofertado')+th('VNO adjud.')+th('VE adjud.')+th('Circulación')
+   +'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+   +'<div style="font-size:9.5px;color:var(--mu);line-height:1.75;margin-top:10px">'
+     +'Montos en millones (VE de los instrumentos en dólares, en pesos al A3500 del 10/dic). <strong style="color:var(--gr)">Los dos premios van en positivo cuando el resultado favorece al que compró en la licitación</strong>, y en rojo cuando salió caro.<br>'
+     +'<strong style="color:var(--txt)">Referencia 15/dic</strong>: se toma la tasa a la que cotiza hoy cada bono en el secundario y se lo valúa al 15/dic. Las <strong style="color:var(--txt)">LECAP nuevas</strong> y la <strong style="color:var(--txt)">LELINK nueva</strong> no cotizan: su referencia sale de la curva del modelo (celda CURVA). En los <strong style="color:var(--txt)">duales TXMD8 y TXMJ9</strong> el premio de tasa se mide sobre la pata TAMAR+3%.<br>'
+     +'<strong style="color:var(--txt)">Premio</strong>: cuánto más vale el papel que lo que se pagó, en % sobre el precio de corte. <strong style="color:var(--txt)">Es la columna a mirar para comparar instrumentos de plazos distintos.</strong> '
+     +'<strong style="color:var(--txt)">Premio de tasa</strong>: ese mismo premio anualizado, en puntos básicos de TIREA, con el plazo al lado.<br>'
+     +'En los gráficos, la <span style="color:#F25571;font-weight:700">★ roja</span> es el corte real y el <span style="color:#8AAFC8;font-weight:700">○ hueco</span> el fair value del modelo. '
+     +(LIC9_RES_URL?'<a href="'+LIC9_RES_URL+'" target="_blank" rel="noopener" style="color:var(--bl);text-decoration:none;font-weight:700">Ver comunicado oficial ↗</a>':'')
+   +'</div>';
+}
+function _lic9ResBtnSync(){
+  var btn=document.getElementById('lic9-res-btn'); if(!btn) return;
+  var ok=LIC9_RES.length>0&&!!LIC9_RES_TOT;
+  btn.disabled=!ok; btn.style.opacity=ok?'':'.45'; btn.style.cursor=ok?'':'not-allowed';
+  btn.title=ok?'Carga los cortes oficiales en las casillas de precio de licitación y muestra los premios contra el modelo':'El resultado se publica el 11/12 a la tarde: se habilita cuando se cargue';
+}
+function lic9ToggleResultado(force){
+  if(!LIC9_RES.length||!LIC9_RES_TOT) return;
+  var on=(force===undefined)?!_lic9ResMode:!!force;
+  _lic9ResMode=on;
+  var box=document.getElementById('lic9-resultado'), btn=document.getElementById('lic9-res-btn');
+  LIC9_RES.forEach(function(r){
+    var el=document.getElementById(_lic9ResInput(r));
+    if(el) el.value=on?r.corte.toFixed(2):'';
+  });
+  LIC9_KEYS.forEach(function(k){ try{lic9Calc(k);}catch(e){} });
+  if(on){
+    lic9RenderResultado();
+    if(box) box.style.display='block';
+    if(btn){ btn.innerHTML='← Volver al fair value'; btn.style.background='rgba(91,160,242,.18)'; btn.style.color='var(--bl)'; }
+  } else {
+    if(box) box.style.display='none';
+    if(btn){ btn.innerHTML='Ver resultado'; btn.style.background='rgba(240,185,60,.2)'; btn.style.color='#F0B93C'; }
+  }
+  setTimeout(lic9DrawAll,80);
+}
+
+// ══════════════════════════════════════════════════════════════════════════
 // PDF DE LA SOLAPA DE LICITACIÓN
 // Lee el DOM del pane que esté activo, así funciona para cualquier licitación
-// (11/11, 28/10, 14/10, 28/09, 11/09, 27/08, 29/07) y no hay que tocar nada al agregar una nueva: toma las
+// (11/12, 26/11, 11/11, 28/10, 14/10, 28/09, 11/09, 27/08, 29/07) y no hay que tocar nada al agregar una nueva: toma las
 // tarjetas que encuentre, con las filas que tengan, y el gráfico de cada sección.
 // Las tarjetas se dibujan como texto vectorial de jsPDF (nítidas a cualquier
 // zoom, y el PDF pesa poco); sólo los gráficos van como imagen, vía pdfImg().
@@ -21672,10 +22592,11 @@ function _licPanePDFRender(d){
 }
 
 // ── Sub-solapas de licitaciones ────────────────────────────────────────────
-var LIC_SUBS=['2611','1111','2810','1410','2809','1109','2708','2907'];   // de la mas nueva a la mas vieja
-var LIC_SUB_KEY='af-lic-sub-v8';       // clave nueva: la vigente pasa a ser 26/11
-var _licSubActive='2611';
-var LIC_SUB_INIT={'2611':function(){initLicitacion8();},
+var LIC_SUBS=['1112','2611','1111','2810','1410','2809','1109','2708','2907'];   // de la mas nueva a la mas vieja
+var LIC_SUB_KEY='af-lic-sub-v9';       // clave nueva: la vigente pasa a ser 11/12
+var _licSubActive='1112';
+var LIC_SUB_INIT={'1112':function(){initLicitacion9();},
+                  '2611':function(){initLicitacion8();},
                   '1111':function(){initLicitacion7();},
                   '2810':function(){initLicitacion6();},
                   '1410':function(){initLicitacion5();},
@@ -26526,7 +27447,7 @@ function _makeLicChart(canvasId,pts,newPts,color,yLabel){
   _licRender(canvasId.replace('lic-ch-',''),canvasId,pts,newPts,[],color,yLabel,'Licitación');
 }
 function _makeLicChart2(canvasId,pts,cutPts,fairPts,color,yLabel){
-  var res=(canvasId.indexOf('lic2-')===0&&typeof _lic2ResMode!=='undefined'&&_lic2ResMode)||(canvasId.indexOf('lic3-')===0&&typeof _lic3ResMode!=='undefined'&&_lic3ResMode)||(canvasId.indexOf('lic4-')===0&&typeof _lic4ResMode!=='undefined'&&_lic4ResMode)||(canvasId.indexOf('lic5-')===0&&typeof _lic5ResMode!=='undefined'&&_lic5ResMode)||(canvasId.indexOf('lic6-')===0&&typeof _lic6ResMode!=='undefined'&&_lic6ResMode)||(canvasId.indexOf('lic7-')===0&&typeof _lic7ResMode!=='undefined'&&_lic7ResMode)||(canvasId.indexOf('lic8-')===0&&typeof _lic8ResMode!=='undefined'&&_lic8ResMode);
+  var res=(canvasId.indexOf('lic2-')===0&&typeof _lic2ResMode!=='undefined'&&_lic2ResMode)||(canvasId.indexOf('lic3-')===0&&typeof _lic3ResMode!=='undefined'&&_lic3ResMode)||(canvasId.indexOf('lic4-')===0&&typeof _lic4ResMode!=='undefined'&&_lic4ResMode)||(canvasId.indexOf('lic5-')===0&&typeof _lic5ResMode!=='undefined'&&_lic5ResMode)||(canvasId.indexOf('lic6-')===0&&typeof _lic6ResMode!=='undefined'&&_lic6ResMode)||(canvasId.indexOf('lic7-')===0&&typeof _lic7ResMode!=='undefined'&&_lic7ResMode)||(canvasId.indexOf('lic8-')===0&&typeof _lic8ResMode!=='undefined'&&_lic8ResMode)||(canvasId.indexOf('lic9-')===0&&typeof _lic9ResMode!=='undefined'&&_lic9ResMode);
   _licRender(canvasId,canvasId,pts,cutPts,fairPts,color,yLabel,res?'Corte de licitación':'Licitación');
 }
 
