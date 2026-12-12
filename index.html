@@ -23991,7 +23991,7 @@ function _evPlaceLabels(ctx,area,items,obstacles){
     for(var k=0;k<cands.length;k++){var r={x:cands[k].x,y:cands[k].y,w:w,h:h},c=cost(r); if(c<bc){bc=c;best=r;} if(c===0)break;}
     best.x=Math.min(Math.max(best.x,area.left+2),area.right-w-2);
     it.cost=bc;
-    if(it.skipIfCrowded&&bc>=10){ it.rect=null; return; } // modo claro: no se fuerza una etiqueta que pisaría a otra
+    if(it.skipIfCrowded&&bc>=(it.skipCost||10)){ it.rect=null; return; } // modo claro: no se fuerza una etiqueta que pisaría a otra (o, en gráfico angosto, a varios puntos)
     placed.push(best); it.rect=best;
   });
   return items;
@@ -24045,7 +24045,10 @@ var _evPairsPlugin={id:'evPairs',
     });
     // Primero los movimientos más grandes: se quedan con la mejor ubicación
     items.sort(function(a,b){return Math.abs(b.p.dv||0)-Math.abs(a.p.dv||0);});
-    if(_cl) items.forEach(function(it,i){ if(i>=6) it.skipIfCrowded=true; }); // los 6 mayores movimientos siempre con etiqueta
+    // Los 6 mayores movimientos siempre con etiqueta (4 en un gráfico angosto, como en celular: ahí el
+    // resto solo se rotula si no pisa otra etiqueta ni tapa dos o más puntos)
+    var _angosto=(area.right-area.left)<420;
+    if(_cl) items.forEach(function(it,i){ if(i>=(_angosto?4:6)){ it.skipIfCrowded=true; if(_angosto) it.skipCost=6; } });
     _evPlaceLabels(ctx,area,items,obstacles);
     items=items.filter(function(it){return it.rect;});
     ctx.save(); ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.lineJoin='round';
@@ -27307,6 +27310,10 @@ body.ev-claro #tab-evolucion .evol-cv canvas{}
 #tab-evolucion .evol-cv-sub{font-size:9.5px;color:var(--mu);margin-top:1px}
 #tab-evolucion .evol-cv-k>span{padding:3px 8px}
 #tab-evolucion .evol-chart-grid{gap:10px}
+/* En celular van de a uno por fila: más altos (casi cuadrados), así los puntos y sus etiquetas tienen lugar */
+@media (max-width:560px){
+  #tab-evolucion .evol-cv-box{height:clamp(320px,105vw,440px);max-height:none}
+}
 
 </style>
 <script id="af-polish-js">
