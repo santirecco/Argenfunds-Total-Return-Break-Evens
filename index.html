@@ -9431,6 +9431,9 @@ function calcTR(){
     if(parVencido(p)) continue;   // alguna pata ya venció
     var bTM=getBond(p.tm),bCER=getBond(p.cer);
     if(!bTM||!bCER)continue;
+    // Pata con pago ya conocido (se trata como tasa fija): el par no despeja nada del mercado
+    // y anclaría el tramo corto con un dato, no con una expectativa. Igual que en calcTBE.
+    if(bTM.tamarFijo||bCER.cerFijo)continue;
     var dTM=daysTo(bTM.mat),dC=daysTo(bCER.mat);
     if(dTM<=0||dC<=0)continue;
     var vtC=getVtCERhoy(bCER); if(!vtC)continue;

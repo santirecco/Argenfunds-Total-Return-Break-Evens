@@ -14,27 +14,28 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **TAMAR real con pares ya fijos.** En Break-Evens → Tasa de Interés Real TAMAR, el par corto
-   TTD26/TZXD6 tiene las dos patas con pago ya conocido (las dos se tratan como tasa fija), así que la
-   «TAMAR real» que muestra no despeja nada y es la que ancla el tramo corto. Omitir de `TR_PAIRS` los
-   pares con `tamarFijo` o `cerFijo`, igual que se hizo con los break-even TAMAR.
-2. **Página sin `<!DOCTYPE html>`.** index.html empieza directo en `<html>` y `buildExportHTML` usa
+1. **Página sin `<!DOCTYPE html>`.** index.html empieza directo en `<html>` y `buildExportHTML` usa
    `outerHTML`, que no incluye el doctype, así que el navegador la dibuja en «modo compatibilidad». Agregarlo
    (en el archivo y al exportar) y revisar con capturas que no se mueva nada del diseño en ninguna solapa.
-3. **Resumen de hoy sin precios viejos.** En Principal, «Mayores subas / caídas», el pulso por familia y el
+2. **Resumen de hoy sin precios viejos.** En Principal, «Mayores subas / caídas», el pulso por familia y el
    ranking de variación usan el `pct_change` de data912 también para los bonos que hoy no operaron (marcados
    «sin op.»), que es la variación de una rueda anterior. Dejarlos afuera de esos cálculos (o marcarlos), y
    revisar la columna «Ops.»: antes de la apertura `q_op` trae las operaciones de la rueda anterior.
-4. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
+3. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
    ejecuta al abrir la página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del
    index.html publicado y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio,
    Matriz 3D en el sitio dependería de la CDN (sin conexión no hay gráfico). Decidir si vale la pena.
-5. **Evolución en celular: detalle por bono.** En «Precios y tasas, bono por bono», en pantallas angostas las
+4. **Evolución en celular: detalle por bono.** En «Precios y tasas, bono por bono», en pantallas angostas las
    columnas de TNA (base, hoy y Δ TNA, que son lo más importante) quedan fuera de la vista y hay que deslizar la
    tabla. Ocultar en celular las columnas secundarias (días, precio base), como se hizo con «Mayores movimientos».
 
 ## Hechas
 
+- **2026-12-13 · TAMAR real sin pares ya fijos.** En Break-Evens → Tasa de Interés Real TAMAR se omiten los pares
+  con alguna pata de pago ya conocido (TAMAR con `tamarFijo` o CER con `cerFijo`), igual que en los break-even
+  TAMAR. Sale el TTD26/TZXD6, que mostraba una «TAMAR real» de +43 % y anclaba el tramo corto: ahora el par corto
+  es TMF27/TZXM7 (−1,22 %) y el máximo de la curva pasa a TXMJ8 (+1,61 %). No cambia la foto del modelo (bonos,
+  break-even de inflación y de TAMAR).
 - **2026-12-12 · Evolución en celular: gráficos.** Los cuatro gráficos de curvas ya iban de a uno por fila; en
   celular ahora son más altos (casi cuadrados, entre 320 y 440 px) para que puntos y etiquetas tengan lugar. En un
   gráfico angosto (menos de 420 px de área) se rotulan siempre los 4 mayores movimientos (6 en pantalla ancha) y
