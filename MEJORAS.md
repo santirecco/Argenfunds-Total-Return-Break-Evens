@@ -33,6 +33,13 @@ Reglas para cada mejora:
 
 ## Hechas
 
+- **2026-12-14 · Evolución: curvas comparables entre familias** (pedido de Santi). En Curvas, botón «Plazo:
+  Todos / Antes de las elecciones (nov-27)» (mismo corte que el Simulador; con el filtro los cuatro gráficos
+  comparten el eje X). Nuevo resumen «¿Cuánto se movió cada curva?»: una fila por familia en la misma escala
+  en pb (barra = mediana, puntos = cada bono). Escala «Igual en pesos» por defecto: TF, CER y TAMAR con el
+  mismo alto, así 100 pb se ven igual en las tres (DL, en USD, con escala propia). La flecha base → hoy de
+  cada bono queda oculta, con botón «Recorrido» para verla. Se sacó la sección «Los bonos que más se
+  movieron». No cambia ningún número.
 - **2026-12-14 · Página con `<!DOCTYPE html>`.** index.html y lo que exportan «↓ HTML» / «↑ GitHub» empiezan
   con el doctype, así que el navegador ya no usa el «modo compatibilidad». Para que no se moviera nada se
   ajustaron los pocos lugares que dependían de ese modo (alineación de la barra de variación en Principal, la
