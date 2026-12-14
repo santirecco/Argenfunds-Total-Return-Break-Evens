@@ -1225,6 +1225,50 @@ body.light-mode #tab-evolucion .evl-ring{border-color:#5A6B7C}
 #tab-evolucion .evol-cv-k b{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
 #tab-evolucion .evol-cv-k em{font-style:normal;font-size:10px;opacity:.8}
 #tab-evolucion .evol-cv-note{font-size:10px;color:var(--mu);text-align:right;margin-top:4px;opacity:.85}
+/* Cuánto se movió cada curva: una fila por familia, misma escala en pb */
+#tab-evolucion .evol-fam{background:var(--c1);border:1px solid var(--bd-soft);border-radius:12px;padding:11px 14px 8px;margin:0 0 12px}
+#tab-evolucion .evol-fam-h{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;margin-bottom:8px}
+#tab-evolucion .evol-fam-t{font-size:12px;font-weight:800;color:var(--txt);letter-spacing:.2px}
+#tab-evolucion .evol-fam-s{font-size:10.5px;color:var(--mu)}
+#tab-evolucion .evol-fam-r{display:grid;grid-template-columns:128px minmax(0,1fr) 112px;align-items:center;gap:12px;height:30px}
+#tab-evolucion .evol-fam-n{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--fam);white-space:nowrap;min-width:0}
+#tab-evolucion .evol-fam-n i{width:8px;height:8px;border-radius:50%;background:var(--fam);flex:none}
+#tab-evolucion .evol-fam-n em{font-style:normal;font-size:10px;font-weight:600;color:var(--mu)}
+#tab-evolucion .evol-fam-sh{display:none}
+#tab-evolucion .evol-fam-trk{position:relative;height:100%}
+#tab-evolucion .evol-fam-r:not(.evol-fam-ax) .evol-fam-trk{background:linear-gradient(var(--bd-soft),var(--bd-soft)) 0 50%/100% 1px no-repeat}
+#tab-evolucion .evol-fam-bar{position:absolute;top:50%;height:12px;margin-top:-6px;border-radius:3px;opacity:.42}
+#tab-evolucion .evol-fam-bar.up{background:var(--rd)}
+#tab-evolucion .evol-fam-bar.dn{background:var(--gr)}
+#tab-evolucion .evol-fam-bar.flat{background:var(--mu)}
+#tab-evolucion .evol-fam-zero{position:absolute;top:3px;bottom:3px;width:1.5px;margin-left:-.75px;background:var(--mu);opacity:.7}
+#tab-evolucion .evol-fam-pt{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--fam);box-shadow:0 0 0 1.5px var(--c1);opacity:.95;cursor:default}
+#tab-evolucion .evol-fam-pt.out{width:0;height:0;border-radius:0;background:none;box-shadow:none;border-top:5px solid transparent;border-bottom:5px solid transparent;margin:-5px 0 0 0}
+#tab-evolucion .evol-fam-pt.out.l{border-right:7px solid var(--fam);margin-left:0}
+#tab-evolucion .evol-fam-pt.out.r{border-left:7px solid var(--fam);margin-left:-7px}
+#tab-evolucion .evol-fam-med{position:absolute;top:50%;width:4px;height:20px;margin:-10px 0 0 -2px;border-radius:2px;box-shadow:0 0 0 1.5px var(--c1)}
+#tab-evolucion .evol-fam-med.up{background:var(--rd)}
+#tab-evolucion .evol-fam-med.dn{background:var(--gr)}
+#tab-evolucion .evol-fam-med.flat{background:var(--mu)}
+#tab-evolucion .evol-fam-v{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;white-space:nowrap}
+#tab-evolucion .evol-fam-v b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+#tab-evolucion .evol-fam-v em{font-style:normal;font-size:10px;font-weight:700}
+#tab-evolucion .evol-fam-ax{height:16px}
+#tab-evolucion .evol-fam-ax>div:last-child{font-size:9.5px;color:var(--mu);text-align:right}
+#tab-evolucion .evol-fam-ax .evol-fam-trk span{position:absolute;top:0;transform:translateX(-50%);font-size:9.5px;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+body.light-mode #tab-evolucion .evol-fam{background:#FFFFFF;border-color:#D2DEEA}
+body.light-mode #tab-evolucion .evol-fam-pt{box-shadow:0 0 0 1.5px #FFFFFF}
+body.light-mode #tab-evolucion .evol-fam-med{box-shadow:0 0 0 1.5px #FFFFFF}
+@media (max-width:560px){
+  #tab-evolucion .evol-fam{padding:10px 10px 6px}
+  #tab-evolucion .evol-fam-r{grid-template-columns:62px minmax(0,1fr) 58px;gap:8px}
+  #tab-evolucion .evol-fam-n em{display:none}
+  #tab-evolucion .evol-fam-lg{display:none}
+  #tab-evolucion .evol-fam-sh{display:inline}
+  #tab-evolucion .evol-fam-v em{display:none}
+  #tab-evolucion .evol-fam-n{font-size:10.5px}
+  #tab-evolucion .evol-fam-v b{font-size:12px}
+}
 
 /* Tablas */
 #tab-evolucion .evol-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -23915,6 +23959,17 @@ var _evolXLog = false;      // eje X logarítmico en las curvas
 var _evClaro = true;        // gráficos de curvas en modo «claro» (zona sombreada, flechas sólidas, etiquetas depuradas)
 var _evolHideShort = true;  // ocultar bonos de menos de 30 días en las curvas
 var _EVOL_SHORT_D = 30;
+var _evolElec = false;      // curvas: solo los bonos que vencen antes de las elecciones (mismo corte que el Simulador)
+var _evolYComun = true;     // curvas en pesos (TF, CER, TAMAR) con el mismo alto de escala: un mismo salto en pb se ve igual de grande
+var _evolRecorrido = false; // flecha desde la base hasta hoy para cada bono (si no, solo la curva base punteada)
+function _evElecCut(){ return (typeof RK_ELEC_CUT!=='undefined')?RK_ELEC_CUT:'2027-11-01'; }
+function _evElecLbl(){ var c=_evElecCut(), m=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+c.slice(5,7)-1]; return m+'-'+c.slice(2,4); }
+function _evOpts(){ return {hideShort:_evolHideShort, elec:_evolElec}; }
+function _evNiceStep(x){
+  var c=[0.25,0.5,1,2,2.5,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000];
+  for(var i=0;i<c.length;i++) if(c[i]>=x) return c[i];
+  return c[c.length-1];
+}
 var _EVOL_FAM = {
   TF:   {lbl:'Tasa Fija',     col:'var(--bl)',  hex:'#5BA0F2', rgb:'91,160,242'},
   CER:  {lbl:'CER',           col:'var(--cer)', hex:'#46BBD4', rgb:'70,187,212'},
@@ -24026,7 +24081,7 @@ function _evArrow(ctx,x0,y0,x1,y1,col,rEnd){
 // Plugin común: flechas por debajo de los puntos y etiquetas "TICKER −12 pb" por encima
 var _evPairsPlugin={id:'evPairs',
   beforeDatasetsDraw:function(ch){
-    var o=ch.options.plugins.evPairs; if(!o) return;
+    var o=ch.options.plugins.evPairs; if(!o||o.arrows===false) return;
     var th=_evTheme(), ctx=ch.ctx, sx=ch.scales.x, sy=ch.scales.y;
     ctx.save(); ctx.beginPath(); ctx.rect(ch.chartArea.left,ch.chartArea.top,ch.chartArea.right-ch.chartArea.left,ch.chartArea.bottom-ch.chartArea.top); ctx.clip();
     ch.data.datasets[o.today].data.forEach(function(p){
@@ -24044,7 +24099,7 @@ var _evPairsPlugin={id:'evPairs',
     ch.data.datasets[o.today].data.forEach(function(p){
       var x=sx.getPixelForValue(p.x), y=sy.getPixelForValue(p.y);
       obstacles.push({x:x,y:y,r:(o.r||6)+2});
-      if(p.bx!=null) obstacles.push({x:sx.getPixelForValue(p.bx),y:sy.getPixelForValue(p.by),r:5});
+      if(p.bx!=null&&o.arrows!==false) obstacles.push({x:sx.getPixelForValue(p.bx),y:sy.getPixelForValue(p.by),r:5});
       ctx.font=F1; var w1=p.lbl?ctx.measureText(p.lbl).width:0;
       ctx.font=F2; var w2=p.dl?ctx.measureText(p.dl).width:0;
       items.push({p:p,x:x,y:y,w1:w1,w2:w2,w:w1+(w1&&w2?4:0)+w2,h:12});
@@ -24093,12 +24148,13 @@ function _evYRange(vals,botFrac,topFrac){
 // Datos de una curva: hoy, base y cambio por bono
 function _evCurveData(snap,type,opts){
   opts=opts||{};
-  var fn=_evTnaFn(type), out=[], hidden=0;
+  var fn=_evTnaFn(type), out=[], hidden=0, hiddenElec=0, cut=_evElecCut();
   BONDS.forEach(function(b){
     if(b.type!==type) return;
     var d=daysTo(b.mat); if(d<=0) return;
     var tna=fn(b,d); if(tna==null||!isFinite(tna)) return;
     if(opts.hideShort&&d<_EVOL_SHORT_D){hidden++;return;}
+    if(opts.elec&&!(b.mat<cut)){hiddenElec++;return;}
     var sb=snap.bonds[b.id], has=sb&&sb.tna!=null&&isFinite(sb.tna);
     var dv=has?(tna-sb.tna)*100:null;
     out.push({x:d,y:tna,id:b.id,lbl:b.id,
@@ -24107,7 +24163,7 @@ function _evCurveData(snap,type,opts){
       dp:sb&&sb.P?(b.P-sb.P)/sb.P*100:null});
   });
   out.sort(function(a,b){return a.x-b.x;});
-  return {pts:out,hidden:hidden};
+  return {pts:out,hidden:hidden,hiddenElec:hiddenElec};
 }
 
 function _evCurveKpis(pts){
@@ -24117,40 +24173,64 @@ function _evCurveKpis(pts){
     med:_evMedian(dv), dpAvg:dp.length?dp.reduce(function(s,x){return s+x;},0)/dp.length:null};
 }
 
-function _evDrawCurve(cv,snap,type,baseLabel){
-  var th=_evTheme(), log=_evolXLog;
-  var cd=_evCurveData(snap,type,{hideShort:_evolHideShort}), pts=cd.pts;
+// Geometría de una curva: puntos de hoy y de la base, curvas ajustadas y rango de valores
+function _evCurveGeom(snap,type){
+  var log=_evolXLog;
+  var cd=_evCurveData(snap,type,_evOpts()), pts=cd.pts;
   var base=pts.filter(function(p){return p.bx!=null;}).map(function(p){return {x:p.bx,y:p.by,id:p.id};});
   var fH=_evFit(pts), fB=_evFit(base);
   var xs=pts.map(function(p){return p.x;}).concat(base.map(function(p){return p.x;}));
   var lo=xs.length?Math.min.apply(null,xs):1, hi=xs.length?Math.max.apply(null,xs):10;
   var _cl=(typeof _evClaro!=='undefined'&&_evClaro);
-  var cH=_evCurvePts(fH,Math.min.apply(null,pts.map(function(p){return p.x;})),Math.max.apply(null,pts.map(function(p){return p.x;})),log);
+  var cH=pts.length?_evCurvePts(fH,Math.min.apply(null,pts.map(function(p){return p.x;})),Math.max.apply(null,pts.map(function(p){return p.x;})),log):[];
   var cB=_evCurvePts(fB,base.length?Math.min.apply(null,base.map(function(p){return p.x;})):0,base.length?Math.max.apply(null,base.map(function(p){return p.x;})):0,log);
   if(_cl&&fH&&fB&&pts.length){ // misma grilla para poder sombrear entre las dos curvas
     var g0=Math.min.apply(null,pts.map(function(p){return p.x;})), g1=Math.max.apply(null,pts.map(function(p){return p.x;}));
     cH=_evCurvePts(fH,g0,g1,log); cB=_evCurvePts(fB,g0,g1,log);
   }
+  // Rango Y: los puntos de hoy y las dos curvas (los puntos de la base solo si se dibujan)
+  var ys=pts.map(function(p){return p.y;}).concat(cH.map(function(p){return p.y;}),cB.map(function(p){return p.y;}),
+    _evolRecorrido?base.map(function(p){return p.y;}):[]).filter(function(v){return v!=null&&isFinite(v);});
+  return {pts:pts,base:base,cH:cH,cB:cB,lo:lo,hi:hi,
+    ylo:ys.length?Math.min.apply(null,ys):null, yhi:ys.length?Math.max.apply(null,ys):null};
+}
+
+// lim (opcional): {xMax: eje X común; ySpan: alto común de la escala Y, en puntos de tasa}
+function _evDrawCurve(cv,snap,type,baseLabel,g,lim){
+  var th=_evTheme(), log=_evolXLog;
+  g=g||_evCurveGeom(snap,type); lim=lim||{};
+  var pts=g.pts, base=g.base, cH=g.cH, cB=g.cB, lo=g.lo, hi=g.hi;
+  var _cl=(typeof _evClaro!=='undefined'&&_evClaro), rec=_evolRecorrido;
   var span=hi-lo;
   var xMin=log?Math.max(1,lo*0.8):Math.max(0,lo-span*0.06), xMax=log?hi*1.18:hi+span*0.1;
+  if(lim.xMax){ var _xs=_evNiceStep(lim.xMax/8); xMax=log?lim.xMax*1.18:Math.ceil(lim.xMax*1.04/_xs)*_xs; }
   var hoyF=new Date().toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
+  // Escala Y: propia (con aire abajo para el logo) o con el alto común a las curvas en pesos
+  var yScale;
+  if(lim.ySpan&&g.ylo!=null){
+    var S=lim.ySpan, mid=(g.ylo+g.yhi)/2, T=S*1.32, st=_evNiceStep(T/6);
+    var y0=Math.floor((mid-S/2-S*0.24)/st)*st, K=Math.ceil(T/st)+1;
+    yScale={min:y0,max:y0+K*st,ticks:{stepSize:st}};
+  } else {
+    yScale=_evYRange([g.ylo,g.yhi],0.22,0.08);
+  }
   return new Chart(cv.getContext('2d'),{
     type:'scatter',
     plugins:[_evPairsPlugin],
     data:{datasets:[
       {label:'Curva base',data:cB,showLine:true,borderColor:function(){var t=_evTheme();return _cl?(t.dk?'rgba(169,188,207,.75)':'rgba(74,99,119,.7)'):t.curve;},borderWidth:_cl?1.5:1.6,borderDash:[6,5],pointRadius:0,pointHitRadius:0,fill:false,order:5,_noTip:true},
       {label:'Curva hoy',data:cH,showLine:true,borderColor:function(){return _evTheme().curve;},borderWidth:_cl?2.6:2.4,pointRadius:0,pointHitRadius:0,
-        fill:_cl?{target:0,above:'rgba(242,85,113,.14)',below:'rgba(47,214,140,.14)'}:false,order:4,_noTip:true},
-      {label:'Base',data:base,pointRadius:_cl?3.5:4,pointHoverRadius:4,pointHitRadius:0,borderWidth:_cl?1.2:1.4,
+        fill:_cl?{target:0,above:'rgba(242,85,113,.16)',below:'rgba(47,214,140,.16)'}:false,order:4,_noTip:true},
+      {label:'Base',data:rec?base:[],pointRadius:_cl?3.5:4,pointHoverRadius:4,pointHitRadius:0,borderWidth:_cl?1.2:1.4,
         borderColor:function(){return _evTheme().ring;},backgroundColor:function(){return _evTheme().panel;},order:3,_noTip:true},
-      {label:'Hoy',data:pts,pointRadius:_cl?6.5:6,pointHoverRadius:8.5,borderWidth:_cl?2:1.5,
+      {label:'Hoy',data:pts,pointRadius:_cl?(rec?6.5:5.5):6,pointHoverRadius:8.5,borderWidth:_cl?2:1.5,
         backgroundColor:function(c){var p=c.raw;return _evDirCol(p?p.dir:0,_evTheme());},
         borderColor:function(){return _evTheme().halo;},order:1}
     ]},
     options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},
       layout:{padding:{top:6,right:8}},
       plugins:{legend:{display:false},
-        evPairs:{today:3,r:6},
+        evPairs:{today:3,r:rec?6:5,arrows:rec},
         tooltip:Object.assign({},th.tip,{
           filter:function(i){return !i.dataset._noTip;},
           callbacks:{
@@ -24166,13 +24246,13 @@ function _evDrawCurve(cv,snap,type,baseLabel){
           grid:{color:th.grid,display:!_cl},border:{color:th.axis},
           title:{display:true,text:'Días al vencimiento'+(log?' (escala log)':''),color:th.mu,font:{size:10.5,weight:'600'}},
           ticks:{color:th.tick,font:{size:10},maxRotation:0,autoSkipPadding:14,callback:_evAxisTicks(true)}}
-          :{type:'linear',min:0,suggestedMax:xMax,bounds:'ticks',
-          grid:{color:th.grid,display:!_cl},border:{color:th.axis},
+          :Object.assign({type:'linear',min:0,grid:{color:th.grid,display:!_cl},border:{color:th.axis},
           title:{display:true,text:'Días al vencimiento',color:th.mu,font:{size:10.5,weight:'600'}},
           ticks:{color:th.tick,font:{size:10},maxRotation:0,autoSkipPadding:14,callback:function(v){return Math.round(v)+'d';}}},
-        y:Object.assign(_evYRange(pts.map(function(p){return p.y;}).concat(base.map(function(p){return p.y;}),cH.map(function(p){return p.y;}),cB.map(function(p){return p.y;})),0.22,0.08),{grid:{color:th.grid},border:{color:th.axis},
+          lim.xMax?{max:xMax,bounds:'data'}:{suggestedMax:xMax,bounds:'ticks'}),
+        y:Object.assign(yScale,{grid:{color:th.grid},border:{color:th.axis},
           title:{display:true,text:type==='TAMAR'?'TNA proyectada (%)':type==='DL'?'TNA en USD (%)':'TNA (%)',color:th.mu,font:{size:10.5,weight:'600'}},
-          ticks:{color:th.tick,font:{size:10},callback:function(v){return v.toFixed(1).replace('.',',')+'%';}}})
+          ticks:Object.assign({color:th.tick,font:{size:10},callback:function(v){return (Math.abs(v)<1e-9?0:v).toFixed(1).replace('.',',')+'%';}},yScale.ticks||{})})
       }
     }
   });
@@ -24245,6 +24325,9 @@ function _evDrawBE(cv,snap,kind,baseLabel){
 function setEvolOpt(k,v){
   if(k==='xlog') _evolXLog=!!v;
   if(k==='short') _evolHideShort=!!v;
+  if(k==='elec') _evolElec=!!v;
+  if(k==='ycom') _evolYComun=!!v;
+  if(k==='rec') _evolRecorrido=!!v;
   renderEvolucion();
 }
 
@@ -24353,6 +24436,57 @@ function _evTopMov(snap){
     suben:out.filter(function(x){return x.dt>0;}).sort(function(a,b){return b.dt-a.dt;}).slice(0,5)
   };
 }
+// Cuánto se movió cada curva: una fila por familia con la misma escala en pb para todas.
+// Barra = mediana del cambio de TNA (roja si subió, verde si bajó); puntos = cada bono. Los valores
+// muy extremos quedan en el borde, marcados con una flecha (el número exacto, al pasar el mouse).
+function _evFamSumHTML(snap){
+  var o=_evOpts(), rows=[], all=[];
+  ['TF','CER','TAMAR','DL'].forEach(function(t){
+    var cd=_evCurveData(snap,t,o), pts=cd.pts.filter(function(p){return p.dv!=null;});
+    if(!pts.length) return;
+    rows.push({t:t,pts:pts,k:_evCurveKpis(cd.pts)});
+    if(t!=='DL') pts.forEach(function(p){all.push(p.dv);});   // la escala la arman las curvas en pesos; los DL extremos van al borde
+  });
+  if(!all.length) rows.forEach(function(r){ r.pts.forEach(function(p){all.push(p.dv);}); });
+  if(!rows.length) return '';
+  var srt=all.slice().sort(function(a,b){return a-b;});
+  function q(f){var i=(srt.length-1)*f, a=Math.floor(i), b=Math.ceil(i); return srt[a]+(srt[b]-srt[a])*(i-a);}
+  var lo=Math.min(0,q(.05)), hi=Math.max(0,q(.95));
+  rows.forEach(function(r){ if(r.k.med!=null){ lo=Math.min(lo,r.k.med); hi=Math.max(hi,r.k.med); } });
+  var pad=Math.max((hi-lo)*.1,10); lo-=pad; hi+=pad;
+  var st=_evNiceStep((hi-lo)/6); lo=Math.floor(lo/st)*st; hi=Math.ceil(hi/st)*st;
+  function X(v){ return ((Math.min(Math.max(v,lo),hi)-lo)/(hi-lo)*100).toFixed(2); }
+  var x0=X(0), h='';
+  rows.forEach(function(r){
+    var fam=_EVOL_FAM[r.t], m=r.k.med, dir=m==null||Math.abs(m)<2?'flat':m>0?'up':'dn';
+    var col=dir==='up'?'var(--rd)':dir==='dn'?'var(--gr)':'var(--mu)';
+    var a=m==null?0:Math.min(+x0,+X(m)), w=m==null?0:Math.abs(+X(m)-x0);
+    h+='<div class="evol-fam-r" style="--fam:'+fam.col+'">'
+      +'<div class="evol-fam-n"><i></i><span class="evol-fam-lg">'+fam.lbl+'</span><span class="evol-fam-sh">'+(r.t==='TAMAR'?'TAM':r.t)+'</span><em>'+r.pts.length+(r.t==='DL'?' · USD':'')+'</em></div>'
+      +'<div class="evol-fam-trk">'
+      +  '<span class="evol-fam-bar '+dir+'" style="left:'+a+'%;width:'+w+'%"></span>'
+      +  '<span class="evol-fam-zero" style="left:'+x0+'%"></span>';
+    r.pts.forEach(function(p){
+      var out=p.dv<lo?'l':p.dv>hi?'r':'';
+      h+='<span class="evol-fam-pt'+(out?' out '+out:'')+'" style="left:'+X(p.dv)+'%" title="'+p.id+': '+_evPb(p.dv)+'"></span>';
+    });
+    if(m!=null) h+='<span class="evol-fam-med '+dir+'" style="left:'+X(m)+'%"></span>';
+    h+='</div>'
+      +'<div class="evol-fam-v"><b style="color:'+col+'">'+(m!=null?_evPb(m):'--')+'</b>'
+      +'<em><span style="color:var(--gr)">▼'+r.k.bajan+'</span> <span style="color:'+(r.k.suben?'var(--rd)':'var(--mu)')+'">▲'+r.k.suben+'</span></em></div>'
+      +'</div>';
+  });
+  // Eje con las marcas en pb
+  var tk='', n=Math.round((hi-lo)/st), every=n>8?2:1;
+  for(var i=0;i<=n;i+=every){ var v=lo+i*st; tk+='<span style="left:'+X(v)+'%">'+(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v))+'</span>'; }
+  h+='<div class="evol-fam-r evol-fam-ax"><div></div><div class="evol-fam-trk">'+tk+'</div><div>pb</div></div>';
+  return '<div class="evol-fam">'
+    +'<div class="evol-fam-h"><span class="evol-fam-t">¿Cuánto se movió cada curva?</span>'
+    +'<span class="evol-fam-s">Cambio de TNA contra '+_evBaseCorto()+', todas las familias en la misma escala. Barra: mediana de la familia · puntos: cada bono'
+    +(_evolElec?' · solo los que vencen antes de las elecciones ('+_evElecLbl()+')':'')+'.</span></div>'
+    +'<div class="evol-fam-rows">'+h+'</div></div>';
+}
+
 function _evTopMovHTML(snap){
   var m=_evTopMov(snap);
   function tabla(lista,titulo,col,vacio){
@@ -24381,10 +24515,20 @@ function _evTopMovHTML(snap){
 
 function renderEvolCharts(snap, _baseLabel){
   var baseLabel=(_baseLabel||'Base')+' ('+snap.fecha+')';
-  [['evol-ch-tf','TF'],['evol-ch-cer','CER'],['evol-ch-tam','TAMAR'],['evol-ch-dl','DL']].forEach(function(c){
+  var CV=[['evol-ch-tf','TF'],['evol-ch-cer','CER'],['evol-ch-tam','TAMAR'],['evol-ch-dl','DL']], G={};
+  CV.forEach(function(c){ G[c[1]]=_evCurveGeom(snap,c[1]); });
+  // Mismo alto de escala para las curvas en pesos (DL va en USD, con su escala); eje X común con el filtro de elecciones
+  var ySpan=0, xMax=0;
+  ['TF','CER','TAMAR'].forEach(function(t){ var g=G[t]; if(g.ylo!=null) ySpan=Math.max(ySpan,g.yhi-g.ylo); });
+  CV.forEach(function(c){ var g=G[c[1]];   // los puntos de la base solo cuentan si se dibujan
+    g.pts.forEach(function(p){ xMax=Math.max(xMax,p.x,(_evolRecorrido&&p.bx!=null)?p.bx:0); }); });
+  CV.forEach(function(c){
     var cv=document.getElementById(c[0]); if(!cv) return;
     if(_evolCharts[c[0]]){ try{_evolCharts[c[0]].destroy();}catch(e){} }
-    _evolCharts[c[0]]=_evDrawCurve(cv,snap,c[1],baseLabel);
+    var lim={};
+    if(_evolYComun&&c[1]!=='DL'&&ySpan>0) lim.ySpan=ySpan;
+    if(_evolElec&&xMax>0) lim.xMax=xMax;
+    _evolCharts[c[0]]=_evDrawCurve(cv,snap,c[1],baseLabel,G[c[1]],lim);
   });
   [['evol-ch-bei','bei'],['evol-ch-tbe','tbe']].forEach(function(c){
     var cv=document.getElementById(c[0]); if(!cv) return;
@@ -24425,7 +24569,17 @@ function renderEvolucion(){
   html2 += _evTopMovHTML(snap);
 
   // ── 2. Curvas de rendimiento ──
-  var ctrls='<span class="evol-ctl"><span class="evol-ctl-l">Eje X</span><span class="pp-seg">'
+  var _eL=_evElecLbl();
+  var ctrls='<span class="evol-ctl"><span class="evol-ctl-l">Plazo</span><span class="pp-seg">'
+    +'<button type="button" class="'+(!_evolElec?'on':'')+'" onclick="setEvolOpt(\'elec\',false)">Todos</button>'
+    +'<button type="button" class="'+(_evolElec?'on':'')+'" onclick="setEvolOpt(\'elec\',true)" title="Solo los bonos que vencen antes del '+_evElecCut().split('-').reverse().join('/')+' (mismo corte que el Simulador)">Antes de las elecciones ('+_eL+')</button></span></span>'
+    +'<span class="evol-ctl"><span class="evol-ctl-l">Escala</span><span class="pp-seg">'
+    +'<button type="button" class="'+(_evolYComun?'on':'')+'" onclick="setEvolOpt(\'ycom\',true)" title="Tasa Fija, CER y TAMAR con el mismo alto de escala: un salto de 100 pb se ve igual de grande en las tres">Igual en pesos</button>'
+    +'<button type="button" class="'+(!_evolYComun?'on':'')+'" onclick="setEvolOpt(\'ycom\',false)">Propia</button></span></span>'
+    +'<span class="evol-ctl"><span class="evol-ctl-l">Recorrido</span><span class="pp-seg">'
+    +'<button type="button" class="'+(!_evolRecorrido?'on':'')+'" onclick="setEvolOpt(\'rec\',false)">Ocultar</button>'
+    +'<button type="button" class="'+(_evolRecorrido?'on':'')+'" onclick="setEvolOpt(\'rec\',true)" title="Flecha desde la tasa de la base hasta la de hoy, bono por bono">Mostrar</button></span></span>'
+    +'<span class="evol-ctl"><span class="evol-ctl-l">Eje X</span><span class="pp-seg">'
     +'<button type="button" class="'+(!_evolXLog?'on':'')+'" onclick="setEvolOpt(\'xlog\',false)">Lineal</button>'
     +'<button type="button" class="'+(_evolXLog?'on':'')+'" onclick="setEvolOpt(\'xlog\',true)">Log</button></span></span>'
     +'<span class="evol-ctl"><span class="evol-ctl-l">Menos de 30 días</span><span class="pp-seg">'
@@ -24436,19 +24590,22 @@ function renderEvolucion(){
     +'<span><i class="evl-dot" style="background:var(--gr)"></i>La tasa bajó</span>'
     +'<span><i class="evl-dot" style="background:var(--rd)"></i>La tasa subió</span>'
     +'<span><i class="evl-dot" style="background:#8E9BB0"></i>Sin cambio (±2 pb)</span>'
-    +'<span><i class="evl-ring"></i>'+_baseLbl+' ('+snap.fecha+')</span>'
+    +(_evolRecorrido?'<span><i class="evl-ring"></i>'+_baseLbl+' ('+snap.fecha+')</span>':'')
     +'<span><i class="evl-line"></i>Curva hoy</span>'
-    +'<span><i class="evl-line dash"></i>Curva base</span>'
+    +'<span><i class="evl-line dash"></i>Curva '+_baseLbl.toLowerCase()+' ('+snap.fecha+')</span>'
     +(typeof _evClaro!=='undefined'&&_evClaro?'<span><i class="evl-band"></i>Zona entre curvas: verde si la curva bajó, roja si subió</span>':'')
     +'</div><div class="evol-sec-r">'+ctrls+'</div></div>';
+  html2 += _evFamSumHTML(snap);
   html2 += '<div class="evol-chart-grid">';
   [['TF','evol-ch-tf'],['CER','evol-ch-cer'],['TAMAR','evol-ch-tam'],['DL','evol-ch-dl']].forEach(function(c){
-    var fam=_EVOL_FAM[c[0]], cd=_evCurveData(snap,c[0],{hideShort:_evolHideShort}), k=_evCurveKpis(cd.pts);
+    var fam=_EVOL_FAM[c[0]], cd=_evCurveData(snap,c[0],_evOpts()), k=_evCurveKpis(cd.pts);
     var medCol=k.med==null?'var(--mu)':k.med<=-2?'var(--gr)':k.med>=2?'var(--rd)':'var(--mu)';
     var note=[];
     if(cd.hidden) note.push(cd.hidden+' '+(cd.hidden===1?'bono':'bonos')+' de menos de 30 días oculto'+(cd.hidden===1?'':'s'));
+    if(cd.hiddenElec) note.push(cd.hiddenElec+' que vence'+(cd.hiddenElec===1?'':'n')+' después de '+_eL+' fuera');
+    if(_evolYComun&&c[0]==='DL') note.push('escala propia (USD)');
     html2+='<div class="evol-chart-panel evol-cv" style="--fam:'+fam.col+'">'
-      +'<div class="evol-cv-h"><div><div class="evol-chart-ttl" style="color:'+fam.col+'">'+fam.lbl+'</div>'+(note.length?'<div class="evol-cv-sub">'+note.join(' · ')+'</div>':'')+'</div>'
+      +'<div class="evol-cv-h"><div><div class="evol-chart-ttl" style="color:'+fam.col+'">'+fam.lbl+'</div></div>'
       +'<div class="evol-cv-k">'
       +  '<span title="Bonos cuya tasa bajó / subió más de 2 pb"><b style="color:var(--gr)">▼ '+k.bajan+'</b> <b style="color:'+(k.suben?'var(--rd)':'var(--mu)')+'">▲ '+k.suben+'</b><em>de '+k.n+'</em></span>'
       +  '<span>Tasa <b style="color:'+medCol+'">'+(k.med!=null?_evPb(k.med):'--')+'</b><em>mediana</em></span>'
@@ -24456,6 +24613,7 @@ function renderEvolucion(){
       +'</div></div>'
       // Alto según la pantalla: los cuatro gráficos (2 × 2) entran juntos en la vista
       +'<div class="evol-cv-box"><canvas id="'+c[1]+'"></canvas></div>'
+      +(note.length?'<div class="evol-cv-note">'+note.join(' · ')+'</div>':'')
       +'</div>';
   });
   html2 += '</div>';
