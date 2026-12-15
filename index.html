@@ -8360,12 +8360,13 @@ var BONDS=[
   {id:'S29E7',type:'TF',mat:'2027-01-29',P:107.45,vtMat:111.6849},
   {id:'S16F7',type:'TF',mat:'2027-02-16',P:100.35,vtMat:105.6677},
   {id:'S26F7',type:'TF',mat:'2027-02-26',P:102.29,vtMat:108.3676},
-  {id:'S16A7',type:'TF',mat:'2027-04-16',P:100,vtMat:109.8649},   // LECAP nueva (lic. 11/12, liq. 15/12/2026): TEM de corte 2,36 %, 30/360 (121 días) → 100×1,0236^(121/30); P = precio de emisión hasta que cotice
+  {id:'S16A7',type:'TF',mat:'2027-04-16',P:100.4,vtMat:109.8649},   // LECAP nueva (lic. 11/12, liq. 15/12/2026): TEM de corte 2,36 %, 30/360 (121 días) → 100×1,0236^(121/30)
   {id:'T30A7',type:'TF',mat:'2027-04-30',P:141.057,vtMat:157.341},
   {id:'T31Y7',type:'TF',mat:'2027-05-31',P:132.45,vtMat:151.563},
   {id:'TY30P',type:'TF',mat:'2027-05-31',P:99.82,flujos:[['2026-11-30',14.75],['2027-05-31',114.75]]},
   {id:'T30J7',type:'TF',mat:'2027-06-30',P:132.6,vtMat:156.037},
   {id:'S16L7',type:'TF',mat:'2027-07-16',P:100.8,vtMat:120.4444},
+  {id:'S31G7',type:'TF',mat:'2027-08-31',P:100.685,vtMat:124.487},   // LECAP nueva (lic. 11/12, liq. 15/12/2026): TEM de corte 2,60 %, 30/360 Bond Basis como dias30360 (256 días: el 31 queda 31 porque la emisión es un 15) → 100×1,026^(256/30)
   {id:'TZXD6',type:'CER',mat:'2026-12-15',P:320.95,cupAnterior:'2024-03-15'},
   {id:'X29E7',type:'CER',mat:'2027-01-29',P:106.868,cupAnterior:'2026-08-14'},
   {id:'TZXM7',type:'CER',mat:'2027-03-31',P:239.95,cupAnterior:'2024-05-20'},
@@ -8500,7 +8501,8 @@ var BEI_PAIRS=[
 var TBE_PAIRS=[
   {lb:'S26F7/TMF27',tf:'S26F7',tm:'TMF27',matTF:'2027-02-26',matTM:'2027-02-26'},
   {lb:'T30A7/M30A7',tf:'T30A7',tm:'M30A7',matTF:'2027-04-30',matTM:'2027-04-30'},   // vto exacto (30/abr/27): LETAMAR de la licitación 11/11   // vto exacto (26/feb/27): reemplaza a S29E7/TMF27 desde la emisión de la S26F7
-  {lb:'S16L7/TML27',tf:'S16L7',tm:'TML27',matTF:'2027-07-16',matTM:'2027-07-30'},   // reemplaza a T30J7/TML27 (30 días de diferencia) desde la emisión de la S16L7 (14 días)
+  {lb:'S16L7/TML27',tf:'S16L7',tm:'TML27',matTF:'2027-07-16',matTM:'2027-07-30'},
+  {lb:'S31G7/TMG27',tf:'S31G7',tm:'TMG27',matTF:'2027-08-31',matTM:'2027-08-31'},   // vto exacto (31/ago/27): LECAP de la licitación 11/12   // reemplaza a T30J7/TML27 (30 días de diferencia) desde la emisión de la S16L7 (14 días)
 ];
 var DL_PAIRS=[
   {lb:'T15E7/D15E7',tf:'T15E7',dl:'D15E7',mat:'2027-01-15'},
