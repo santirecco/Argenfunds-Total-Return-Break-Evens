@@ -10014,7 +10014,9 @@ function _ppRows(fam,shift,todayISO){
     if(q&&q.pct!=null&&q.pct>-99&&last>0){ pPrev=last/(1+q.pct/100); var rp=_ppRate(b,c,pPrev,shift); tPrev=rp?rp.tna:null; src='feed'; }
     else if(snap&&snap.bonds[b.id]){ pPrev=snap.bonds[b.id].P; tPrev=snap.bonds[b.id].tna; src='snap'; }
 
-    var vol=(q&&q.v>0)?q.v:null, ops=(q&&q.ops>0)?q.ops:null;
+    // Operaciones del día: sólo si hubo volumen hoy (antes de la apertura q_op sigue trayendo las
+    // operaciones de la rueda anterior con volumen en cero)
+    var vol=(q&&q.v>0)?q.v:null, ops=(q&&q.ops>0&&q.v>0)?q.ops:null;
     var thinDia=!bid&&!ask&&!vol&&!ops;
     // Precio viejo: data912 informa el papel pero hoy no tuvo volumen, así que el último es el cierre
     // de una rueda anterior. Se mide con el volumen del día del feed (no con q_op, que antes de la
@@ -10250,7 +10252,7 @@ function renderPrincipal(){
     +'<span class="pp-key"><i style="background:var(--bar-bg);border:1px solid var(--ta)"></i>spread de más de '+PP_WIDE_PB+' pb de precio</span><br>'
     +'<b>El selector de precio solo cambia las tasas de esta solapa</b>; curvas, breakevens, carry y el resto del modelo siguen usando el último operado. Si un bono no tiene la punta elegida, se usa el último y la tasa queda subrayada con puntos.<br>'
     +'<b>Spread</b> de precio entre puntas, en pb: (offer − bid) / precio medio × 10.000 (100 pb = 1% de precio). Es comparable entre plazos (en tasa, un tick de precio en un papel corto se ve enorme). Pasá el mouse sobre las puntas para ver las cantidades y el spread equivalente en pb de TNA. Las barras de cantidad están en escala raíz, relativas a la familia.<br>'
-    +'<b>sin op.</b> al lado del último: ese bono no tuvo operaciones hoy según data912, así que su precio (y la tasa, la variación y la Δ tasa que salen de él) es de una rueda anterior.<br>'
+    +'<b>sin op.</b> al lado del último: ese bono no tuvo operaciones hoy según data912, así que su precio (y la tasa, la variación y la Δ tasa que salen de él) es de una rueda anterior. Esos bonos no cuentan en las subas, caídas ni en el promedio por familia del Resumen de hoy, y la columna Ops. queda vacía (antes de la apertura data912 sigue informando las operaciones de la rueda anterior).<br>'
     +'<b>Var. día</b> contra el cierre anterior que informa data912. <b>Δ tasa</b> es la TNA al último menos la TNA al cierre anterior, medida con los días al vencimiento de ese día.'
     +(usedSnap?' Las filas con * no tenían variación en el feed y se comparan contra la base diaria guardada del '+SNAPSHOT_DIARIO.fecha+'.':'')+'<br>'
     +'Las tasas usan la misma metodología que el resto del modelo (liquidación T+1, CER t−10, VPV TAMAR proyectado, DL al mayorista). data912 es una fuente pública con cache: las puntas pueden no ser las del momento.'
@@ -27836,11 +27838,18 @@ function _ppSummaryHTML(shift,todayISO){
   function pb(r){ return r&&r.dTna!=null?(r.dTna>0?'+':r.dTna<0?'−':'')+_ppN(Math.abs(r.dTna),0)+' pb':''; }
   var vols=all.filter(function(r){return r.vol>0;}).sort(function(a,b){return b.vol-a.vol;});
   var totV=vols.reduce(function(s,r){return s+r.vol;},0), totO=all.reduce(function(s,r){return s+(r.ops||0);},0);
-  var chg=all.filter(function(r){return r.dPct!=null&&!r.thin;});
+  // Variaciones: sólo de los bonos que operaron hoy. En los «sin op.» el pct_change de data912 es la
+  // variación de una rueda anterior, así que quedan fuera de suben/bajan, la variación media, la mayor
+  // suba/baja y el promedio por familia.
+  var nOld=all.filter(function(r){return r.old&&r.dPct!=null&&!r.thin;}).length;
+  var chg=all.filter(function(r){return r.dPct!=null&&!r.thin&&!r.old;});
   var up=chg.filter(function(r){return r.dPct>0.00001;}).sort(function(a,b){return b.dPct-a.dPct;});
   var dn=chg.filter(function(r){return r.dPct<-0.00001;}).sort(function(a,b){return a.dPct-b.dPct;});
   var hasQ=Object.keys(PX_QUOTES).length>0;
   var liq=_ppDateObj(getT1());
+  if(!vols.length&&!chg.length&&nOld){
+    return '<div class="pps2 pps2-empty"><span class="pps2-dot"></span><b>Resumen de hoy</b><span>Hoy todavía no hubo operaciones: las variaciones que informa data912 son de la rueda anterior, así que no se muestran.</span><span class="pps2-liq">Liquidación <b>'+liq+'</b></span></div>';
+  }
   if(!vols.length&&!chg.length){
     return '<div class="pps2 pps2-empty"><span class="pps2-dot"></span><b>Resumen de hoy</b><span>Se completa al traer los precios en vivo: amplitud del mercado, variación media, volumen y los papeles que más se movieron.</span><span class="pps2-liq">Liquidación <b>'+liq+'</b></span></div>';
   }
@@ -27853,7 +27862,7 @@ function _ppSummaryHTML(shift,todayISO){
   var top=vols[0], hi=up[0], lo=dn.length?dn[0]:(up.length?up[up.length-1]:null), loIsDn=dn.length>0;
   var tiles=''
     +tile('Suben / bajan','<span style="color:var(--gr)">'+nU+'</span><span class="pps2-sl">/</span><span style="color:'+(nD?'var(--rd)':'var(--mu)')+'">'+nD+'</span>',
-          'de '+chg.length+' bonos'+(nE?' · '+nE+' sin cambio':''),breadth)
+          (nOld?'<span title="'+nOld+' bonos no operaron hoy: su variación es de una rueda anterior y no cuenta en el resumen">de '+chg.length+' con op.':'de '+chg.length+' bonos')+(nE?' · '+nE+' sin cambio':'')+(nOld?'</span>':''),breadth)
     +tile('Variación media','<span style="color:'+avgC+'">'+(avg!=null?pct(avg):'—')+'</span>','promedio simple de precios')
     +tile('Volumen'+(_PP_VOLR?' · '+PP_VOLP_LBL[PP_STATE.volP]:''),'$ '+_ppBig(totV),(totO?_ppN(totO,0)+' operaciones':'sin operaciones')+' · liq. '+liq)
     +tile('Más operado',top?tk(top):'—',top?'$ '+_ppBig(top.vol)+' · '+_ppN(top.vol/totV*100,0)+'% del total':'—')
@@ -28023,8 +28032,11 @@ function _ppRankings(){
   // 1) Variación de precio
   var px=[], pxNote='';
   if(PP_RK.px==='dia'){
-    rows.forEach(function(r){ if(r.dPct!=null) px.push({r:r,v:r.dPct,pb:r.dTna,snap:r.src==='snap'}); });
-    pxNote='contra el cierre anterior'+(px.some(function(x){return x.snap;})?' · * contra la base diaria guardada':'');
+    // Los «sin op.» quedan afuera: su pct_change es la variación de una rueda anterior
+    var nOldPx=0;
+    rows.forEach(function(r){ if(r.dPct==null) return; if(r.old){ nOldPx++; return; } px.push({r:r,v:r.dPct,pb:r.dTna,snap:r.src==='snap'}); });
+    pxNote='contra el cierre anterior'+(px.some(function(x){return x.snap;})?' · * contra la base diaria guardada':'')
+      +(nOldPx?' · '+nOldPx+' sin operar hoy, fuera del ranking':'');
   } else if(SW){
     rows.forEach(function(r){ var sb=SW.bonds[r.b.id]; if(!sb||!(sb.P>0)) return;
       var t=null; try{ t=_evTnaFn(r.b.type)(r.b,r.d); }catch(e){}
@@ -28039,7 +28051,7 @@ function _ppRankings(){
       +'<span class="prk-div"><i class="prk-mid"></i><i class="prk-fill" style="'+(up?'left:50%':'right:50%')+';width:'+w.toFixed(1)+'%;background:'+c+'"></i></span>'
       +'<span class="prk-v" style="color:'+c+'">'+sg(x.v)+'%'+(x.snap?'*':'')+'</span>'
       +'<span class="prk-s">'+(x.pb!=null?sg(x.pb,0)+' pb':'—')+'</span></div>';
-  }).join('')||'<div class="prk-empty">'+(PP_RK.px==='sem'&&!SW?'No hay base semanal guardada (se guarda desde la solapa Evolución).':'Sin variaciones para mostrar todavía.')+'</div>';
+  }).join('')||'<div class="prk-empty">'+(PP_RK.px==='sem'&&!SW?'No hay base semanal guardada (se guarda desde la solapa Evolución).':(nOldPx?'Hoy todavía no operó ningún bono: las variaciones de data912 son de la rueda anterior.':'Sin variaciones para mostrar todavía.'))+'</div>';
   // 2) Más operados
   var vl=[], vNote='';
   if(PP_RK.vol==='dia'){

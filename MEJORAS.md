@@ -14,25 +14,31 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Resumen de hoy sin precios viejos.** En Principal, «Mayores subas / caídas», el pulso por familia y el
-   ranking de variación usan el `pct_change` de data912 también para los bonos que hoy no operaron (marcados
-   «sin op.»), que es la variación de una rueda anterior. Dejarlos afuera de esos cálculos (o marcarlos), y
-   revisar la columna «Ops.»: antes de la apertura `q_op` trae las operaciones de la rueda anterior.
-2. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
+1. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
    ejecuta al abrir la página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del
    index.html publicado y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio,
    Matriz 3D en el sitio dependería de la CDN (sin conexión no hay gráfico). Decidir si vale la pena.
-3. **Evolución en celular: detalle por bono.** En «Precios y tasas, bono por bono», en pantallas angostas las
+2. **Evolución en celular: detalle por bono.** En «Precios y tasas, bono por bono», en pantallas angostas las
    columnas de TNA (base, hoy y Δ TNA, que son lo más importante) quedan fuera de la vista y hay que deslizar la
    tabla. Ocultar en celular las columnas secundarias (días, precio base), como se hizo con «Mayores movimientos».
-4. **Capturas de `verificar.py` con gráficos sin dibujar.** El control fija el reloj (`clock.set_fixed_time`)
+3. **Capturas de `verificar.py` con gráficos sin dibujar.** El control fija el reloj (`clock.set_fixed_time`)
    y eso congela las animaciones de Chart.js: a veces Curvas sale con los puntos amontonados a la izquierda y la
    comparación de capturas marca diferencias que no existen (con el reloj real se dibujan bien). Desactivar las
    animaciones de los gráficos desde el script de control, sin tocar la página, para que las capturas sean
    comparables.
+4. **Principal: sacar el «Resumen de hoy» viejo que ya no se usa.** En index.html hay dos `_ppSummaryHTML`: la
+   primera (lista de subas/caídas con clases `.pps-*`) quedó tapada por la segunda (tarjetas `.pps2-*`, al final
+   del archivo), que es la que se ve. Borrar la primera y el CSS `.pps-*` que solo usa ella, para que un arreglo
+   no vuelva a caer en la versión muerta.
 
 ## Hechas
 
+- **2026-12-15 · Resumen de hoy sin precios viejos.** En Principal, los bonos «sin op.» (data912 los informa pero
+  hoy no tuvieron volumen, así que su variación es de una rueda anterior) ya no cuentan en el Resumen de hoy
+  (suben/bajan, variación media, mayor suba/baja y promedio por familia) ni en el ranking de variación del día; los
+  dos avisan cuántos quedaron afuera. Antes de la apertura, si ningún bono operó, el resumen lo dice en vez de
+  mostrar las variaciones de ayer. La columna «Ops.» (y el total de operaciones) solo muestra operaciones si hubo
+  volumen hoy. No cambia ningún número del modelo.
 - **2026-12-14 · Evolución: curvas comparables entre familias** (pedido de Santi). En Curvas, botón «Plazo:
   Todos / Antes de las elecciones (nov-27)» (mismo corte que el Simulador; con el filtro los cuatro gráficos
   comparten el eje X). Nuevo resumen «¿Cuánto se movió cada curva?»: una fila por familia en la misma escala
