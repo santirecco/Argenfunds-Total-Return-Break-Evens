@@ -8367,7 +8367,6 @@ var BONDS=[
   {id:'T30J7',type:'TF',mat:'2027-06-30',P:132.6,vtMat:156.037},
   {id:'S16L7',type:'TF',mat:'2027-07-16',P:100.8,vtMat:120.4444},
   {id:'S31G7',type:'TF',mat:'2027-08-31',P:100.685,vtMat:124.487},   // LECAP nueva (lic. 11/12, liq. 15/12/2026): TEM de corte 2,60 %, 30/360 Bond Basis como dias30360 (256 días: el 31 queda 31 porque la emisión es un 15) → 100×1,026^(256/30)
-  {id:'TZXD6',type:'CER',mat:'2026-12-15',P:320.95,cupAnterior:'2024-03-15'},
   {id:'X29E7',type:'CER',mat:'2027-01-29',P:106.868,cupAnterior:'2026-08-14'},
   {id:'TZXM7',type:'CER',mat:'2027-03-31',P:239.95,cupAnterior:'2024-05-20'},
   {id:'TZXA7',type:'CER',mat:'2027-04-30',P:132.15,cupAnterior:'2025-11-28'},
@@ -8381,7 +8380,6 @@ var BONDS=[
   {id:'TZXS8',type:'CER',mat:'2028-09-29',P:99.15,cupAnterior:'2026-03-31'},
   {id:'TZXD8',type:'CER',mat:'2028-12-15',P:88.6,cupAnterior:'2026-06-30'},
   {id:'TZXM9',type:'CER',mat:'2029-03-28',P:95,cupAnterior:'2026-04-01'},
-  {id:'TTD26',type:'TAMAR',mat:'2026-12-15',P:179.25,emision:'2025-01-29',spread:0,isDual:true,tmFija:2.14},
   {id:'TMF27',type:'TAMAR',mat:'2027-02-26',P:129.64,emision:'2026-02-13',spread:6.5,isDual:false},
   {id:'M30A7',type:'TAMAR',mat:'2027-04-30',P:101.15,emision:'2026-11-13',spread:2.5,isDual:false},
   {id:'M10Y7',type:'TAMAR',mat:'2027-05-10',P:100.409,emision:'2026-11-30',spread:4,isDual:false},
@@ -8513,7 +8511,6 @@ var DL_PAIRS=[
   {lb:'T30J7/TZV27',tf:'T30J7',dl:'TZV27',mat:'2027-06-30'},
 ];
 var TR_PAIRS=[
-  {lb:'TTD26/TZXD6',tm:'TTD26',cer:'TZXD6',matTM:'2026-12-15',matCER:'2026-12-15'},
   {lb:'TMF27/TZXM7',tm:'TMF27',cer:'TZXM7',matTM:'2027-02-26',matCER:'2027-03-31'},
   {lb:'M30A7/TZXA7',tm:'M30A7',cer:'TZXA7',matTM:'2027-04-30',matCER:'2027-04-30'},   // vto exacto (30/abr/27)
   {lb:'M10Y7/TZXA7',tm:'M10Y7',cer:'TZXA7',matTM:'2027-05-10',matCER:'2027-04-30'},   // LETAMAR lic. 26/11: sin CER al 10/may, la más cercana es la TZXA7 (10 días antes)
