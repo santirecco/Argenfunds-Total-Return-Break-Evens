@@ -14,25 +14,29 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
-   ejecuta al abrir la página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del
-   index.html publicado y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio,
-   Matriz 3D en el sitio dependería de la CDN (sin conexión no hay gráfico). Decidir si vale la pena.
-2. **Evolución en celular: detalle por bono.** En «Precios y tasas, bono por bono», en pantallas angostas las
-   columnas de TNA (base, hoy y Δ TNA, que son lo más importante) quedan fuera de la vista y hay que deslizar la
-   tabla. Ocultar en celular las columnas secundarias (días, precio base), como se hizo con «Mayores movimientos».
-3. **Capturas de `verificar.py` con gráficos sin dibujar.** El control fija el reloj (`clock.set_fixed_time`)
+1. **Capturas de `verificar.py` con gráficos sin dibujar.** El control fija el reloj (`clock.set_fixed_time`)
    y eso congela las animaciones de Chart.js: a veces Curvas sale con los puntos amontonados a la izquierda y la
    comparación de capturas marca diferencias que no existen (con el reloj real se dibujan bien). Desactivar las
    animaciones de los gráficos desde el script de control, sin tocar la página, para que las capturas sean
    comparables.
-4. **Principal: sacar el «Resumen de hoy» viejo que ya no se usa.** En index.html hay dos `_ppSummaryHTML`: la
+2. **Principal: sacar el «Resumen de hoy» viejo que ya no se usa.** En index.html hay dos `_ppSummaryHTML`: la
    primera (lista de subas/caídas con clases `.pps-*`) quedó tapada por la segunda (tarjetas `.pps2-*`, al final
    del archivo), que es la que se ve. Borrar la primera y el CSS `.pps-*` que solo usa ella, para que un arreglo
    no vuelva a caer en la versión muerta.
+3. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
+   ejecuta al abrir la página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del
+   index.html publicado y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio,
+   Matriz 3D en el sitio dependería de la CDN (sin conexión no hay gráfico). Decidir si vale la pena.
+   *16/12: salteada por la tarea diaria; queda acá hasta que Santi diga si sí o no.*
 
 ## Hechas
 
+- **2026-12-16 · Evolución en celular: detalle por bono con las TNA a la vista.** En «Precios y tasas, bono por
+  bono», en pantallas de hasta 560 px se ocultan Días, P. base y P. hoy, y la barrita del Δ precio (queda el
+  número); la tabla ya no hereda el ancho mínimo general de 520 px. Así TNA base, TNA hoy y Δ TNA entran sin
+  deslizar en un celular de 360 px o más (solo el Volumen queda a la derecha). Hubo que sacar también P. hoy
+  porque con días y precio base solos el Δ TNA seguía cortado. En pantalla ancha no cambia nada. No cambia
+  ningún número.
 - **2026-12-15 · Resumen de hoy sin precios viejos.** En Principal, los bonos «sin op.» (data912 los informa pero
   hoy no tuvieron volumen, así que su variación es de una rueda anterior) ya no cuentan en el Resumen de hoy
   (suben/bajan, variación media, mayor suba/baja y promedio por familia) ni en el ranking de variación del día; los

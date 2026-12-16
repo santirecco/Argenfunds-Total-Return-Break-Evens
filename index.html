@@ -1316,6 +1316,14 @@ body.light-mode #tab-evolucion .evol-sec-h{border-top-color:#DCE5EF}
   #tab-evolucion .evol-sum-kv{font-size:16px}
   #tab-evolucion #evol-selector{max-width:100%;overflow-x:auto!important;scrollbar-width:none}  /* las 5 bases se deslizan dentro de su caja, sin correr la página */
   #tab-evolucion #evol-selector .evol-tab{flex:0 0 auto}
+  /* Detalle por bono: en celular, sin días ni precios (queda el Δ precio, sin barrita), para que las TNA entren sin deslizar */
+  #tab-evolucion .evol-grid2 .evol-table{min-width:0}
+  #tab-evolucion .evol-table .evol-opt{display:none}
+  #tab-evolucion .evol-grid2 .evol-bar{display:none}
+  #tab-evolucion .evol-grid2 .evol-bar-w>span{min-width:0}
+  #tab-evolucion .evol-grid2 .evol-table th,#tab-evolucion .evol-grid2 .evol-table td{padding-left:5px;padding-right:5px}
+  #tab-evolucion .evol-grid2 .evol-table th:first-child,#tab-evolucion .evol-grid2 .evol-table td:first-child{padding-left:10px}
+  #tab-evolucion .evol-grid2 .evol-bar-td{padding:4px 5px!important}
 }
 
 
@@ -24593,7 +24601,7 @@ function renderEvolucion(){
     var _vr=volLogRange(snap.fechaISO,_volTodayISO());
     var _vTip='Volumen registrado desde la base ('+_volDM(snap.fechaISO)+'): '+volCoverageTxt(_vr);
     out+='<div class="evol-body"><table class="evol-table"><thead><tr>'
-      +'<th>Bono</th><th>Días</th><th>P. '+_lBase+'</th><th>P. hoy</th><th>Δ precio</th>'
+      +'<th>Bono</th><th class="evol-opt">Días</th><th class="evol-opt">P. '+_lBase+'</th><th class="evol-opt">P. hoy</th><th>Δ precio</th>'
       +'<th class="tna-sep">TNA '+_lBase+'</th><th>TNA hoy</th><th>Δ TNA</th>'
       +'<th class="tna-sep" title="'+_vTip+'">Volumen'+(_vr.faltan.length||_vr.parciales.length?'*':'')+'</th>'
       +'</tr></thead><tbody>';
@@ -24620,9 +24628,9 @@ function renderEvolucion(){
         +(d<_EVOL_SHORT_D?'Menos de 30 días al vencimiento: la TNA se mueve mucho con poco cambio de precio.':'');
       out+='<tr'+(_tt?' title="'+_tt+'"':'')+'>'
         +'<td>'+b.id+'</td>'
-        +'<td style="color:var(--mu)">'+d+'d</td>'
-        +'<td style="color:var(--mu)">'+(sb?(sb.P>999?Math.round(sb.P):sb.P.toFixed(3)):'--')+'</td>'
-        +'<td>'+(b.P>999?Math.round(b.P):b.P.toFixed(3))+'</td>'
+        +'<td class="evol-opt" style="color:var(--mu)">'+d+'d</td>'
+        +'<td class="evol-opt" style="color:var(--mu)">'+(sb?(sb.P>999?Math.round(sb.P):sb.P.toFixed(3)):'--')+'</td>'
+        +'<td class="evol-opt">'+(b.P>999?Math.round(b.P):b.P.toFixed(3))+'</td>'
         +cellPx(deltaP)
         +'<td class="tna-sep" style="color:var(--mu)">'+(sb&&sb.tna!=null?sb.tna.toFixed(2)+'%':'--')+'</td>'
         +'<td>'+(tnaHoy!=null?tnaHoy.toFixed(2)+'%':'--')+'</td>'
