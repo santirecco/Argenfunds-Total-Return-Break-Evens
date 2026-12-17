@@ -14,16 +14,11 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Capturas de `verificar.py` con gráficos sin dibujar.** El control fija el reloj (`clock.set_fixed_time`)
-   y eso congela las animaciones de Chart.js: a veces Curvas sale con los puntos amontonados a la izquierda y la
-   comparación de capturas marca diferencias que no existen (con el reloj real se dibujan bien). Desactivar las
-   animaciones de los gráficos desde el script de control, sin tocar la página, para que las capturas sean
-   comparables.
-2. **Principal: sacar el «Resumen de hoy» viejo que ya no se usa.** En index.html hay dos `_ppSummaryHTML`: la
+1. **Principal: sacar el «Resumen de hoy» viejo que ya no se usa.** En index.html hay dos `_ppSummaryHTML`: la
    primera (lista de subas/caídas con clases `.pps-*`) quedó tapada por la segunda (tarjetas `.pps2-*`, al final
    del archivo), que es la que se ve. Borrar la primera y el CSS `.pps-*` que solo usa ella, para que un arreglo
    no vuelva a caer en la versión muerta.
-3. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
+2. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
    ejecuta al abrir la página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del
    index.html publicado y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio,
    Matriz 3D en el sitio dependería de la CDN (sin conexión no hay gráfico). Decidir si vale la pena.
@@ -31,6 +26,12 @@ Reglas para cada mejora:
 
 ## Hechas
 
+- **2026-12-17 · Capturas de `verificar.py` con los gráficos completos.** El script de control ahora apaga las
+  animaciones de Chart.js antes de cargar la página (envuelve `Chart` para que cada gráfico nazca con
+  `animation:false`, también los que traen su propia duración), sin tocar index.html. Con el reloj fijo, sin esto
+  16 de los 25 gráficos quedaban con la animación trabada; ahora ninguno, y las capturas de las dos versiones
+  salen iguales (solo difieren 2 a 4 px del borde de la barra de desplazamiento en Evolución e IPC). No cambia la
+  página ni ningún número.
 - **2026-12-16 · Evolución en celular: detalle por bono con las TNA a la vista.** En «Precios y tasas, bono por
   bono», en pantallas de hasta 560 px se ocultan Días, P. base y P. hoy, y la barrita del Δ precio (queda el
   número); la tabla ya no hereda el ancho mínimo general de 520 px. Así TNA base, TNA hoy y Δ TNA entran sin

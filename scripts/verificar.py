@@ -33,6 +33,29 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 PERMITIDOS = ("127.0.0.1", "cdnjs.cloudflare.com")
 
+# Con el reloj fijo (clock.set_fixed_time) el animador de Chart.js no avanza y a veces un gráfico queda
+# congelado a mitad de la animación (puntos amontonados a la izquierda). Para que las capturas sean
+# comparables, se apagan las animaciones de todos los gráficos desde acá, sin tocar la página: cuando
+# Chart.js se carga, se lo envuelve para que cada gráfico nuevo nazca con animation:false (también los que
+# traen su propia duración en las opciones).
+SIN_ANIMACIONES = """(function(){
+  var real;
+  function envolver(C){
+    if(typeof C!=='function'||C.__sinAnim) return C;
+    try{ C.defaults.animation=false; }catch(e){}
+    var S=class extends C{
+      constructor(item,cfg){
+        if(cfg&&typeof cfg==='object'){ cfg.options=cfg.options||{}; cfg.options.animation=false; }
+        super(item,cfg);
+      }
+    };
+    S.__sinAnim=true;
+    return S;
+  }
+  Object.defineProperty(window,'Chart',{configurable:true,enumerable:true,
+    get:function(){ return real; }, set:function(v){ real=envolver(v); }});
+})();"""
+
 
 def _servir(carpeta):
     class Silencioso(http.server.SimpleHTTPRequestHandler):
@@ -50,6 +73,7 @@ async def _revisar(carpeta, reloj, capturas=None, etiqueta=""):
         ctx = await nav.new_context(timezone_id="America/Argentina/Buenos_Aires", locale="es-AR",
                                     viewport={"width": 1500, "height": 1000})
         await ctx.add_init_script("try{localStorage.setItem('af-autolive','0')}catch(e){}")
+        await ctx.add_init_script(SIN_ANIMACIONES)
 
         async def filtro(route):
             if any(h in route.request.url for h in PERMITIDOS):
