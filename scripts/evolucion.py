@@ -18,6 +18,11 @@ Uso:
       Corrige una foto guardada con la fecha equivocada: mismos precios, TC y TAMAR, pero con los días al
       vencimiento, las TNA y los break-evens del cierre indicado, armados con la versión de index.html con
       la que se tomó la foto. Si las fechas son distintas, borra el archivo viejo.
+  python scripts/evolucion.py reconstruir <AAAA-MM-DD> <precios.json>
+      Arma un cierre que no se guardó a partir de precios de cierre de otra fuente. precios.json:
+      {"bonds": {"T30J7": 133.727, ...}, "tcSpot": 1629.41, "fuente": "de dónde salen"} (precios en la
+      misma unidad que P en BONDS). Usa la versión de index.html vigente ese día y el reloj de su cierre;
+      solo quedan los bonos con precio (y los break-evens cuyos dos bonos lo tienen).
   python scripts/evolucion.py bases
       Solo vuelve a armar evolucion/bases.json con el historial.
 """
@@ -268,6 +273,39 @@ def recalcular(guardado_txt, dia_txt):
     armar_bases()
 
 
+def reconstruir(dia_txt, precios_path):
+    dia = dt.date.fromisoformat(dia_txt)
+    ruta = HIST / f"{dia_txt}.json"
+    if ruta.exists():
+        raise SystemExit(f"Ya hay un cierre guardado para el {dia_txt}; para corregirlo, usá recalcular.")
+    datos = json.loads(pathlib.Path(precios_path).read_text(encoding="utf-8"))
+    precios = datos["bonds"]
+    reloj = dt.datetime.combine(dia, HORA_CIERRE, tzinfo=TZ)
+    commit = subprocess.run(["git", "-C", str(RAIZ), "rev-list", "-1", f"--before={reloj.isoformat()}", "HEAD",
+                             "--", "index.html"], check=True, capture_output=True, text=True).stdout.strip()
+    if not commit:
+        raise SystemExit("No encuentro la versión de index.html de ese día.")
+    with tempfile.TemporaryDirectory() as tmp:
+        html = subprocess.run(["git", "-C", str(RAIZ), "show", f"{commit}:index.html"],
+                              check=True, capture_output=True).stdout
+        (pathlib.Path(tmp) / "index.html").write_bytes(html)
+        con = {"bonds": {k: {"P": v} for k, v in precios.items()}, "tcSpot": datos.get("tcSpot")}
+        foto, _, _ = asyncio.run(_foto(tmp, en_vivo=False, reloj=reloj, con_foto=con))
+    sin = sorted(k for k in foto["bonds"] if k not in precios)
+    foto["bonds"] = {k: v for k, v in foto["bonds"].items() if k in precios}
+    distintos = [k for k, v in foto["bonds"].items() if abs(v["P"] - precios[k]) > 1e-9]
+    if distintos:
+        raise SystemExit(f"Los precios no quedaron cargados: {distintos}")
+    # Break-evens: solo los pares con los dos bonos en la foto
+    for clave in ("bei", "tbe"):
+        foto[clave] = [r for r in foto.get(clave, []) if all(t in foto["bonds"] for t in r["lb"].split("/"))]
+    if datos.get("tcSpot"):
+        foto["tcSpot"] = datos["tcSpot"]
+    print(f"Versión de index.html: {commit[:7]}. Sin precio (quedan afuera): {', '.join(sin) or 'ninguno'}.")
+    _guardar(foto, dt.datetime.now(TZ), datos.get("fuente", "reconstruida"), "precios de cierre de otra fuente", dia)
+    armar_bases()
+
+
 if __name__ == "__main__":
     accion = sys.argv[1] if len(sys.argv) > 1 else "capturar"
     if accion == "capturar":
@@ -276,6 +314,8 @@ if __name__ == "__main__":
         desde_commit(sys.argv[2], sys.argv[3])
     elif accion == "recalcular":
         recalcular(sys.argv[2], sys.argv[3])
+    elif accion == "reconstruir":
+        reconstruir(sys.argv[2], sys.argv[3])
     elif accion == "bases":
         armar_bases()
     else:

@@ -35,6 +35,12 @@ Reglas para cada mejora:
   arma con el reloj de ese cierre, con la rueda abierta no se guarda y hay cuatro horarios por cierre. Se
   corrigieron los guardados: «10/12» → 09/12, «11/12» → 10/12, «08/12» (feriado) → 04/12 y se sacó el «15/12»
   (precios de mitad de rueda). Nueva acción `recalcular` en scripts/evolucion.py para estos casos.
+- **2026-12-18 · Cierres faltantes de Evolución, reconstruidos.** Con la nueva acción `reconstruir` se armaron el
+  27/11, 11/12, 14/12 y 15/12 (no se habían guardado) y se rehicieron el 30/11 y el 01/12 (eran precios de mitad
+  de rueda), con los precios de cierre de la serie diaria de Fonditos y el A3500 del BCRA. Fonditos fecha bien
+  hasta el 04/12 y desde el 09/12 pone en cada día el cierre del día hábil anterior (comprobado: 41 a 45 bonos
+  idénticos a nuestros cierres en 8 días). Quedan afuera los bonos cuyo precio en Fonditos no coincidió siempre
+  con los nuestros (D29E7 siempre; D31M7, TZV27 y TZV28 desde el 11/12). Ahora hay los 14 cierres del 26/11 al 17/12.
 - **2026-12-18 · Principal: afuera el «Resumen de hoy» viejo.** Se borró la primera `_ppSummaryHTML` (la lista
   de subas/caídas con clases `.pps-*`), que estaba tapada por la versión en tarjetas (`.pps2-*`) del final del
   archivo, y todo el CSS `.pps`/`.pps-*` que solo usaba ella (106 líneas menos). Así un arreglo al resumen ya no
