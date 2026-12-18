@@ -7,7 +7,10 @@ necesita para elegir sus bases van a evolucion/bases.json.
 
 Uso:
   python scripts/evolucion.py capturar
-      Foto del cierre de hoy. Si el mercado no operó (feriado), no guarda nada.
+      Foto del último cierre. Los precios se guardan con la fecha del día hábil al que pertenecen, no con
+      la de la corrida: GitHub suele largar la tarea programada horas tarde (a veces a la mañana siguiente
+      o en plena rueda), así que a la mañana o en un feriado o fin de semana la foto va al día hábil
+      anterior, y con la rueda abierta no se guarda nada. Si el mercado no operó, tampoco.
   python scripts/evolucion.py desde-commit <commit> <AAAA-MM-DDTHH:MM>
       Foto armada con los precios guardados en una versión vieja de index.html del repo
       (para completar días que la tarea no capturó). La hora es la del commit, en hora Argentina.
@@ -19,6 +22,7 @@ import datetime as dt
 import functools
 import http.server
 import json
+import re
 import pathlib
 import subprocess
 import sys
@@ -29,6 +33,9 @@ from zoneinfo import ZoneInfo
 from playwright.async_api import async_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+APERTURA = dt.time(10, 30)   # antes de esta hora, el mercado muestra los precios del cierre anterior
+CIERRE = dt.time(17, 15)     # después de esta hora, los del cierre del día
+HORA_CIERRE = dt.time(17, 30)  # reloj de la página al armar la foto: días y TNA al cierre de ese día
 HIST = RAIZ / "evolucion" / "historial"
 BASES = RAIZ / "evolucion" / "bases.json"
 TZ = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -85,11 +92,14 @@ async def _foto(carpeta, en_vivo=True, reloj=None):
     return foto, estado, extra
 
 
-def _guardar(foto, cuando, fuente, estado):
-    dia = cuando.date().isoformat()
-    foto["fecha"] = cuando.strftime("%d/%m/%Y")
+def _guardar(foto, cuando, fuente, estado, dia=None):
+    """cuando: momento de la captura; dia: día del cierre (por defecto, el de la captura)."""
+    dia = (dia or cuando.date()).isoformat()
+    foto["fecha"] = dt.date.fromisoformat(dia).strftime("%d/%m/%Y")
     foto["fechaISO"] = dia
     foto["hora"] = cuando.strftime("%H:%M")
+    if cuando.date().isoformat() != dia:
+        foto["capturado"] = cuando.isoformat(timespec="minutes")
     foto["fuente"] = fuente
     foto["estadoPrecios"] = estado
     if len(foto.get("bonds", {})) < 10:
@@ -107,17 +117,49 @@ def _historial():
     return fotos
 
 
-def _sin_operaciones(foto):
-    """True si los precios son idénticos a la última foto guardada (feriado o mercado cerrado)."""
-    previas = [f for f in _historial() if f["fechaISO"] < dt.datetime.now(TZ).date().isoformat()]
-    if not previas:
-        return False
-    ant = previas[-1]["bonds"]
-    comunes = [k for k in foto["bonds"] if k in ant]
+def _iguales(foto, ant, umbral):
+    comunes = [k for k in foto["bonds"] if k in ant["bonds"]]
     if len(comunes) < 10:
         return False
-    iguales = sum(1 for k in comunes if foto["bonds"][k]["P"] == ant[k]["P"])
-    return iguales / len(comunes) >= 0.95
+    iguales = sum(1 for k in comunes if foto["bonds"][k]["P"] == ant["bonds"][k]["P"])
+    return iguales / len(comunes) >= umbral
+
+
+def _sin_operaciones(foto, dia):
+    """True si los precios son idénticos a la última foto anterior a ese día (feriado o mercado cerrado)."""
+    previas = [f for f in _historial() if f["fechaISO"] < dia.isoformat()]
+    return bool(previas) and _iguales(foto, previas[-1], 0.95)
+
+
+def _ya_guardada(foto, dia):
+    """True si ese día ya tiene una foto con exactamente los mismos precios (otra corrida del mismo cierre)."""
+    f = HIST / f"{dia.isoformat()}.json"
+    return f.exists() and _iguales(foto, json.loads(f.read_text(encoding="utf-8")), 1.0)
+
+
+def _feriados():
+    """Feriados de la página (FERIADOS_SET en index.html): una sola lista para la página y la tarea."""
+    txt = (RAIZ / "index.html").read_text(encoding="utf-8")
+    i = txt.find("var FERIADOS_SET")
+    j = txt.find("].forEach", i)
+    return set(re.findall(r"'(\d{4}-\d{2}-\d{2})'", txt[i:j]))
+
+
+def dia_del_cierre(ahora, feriados):
+    """Día hábil al que pertenecen los precios que muestra el mercado en este momento, o None si la rueda
+    está abierta (precios de mitad de día, que no son de cierre)."""
+    def habil(d):
+        return d.weekday() < 5 and d.isoformat() not in feriados
+    hoy = ahora.date()
+    if habil(hoy):
+        if ahora.time() >= CIERRE:
+            return hoy
+        if ahora.time() > APERTURA:
+            return None
+    d = hoy - dt.timedelta(days=1)
+    while not habil(d):
+        d -= dt.timedelta(days=1)
+    return d
 
 
 def armar_bases():
@@ -144,15 +186,22 @@ def armar_bases():
 
 def capturar():
     ahora = dt.datetime.now(TZ)
-    if ahora.weekday() >= 5:
-        print("Fin de semana: no hay cierre que guardar.")
+    dia = dia_del_cierre(ahora, _feriados())
+    if dia is None:
+        print(f"{ahora:%d/%m %H:%M}: la rueda está abierta y los precios no son de cierre. No se guarda nada "
+              "(lo toma la próxima corrida).")
         return False
-    foto, estado, extra = asyncio.run(_foto(RAIZ))
+    print(f"Corrida del {ahora:%d/%m %H:%M}: los precios son del cierre del {dia:%d/%m/%Y}.")
+    # La página arma la foto con el reloj en el cierre de ese día: días al vencimiento y TNA de ese cierre
+    foto, estado, extra = asyncio.run(_foto(RAIZ, reloj=dt.datetime.combine(dia, HORA_CIERRE, tzinfo=TZ)))
     print("Precios:", estado, "| TC:", extra.get("tc"))
-    if _sin_operaciones(foto):
-        print("Los precios son iguales a los del último cierre guardado: el mercado no operó hoy. No se guarda nada.")
+    if _sin_operaciones(foto, dia):
+        print("Los precios son iguales a los del cierre anterior guardado: el mercado no operó. No se guarda nada.")
         return False
-    _guardar(foto, ahora, "cierre automático", estado)
+    if _ya_guardada(foto, dia):
+        print(f"El cierre del {dia:%d/%m/%Y} ya estaba guardado con estos mismos precios. No se toca.")
+        return False
+    _guardar(foto, ahora, "cierre automático", estado, dia)
     armar_bases()
     return True
 
