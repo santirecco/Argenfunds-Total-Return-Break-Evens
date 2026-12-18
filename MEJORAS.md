@@ -22,6 +22,12 @@ Reglas para cada mejora:
 
 ## Hechas
 
+- **2026-12-18 · Evolución: ejes y tickers que se leen, y película con foco en una curva.** En todos los gráficos de
+  Evolución (curvas, break-evens, película y la barra de «¿Cuánto se movió cada curva?») los números de los ejes,
+  sus títulos y los tickers pasan a un tono mucho más contrastado en modo oscuro y claro, un punto más grandes y en
+  negrita. En la película se puede enfocar una curva («Curva: Las cuatro / Tasa Fija / CER / TAMAR / Dollar-Linked»
+  o «⤢ Enfocar» en cada gráfico): se ve sola, más grande, y con la fecha del cuadro escrita adentro del gráfico
+  (los tickers la esquivan). El resto de las solapas no cambia. No cambia ningún número.
 - **2026-12-18 · Evolución: «▶ Película» de las curvas, cierre por cierre** (pedido de Santi). Nueva vista al lado de
   «Otra fecha»: baja todos los cierres de `evolucion/historial` y los pasa uno por uno (0,5 s, 1 s o 2 s por cuadro)
   en los cuatro gráficos de curvas, con ejes fijos para toda la película, la curva del primer cuadro punteada y el

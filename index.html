@@ -23953,6 +23953,12 @@ function _evTheme(){
     up:   dk?'#F25571':'#CE2540',
     flat: dk?'#8E9BB0':'#8593A5',
     ring: dk?'#B9C7D6':'#5A6B7C',
+    // Evolución (curvas, break-evens y película): ejes y tickers con más contraste en los dos modos
+    tickE:dk?'#C3D2E1':'#2C4256',
+    titE: dk?'#D6E2EE':'#1B3046',
+    gridE:dk?'rgba(140,180,220,.11)':'rgba(30,60,100,.09)',
+    axisE:dk?'rgba(160,195,230,.38)':'rgba(30,60,100,.38)',
+    lblE: dk?'#E6EEF6':'#13273B',
     curve:dk?'#5BA0F2':'#1C6FC2',
     tip:{backgroundColor:dk?'rgba(7,15,26,.96)':'rgba(255,255,255,.98)',titleColor:dk?'#E8EEF4':'#16283A',bodyColor:dk?'#CBD9E7':'#16283A',
       borderColor:dk?'rgba(36,58,82,1)':'rgba(140,180,220,.6)',borderWidth:1,padding:10,cornerRadius:8,displayColors:false,
@@ -24046,7 +24052,7 @@ var _evPairsPlugin={id:'evPairs',
     var o=ch.options.plugins.evPairs; if(!o||o.labels===false) return;
     var th=_evTheme(), ctx=ch.ctx, sx=ch.scales.x, sy=ch.scales.y, area=ch.chartArea;
     var _cl=(typeof _evClaro!=='undefined'&&_evClaro);
-    var F1=_cl?"600 10px 'Inter',sans-serif":"700 10.5px 'Inter',sans-serif", F2=_cl?"800 10.5px 'Inter',sans-serif":"600 9.5px 'Inter',sans-serif";
+    var F1=_cl?"700 10.5px 'Inter',sans-serif":"700 10.5px 'Inter',sans-serif", F2=_cl?"800 10.5px 'Inter',sans-serif":"600 9.5px 'Inter',sans-serif";
     var obstacles=[], items=[];
     ch.data.datasets[o.today].data.forEach(function(p){
       var x=sx.getPixelForValue(p.x), y=sy.getPixelForValue(p.y);
@@ -24074,7 +24080,7 @@ var _evPairsPlugin={id:'evPairs',
         ctx.beginPath(); ctx.moveTo(it.x,it.y); ctx.lineTo(nx,ny); ctx.stroke(); ctx.restore();
       }
       ctx.lineWidth=3.5; ctx.strokeStyle=th.halo;
-      if(it.p.lbl){ ctx.font=F1; ctx.strokeText(it.p.lbl,r.x,yy); ctx.fillStyle=_cl?(th.dk?'#A9BCCF':'#4A6377'):th.txt; ctx.fillText(it.p.lbl,r.x,yy); }
+      if(it.p.lbl){ ctx.font=F1; ctx.strokeText(it.p.lbl,r.x,yy); ctx.fillStyle=_cl?th.lblE:th.txt; ctx.fillText(it.p.lbl,r.x,yy); }
       if(it.p.dl){ var x2=r.x+it.w1+(it.w1?4:0); ctx.font=F2; ctx.strokeText(it.p.dl,x2,yy); ctx.fillStyle=_evDirCol(it.p.dir,th); ctx.fillText(it.p.dl,x2,yy); }
     });
     ctx.restore();
@@ -24195,16 +24201,16 @@ function _evDrawCurve(cv,snap,type,baseLabel,g,lim){
               return L;}}})},
       scales:{
         x:log?{type:'logarithmic',min:xMin,max:xMax,
-          grid:{color:th.grid,display:!_cl},border:{color:th.axis},
-          title:{display:true,text:'Días al vencimiento'+(log?' (escala log)':''),color:th.mu,font:{size:10.5,weight:'600'}},
-          ticks:{color:th.tick,font:{size:10},maxRotation:0,autoSkipPadding:14,callback:_evAxisTicks(true)}}
-          :Object.assign({type:'linear',min:0,grid:{color:th.grid,display:!_cl},border:{color:th.axis},
-          title:{display:true,text:'Días al vencimiento',color:th.mu,font:{size:10.5,weight:'600'}},
-          ticks:{color:th.tick,font:{size:10},maxRotation:0,autoSkipPadding:14,callback:function(v){return Math.round(v)+'d';}}},
+          grid:{color:th.gridE,display:!_cl},border:{color:th.axisE},
+          title:{display:true,text:'Días al vencimiento'+(log?' (escala log)':''),color:th.titE,font:{size:11,weight:'700'}},
+          ticks:{color:th.tickE,font:{size:11,weight:'600'},maxRotation:0,autoSkipPadding:14,callback:_evAxisTicks(true)}}
+          :Object.assign({type:'linear',min:0,grid:{color:th.gridE,display:!_cl},border:{color:th.axisE},
+          title:{display:true,text:'Días al vencimiento',color:th.titE,font:{size:11,weight:'700'}},
+          ticks:{color:th.tickE,font:{size:11,weight:'600'},maxRotation:0,autoSkipPadding:14,callback:function(v){return Math.round(v)+'d';}}},
           lim.xMax?{max:xMax,bounds:'data'}:{suggestedMax:xMax,bounds:'ticks'}),
-        y:Object.assign(yScale,{grid:{color:th.grid},border:{color:th.axis},
-          title:{display:true,text:type==='TAMAR'?'TNA proyectada (%)':type==='DL'?'TNA en USD (%)':'TNA (%)',color:th.mu,font:{size:10.5,weight:'600'}},
-          ticks:Object.assign({color:th.tick,font:{size:10},callback:function(v){return (Math.abs(v)<1e-9?0:v).toFixed(1).replace('.',',')+'%';}},yScale.ticks||{})})
+        y:Object.assign(yScale,{grid:{color:th.gridE},border:{color:th.axisE},
+          title:{display:true,text:type==='TAMAR'?'TNA proyectada (%)':type==='DL'?'TNA en USD (%)':'TNA (%)',color:th.titE,font:{size:11,weight:'700'}},
+          ticks:Object.assign({color:th.tickE,font:{size:11,weight:'600'},callback:function(v){return (Math.abs(v)<1e-9?0:v).toFixed(1).replace('.',',')+'%';}},yScale.ticks||{})})
       }
     }
   });
@@ -24262,13 +24268,13 @@ function _evDrawBE(cv,snap,kind,baseLabel){
               return L;}}})},
       scales:{
         x:{type:'linear',min:-0.6,max:pts.length-0.4,offset:false,
-          grid:{color:th.grid,drawTicks:false},border:{color:th.axis},
+          grid:{color:th.gridE,drawTicks:false},border:{color:th.axisE},
           afterBuildTicks:function(ax){ax.ticks=pts.map(function(p,i){return {value:i};});},
-          ticks:{color:th.tick,font:{size:9.5,weight:'600'},maxRotation:0,autoSkip:false,padding:6,
+          ticks:{color:th.tickE,font:{size:10.5,weight:'700'},maxRotation:0,autoSkip:false,padding:6,
             callback:function(v){var p=pts[Math.round(v)]; return p?p.lb.split('/'):'';}}},
-        y:Object.assign(_evYRange(pts.map(function(p){return p.y;}).concat(base.map(function(p){return p.y;})),0.4,0.15),{grid:{color:th.grid},border:{color:th.axis},
-          title:{display:true,text:(kind==='bei'?'Inflación implícita':'TAMAR implícita')+' ('+unit+')',color:th.mu,font:{size:10.5,weight:'600'}},
-          ticks:{color:th.tick,font:{size:10},callback:function(v){return v.toFixed(kind==='bei'?2:1).replace('.',',')+'%';}}})
+        y:Object.assign(_evYRange(pts.map(function(p){return p.y;}).concat(base.map(function(p){return p.y;})),0.4,0.15),{grid:{color:th.gridE},border:{color:th.axisE},
+          title:{display:true,text:(kind==='bei'?'Inflación implícita':'TAMAR implícita')+' ('+unit+')',color:th.titE,font:{size:11,weight:'700'}},
+          ticks:{color:th.tickE,font:{size:11,weight:'600'},callback:function(v){return v.toFixed(kind==='bei'?2:1).replace('.',',')+'%';}}})
       }
     }
   });
@@ -24664,7 +24670,7 @@ function renderEvolucion(){
 // Color de cada punto: cambio de TNA contra el primer cuadro en que aparece el bono.
 // ═══════════════════════════════════════════════════
 var _evp={cache:{}, fechas:null, cargando:false, msg:'', frames:[], idx:0, playing:false, timer:null,
-  speed:500, desde:'', charts:{}, geo:null, autoplay:true, lblPos:{}};
+  speed:500, desde:'', charts:{}, geo:null, autoplay:true, lblPos:{}, foco:null};
 var _EVP_CV=[['TF','evp-ch-tf'],['CER','evp-ch-cer'],['TAMAR','evp-ch-tam'],['DL','evp-ch-dl']];
 var _EVP_VEL=[[250,'0,25 s'],[500,'0,5 s'],[1000,'1 s'],[2000,'2 s']];
 
@@ -24787,8 +24793,23 @@ function _evpArmar(){
 var _evpTrailPlugin={id:'evpTrail',
   beforeDatasetsDraw:function(ch){
     var o=ch.options.plugins.evpTrail; if(!o) return;
-    var fr=_evp.frames, i=_evp.idx; if(!fr.length||i<1) return;
+    var fr=_evp.frames, i=_evp.idx; if(!fr.length) return;
     var th=_evTheme(), ctx=ch.ctx, sx=ch.scales.x, sy=ch.scales.y, a=ch.chartArea;
+    ch.$evpFecha=null;
+    // Curva enfocada: la fecha del cuadro, grande, arriba a la izquierda del gráfico (los tickers la esquivan)
+    if(o.foco&&fr[i]){
+      var f=fr[i], big=Math.round(Math.max(20,Math.min(34,(a.right-a.left)/26))), x0=a.left+14, y0=a.top+10;
+      var t1=f.hoy?'Hoy · en vivo':f.lbl, t2='Cuadro '+(i+1)+' de '+fr.length;
+      ctx.save(); ctx.textBaseline='top'; ctx.textAlign='left';
+      ctx.font="800 "+big+"px 'Inter',sans-serif"; var w1=ctx.measureText(t1).width;
+      ctx.fillStyle=th.lblE; ctx.globalAlpha=.88; ctx.fillText(t1,x0,y0);
+      var chico=Math.max(11,Math.round(big*0.42));
+      ctx.font="600 "+chico+"px 'Inter',sans-serif"; ctx.globalAlpha=.9; ctx.fillStyle=th.tickE;
+      ctx.fillText(t2,x0+1,y0+big+4);
+      ctx.restore();
+      ch.$evpFecha={x:x0-4,y:y0-4,w:w1+8,h:big+chico+14};
+    }
+    if(i<1) return;
     ctx.save(); ctx.beginPath(); ctx.rect(a.left,a.top,a.right-a.left,a.bottom-a.top); ctx.clip();
     function linea(cv){
       if(!cv||cv.length<2) return;
@@ -24815,14 +24836,15 @@ var _evpLblPlugin={id:'evpLbl',
   afterDatasetsDraw:function(ch){
     var o=ch.options.plugins.evpLbl; if(!o) return;
     var th=_evTheme(), ctx=ch.ctx, area=ch.chartArea, meta=ch.getDatasetMeta(1), data=ch.data.datasets[1].data;
-    var pos=_evp.lblPos[o.t]||(_evp.lblPos[o.t]={});
-    var F1="600 10px 'Inter',sans-serif";
-    var items=[], obst=[], placed=[];
+    var pos=_evp.lblPos[o.t]||(_evp.lblPos[o.t]={}), placed=[];
+    if(ch.$evpFecha) placed.push(ch.$evpFecha);
+    var F1=(o.foco?"700 12px":"700 10.5px")+" 'Inter',sans-serif";
+    var items=[], obst=[];
     meta.data.forEach(function(el,i){
       var p=data[i]; if(!p||!isFinite(p.y)||!el||!isFinite(el.x)||!isFinite(el.y)) return;
       obst.push({x:el.x,y:el.y,r:7.5});
       ctx.font=F1;
-      items.push({p:p,x:el.x,y:el.y,w:ctx.measureText(p.id).width,h:12});
+      items.push({p:p,x:el.x,y:el.y,w:ctx.measureText(p.id).width,h:o.foco?14:12});
     });
     function cost(r){
       var c=0;
@@ -24855,7 +24877,7 @@ var _evpLblPlugin={id:'evpLbl',
         ctx.beginPath(); ctx.moveTo(it.x,it.y); ctx.lineTo(nx,ny); ctx.stroke(); ctx.restore();
       }
       ctx.lineWidth=3.5; ctx.strokeStyle=th.halo;
-      ctx.font=F1; ctx.strokeText(it.p.id,r.x,yy); ctx.fillStyle=th.dk?'#A9BCCF':'#4A6377'; ctx.fillText(it.p.id,r.x,yy);
+      ctx.font=F1; ctx.strokeText(it.p.id,r.x,yy); ctx.fillStyle=th.lblE; ctx.fillText(it.p.id,r.x,yy);
     });
     ctx.restore();
   }
@@ -24876,8 +24898,8 @@ function _evpChartCfg(t){
     options:{responsive:true,maintainAspectRatio:false,animation:{duration:anim,easing:'easeInOutQuad'},
       layout:{padding:{top:6,right:8}},
       plugins:{legend:{display:false},
-        evpTrail:{t:t,hex:fam.hex,rastro:true},
-        evpLbl:{t:t},
+        evpTrail:{t:t,hex:fam.hex,rastro:true,foco:_evp.foco===t},
+        evpLbl:{t:t,foco:_evp.foco===t},
         tooltip:Object.assign({},th.tip,{
           filter:function(i){return !i.dataset._noTip&&i.raw&&isFinite(i.raw.y);},
           callbacks:{
@@ -24887,15 +24909,15 @@ function _evpChartCfg(t){
               if(p.f0&&p.f0!==f.fecha){ L.push('Primer cuadro ('+p.f0+'): '+p.y0.toFixed(2).replace('.',',')+'%'); L.push('Cambio de tasa: '+_evPb(p.dv)); }
               return L;}}})},
       scales:{
-        x:log?{type:'logarithmic',min:g.x.min,max:g.x.max,grid:{color:th.grid,display:false},border:{color:th.axis},
-            title:{display:true,text:'Días al vencimiento (escala log)',color:th.mu,font:{size:10.5,weight:'600'}},
-            ticks:{color:th.tick,font:{size:10},maxRotation:0,autoSkipPadding:14,callback:_evAxisTicks(true)}}
-          :{type:'linear',min:g.x.min,max:g.x.max,grid:{color:th.grid,display:false},border:{color:th.axis},
-            title:{display:true,text:'Días al vencimiento',color:th.mu,font:{size:10.5,weight:'600'}},
-            ticks:{color:th.tick,font:{size:10},maxRotation:0,autoSkipPadding:14,callback:function(v){return Math.round(v)+'d';}}},
-        y:{min:g.y.min,max:g.y.max,grid:{color:th.grid},border:{color:th.axis},
-          title:{display:true,text:t==='TAMAR'?'TNA proyectada (%)':t==='DL'?'TNA en USD (%)':'TNA (%)',color:th.mu,font:{size:10.5,weight:'600'}},
-          ticks:{color:th.tick,font:{size:10},stepSize:g.y.st,callback:function(v){return (Math.abs(v)<1e-9?0:v).toFixed(1).replace('.',',')+'%';}}}
+        x:log?{type:'logarithmic',min:g.x.min,max:g.x.max,grid:{color:th.gridE,display:false},border:{color:th.axisE},
+            title:{display:true,text:'Días al vencimiento (escala log)',color:th.titE,font:{size:11,weight:'700'}},
+            ticks:{color:th.tickE,font:{size:11,weight:'600'},maxRotation:0,autoSkipPadding:14,callback:_evAxisTicks(true)}}
+          :{type:'linear',min:g.x.min,max:g.x.max,grid:{color:th.gridE,display:false},border:{color:th.axisE},
+            title:{display:true,text:'Días al vencimiento',color:th.titE,font:{size:11,weight:'700'}},
+            ticks:{color:th.tickE,font:{size:11,weight:'600'},maxRotation:0,autoSkipPadding:14,callback:function(v){return Math.round(v)+'d';}}},
+        y:{min:g.y.min,max:g.y.max,grid:{color:th.gridE},border:{color:th.axisE},
+          title:{display:true,text:t==='TAMAR'?'TNA proyectada (%)':t==='DL'?'TNA en USD (%)':'TNA (%)',color:th.titE,font:{size:11,weight:'700'}},
+          ticks:{color:th.tickE,font:{size:11,weight:'600'},stepSize:g.y.st,callback:function(v){return (Math.abs(v)<1e-9?0:v).toFixed(1).replace('.',',')+'%';}}}
       }
     }
   };
@@ -24964,6 +24986,12 @@ function evpVel(ms){
   document.querySelectorAll('#evp-vel button').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-v')===ms); });
   if(_evp.playing){ if(_evp.timer) clearTimeout(_evp.timer); _evp.timer=setTimeout(_evpTick,_evp.speed); }
 }
+// Enfocar una curva (o volver a las cuatro): se rearma la vista sin cortar la reproducción
+function evpFoco(t){
+  _evp.foco=t||null;
+  renderEvolucion();
+  try{ var c=document.getElementById('evp-ctl'); if(c&&c.getBoundingClientRect().top<0) c.scrollIntoView({block:'start'}); }catch(e){}
+}
 function evpDesde(iso){
   _evpStop(); _evp.desde=iso||''; _evp.idx=0; _evp.autoplay=true;
   renderEvolucion();
@@ -25016,7 +25044,8 @@ function renderEvolPeli(el){
   h+='<div class="evol-sec-h evol-sec-curvas"><div class="evol-sec-l"><span class="evol-sec-eb">Película</span>'
     +'<span class="evol-sec-t">Las curvas, cierre por cierre</span>'
     +'<span class="evol-sec-s">Cada cuadro es la foto guardada al cierre de ese día. Ejes fijos: lo que se mueve es la curva.</span></div></div>';
-  h+='<div class="evp-ctl">'
+  var focos=[['','Las cuatro','Todas'],['TF','Tasa Fija','TF'],['CER','CER','CER'],['TAMAR','TAMAR','TAM'],['DL','Dollar-Linked','DL']];
+  h+='<div class="evp-ctl" id="evp-ctl">'
     +'<div class="evp-btns">'
     +  '<button type="button" class="evp-b" onclick="evpPaso(-1)" title="Cuadro anterior">‹</button>'
     +  '<button type="button" class="evp-b evp-play" id="evp-play" onclick="evpPlay()">▶</button>'
@@ -25024,6 +25053,9 @@ function renderEvolPeli(el){
     +'</div>'
     +'<div class="evp-fecha-w"><b id="evp-fecha"></b><span id="evp-n"></span></div>'
     +'<div class="evp-opts">'
+    +  '<span class="evol-ctl"><span class="evol-ctl-l">Curva</span><span class="pp-seg" id="evp-foco">'
+    +    focos.map(function(f){ return '<button type="button" class="'+((_evp.foco||'')===f[0]?'on':'')+'" onclick="evpFoco(\''+f[0]+'\')"><span class="evp-l">'+f[1]+'</span><span class="evp-s">'+f[2]+'</span></button>'; }).join('')
+    +  '</span></span>'
     +  '<span class="evol-ctl"><span class="evol-ctl-l">Cada cuadro</span><span class="pp-seg" id="evp-vel">'
     +    _EVP_VEL.map(function(v){ return '<button type="button" data-v="'+v[0]+'" class="'+(v[0]===_evp.speed?'on':'')+'" onclick="evpVel('+v[0]+')">'+v[1]+'</button>'; }).join('')
     +  '</span></span>'
@@ -25044,13 +25076,17 @@ function renderEvolPeli(el){
     +'<span><i class="evl-line dash"></i>Curva del primer cuadro ('+fr[0].fecha+')</span>'
     +'<span><i class="evp-rastro"></i>Rastro de los días anteriores</span>'
     +'</div><div class="evol-sec-r"><span class="evol-mu" style="font-size:10px">Pasá el mouse por un punto para ver cuánto se movió su tasa · el plazo y el eje X son los mismos que en la comparación</span></div></div>';
-  h+='<div class="evol-chart-grid">';
+  if(_evp.foco&&!(_evp.geo[_evp.foco]&&_evp.geo[_evp.foco].n)) _evp.foco=null;
+  h+='<div class="evol-chart-grid'+(_evp.foco?' evp-foco-grid':'')+'">';
   _EVP_CV.forEach(function(c){
+    if(_evp.foco&&c[0]!==_evp.foco) return;
     var fam=_EVOL_FAM[c[0]], g=_evp.geo[c[0]];
+    var btn=_evp.foco?'<button type="button" class="evp-zoom" onclick="evpFoco(\'\')" title="Volver a las cuatro curvas">✕ Ver las cuatro</button>'
+                     :'<button type="button" class="evp-zoom" onclick="evpFoco(\''+c[0]+'\')" title="Ver solo esta curva, más grande y con la fecha adentro">⤢ Enfocar</button>';
     h+='<div class="evol-chart-panel evol-cv" style="--fam:'+fam.col+'">'
-      +'<div class="evol-cv-h"><div><div class="evol-chart-ttl" style="color:'+fam.col+'">'+fam.lbl+'</div></div>'
+      +'<div class="evol-cv-h"><div class="evp-ttl-w"><div class="evol-chart-ttl" style="color:'+fam.col+'">'+fam.lbl+'</div>'+(g.n&&g.y?btn:'')+'</div>'
       +'<div class="evol-cv-k" id="'+c[1]+'-k"></div></div>'
-      +(g.n&&g.y?'<div class="evol-cv-box"><canvas id="'+c[1]+'"></canvas></div>'
+      +(g.n&&g.y?'<div class="evol-cv-box'+(_evp.foco?' evp-box-foco':'')+'"><canvas id="'+c[1]+'"></canvas></div>'
                :'<div class="evol-no-snap" style="padding:30px">Sin bonos de esta familia en los cierres elegidos</div>')
       +'</div>';
   });
@@ -27785,7 +27821,7 @@ body.ev-claro #tab-evolucion .evol-cv canvas{}
 /* Evolución · Película de cierres */
 #tab-evolucion .evol-tab-peli .evol-tab-lbl{color:var(--hi)}
 #tab-evolucion .evol-tab-peli.act .evol-tab-lbl{color:#fff}
-#tab-evolucion .evp-ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"btns fecha opts" "rng rng rng" "dias dias dias";align-items:center;gap:10px 16px;margin:0 0 10px;padding:12px 14px 10px;background:var(--c1);border:1px solid var(--bd-soft);border-radius:12px}
+#tab-evolucion .evp-ctl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"btns fecha" "opts opts" "rng rng" "dias dias";align-items:center;gap:10px 16px;margin:0 0 10px;padding:12px 14px 10px;background:var(--c1);border:1px solid var(--bd-soft);border-radius:12px}
 #tab-evolucion .evp-btns{grid-area:btns;display:flex;align-items:center;gap:6px}
 #tab-evolucion .evp-b{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd-soft);background:var(--c2);color:var(--txt);font:700 17px/1 'Inter',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .13s}
 #tab-evolucion .evp-b:hover{background:rgba(91,160,242,.14)}
@@ -27793,8 +27829,8 @@ body.ev-claro #tab-evolucion .evol-cv canvas{}
 #tab-evolucion .evp-b.evp-play.on{background:var(--c2);color:var(--bl)}
 #tab-evolucion .evp-fecha-w{grid-area:fecha;display:flex;flex-direction:column;gap:2px;min-width:0}
 #tab-evolucion .evp-fecha-w b{font-size:20px;font-weight:800;color:var(--txt);letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#tab-evolucion .evp-fecha-w span{font-size:10.5px;color:var(--mu)}
-#tab-evolucion .evp-opts{grid-area:opts;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+#tab-evolucion .evp-fecha-w span{font-size:10.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab-evolucion .evp-opts{grid-area:opts;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;justify-content:flex-start;padding-top:8px;border-top:1px solid var(--bd-soft)}
 #tab-evolucion .evp-desde{margin-right:0;padding:5px 8px;font-size:11.5px}
 #tab-evolucion .evp-rng-w{grid-area:rng;position:relative;height:18px}
 #tab-evolucion .evp-trk{position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--bar-bg);overflow:hidden}
@@ -27815,9 +27851,23 @@ body.light-mode #tab-evolucion .evp-b{background:#F4F7FB;border-color:#DCE5EF;co
 body.light-mode #tab-evolucion .evp-b.evp-play{background:#1560A8;border-color:#1560A8;color:#fff}
 body.light-mode #tab-evolucion .evp-b.evp-play.on{background:#F4F7FB;color:#1560A8}
 body.light-mode #tab-evolucion .evp-dia.act{background:#1560A8;border-color:#1560A8}
+#tab-evolucion .evp-ttl-w{display:flex;align-items:center;gap:10px}
+#tab-evolucion #evp-foco .evp-s{display:none}
+#tab-evolucion .evp-zoom{font:700 10.5px 'Inter',sans-serif;color:var(--txt);background:var(--c2);border:1px solid var(--bd-soft);border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+#tab-evolucion .evp-zoom:hover{background:rgba(91,160,242,.14);border-color:rgba(91,160,242,.45)}
+#tab-evolucion .evol-chart-grid.evp-foco-grid{grid-template-columns:1fr}
+#tab-evolucion .evol-cv-box.evp-box-foco{height:calc(100vh - 330px);min-height:400px;max-height:780px}
+/* Evolución: ejes de «¿Cuánto se movió cada curva?» con más contraste */
+#tab-evolucion .evol-fam-ax .evol-fam-trk span,#tab-evolucion .evol-fam-ax>div:last-child{font-size:10.5px;font-weight:600;color:#C3D2E1}
+#tab-evolucion .evol-fam-n em{color:#B4C6D8}
+body.light-mode #tab-evolucion .evol-fam-ax .evol-fam-trk span,body.light-mode #tab-evolucion .evol-fam-ax>div:last-child{color:#2C4256}
+body.light-mode #tab-evolucion .evol-fam-n em{color:#3A5166}
+body.light-mode #tab-evolucion .evp-zoom{background:#F4F7FB;border-color:#D2DEEA;color:#13273B}
 @media (max-width:700px){
-  #tab-evolucion .evp-ctl{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"btns fecha" "rng rng" "dias dias" "opts opts";padding:10px 10px 9px}
-  #tab-evolucion .evp-opts{justify-content:flex-start}
+  #tab-evolucion .evol-cv-box.evp-box-foco{height:clamp(360px,120vw,560px)}
+  #tab-evolucion #evp-foco .evp-l{display:none}
+  #tab-evolucion #evp-foco .evp-s{display:inline}
+  #tab-evolucion .evp-ctl{grid-template-areas:"btns fecha" "rng rng" "dias dias" "opts opts";padding:10px 10px 9px}
   #tab-evolucion .evp-fecha-w b{font-size:17px}
 }
 
