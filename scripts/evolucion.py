@@ -205,12 +205,30 @@ def armar_bases():
     print("bases.json:", ", ".join(sorted(elegidas)))
 
 
+def feriado_en_el_medio(dia, ahora, feriados):
+    """Feriado de lunes a viernes entre el cierre y la corrida (sin contar el día del cierre). En esos
+    feriados puede haber algo de operación (el 07/12/2026 data912 registró precios con poco volumen), así
+    que lo que muestra el mercado ya no es el cierre de ese día."""
+    d = dia + dt.timedelta(days=1)
+    while d <= ahora.date():
+        if d.weekday() < 5 and d.isoformat() in feriados:
+            return d
+        d += dt.timedelta(days=1)
+    return None
+
+
 def capturar():
     ahora = dt.datetime.now(TZ)
-    dia = dia_del_cierre(ahora, _feriados())
+    feriados = _feriados()
+    dia = dia_del_cierre(ahora, feriados)
     if dia is None:
         print(f"{ahora:%d/%m %H:%M}: la rueda está abierta y los precios no son de cierre. No se guarda nada "
               "(lo toma la próxima corrida).")
+        return False
+    fer = feriado_en_el_medio(dia, ahora, feriados)
+    if fer is not None:
+        print(f"{ahora:%d/%m %H:%M}: entre el cierre del {dia:%d/%m} y ahora hubo un feriado ({fer:%d/%m}) que pudo "
+              "tener operación; los precios ya no son los de ese cierre. No se guarda nada.")
         return False
     print(f"Corrida del {ahora:%d/%m %H:%M}: los precios son del cierre del {dia:%d/%m/%Y}.")
     # La página arma la foto con el reloj en el cierre de ese día: días al vencimiento y TNA de ese cierre

@@ -33,14 +33,16 @@ Reglas para cada mejora:
   de atraso y la foto quedaba con la fecha de la corrida (se perdieron los cierres del 11/12, 14/12 y 15/12, y
   otros quedaron corridos un día). Ahora la foto va al día del cierre al que pertenecen los precios, la página la
   arma con el reloj de ese cierre, con la rueda abierta no se guarda y hay cuatro horarios por cierre. Se
-  corrigieron los guardados: «10/12» → 09/12, «11/12» → 10/12, «08/12» (feriado) → 04/12 y se sacó el «15/12»
+  corrigieron los guardados: «10/12» → 09/12, «11/12» → 10/12, y se sacaron el «08/12» (feriado) y el «15/12»
   (precios de mitad de rueda). Nueva acción `recalcular` en scripts/evolucion.py para estos casos.
-- **2026-12-18 · Cierres faltantes de Evolución, reconstruidos.** Con la nueva acción `reconstruir` se armaron el
-  27/11, 11/12, 14/12 y 15/12 (no se habían guardado) y se rehicieron el 30/11 y el 01/12 (eran precios de mitad
-  de rueda), con los precios de cierre de la serie diaria de Fonditos y el A3500 del BCRA. Fonditos fecha bien
-  hasta el 04/12 y desde el 09/12 pone en cada día el cierre del día hábil anterior (comprobado: 41 a 45 bonos
-  idénticos a nuestros cierres en 8 días). Quedan afuera los bonos cuyo precio en Fonditos no coincidió siempre
-  con los nuestros (D29E7 siempre; D31M7, TZV27 y TZV28 desde el 11/12). Ahora hay los 14 cierres del 26/11 al 17/12.
+- **2026-12-18 · Cierres faltantes de Evolución, reconstruidos y revisados.** Con la nueva acción `reconstruir`
+  se armaron el 27/11, 11/12, 14/12 y 15/12 (no se habían guardado) y se rehizo el 30/11 (eran precios de mitad de
+  rueda), con los precios de cierre de la serie diaria de Fonditos y el A3500 del BCRA. Antes se fechó cada día de
+  Fonditos contra el histórico de data912 (bonos en dólares, fechado por día de operación): Fonditos fecha bien hasta
+  el 03/12; su 01/12 repite el 30/11; su 04/12, 07/12 y 09/12 traen el 07/12 (feriado con algo de operación), y
+  desde el 10/12 cada día trae el cierre hábil anterior. Por eso el 01/12 y el 04/12 quedan con lo que guardamos ese
+  día (no hay otra fuente para chequearlos), y la foto del 08/12 de madrugada (que era la del 07/12) se descarta. La
+  captura automática ya no guarda nada si entre el cierre y la corrida hubo un feriado de semana.
 - **2026-12-18 · Principal: afuera el «Resumen de hoy» viejo.** Se borró la primera `_ppSummaryHTML` (la lista
   de subas/caídas con clases `.pps-*`), que estaba tapada por la versión en tarjetas (`.pps2-*`) del final del
   archivo, y todo el CSS `.pps`/`.pps-*` que solo usaba ella (106 líneas menos). Así un arreglo al resumen ya no
