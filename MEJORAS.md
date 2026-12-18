@@ -25,9 +25,16 @@ Reglas para cada mejora:
 - **2026-12-18 · Evolución: «▶ Película» de las curvas, cierre por cierre** (pedido de Santi). Nueva vista al lado de
   «Otra fecha»: baja todos los cierres de `evolucion/historial` y los pasa uno por uno (0,5 s, 1 s o 2 s por cuadro)
   en los cuatro gráficos de curvas, con ejes fijos para toda la película, la curva del primer cuadro punteada y el
-  rastro tenue de los días anteriores. Puntos verdes o rojos según cuánto se movió la TNA desde el primer cuadro;
-  en pausa se ven los tickers. Barra para arrastrar, botones de cuadro anterior/siguiente, fechas clicables, «Desde»
-  y escala igual/propia. Si ya se trajeron precios en vivo, el último cuadro es «Hoy». No cambia ningún número.
+  rastro tenue de los días anteriores. Puntos verdes o rojos según cuánto se movió la TNA desde el primer cuadro,
+  cada uno con su ticker todo el tiempo (el cambio de tasa, en el tooltip; el último cuadro no agrega nada). Barra
+  para arrastrar, cuadro anterior/siguiente, fechas clicables, velocidad 0,25/0,5/1/2 s, «Desde» y escala
+  igual/propia. Si ya se trajeron precios en vivo, el último cuadro es «Hoy». No cambia ningún número.
+- **2026-12-18 · Bases de Evolución con la fecha del cierre real.** GitHub largaba la tarea de las 17:35 con horas
+  de atraso y la foto quedaba con la fecha de la corrida (se perdieron los cierres del 11/12, 14/12 y 15/12, y
+  otros quedaron corridos un día). Ahora la foto va al día del cierre al que pertenecen los precios, la página la
+  arma con el reloj de ese cierre, con la rueda abierta no se guarda y hay cuatro horarios por cierre. Se
+  corrigieron los guardados: «10/12» → 09/12, «11/12» → 10/12, «08/12» (feriado) → 04/12 y se sacó el «15/12»
+  (precios de mitad de rueda). Nueva acción `recalcular` en scripts/evolucion.py para estos casos.
 - **2026-12-18 · Principal: afuera el «Resumen de hoy» viejo.** Se borró la primera `_ppSummaryHTML` (la lista
   de subas/caídas con clases `.pps-*`), que estaba tapada por la versión en tarjetas (`.pps2-*`) del final del
   archivo, y todo el CSS `.pps`/`.pps-*` que solo usaba ella (106 líneas menos). Así un arreglo al resumen ya no

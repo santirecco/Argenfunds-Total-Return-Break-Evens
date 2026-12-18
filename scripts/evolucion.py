@@ -14,6 +14,10 @@ Uso:
   python scripts/evolucion.py desde-commit <commit> <AAAA-MM-DDTHH:MM>
       Foto armada con los precios guardados en una versión vieja de index.html del repo
       (para completar días que la tarea no capturó). La hora es la del commit, en hora Argentina.
+  python scripts/evolucion.py recalcular <AAAA-MM-DD guardado> <AAAA-MM-DD cierre>
+      Corrige una foto guardada con la fecha equivocada: mismos precios, TC y TAMAR, pero con los días al
+      vencimiento, las TNA y los break-evens del cierre indicado, armados con la versión de index.html con
+      la que se tomó la foto. Si las fechas son distintas, borra el archivo viejo.
   python scripts/evolucion.py bases
       Solo vuelve a armar evolucion/bases.json con el historial.
 """
@@ -51,7 +55,17 @@ def _servir(carpeta):
     return srv
 
 
-async def _foto(carpeta, en_vivo=True, reloj=None):
+# Pone en la página los precios, el TC y la TAMAR de una foto guardada (para recalcularla)
+_PONER_FOTO = """(v)=>{
+  BONDS.forEach(function(b){ var k=v.bonds[b.id]; if(k&&k.P>0) b.P=k.P; });
+  if(v.tcSpot>0){ TC_SPOT_DISPLAY=v.tcSpot; TC_SPOT=v.tcSpot*100; }
+  if(v.tamarHoy!=null) tamR=v.tamarHoy;
+  try{ reclasificarCERconocidos(); reclasificarTAMARconocidos(); }catch(e){}
+  try{ go(); }catch(e){}
+}"""
+
+
+async def _foto(carpeta, en_vivo=True, reloj=None, con_foto=None):
     srv = _servir(carpeta)
     url = f"http://127.0.0.1:{srv.server_port}/index.html"
     async with async_playwright() as p:
@@ -83,6 +97,8 @@ async def _foto(carpeta, en_vivo=True, reloj=None):
             await pag.wait_for_timeout(8000)
         else:
             estado = "precios guardados en el archivo"
+        if con_foto is not None:
+            await pag.evaluate(_PONER_FOTO, con_foto)
         foto = await pag.evaluate("buildSnapshot()")
         extra = await pag.evaluate("({tc:(document.getElementById('tc-spot-status')||{}).textContent||''})")
         await nav.close()
@@ -217,12 +233,49 @@ def desde_commit(commit, cuando_txt):
     armar_bases()
 
 
+def recalcular(guardado_txt, dia_txt):
+    vieja_ruta = HIST / f"{guardado_txt}.json"
+    vieja = json.loads(vieja_ruta.read_text(encoding="utf-8"))
+    dia = dt.date.fromisoformat(dia_txt)
+    rel = vieja_ruta.relative_to(RAIZ).as_posix()
+    commit = subprocess.run(["git", "-C", str(RAIZ), "log", "-1", "--format=%H", "--diff-filter=AM", "--", rel],
+                            check=True, capture_output=True, text=True).stdout.strip()
+    if not commit:
+        raise SystemExit(f"No encuentro en git el commit que guardó {rel}.")
+    with tempfile.TemporaryDirectory() as tmp:
+        html = subprocess.run(["git", "-C", str(RAIZ), "show", f"{commit}^:index.html"],
+                              check=True, capture_output=True).stdout
+        (pathlib.Path(tmp) / "index.html").write_bytes(html)
+        reloj = dt.datetime.combine(dia, HORA_CIERRE, tzinfo=TZ)
+        foto, _, _ = asyncio.run(_foto(tmp, en_vivo=False, reloj=reloj, con_foto=vieja))
+    # Los mismos bonos que la foto original, con sus mismos precios
+    foto["bonds"] = {k: v for k, v in foto["bonds"].items() if k in vieja["bonds"]}
+    faltan = sorted(set(vieja["bonds"]) - set(foto["bonds"]))
+    distintos = [k for k, v in foto["bonds"].items() if v["P"] != vieja["bonds"][k]["P"]]
+    if faltan or distintos:
+        raise SystemExit(f"La foto recalculada no coincide con la original (faltan {faltan}, precios distintos {distintos}).")
+    foto["tcSpot"], foto["tamarHoy"] = vieja.get("tcSpot"), vieja.get("tamarHoy")
+    capturado = vieja.get("capturado") or f"{vieja['fechaISO']}T{vieja.get('hora', '00:00')}"
+    cuando = dt.datetime.fromisoformat(capturado[:16]).replace(tzinfo=TZ)
+    fuente = vieja.get("fuente", "cierre automático")
+    if guardado_txt != dia_txt:
+        fuente += f" · guardada como {guardado_txt[8:]}/{guardado_txt[5:7]}, fecha corregida"
+    foto["capturado"] = cuando.isoformat(timespec="minutes")
+    _guardar(foto, cuando, fuente, vieja.get("estadoPrecios", ""), dia)
+    if guardado_txt != dia_txt:
+        vieja_ruta.unlink()
+        print(f"Borrado {rel}.")
+    armar_bases()
+
+
 if __name__ == "__main__":
     accion = sys.argv[1] if len(sys.argv) > 1 else "capturar"
     if accion == "capturar":
         capturar()
     elif accion == "desde-commit":
         desde_commit(sys.argv[2], sys.argv[3])
+    elif accion == "recalcular":
+        recalcular(sys.argv[2], sys.argv[3])
     elif accion == "bases":
         armar_bases()
     else:
