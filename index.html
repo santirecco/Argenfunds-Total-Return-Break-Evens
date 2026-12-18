@@ -24664,9 +24664,9 @@ function renderEvolucion(){
 // Color de cada punto: cambio de TNA contra el primer cuadro en que aparece el bono.
 // ═══════════════════════════════════════════════════
 var _evp={cache:{}, fechas:null, cargando:false, msg:'', frames:[], idx:0, playing:false, timer:null,
-  speed:500, desde:'', charts:{}, geo:null, autoplay:true};
+  speed:500, desde:'', charts:{}, geo:null, autoplay:true, lblPos:{}};
 var _EVP_CV=[['TF','evp-ch-tf'],['CER','evp-ch-cer'],['TAMAR','evp-ch-tam'],['DL','evp-ch-dl']];
-var _EVP_VEL=[[500,'0,5 s'],[1000,'1 s'],[2000,'2 s']];
+var _EVP_VEL=[[250,'0,25 s'],[500,'0,5 s'],[1000,'1 s'],[2000,'2 s']];
 
 // Lista de cierres (API de GitHub) y bajada de cada archivo; si algo falla, se usan los de bases.json
 function _evpCargar(){
@@ -24807,24 +24807,78 @@ var _evpTrailPlugin={id:'evpTrail',
   }
 };
 
+// Tickers pegados a cada punto, también mientras corre la película: se ubican sobre la posición animada
+// del punto y cada etiqueta trata de quedarse del mismo lado que en el cuadro anterior (así no saltan).
+// En pausa se suma el cambio de tasa desde el primer cuadro.
+var _evpLblPlugin={id:'evpLbl',
+  afterDatasetsDraw:function(ch){
+    var o=ch.options.plugins.evpLbl; if(!o) return;
+    var th=_evTheme(), ctx=ch.ctx, area=ch.chartArea, meta=ch.getDatasetMeta(1), data=ch.data.datasets[1].data;
+    var pos=_evp.lblPos[o.t]||(_evp.lblPos[o.t]={}), conCambio=!_evp.playing;
+    var F1="600 10px 'Inter',sans-serif", F2="800 10px 'Inter',sans-serif";
+    var items=[], obst=[], placed=[];
+    meta.data.forEach(function(el,i){
+      var p=data[i]; if(!p||!isFinite(p.y)||!el||!isFinite(el.x)||!isFinite(el.y)) return;
+      obst.push({x:el.x,y:el.y,r:7.5});
+      ctx.font=F1; var w1=ctx.measureText(p.id).width, dl=conCambio?(p.dl||''):'', w2=0;
+      if(dl){ ctx.font=F2; w2=ctx.measureText(dl).width; }
+      items.push({p:p,x:el.x,y:el.y,w1:w1,dl:dl,w:w1+(w2?4+w2:0),h:12});
+    });
+    function cost(r){
+      var c=0;
+      if(r.x<area.left+2||r.x+r.w>area.right-2||r.y<area.top+2||r.y+r.h>area.bottom-2) c+=100;
+      for(var i=0;i<placed.length;i++){var q=placed[i]; if(r.x<q.x+q.w&&r.x+r.w>q.x&&r.y<q.y+q.h&&r.y+r.h>q.y) c+=10;}
+      for(var j=0;j<obst.length;j++){var b=obst[j]; var cx=Math.max(r.x,Math.min(b.x,r.x+r.w)), cy=Math.max(r.y,Math.min(b.y,r.y+r.h)); if((cx-b.x)*(cx-b.x)+(cy-b.y)*(cy-b.y)<b.r*b.r) c+=3;}
+      return c;
+    }
+    items.forEach(function(it){
+      var w=it.w, h=it.h, cands=[], prev=pos[it.p.id];
+      if(prev) cands.push({x:it.x+prev.dx,y:it.y+prev.dy});
+      [0,1,2,3].forEach(function(ring){
+        var dy=ring*(h+3), gx=9+ring*6;
+        cands.push({x:it.x+gx,y:it.y-h/2-dy},{x:it.x-gx-w,y:it.y-h/2-dy});
+        if(ring) cands.push({x:it.x+gx,y:it.y-h/2+dy},{x:it.x-gx-w,y:it.y-h/2+dy});
+        cands.push({x:it.x-w/2,y:it.y-9-h-dy},{x:it.x-w/2,y:it.y+9+dy});
+      });
+      var best=null, bc=1e9;
+      for(var k=0;k<cands.length;k++){ var r={x:cands[k].x,y:cands[k].y,w:w,h:h}, c=cost(r); if(c<bc){bc=c;best=r;} if(c===0) break; }
+      best.x=Math.min(Math.max(best.x,area.left+2),area.right-w-2);
+      placed.push(best); it.rect=best;
+      pos[it.p.id]={dx:best.x-it.x, dy:best.y-it.y};
+    });
+    ctx.save(); ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.lineJoin='round';
+    items.forEach(function(it){
+      var r=it.rect, yy=r.y+r.h/2;
+      var nx=Math.max(r.x,Math.min(it.x,r.x+r.w)), ny=Math.max(r.y,Math.min(it.y,r.y+r.h));
+      if(Math.sqrt((nx-it.x)*(nx-it.x)+(ny-it.y)*(ny-it.y))>16){
+        ctx.save(); ctx.strokeStyle=th.mu; ctx.globalAlpha=.55; ctx.lineWidth=.8;
+        ctx.beginPath(); ctx.moveTo(it.x,it.y); ctx.lineTo(nx,ny); ctx.stroke(); ctx.restore();
+      }
+      ctx.lineWidth=3.5; ctx.strokeStyle=th.halo;
+      ctx.font=F1; ctx.strokeText(it.p.id,r.x,yy); ctx.fillStyle=th.dk?'#A9BCCF':'#4A6377'; ctx.fillText(it.p.id,r.x,yy);
+      if(it.dl){ var x2=r.x+it.w1+4; ctx.font=F2; ctx.strokeText(it.dl,x2,yy); ctx.fillStyle=_evDirCol(it.p.dir,th); ctx.fillText(it.dl,x2,yy); }
+    });
+    ctx.restore();
+  }
+};
+
 function _evpChartCfg(t){
   var fam=_EVOL_FAM[t], g=_evp.geo[t], th=_evTheme(), log=_evolXLog, fr=_evp.frames[_evp.idx][t];
   var anim=Math.min(450,Math.round(_evp.speed*0.7));
   return {
     type:'scatter',
-    plugins:[_evpTrailPlugin,_evPairsPlugin],
+    plugins:[_evpTrailPlugin,_evpLblPlugin],
     data:{datasets:[
       {label:'Curva',data:fr.curva.slice(),showLine:true,borderColor:fam.hex,borderWidth:2.6,pointRadius:0,pointHitRadius:0,fill:false,order:4,_noTip:true},
       {label:'Bonos',data:fr.pts.slice(),pointRadius:5.5,pointHoverRadius:8,borderWidth:2,
         backgroundColor:function(c){var p=c.raw;return _evDirCol(p?p.dir:0,_evTheme());},
-        borderColor:function(){return _evTheme().halo;},order:1},
-      {label:'Etiquetas',data:fr.ok.slice(),pointRadius:0,pointHitRadius:0,pointHoverRadius:0,order:5,_noTip:true}
+        borderColor:function(){return _evTheme().halo;},order:1}
     ]},
     options:{responsive:true,maintainAspectRatio:false,animation:{duration:anim,easing:'easeInOutQuad'},
       layout:{padding:{top:6,right:8}},
       plugins:{legend:{display:false},
         evpTrail:{t:t,hex:fam.hex,rastro:true},
-        evPairs:{today:2,r:5.5,arrows:false,labels:!_evp.playing},
+        evpLbl:{t:t},
         tooltip:Object.assign({},th.tip,{
           filter:function(i){return !i.dataset._noTip&&i.raw&&isFinite(i.raw.y);},
           callbacks:{
@@ -24874,8 +24928,6 @@ function _evpPintar(){
     var ch=_evp.charts[c[1]], f=fr[c[0]]; if(!ch||!f) return;
     ch.data.datasets[0].data=f.curva.slice();
     ch.data.datasets[1].data=f.pts.slice();
-    ch.data.datasets[2].data=f.ok.slice();
-    ch.options.plugins.evPairs.labels=!_evp.playing;
     ch.options.animation.duration=Math.min(450,Math.round(_evp.speed*0.7));
     ch.update();
   });
@@ -24938,6 +24990,7 @@ function renderEvolPeli(el){
   var seguia=_evp.playing;   // si se vuelve a pintar en medio de la reproducción (por ejemplo, llegan las bases), sigue
   _evpStop();
   _evpBorrarCharts();
+  _evp.lblPos={};
   if(!_evp.fechas){
     el.innerHTML='<div class="evol-no-snap">'+(_evp.msg||'Cargando los cierres guardados…')+'</div>';
     _evpCargar(); return;
@@ -24991,7 +25044,7 @@ function renderEvolPeli(el){
     +'<span><i class="evl-line"></i>Curva del cuadro</span>'
     +'<span><i class="evl-line dash"></i>Curva del primer cuadro ('+fr[0].fecha+')</span>'
     +'<span><i class="evp-rastro"></i>Rastro de los días anteriores</span>'
-    +'</div><div class="evol-sec-r"><span class="evol-mu" style="font-size:10px">En pausa se ven los tickers · el plazo y el eje X son los mismos que en la comparación</span></div></div>';
+    +'</div><div class="evol-sec-r"><span class="evol-mu" style="font-size:10px">En pausa, cada ticker suma el cambio de tasa · el plazo y el eje X son los mismos que en la comparación</span></div></div>';
   h+='<div class="evol-chart-grid">';
   _EVP_CV.forEach(function(c){
     var fam=_EVOL_FAM[c[0]], g=_evp.geo[c[0]];
