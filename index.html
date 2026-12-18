@@ -1624,33 +1624,6 @@ body.light-mode .pp-tbl tbody tr:nth-child(even) td{background:rgba(30,60,100,.0
 .pp-key{display:inline-flex;align-items:center;gap:5px;margin-right:12px;vertical-align:top}
 .pp-key i{display:inline-block;width:14px;height:7px;border-radius:2px}
 @media (max-width:1100px){.pp-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-cell:nth-child(3){border-left:none}.pp-cell:nth-child(n+3){border-top:1px solid var(--bd)}}
-.pps{border:1px solid var(--bd);border-radius:10px;background:var(--c2);margin-bottom:14px;overflow:hidden}
-.pps-h{display:flex;align-items:baseline;gap:12px;padding:8px 14px 7px;border-bottom:1px solid var(--bd);flex-wrap:wrap}
-.pps-t{font-size:12px;font-weight:700;color:var(--txt);letter-spacing:-.1px}
-.pps-m{font-size:9.5px;color:var(--mu);margin-left:auto}
-.pps-m b{color:var(--txt);font-weight:600}
-.pps-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.pps-c{padding:8px 14px 10px;border-left:1px solid var(--bd);min-width:0}
-.pps-c:first-child{border-left:none}
-.pps-k{display:flex;justify-content:space-between;align-items:baseline;font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
-.pps-k span{text-transform:none;letter-spacing:0;font-weight:500}
-.pps-row{display:grid;grid-template-columns:6px 54px minmax(0,1fr) auto;align-items:center;column-gap:8px;height:17px;font-size:10.5px}
-.pps-dot{width:6px;height:6px;border-radius:50%}
-.pps-tk{font-weight:700;color:var(--txt);letter-spacing:.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pps-bar{height:5px;background:var(--bar-bg);border-radius:3px;overflow:hidden}
-.pps-bar i{display:block;height:100%;border-radius:3px}
-.pps-v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.pps-v small{font-weight:500;color:var(--mu);margin-left:6px;font-size:9px}
-.pps-empty{font-size:10px;color:var(--mu);font-style:italic;padding:18px 0;text-align:center}
-.pps-br{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--bar-bg);margin:1px 0 4px}
-.pps-br i{display:block;height:100%}
-.pps-brl{display:flex;justify-content:space-between;font-size:9.5px;color:var(--mu);margin-bottom:5px}
-.pps-brl b{font-weight:700}
-.pps-fr{display:grid;grid-template-columns:6px minmax(0,1fr) auto auto;align-items:center;column-gap:8px;height:16px;font-size:10px}
-.pps-fr .n{color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pps-fr .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-.pps-fr .s{color:var(--mu);font-variant-numeric:tabular-nums;text-align:right;min-width:40px}
-@media (max-width:1100px){.pps-g{grid-template-columns:repeat(2,minmax(0,1fr))}.pps-c:nth-child(3){border-left:none}.pps-c:nth-child(n+3){border-top:1px solid var(--bd)}}
 body.light-mode .pp-seg button.on{background:rgba(28,111,194,.12)}
 body.light-mode .pp-q.b i{background:rgba(14,158,140,.5)}
 body.light-mode .pp-q.a i{background:rgba(138,100,16,.45)}
@@ -10184,72 +10157,6 @@ function _ppFamHTML(fam,rows){
   });
   h+='</tbody></table></div></div>';
   return {html:h,usedSnap:rows.some(function(r){return r.src==='snap';})};
-}
-
-// Resumen compacto del día: más operados, mayores subas, mayores caídas y pulso por familia
-function _ppSummaryHTML(shift,todayISO){
-  var all=[];
-  PP_FAMS.forEach(function(f){ _ppRows(f,shift,todayISO).forEach(function(r){ r.fam=f; all.push(r); }); });
-  var N=3;
-  function pct(v){ return (v>0?'+':v<0?'−':'')+_ppN(Math.abs(v),2)+'%'; }
-  function row(r,w,valCol,val,sub,i){
-    var barCol=valCol==='var(--txt)'?r.fam.col:valCol;
-    return '<div class="pps-row" title="'+r.tk+' · '+r.fam.name+' · vto '+_ppDate(r.mat)+'">'
-      +'<span class="pps-dot" style="background:'+r.fam.col+'"></span>'
-      +'<span class="pps-tk">'+r.tk+'</span>'
-      +'<span class="pps-bar"><i style="width:'+Math.max(3,Math.round(w*100))+'%;background:'+barCol+'"></i></span>'
-      +'<span class="pps-v" style="color:'+valCol+'">'+val+(sub?'<small>'+sub+'</small>':'')+'</span>'
-      +'</div>';
-  }
-  function col(k,meta,inner){ return '<div class="pps-c"><div class="pps-k">'+k+(meta?'<span>'+meta+'</span>':'')+'</div>'+inner+'</div>'; }
-  var empty='<div class="pps-empty">Sin datos del feed todavía</div>';
-
-  // Más operados
-  var vols=all.filter(function(r){return r.vol>0;}).sort(function(a,b){return b.vol-a.vol;});
-  var totV=vols.reduce(function(s,r){return s+r.vol;},0), totO=all.reduce(function(s,r){return s+(r.ops||0);},0);
-  var cV=vols.length?vols.slice(0,N).map(function(r,i){
-    return row(r,r.vol/vols[0].vol,'var(--txt)',_ppBig(r.vol),_ppN(r.vol/totV*100,0)+'%',i);
-  }).join(''):empty;
-
-  // Subas y caídas
-  var chg=all.filter(function(r){return r.dPct!=null&&!r.thin;});
-  var up=chg.filter(function(r){return r.dPct>0.00001;}).sort(function(a,b){return b.dPct-a.dPct;});
-  var dn=chg.filter(function(r){return r.dPct<-0.00001;}).sort(function(a,b){return a.dPct-b.dPct;});
-  var mx=Math.max(up.length?up[0].dPct:0, dn.length?-dn[0].dPct:0)||1;
-  function bps(r){ return r.dTna!=null?(r.dTna>0?'+':'')+_ppN(r.dTna,0)+' pb':''; }
-  var cU=up.length?up.slice(0,N).map(function(r,i){ return row(r,r.dPct/mx,'var(--gr)',pct(r.dPct),bps(r),i); }).join(''):empty;
-  var cD=dn.length?dn.slice(0,N).map(function(r,i){ return row(r,-r.dPct/mx,'var(--rd)',pct(r.dPct),bps(r),i); }).join(''):empty;
-
-  // Pulso: amplitud del mercado + variación promedio y peso en el volumen por familia
-  var nU=up.length,nD=dn.length,nE=chg.length-nU-nD,nT=chg.length||1;
-  var pulse='<div class="pps-br">'
-    +'<i style="width:'+(nU/nT*100)+'%;background:var(--gr)"></i>'
-    +'<i style="width:'+(nE/nT*100)+'%;background:var(--mu);opacity:.35"></i>'
-    +'<i style="width:'+(nD/nT*100)+'%;background:var(--rd)"></i></div>'
-    +'<div class="pps-brl"><span><b style="color:var(--gr)">'+nU+'</b> suben · '+nE+' sin cambio</span><span><b style="color:var(--rd)">'+nD+'</b> bajan</span></div>';
-  PP_FAMS.forEach(function(f){
-    var g=chg.filter(function(r){return r.fam===f;});
-    var av=g.length?g.reduce(function(s,r){return s+r.dPct;},0)/g.length:null;
-    var fv=vols.filter(function(r){return r.fam===f;}).reduce(function(s,r){return s+r.vol;},0);
-    var c=av==null?'var(--mu)':av>0.00001?'var(--gr)':av<-0.00001?'var(--rd)':'var(--mu)';
-    pulse+='<div class="pps-fr"><span class="pps-dot" style="background:'+f.col+'"></span>'
-      +'<span class="n">'+f.name+'</span>'
-      +'<span class="v" style="color:'+c+'">'+(av!=null?pct(av):'—')+'</span>'
-      +'<span class="s">'+(totV>0?_ppN(fv/totV*100,0)+'% vol':'—')+'</span></div>';
-  });
-
-  var hasQ=Object.keys(PX_QUOTES).length>0;
-  var meta='Liquidación <b>'+_ppDateObj(getT1())+'</b> · volumen '+(_PP_VOLR?PP_VOLP_LBL[PP_STATE.volP]:'total')+' <b>'+_ppBig(totV)+'</b> · <b>'+(totO?_ppN(totO,0):'—')+'</b> operaciones'+(hasQ?' · data912 '+PX_QUOTES_TS:'');
-  if(!vols.length&&!chg.length){
-    return '<div class="pps pps-mini"><span class="pps-t">Resumen de hoy</span><span class="pps-mu">Sin datos del feed todavía: se completa al traer precios en vivo</span><span class="pps-m">'+meta+'</span></div>';
-  }
-  return '<div class="pps">'
-    +'<div class="pps-g">'
-    +'<div class="pps-c pps-pulse"><div class="pps-k">Resumen de hoy<span>var. prom · peso</span></div>'+pulse+'</div>'
-    +col('Más operados'+(_PP_VOLR?' · '+PP_VOLP_LBL[PP_STATE.volP]:''),'% del total',cV)
-    +col('Mayores subas','precio · Δ tasa',cU)
-    +col('Mayores caídas','precio · Δ tasa',cD)
-    +'</div><div class="pps-foot">'+meta+'</div></div>';
 }
 
 function renderPrincipal(){
@@ -27258,19 +27165,6 @@ body.light-mode details.af-fold>summary{background:#F4F7FB;border-color:#DCE5EF}
 .pp-pk .a{text-align:left;color:var(--gd)}
 .pp-sp2{font-size:9.5px;font-weight:700;color:var(--mu);background:var(--bar-bg);border-radius:4px;padding:1px 6px;min-width:34px;text-align:center}
 .pp-sp2.wide{color:var(--ta);box-shadow:inset 0 0 0 1px rgba(240,165,62,.55)}
-#pp-root .pps{margin:2px 0 14px;border-color:var(--bd-soft);background:var(--c1)}
-#pp-root .pps-g{grid-template-columns:1.15fr 1fr 1fr 1fr}
-#pp-root .pps-c{padding:9px 14px 9px;border-left-color:var(--bd-soft)}
-#pp-root .pps-k{margin-bottom:6px}
-#pp-root .pps-pulse .pps-k{color:var(--txt);font-size:9.5px}
-#pp-root .pps-row{height:18px}
-#pp-root .pps-fr{height:17px}
-#pp-root .pps-foot{font-size:9.5px;color:var(--mu);padding:5px 14px 6px;border-top:1px solid var(--bd-soft);text-align:right}
-#pp-root .pps-foot b{color:var(--txt);font-weight:600}
-#pp-root .pps-mini{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px}
-#pp-root .pps-mini .pps-m{margin-left:auto}
-#pp-root .pps-mu{font-size:10.5px;color:var(--mu)}
-body.light-mode #pp-root .pps{background:#FFFFFF;border-color:#D2DEEA}
 
 /* Curva Única: sin la tabla de supuestos (repite el panel de proyecciones) */
 #tab-curvaunica .uni-sup{display:none!important}

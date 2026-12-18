@@ -14,11 +14,7 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Principal: sacar el «Resumen de hoy» viejo que ya no se usa.** En index.html hay dos `_ppSummaryHTML`: la
-   primera (lista de subas/caídas con clases `.pps-*`) quedó tapada por la segunda (tarjetas `.pps2-*`, al final
-   del archivo), que es la que se ve. Borrar la primera y el CSS `.pps-*` que solo usa ella, para que un arreglo
-   no vuelva a caer en la versión muerta.
-2. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
+1. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
    ejecuta al abrir la página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del
    index.html publicado y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio,
    Matriz 3D en el sitio dependería de la CDN (sin conexión no hay gráfico). Decidir si vale la pena.
@@ -26,6 +22,10 @@ Reglas para cada mejora:
 
 ## Hechas
 
+- **2026-12-18 · Principal: afuera el «Resumen de hoy» viejo.** Se borró la primera `_ppSummaryHTML` (la lista
+  de subas/caídas con clases `.pps-*`), que estaba tapada por la versión en tarjetas (`.pps2-*`) del final del
+  archivo, y todo el CSS `.pps`/`.pps-*` que solo usaba ella (106 líneas menos). Así un arreglo al resumen ya no
+  puede caer en la versión muerta. La página se ve igual (capturas idénticas) y no cambia ningún número.
 - **2026-12-17 · Capturas de `verificar.py` con los gráficos completos.** El script de control ahora apaga las
   animaciones de Chart.js antes de cargar la página (envuelve `Chart` para que cada gráfico nazca con
   `animation:false`, también los que traen su propia duración), sin tocar index.html. Con el reloj fijo, sin esto
