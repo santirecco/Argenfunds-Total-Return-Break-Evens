@@ -24809,20 +24809,20 @@ var _evpTrailPlugin={id:'evpTrail',
 
 // Tickers pegados a cada punto, también mientras corre la película: se ubican sobre la posición animada
 // del punto y cada etiqueta trata de quedarse del mismo lado que en el cuadro anterior (así no saltan).
-// En pausa se suma el cambio de tasa desde el primer cuadro.
+// Siempre lo mismo (solo el ticker), corriendo o en pausa: el último cuadro no agrega nada de golpe.
+// El cambio de tasa de cada bono está en el tooltip.
 var _evpLblPlugin={id:'evpLbl',
   afterDatasetsDraw:function(ch){
     var o=ch.options.plugins.evpLbl; if(!o) return;
     var th=_evTheme(), ctx=ch.ctx, area=ch.chartArea, meta=ch.getDatasetMeta(1), data=ch.data.datasets[1].data;
-    var pos=_evp.lblPos[o.t]||(_evp.lblPos[o.t]={}), conCambio=!_evp.playing;
-    var F1="600 10px 'Inter',sans-serif", F2="800 10px 'Inter',sans-serif";
+    var pos=_evp.lblPos[o.t]||(_evp.lblPos[o.t]={});
+    var F1="600 10px 'Inter',sans-serif";
     var items=[], obst=[], placed=[];
     meta.data.forEach(function(el,i){
       var p=data[i]; if(!p||!isFinite(p.y)||!el||!isFinite(el.x)||!isFinite(el.y)) return;
       obst.push({x:el.x,y:el.y,r:7.5});
-      ctx.font=F1; var w1=ctx.measureText(p.id).width, dl=conCambio?(p.dl||''):'', w2=0;
-      if(dl){ ctx.font=F2; w2=ctx.measureText(dl).width; }
-      items.push({p:p,x:el.x,y:el.y,w1:w1,dl:dl,w:w1+(w2?4+w2:0),h:12});
+      ctx.font=F1;
+      items.push({p:p,x:el.x,y:el.y,w:ctx.measureText(p.id).width,h:12});
     });
     function cost(r){
       var c=0;
@@ -24856,7 +24856,6 @@ var _evpLblPlugin={id:'evpLbl',
       }
       ctx.lineWidth=3.5; ctx.strokeStyle=th.halo;
       ctx.font=F1; ctx.strokeText(it.p.id,r.x,yy); ctx.fillStyle=th.dk?'#A9BCCF':'#4A6377'; ctx.fillText(it.p.id,r.x,yy);
-      if(it.dl){ var x2=r.x+it.w1+4; ctx.font=F2; ctx.strokeText(it.dl,x2,yy); ctx.fillStyle=_evDirCol(it.p.dir,th); ctx.fillText(it.dl,x2,yy); }
     });
     ctx.restore();
   }
@@ -24943,7 +24942,7 @@ function _evpTick(){
   if(_activeTab!=='evolucion'||_evolBase!=='peli'||!document.getElementById('evp-fecha')){ _evpStop(); return; }
   if(_evp.idx>=_evp.frames.length-1){ _evpStop(); _evpPintar(); return; }
   _evp.idx++;
-  if(_evp.idx>=_evp.frames.length-1) _evp.playing=false;   // el último cuadro ya se ve con las etiquetas
+  if(_evp.idx>=_evp.frames.length-1) _evp.playing=false;   // termina en el último cuadro (el botón pasa a «ver de nuevo»)
   _evpPintar();
   if(_evp.playing) _evp.timer=setTimeout(_evpTick,_evp.speed);
 }
@@ -25044,7 +25043,7 @@ function renderEvolPeli(el){
     +'<span><i class="evl-line"></i>Curva del cuadro</span>'
     +'<span><i class="evl-line dash"></i>Curva del primer cuadro ('+fr[0].fecha+')</span>'
     +'<span><i class="evp-rastro"></i>Rastro de los días anteriores</span>'
-    +'</div><div class="evol-sec-r"><span class="evol-mu" style="font-size:10px">En pausa, cada ticker suma el cambio de tasa · el plazo y el eje X son los mismos que en la comparación</span></div></div>';
+    +'</div><div class="evol-sec-r"><span class="evol-mu" style="font-size:10px">Pasá el mouse por un punto para ver cuánto se movió su tasa · el plazo y el eje X son los mismos que en la comparación</span></div></div>';
   h+='<div class="evol-chart-grid">';
   _EVP_CV.forEach(function(c){
     var fam=_EVOL_FAM[c[0]], g=_evp.geo[c[0]];
