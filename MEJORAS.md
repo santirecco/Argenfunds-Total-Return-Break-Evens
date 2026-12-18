@@ -22,6 +22,12 @@ Reglas para cada mejora:
 
 ## Hechas
 
+- **2026-12-18 · Evolución: «▶ Película» de las curvas, cierre por cierre** (pedido de Santi). Nueva vista al lado de
+  «Otra fecha»: baja todos los cierres de `evolucion/historial` y los pasa uno por uno (0,5 s, 1 s o 2 s por cuadro)
+  en los cuatro gráficos de curvas, con ejes fijos para toda la película, la curva del primer cuadro punteada y el
+  rastro tenue de los días anteriores. Puntos verdes o rojos según cuánto se movió la TNA desde el primer cuadro;
+  en pausa se ven los tickers. Barra para arrastrar, botones de cuadro anterior/siguiente, fechas clicables, «Desde»
+  y escala igual/propia. Si ya se trajeron precios en vivo, el último cuadro es «Hoy». No cambia ningún número.
 - **2026-12-18 · Principal: afuera el «Resumen de hoy» viejo.** Se borró la primera `_ppSummaryHTML` (la lista
   de subas/caídas con clases `.pps-*`), que estaba tapada por la versión en tarjetas (`.pps2-*`) del final del
   archivo, y todo el CSS `.pps`/`.pps-*` que solo usaba ella (106 líneas menos). Así un arreglo al resumen ya no
