@@ -14,11 +14,38 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Sitio sin la copia embebida de Plotly** (necesita el OK de Santi). Desde el 10/12 la copia de 1,7 MB ya no se
-   ejecuta al abrir la página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del
-   index.html publicado y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio,
-   Matriz 3D en el sitio dependería de la CDN (sin conexión no hay gráfico). Decidir si vale la pena.
-   *16/12: salteada por la tarea diaria; queda acá hasta que Santi diga si sí o no.*
+1. **Tasas Forward: título del gráfico que coincide con la familia elegida.** Al abrir la solapa está marcado «TF»
+   y el gráfico muestra la escalera de tasa fija, pero el título dice «Forward CER · tasa real implícita por tramo»
+   (y en color CER): es el texto que quedó guardado en el HTML. `_fwdType` arranca en 'tf' pero `setFwdType` no se
+   llama al cargar, así que el título solo se corrige al tocar un botón. Que el título (y su color) salga de
+   `_fwdType` desde el primer render. No cambia ningún número.
+2. **Matriz 3D en celular: la página se corre de costado.** En un celular de 390 px la escena 3D de Plotly
+   (`#scene`) mide 1.712 px y la página entera se puede deslizar a lo ancho (4 veces la pantalla). Ajustar el
+   gráfico al ancho de su caja (y al girar o cambiar el tamaño de la ventana), sin tocar la vista en pantalla
+   ancha. No cambia ningún número.
+3. **Principal en celular sin deslizamiento lateral.** En 390 px la página mide 472 de ancho: se salen la fila de
+   familias («Todas · Tasa fija · CER · TAMAR · Dólar linked», `.pp-seg`) y unos rótulos `.prk-s`. Que la fila
+   de familias se deslice dentro de su caja (como la fila de bases de Evolución) o pase a dos renglones, y que
+   lo demás entre en la pantalla. Las tablas ya se deslizan dentro de su caja y quedan como están. No cambia
+   ningún número.
+4. **Curva Única en celular: subtítulo que se sale.** En 390 px el texto `#uni-sub` («proyectando inflación REM ·
+   TAMAR prom … · devaluación REM») se sale 18 px y corre la página. Que haga salto de línea. (Arbitrajes se pasa
+   1 px: revisarlo de paso.) No cambia ningún número.
+5. **Editor de precios ordenado por vencimiento.** En Variables → Editor de precios, los CER que pasan solos a tasa
+   fija (hoy X29E7, vto 29/01/27) aparecen al final de la columna «Tasa fija», después del S31G7 (vto 31/08/27),
+   porque se listan en el orden de `BONDS`. Ordenar cada columna por vencimiento, como en Principal. De paso, el
+   ejemplo de «Pegar desde Excel» usa S13N6 y TX26, que ya vencieron: armarlo con dos bonos vigentes de `BONDS`.
+   No cambia ningún número.
+
+## En espera (decisión de Santi)
+
+La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendientes» o a «Descartadas».
+
+- **Sitio sin la copia embebida de Plotly.** Desde el 10/12 la copia de 1,7 MB ya no se ejecuta al abrir la
+  página, pero se sigue descargando en cada visita (el sitio se sirve sin caché). Sacarla del index.html publicado
+  y dejarla solo en el archivo de «↓ HTML» haría la descarga un 40 % más liviana; a cambio, Matriz 3D en el sitio
+  dependería de la CDN (sin conexión no hay gráfico).
+  *21/12: Santi dijo que por ahora quede como está.*
 
 ## Hechas
 
