@@ -4,7 +4,10 @@ Arma el bloque BC_DATA de index.html con la API «Evolución del mercado de camb
 (/indicadorescambiarios/v1/balance y /mercado, un pedido por mes, desde enero de 2003).
 También arma BC_SEC (quién vende y quién compra, desde enero de 2024) con /sectores: por mes, el neto de los
 sectores 1 a 29, los dólares comprados para tarjeta (código 6000) y las compras del BCRA (serie 78).
-Las reservas y las compras diarias no pasan por acá: la página las lee en vivo.
+Y BC_NET (reservas netas): por semana, desde el Estado Resumido de Activos y Pasivos del BCRA (planilla xls, necesita
+xlrd), las obligaciones con organismos internacionales (BIS y otros) en millones de USD; el swap con EE.UU. cuando estuvo
+activo, y la cotización del yuan en USD. Si la planilla no se puede leer, avisa y deja los datos anteriores.
+Las reservas, los encajes en dólares y las compras diarias no pasan por acá: la página las lee en vivo.
 
 Uso:
   python scripts/bancocentral.py          # agrega los meses que falten (y vuelve a bajar los últimos 12, por revisiones)
@@ -29,6 +32,10 @@ import urllib.request
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 API = "https://api.bcra.gob.ar/indicadorescambiarios/v1"
 ANEXO = "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/anexo-estadistico-mercado-cambios-balance-cambiario.xlsx"
+SEMANAL = "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/estados-resumidos-activos-pasivos-bcra-serie-anual-1998-actualidad.xls"
+# Swap con el Tesoro de EE.UU.: USD 2.500 M (estados contables 2025, nota 2.2). Está en «Otros pasivos» de los balances
+# del 31/10/25 al 15/12/25 y en la planilla de reservas del FMI de octubre y noviembre de 2025.
+SWAP_EEUU = ("2025-10-31", "2025-12-15", 2500)
 INI, FIN = "// BC_DATA:INICIO", "// BC_DATA:FIN"
 # códigos del balance, en el orden de las columnas; al final, viajes y tarjetas (9 y 25) del mercado de cambios
 BAL = [1015, 1016, 1018, 1019, 1022, 1023, 1025, 1026, 1028, 1029, 2003, 3016, 3017, 3019, 3020, 3022, 3023, 3025, 3026,
@@ -117,6 +124,40 @@ def viajes(S):
     return v
 
 
+def netas():
+    """[[fecha, obligaciones con organismos, swap con EE.UU., USD por yuan]] por balance semanal desde fines de 2023"""
+    import xlrd
+
+    def leer(u):
+        return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=120).read()
+    hoy, cny = dt.date.today(), {}
+    for y in range(2023, hoy.year + 1):
+        a, b = f"{y}-01-01" if y > 2023 else "2023-12-01", min(f"{y}-12-31", hoy.isoformat())
+        r = json.loads(leer(f"https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/CNY?fechaDesde={a}&fechaHasta={b}&limit=1000"))
+        cny.update({x["fecha"]: x["detalle"][0]["tipoPase"] for x in r["results"]})
+    libro, out = xlrd.open_workbook(file_contents=leer(SEMANAL)), []
+    for y in range(2023, hoy.year + 1):
+        n = f"serie semanal {y}"
+        if n not in libro.sheet_names():
+            continue
+        s = libro.sheet_by_name(n)
+        rot = [str(s.cell_value(r, 0)).strip().upper() for r in range(s.nrows)]
+        f_tc = next(r for r, x in enumerate(rot) if x.startswith("TIPO DE CAMBIO"))
+        f_org = next(r for r, x in enumerate(rot) if x.startswith("OBLIGACIONES CON ORGANISMOS"))
+        f_d = next(r for r in range(s.nrows) if isinstance(s.cell_value(r, 1), float) and 40000 < s.cell_value(r, 1) < 60000)
+        for c in range(1, s.ncols):
+            v, tc = s.cell_value(f_d, c), s.cell_value(f_tc, c)
+            if isinstance(v, float) and v > 40000 and isinstance(tc, float) and tc:
+                d = xlrd.xldate_as_datetime(v, libro.datemode).strftime("%Y-%m-%d")
+                if d >= "2023-12-20":
+                    us = SWAP_EEUU[2] if SWAP_EEUU[0] <= d <= SWAP_EEUU[1] else 0
+                    out.append([d, round(s.cell_value(f_org, c) / tc / 1e3), us, cny[max(k for k in cny if k <= d)]])
+    out.sort()
+    if len(out) < 100 or any(not 0 <= x[1] < 10000 or not .1 < x[3] < .2 for x in out):
+        raise ValueError("la planilla semanal no tiene la forma esperada")
+    return out
+
+
 def compras():
     u = "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/78?desde=2024-01-01&limit=3000"
     r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60)
@@ -184,8 +225,15 @@ def main():
     com = compras()
     sec = [[q] + sec[q] + [round(com.get(q, 0), 1)] for q in sorted(sec)]
     print("Sectores:", len(sec), "meses de", sec[0][0], "a", sec[-1][0])
+    m = re.search(r"var BC_NET=(\[.*?\]);\n", s[i:k])
+    net = json.loads(m[1]) if m else []
+    try:
+        net = netas()
+        print("Reservas netas:", len(net), "balances semanales, último", net[-1][0])
+    except Exception as e:
+        print("AVISO: no se actualizaron los datos de reservas netas:", type(e).__name__, e)
     dat = {"cod": BAL + MER, "m": [[q] + [int(x) if x == int(x) else x for x in d[q]] for q in sorted(d)]}
-    bloque = f"{INI} (lo escribe scripts/bancocentral.py: no editar a mano)\nvar BC_DATA={json.dumps(dat, separators=(',', ':'))};\nvar BC_SEC={json.dumps(sec, separators=(',', ':'))};\n"
+    bloque = f"{INI} (lo escribe scripts/bancocentral.py: no editar a mano)\nvar BC_DATA={json.dumps(dat, separators=(',', ':'))};\nvar BC_SEC={json.dumps(sec, separators=(',', ':'))};\nvar BC_NET={json.dumps(net, separators=(',', ':'))};\n"
     if s[i:k] != bloque:
         ruta.write_text(s[:i] + bloque + s[k:], encoding="utf-8")
         print("index.html actualizado")
