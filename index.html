@@ -1524,6 +1524,7 @@ table td{font-size:11.5px}
   <button class="tab-nav-btn" data-tab="provusd" onclick="switchTab('provusd')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5h14M4.5 17.5V9.5M8.2 17.5V9.5M11.8 17.5V9.5M15.5 17.5V9.5M2.5 7.5 10 3l7.5 4.5z"></path></svg></span>Sub-soberanos USD<i class="tab-i">ⓘ</i></button>
   <div class="sb-sec">Macro</div>
   <button class="tab-nav-btn" data-tab="macro" onclick="switchTab('macro')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5"></rect><rect x="5.5" y="7" width="9" height="8" rx="1.8"></rect><rect x="8.2" y="10.6" width="3.6" height="3.4" rx="1"></rect></svg></span>Agregados monetarios<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="tesoro" onclick="switchTab('tesoro')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"></rect><circle cx="10" cy="10" r="2.3"></circle><path d="M5.3 10h.01M14.7 10h.01"></path></svg></span>Tesoro Nacional<i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="ipc" onclick="switchTab('ipc')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 4.5 15.5"></path><circle cx="6" cy="6" r="2.2"></circle><circle cx="14" cy="14" r="2.2"></circle></svg></span>Predictor IPC<i class="tab-i">ⓘ</i></button>
   <div class="sb-sec">Configuración del modelo</div>
   <button class="tab-nav-btn" data-tab="variables" onclick="switchTab('variables')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"></circle><path d="M10 2.5v2.2M10 15.3v2.2M3.7 10H1.5M18.5 10h-2.2M5.5 5.5 4 4M16 16l-1.5-1.5M14.5 5.5 16 4M4 16l1.5-1.5"></path></svg></span>Variables y precios<i class="tab-i">ⓘ</i></button>
@@ -3436,6 +3437,381 @@ function _mcDrawChart(C){
       if(now!==last){last=now; if(typeof _activeTab!=='undefined'&&_activeTab==='macro')renderMacro();}
     }).observe(document.body,{attributes:true,attributeFilter:['class']});
   }
+  if(document.body)hook(); else document.addEventListener('DOMContentLoaded',hook);
+})();
+</script>
+
+<!-- ══════════════ SOLAPA: Macro · Tesoro Nacional (depósitos, resultado fiscal y vencimientos) ══════════════ -->
+<style id="tesoro-css">
+#tab-tesoro{padding:18px 20px 16px;--mu:#A6BCD0;--txt:#DCE6F0}
+body.light-mode #tab-tesoro{--mu:#283C4E;--txt:#132536;--ta:#A65F00;--gr:#0A7040}
+#tab-tesoro .pp-meta,#tab-tesoro .pp-lbl{font-size:11.5px;font-weight:600}
+#tab-tesoro .mc-card{box-shadow:var(--shadow)}
+#tab-tesoro .mc-card-t{font-size:14px}
+#tab-tesoro .mc-card-s{font-size:11.5px;font-weight:500;line-height:1.45}
+#tab-tesoro .mc-chip{font-size:11px}
+#tab-tesoro .mc-foot{font-size:11.5px;font-weight:500;max-width:1200px}
+#tab-tesoro .mc-tbl{font-size:12px;min-width:640px}
+#tab-tesoro .mc-tbl th{font-size:11px;font-weight:700}
+#tab-tesoro .mc-tbl td{padding:7px 14px}
+#tab-tesoro .mc-tbl tr.tot td{font-weight:800;border-top:1px solid var(--bd);background:var(--c2)}
+.ts-kpis{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--bd);border-radius:12px;background:var(--c1);margin-bottom:6px;overflow:hidden;box-shadow:var(--shadow)}
+.ts-k{padding:13px 15px 12px;border-left:1px solid var(--bd-soft);min-width:0}
+.ts-k:first-child{border-left:none}
+.ts-k-l{font-size:11px;font-weight:700;color:var(--mu);line-height:1.3;min-height:29px}
+.ts-k-v{font-family:'Instrument Sans',Inter,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.5px;color:var(--txt);margin-top:3px;white-space:nowrap}
+.ts-k-v small{font-size:12px;font-weight:700;letter-spacing:0;margin-left:3px;color:var(--mu)}
+.ts-k-s{font-size:11px;font-weight:500;color:var(--mu);margin-top:3px;line-height:1.4}
+.ts-k-s b{color:var(--txt);font-weight:700}
+.ts-sec{display:flex;align-items:baseline;gap:6px 10px;margin:22px 2px 10px;flex-wrap:wrap}
+.ts-sec b{font-family:'Instrument Sans',Inter,sans-serif;font-size:16px;font-weight:700;color:var(--txt);letter-spacing:-.2px}
+.ts-sec span.d{font-size:12px;font-weight:500;color:var(--mu)}
+.ts-sec .mc-push{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ts-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ts-2>.mc-card{margin-bottom:0}
+.ts-cv{position:relative;height:270px;padding:4px 12px 10px}
+.ts-leg{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 14px 2px;font-size:11.5px;font-weight:600;color:var(--txt)}
+.ts-leg span{display:inline-flex;align-items:center;gap:6px}
+.ts-leg i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.ts-leg i.ln{height:3px;width:14px;border-radius:2px}
+.ts-leg i.pt{border-radius:50%;width:9px;height:9px}
+.ts-leg button{all:unset;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--txt)}
+.ts-leg button:focus-visible{outline:2px solid var(--bl);outline-offset:2px;border-radius:4px}
+.ts-leg button[aria-pressed="false"]{color:var(--mu);text-decoration:line-through}
+.ts-leg button[aria-pressed="false"] i{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--mu)}
+.ts-cob{padding:12px 16px 14px}
+.ts-cr{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;padding:5px 0;font-size:12px;color:var(--txt)}
+.ts-cr .n{font-weight:700;line-height:1.25}
+.ts-cr .n small{display:block;font-size:11px;font-weight:500;color:var(--mu)}
+.ts-cr .b{display:flex;gap:2px;height:16px}
+.ts-cr .b i{display:block;height:100%;border-radius:2px;min-width:2px}
+.ts-cr .b i:last-child{border-radius:2px 4px 4px 2px}
+.ts-cr .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ts-read{font-size:12.5px;line-height:1.55;color:var(--txt);border-left:2px solid var(--bl);padding:2px 0 2px 10px;margin:10px 0 2px}
+.ts-tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--bd);color:var(--mu)}
+@media (max-width:1150px){.ts-kpis{grid-template-columns:repeat(3,1fr)}.ts-k:nth-child(4){border-left:none}.ts-k:nth-child(n+4){border-top:1px solid var(--bd-soft)}}
+@media (max-width:900px){#tab-tesoro{padding:14px 10px}.ts-2{grid-template-columns:minmax(0,1fr)}.ts-cv{height:240px;padding:4px 6px 8px}.ts-sec .mc-push{margin-left:0}}
+@media (max-width:600px){.ts-kpis{grid-template-columns:1fr 1fr}.ts-k:nth-child(n){border-left:1px solid var(--bd-soft)}.ts-k:nth-child(odd){border-left:none}.ts-k:nth-child(n+3){border-top:1px solid var(--bd-soft)}.ts-k{padding:11px 12px}.ts-k-v{font-size:19px}
+  .ts-cr{grid-template-columns:92px 1fr 80px;gap:8px}#tab-tesoro .mc-tbl{min-width:0}#tab-tesoro .mc-tbl th,#tab-tesoro .mc-tbl td{padding-left:7px;padding-right:7px}.ts-hm{display:none}}
+</style>
+<div class="tab-content" id="tab-tesoro"><div id="ts-root"></div></div>
+<script>
+// ═══════════════════════════════════════════════════
+// TESORO NACIONAL
+// Caja: API del BCRA en vivo (se guarda en localStorage y se refresca cada MC_TTL_H horas).
+//   1265/1266 depósitos del gobierno en el BCRA, en pesos y en moneda extranjera (diario, en millones de $)
+//   210/230   depósitos de la administración central en bancos, en pesos y en moneda extranjera (fin de mes)
+//   5         A3500, para pasar a dólares la parte en moneda extranjera (el BCRA la publica en pesos)
+//   27        inflación mensual (INDEC), para el resultado fiscal en pesos constantes
+// Fiscal y vencimientos: TES_DATA, que arma scripts/tesoro.py con las planillas de Hacienda y Finanzas.
+//   La API de datos.gob.ar completa sola los meses fiscales que se publiquen después.
+// El pago de cada bono sale del mismo motor que el resto del modelo (tasa fija: exacto; CER, TAMAR y
+// dólar linked: con las proyecciones elegidas en Variables).
+// ═══════════════════════════════════════════════════
+// TES_DATA:INICIO (lo escribe scripts/tesoro.py: no editar a mano)
+var TES_DATA={"corte":"2026-06-30","boletin":"2026-11-30","tc":1483.0198,"planilla":"https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx","ultimaLic":"2026-12-11","ao29":[1226.0,"2026-08-13"],"stock":{"TZV27":[1070.0,"2026-10-20"],"TZV28":[1094.4,"2026-09-22"],"TZVD8":[862.0,"2026-07-21"],"T15E7":[12482247.0,"2026-09-28"],"T30A7":[12141099.8,"2026-11-30",1],"T31Y7":[10673205.3,"2026-11-30",1],"T30J7":[24006367.7,"2026-11-30",1],"TMF27":[5044400.0,"2026-09-11"],"TMG27":[2362006.0,"2026-10-28"],"TMF28":[9984904.0,"2026-06-30"],"TMG28":[6449527.0,"2026-10-14"],"TML27":[6300226.3,"2026-09-28"],"D31M7":[1197.0,"2026-12-11"],"TZX27":[2281237.9,"2026-11-30",1],"TZX28":[7009135.0,"2026-11-26"],"TZXD7":[9092457.5,"2026-06-30"],"TZXM7":[2479797.0,"2026-10-28"],"TZXA7":[370752.3,"2026-06-30"],"TZXY7":[5858334.0,"2026-12-11"],"TZXS7":[3259203.3,"2026-06-30"],"TZXS8":[8688925.4,"2026-11-30",1],"TZXM8":[17968752.0,"2026-07-15"],"TZXM9":[906835.2,"2026-06-30"],"TZXO7":[3617478.0,"2026-12-11"],"TZXD8":[1740089.0,"2026-11-30",1],"TXMJ9":[5187451.0,"2026-12-11"],"TXMJ8":[2434341.5,"2026-06-30"],"TXMD8":[10173867.0,"2026-12-11"],"TXMD9":[7943892.2,"2026-11-30",1],"TXMJ0":[3246813.9,"2026-11-30",1],"D10Y7":[1239.0,"2026-11-26"],"TMVE8":[5241.0,"2026-11-26"],"D15E7":[5388.0,"2026-11-27"],"X29E7":[2196610.0,"2026-09-11"],"S29E7":[7008588.0,"2026-11-11"],"S26F7":[2078224.0,"2026-10-28"],"M30A7":[3513769.0,"2026-11-11"],"D29E7":[4875.0,"2026-11-27"],"S16F7":[7000000.0,"2026-11-26"],"S16L7":[3795267.0,"2026-11-26"],"M10Y7":[6100799.1,"2026-11-26"],"D12M7":[317.0,"2026-11-26"],"S16A7":[3723549.0,"2026-12-11"],"S31G7":[1863839.0,"2026-12-11"],"D30N7":[208.0,"2026-12-11"]},"ofi":{"usd":{"bonos":{"m":{"2026-07":[2706.64,1847.77],"2026-08":[0.0,20.0],"2026-09":[0.0,32.02],"2026-10":[0.0,20.0],"2026-11":[0.0,52.5],"2026-12":[3.02,20.99],"2027-01":[2706.64,1836.05],"2027-02":[0.0,18.0],"2027-03":[0.0,35.35],"2027-04":[0.0,20.0],"2027-05":[0.0,52.5],"2027-06":[3.02,20.92],"2027-07":[3826.39,1825.5],"2027-08":[0.0,20.0],"2027-09":[0.0,32.02],"2027-10":[2000.37,19.34],"2027-11":[0.0,42.84],"2027-12":[3.02,10.85]},"a":{"2026":[2709.66,1993.29],"2027":[8539.44,3933.38],"2028":[10646.39,4052.77],"2029":[9685.84,3836.19],"2030":[7902.08,3703.01],"2031":[11624.69,3376.49],"2032":[11624.69,2799.05],"2033":[11624.69,2221.61],"2034":[11618.65,1644.23],"2035":[11618.65,1067.05],"2036":[3414.31,592.26],"2037":[3414.31,424.61],"2038":[2334.38,257.39],"2039":[1095.17,171.99],"2040":[1095.17,119.06],"2041":[1095.17,66.13],"2042":[107.97,25.11],"2043":[107.97,19.82],"2044":[107.97,14.54],"2045":[107.97,9.25],"2046":[107.97,3.96]}},"fmi":{"m":{"2026-08":[0.0,796.8],"2026-09":[791.07,0.0],"2026-11":[0.0,801.29],"2026-12":[339.03,0.0],"2027-02":[0.0,791.72],"2027-03":[791.07,0.0],"2027-04":[339.03,0.0],"2027-05":[0.0,756.65],"2027-06":[847.57,0.0],"2027-08":[0.0,765.75],"2027-09":[1243.11,0.0],"2027-10":[339.03,0.0],"2027-11":[0.0,749.03],"2027-12":[847.57,0.0]},"a":{"2026":[1130.1,1598.1],"2027":[4407.38,3063.15],"2028":[6565.86,2741.26],"2029":[8064.37,2311.44],"2030":[9531.35,1770.39],"2031":[9617.58,1180.81],"2032":[8487.48,600.54],"2033":[5210.2,270.09],"2034":[3051.71,121.11],"2035":[1553.2,29.43],"2036":[86.23,1.19]}},"org":{"m":{"2026-07":[96.29,142.84],"2026-08":[89.98,73.45],"2026-09":[390.41,247.52],"2026-10":[170.27,217.8],"2026-11":[214.78,196.17],"2026-12":[118.28,132.27],"2027-01":[105.38,145.2],"2027-02":[81.67,72.98],"2027-03":[397.98,234.49],"2027-04":[177.46,212.5],"2027-05":[229.02,187.69],"2027-06":[118.14,128.3],"2027-07":[177.36,140.32],"2027-08":[86.34,69.86],"2027-09":[411.98,227.95],"2027-10":[206.05,209.16],"2027-11":[224.24,184.87],"2027-12":[113.4,125.71]},"a":{"2026":[1080.0,1010.04],"2027":[2329.01,1939.04],"2028":[2655.91,1817.8],"2029":[2728.87,1671.08],"2030":[2640.98,1530.01],"2031":[2728.14,1392.51],"2032":[2456.18,1257.34],"2033":[2263.51,1131.57],"2034":[2207.34,1016.26],"2035":[2116.23,903.22],"2036":[2029.53,796.48],"2037":[1862.07,690.91],"2038":[1592.41,597.21],"2039":[1330.46,517.34],"2040":[1193.22,450.79],"2041":[1073.85,387.91],"2042":[1018.38,332.07],"2043":[901.96,279.63],"2044":[768.36,234.68],"2045":[666.43,194.44],"2046":[538.52,160.92],"2047":[487.59,132.64],"2048":[416.98,107.65],"2049":[361.59,85.49],"2050":[301.1,66.39],"2051":[224.89,50.83],"2052":[200.13,38.83],"2053":[172.24,27.84],"2054":[148.91,18.68]}},"intra":{"m":{"2026-07":[0.0,118.33],"2026-09":[0.0,31.15],"2026-10":[0.0,26.81],"2026-12":[0.0,6.52],"2027-01":[0.0,120.29],"2027-02":[1228.16,0.0],"2027-03":[0.0,30.91],"2027-04":[0.0,26.67],"2027-06":[0.0,6.49],"2027-07":[0.0,118.33],"2027-09":[0.0,31.22],"2027-10":[0.0,26.81],"2027-12":[0.0,6.52]},"a":{"2026":[0.0,182.82],"2027":[1228.16,367.24],"2028":[0.0,368.25],"2029":[0.0,367.24],"2030":[0.0,367.24],"2031":[3.88,367.22],"2032":[8445.29,341.39],"2033":[12191.16,204.64],"2034":[9669.56,59.06]}},"otros":{"m":{"2026-07":[268.37,62.46],"2026-08":[19.18,2.72],"2026-09":[153.24,16.76],"2026-10":[20.04,3.09],"2026-11":[49.22,2.81],"2026-12":[276.76,24.26],"2027-01":[238.29,37.15],"2027-02":[11.65,2.32],"2027-03":[146.91,12.59],"2027-04":[19.76,2.56],"2027-05":[31.81,2.35],"2027-06":[8.28,19.97],"2027-07":[238.02,31.34],"2027-08":[11.65,1.84],"2027-09":[145.98,10.58],"2027-10":[19.48,2.11],"2027-11":[25.2,1.67],"2027-12":[1067.13,16.06]},"a":{"2026":[786.8,112.09],"2027":[1964.15,140.55],"2028":[1074.51,87.95],"2029":[778.96,41.05],"2030":[580.0,14.8],"2031":[335.76,7.57],"2032":[328.9,5.23],"2033":[308.06,2.99],"2034":[280.1,1.99],"2035":[362.81,1.66],"2036":[278.69,1.35],"2037":[278.69,1.04],"2038":[275.9,0.77],"2039":[229.87,0.59],"2040":[93.44,0.44],"2041":[15.79,0.32],"2042":[12.32,0.19],"2043":[4.64,0.07]}}},"pes":{"cer":{"m":{"2026-07":[0.0,4.48],"2026-08":[0.0,4.59],"2026-09":[0.0,18.69],"2026-10":[0.0,4.48],"2026-11":[188.56,30.59],"2026-12":[101.89,248.26],"2027-01":[0.0,4.59],"2027-02":[0.0,4.59],"2027-03":[0.0,18.36],"2027-04":[0.0,4.59],"2027-05":[311.7,28.36],"2027-06":[101.89,245.4],"2027-07":[0.0,4.48],"2027-08":[0.0,4.59],"2027-09":[217.95,18.69],"2027-10":[0.0,3.58],"2027-11":[311.7,23.9],"2027-12":[101.89,241.41]},"a":{"2026":[290.46,311.1],"2027":[1045.14,602.55],"2028":[827.18,567.97],"2029":[529.69,549.11],"2030":[668.44,532.53],"2031":[1408.43,488.48],"2032":[363.05,447.87],"2033":[363.05,432.03],"2034":[159.27,419.17],"2035":[159.27,415.22],"2036":[1363.01,401.31],"2037":[1363.01,357.52],"2038":[1442.64,314.22],"2039":[1203.74,268.95],"2040":[1203.74,229.1],"2041":[1203.74,189.26],"2042":[1203.74,149.41],"2043":[1203.74,109.57],"2044":[1203.74,69.73],"2045":[1203.74,29.88]}},"fijo":{"m":{"2026-07":[1.96,0.86],"2026-08":[5.64,6.53],"2026-09":[0.71,0.09],"2026-10":[65.35,5.82],"2026-11":[38.64,191.78],"2026-12":[462.61,0.06],"2027-01":[1.98,0.77],"2027-02":[5.65,4.71],"2027-03":[0.24,0.03],"2027-04":[0.24,0.66],"2027-05":[99.11,189.81],"2027-06":[0.25,0.03],"2027-07":[1.98,0.66],"2027-08":[5.65,4.1],"2027-09":[0.25,0.02],"2027-10":[0.25,0.57],"2027-11":[38.65,172.07],"2027-12":[0.26,0.02]},"a":{"2026":[574.91,205.14],"2027":[154.51,373.45],"2028":[29.75,345.68],"2029":[19.88,339.42],"2030":[1145.05,168.9],"2031":[0.6,0.07]}},"dual36":{"m":{"2026-09":[0.0,9.61],"2027-03":[0.0,9.61],"2027-09":[0.0,9.61]},"a":{"2026":[0.0,9.61],"2027":[0.0,19.23],"2028":[0.0,19.23],"2029":[0.0,19.23],"2030":[0.0,19.23],"2031":[0.0,19.23],"2032":[0.0,19.23],"2033":[0.0,19.23],"2034":[0.0,19.23],"2035":[0.0,19.23],"2036":[640.87,19.23]}},"at":{"m":{"2026-07":[75.52,0.0],"2026-08":[58.66,0.0],"2026-09":[70.13,0.0],"2026-11":[53.94,0.0],"2026-12":[730.27,0.0],"2027-01":[436.27,0.0],"2027-02":[26.97,0.0],"2027-03":[155.37,0.0],"2027-04":[317.01,0.0],"2027-05":[394.16,0.0],"2027-06":[440.32,0.0]},"a":{"2026":[988.52,0.0],"2027":[1770.1,0.0]}}}},"fiscal":[["2023-01",-203938.3,-537969.7],["2023-02",-228134.0,-485590.9],["2023-03",-257855.5,-388005.8],["2023-04",-331372.8,-407388.0],["2023-05",-247650.9,-631071.8],["2023-06",-611742.5,-708603.4],["2023-07",-334366.0,-754243.2],["2023-08",-36964.4,-384504.5],["2023-09",-380473.4,-511532.7],["2023-10",-330338.2,-454248.9],["2023-11",-210484.4,-754956.4],["2023-12",-1991316.1,-2400352.9],["2024-01",2010745.5,518407.6],["2024-02",1232524.5,338112.4],["2024-03",625034.1,276638.2],["2024-04",264951.6,17408.8],["2024-05",2332205.4,1183571.0],["2024-06",488568.8,238188.8],["2024-07",908252.5,-600957.3],["2024-08",899660.0,3530.5],["2024-09",816447.1,466630.7],["2024-10",746920.5,523398.0],["2024-11",1381545.4,357162.2],["2024-12",-1301045.8,-1557305.3],["2025-01",2434865.3,599753.2],["2025-02",1176915.3,310726.2],["2025-03",745339.5,398909.3],["2025-04",845949.1,572341.0],["2025-05",1696917.4,662122.9],["2025-06",790532.9,551234.2],["2025-07",1749385.5,-168515.2],["2025-08",1556864.0,390300.5],["2025-09",696965.1,309623.4],["2025-10",823924.8,517671.7],["2025-11",2128009.4,599953.8],["2025-12",-2876449.6,-3290301.9],["2026-01",3125737.3,1105159.0],["2026-02",1410639.7,144421.3],["2026-03",930284.1,484789.1],["2026-04",632844.1,268102.9],["2026-05",1924366.9,478613.2],["2026-06",-696842.9,-1024891.4],["2026-07",2960332.7,244897.1],["2026-08",1990321.8,635528.6],["2026-09",1427640.0,977173.4],["2026-10",1931156.3,1578626.8],["2026-11",2025403.6,33147.6]],"fiscalFuente":"https://www.argentina.gob.ar/sites/default/files/2026/12/imig_noviembre_2026-12_0.xlsx"};
+// TES_DATA:FIN
+var TES_IDS={bcraP:1265,bcraD:1266,bcoP:210,bcoD:230,tc:5,ipc:27};
+var TES_CACHE_KEY='tes-cache-v1', TES_STATE_KEY='tes-state-v1';
+var TES_LIVE=null, TES_BUSY=false, TES_ERR=null, TES_CH={};
+var TES_STATE={rango:'all',fis:'mes',fisM:'fin',fisE:'nom',vto:'mes',off:{}};
+var TES_SEL={pes:null,usd:null};
+try{var _tss=JSON.parse(localStorage.getItem(TES_STATE_KEY)||'null');if(_tss)for(var _tsk in _tss)TES_STATE[_tsk]=_tss[_tsk];}catch(e){}
+if(!TES_STATE.off)TES_STATE.off={};
+// Orden de apilado: tasa fija y CER (azul y celeste en todo el modelo) quedan separadas para que no se confundan
+var TES_CAT={
+  pes:[{k:'TF',n:'Tasa fija',c:['#5BA0F2','#1C6FC2']},{k:'TAMAR',n:'TAMAR y duales',c:['#F0A53E','#B5710C']},{k:'CER',n:'CER',c:['#46BBD4','#1287AC']},
+       {k:'DL',n:'Dólar linked',c:['#2FD68C','#0C8A4A']},{k:'otros',n:'Otros en pesos',c:['#8296AA','#7A8C9E']}],
+  usd:[{k:'bonos',n:'Bonares, Globales y otros bonos',c:['#3F8AE0','#1C6FC2']},{k:'fmi',n:'FMI',c:['#D98324','#C06A00']},{k:'org',n:'BID, Banco Mundial y otros organismos',c:['#17A88E','#0E8E7E']},
+       {k:'intra',n:'Letras al BCRA y al sector público',c:['#9A78EA','#6A4BC4']},{k:'otros',n:'Bilaterales, bancos y garantías',c:['#8296AA','#7A8C9E']}]
+};
+function _tsLt(){return document.body.classList.contains('light-mode');}
+function _tsC(c){return _tsLt()?c[1]:c[0];}
+function _tsN(v,d){return _mcN(v,d);}
+function _tsPes(v,d){ if(v==null||!isFinite(v))return '—'; d=d==null?(Math.abs(v)<9.95e6?2:1):d; return (v<0?'−':'')+'$ '+_tsN(Math.abs(v)/1e6,d)+' bill.'; }  // v en millones de $
+function _tsUsd(v){ if(v==null||!isFinite(v))return '—'; return (v<0?'−':'')+'USD '+_tsN(Math.abs(v),0)+' M'; }
+function _tsF(g,v){return g==='pes'?_tsPes(v):_tsUsd(v);}
+function _tsFe(iso){var p=String(iso).split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2);}
+function _tsMes(q){return _mcMonLbl((+q.slice(0,4))*12+(+q.slice(5,7))-1);}
+var _TS_MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function _tsMesL(q){return _TS_MES[+q.slice(5,7)-1]+' '+q.slice(0,4);}
+function _tsHoy(){var d=new Date();d.setHours(0,0,0,0);return d;}
+function _tsIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function _tsSave(){try{localStorage.setItem(TES_STATE_KEY,JSON.stringify(TES_STATE));}catch(e){}}
+function tesSet(k,v){TES_STATE[k]=v;_tsSave();if(k==='vto'){TES_SEL.pes=null;TES_SEL.usd=null;}renderTesoro();}
+function tesTog(g,k){var id=g+'.'+k;TES_STATE.off[id]=!TES_STATE.off[id];_tsSave();renderTesoro();}
+function tesOrg(){var on=!(TES_STATE.off['usd.fmi']&&TES_STATE.off['usd.org']);TES_STATE.off['usd.fmi']=on;TES_STATE.off['usd.org']=on;_tsSave();renderTesoro();}
+
+// ── Descarga ────────────────────────────────────────────────────────────────
+function tesFetch(force){
+  if(TES_BUSY)return;
+  if(!TES_LIVE){try{var c=JSON.parse(localStorage.getItem(TES_CACHE_KEY)||'null');if(c&&c.raw)TES_LIVE=c;}catch(e){}}
+  if(!force&&TES_LIVE&&(Date.now()-TES_LIVE.ts)<MC_TTL_H*3600e3)return;
+  TES_BUSY=true;TES_ERR=null;
+  var raw={},ids=Object.keys(TES_IDS),i=0,hasta=_mcIsoToday();
+  function next(){ if(i>=ids.length)return Promise.resolve(); var k=ids[i++];
+    return _mcGet('/'+TES_IDS[k]+'?desde=2024-01-01&hasta='+hasta+'&limit=3000').then(function(j){raw[k]=_mcRows(j);}).then(next); }
+  var pB=Promise.all([next(),next()]);   // de a 2 pedidos: la API del BCRA limita el tráfico
+  var pF=_mcExtJSON('https://apis.datos.gob.ar/series/api/series/?format=json&limit=1000&start_date=2024-01-01&ids=452.3_RESULTADO_RIO_0_M_18_54,452.3_RESULTADO_ERO_0_M_20_25')
+    .then(function(j){raw.fis=((j&&j.data)||[]).filter(function(r){return r[1]!=null&&r[2]!=null;}).map(function(r){return [String(r[0]).slice(0,7),+r[1],+r[2]];});}).catch(function(){});
+  Promise.all([pB,pF]).then(function(){
+    if(!raw.bcraP||!raw.bcraP.length)throw new Error('el BCRA no devolvió los depósitos');
+    TES_LIVE={ts:Date.now(),raw:raw};
+    try{localStorage.setItem(TES_CACHE_KEY,JSON.stringify(TES_LIVE));}catch(e){}
+  }).catch(function(e){TES_ERR=e;}).then(function(){TES_BUSY=false;if(_activeTab==='tesoro')renderTesoro();});
+  if(_activeTab==='tesoro')renderTesoro();
+}
+
+// ── Vencimientos ────────────────────────────────────────────────────────────
+function _tsTc(mat){return TC_SPOT_DISPLAY*(1+getDevCompuesto(Math.max(0,daysTo(mat))));}
+// Pago total del bono al vencimiento, en millones de $
+function _tsPago(b,vno){
+  if(b.type==='DL')return vno*_tsTc(b.mat);
+  if(b.type==='TAMAR'){
+    var t=getVpvTamar(b); if(!t)return null;
+    if(b.tcIni)return Math.max(vno*t/100,vno*_tsTc(b.mat));            // dual TAMAR / dólar linked: VNO en dólares
+    if(b.isDual&&b.tmFija==null){var c=getVtCERmat({mat:b.mat,cupAnterior:b.emision});if(c)t=Math.max(t,c);}   // dual CER / TAMAR
+    return vno*t/100;
+  }
+  var v=b.type==='CER'?getVtCERmat(b):b.vtMat;
+  return v?vno*v/100:null;
+}
+// Los vencimientos en pesos que no son bonos del modelo vienen de la planilla de Finanzas en dólares de esa
+// fecha: se vuelven a pesos con el A3500 de la planilla y, los que ajustan por CER, se llevan al CER proyectado.
+function _tsOtroPes(k,usd,iso){
+  var v=usd*TES_DATA.tc;
+  if(k==='cer'){var c0=getCER(new Date(TES_DATA.corte+'T00:00:00')),c1=getCERproyectado(new Date(iso+'T00:00:00'));if(c0&&c1)v*=c1/c0;}
+  if(k==='dual36')v=usd*_tsTc(iso);
+  return v;
+}
+var _TS_OTRO={cer:'Discount, Cuasipar, Par y otros ajustables por CER',fijo:'Bonos con cupón (TY30P, Badlar y otros)',dual36:'Bono dual 2036 (sector público)',at:'Adelantos transitorios del BCRA'};
+function _tsVtos(){
+  var hoy=_tsHoy(),hoyI=_tsIso(hoy),mes=hoyI.slice(0,7),D=TES_DATA,rows=[],sin=[];
+  BONDS.forEach(function(b){
+    if(b.flujos||b.feedId||b.mat<hoyI)return;                 // con cupones: en la planilla; TMVE8D es la otra cara de TMVE8
+    var s=D.stock[b.id]; if(!s){sin.push(b.id);return;}
+    var p=null;try{p=_tsPago(b,s[0]);}catch(e){} if(p==null){sin.push(b.id);return;}
+    rows.push({g:'pes',q:b.mat.slice(0,7),k:b.type,n:b.id,f:b.mat,vno:s[0],usd:b.type==='DL'||!!b.tcIni,p:p,ex:b.type==='TF',canje:!!s[2],al:s[1]});
+  });
+  var years={};
+  ['pes','usd'].forEach(function(g){Object.keys(D.ofi[g]).forEach(function(k){
+    var o=D.ofi[g][k];
+    Object.keys(o.m).forEach(function(q){ years[q.slice(0,4)]=1;
+      if(q<=mes)return;                                        // del mes en curso no se sabe qué ya se pagó
+      var c=o.m[q][0],i=o.m[q][1];
+      if(g==='pes'){c=_tsOtroPes(k,c,q+'-15');i=_tsOtroPes(k,i,q+'-15');}
+      rows.push({g:g,q:q,k:g==='pes'?'otros':k,n:g==='pes'?_TS_OTRO[k]:null,cap:c,int:i,p:c+i,ofi:true});
+    });
+    Object.keys(o.a).forEach(function(y){ if(years[y])return;
+      var c=o.a[y][0],i=o.a[y][1];
+      if(g==='pes'){c=_tsOtroPes(k,c,y+'-06-30');i=_tsOtroPes(k,i,y+'-06-30');}
+      rows.push({g:g,q:y,k:g==='pes'?'otros':k,n:g==='pes'?_TS_OTRO[k]:null,cap:c,int:i,p:c+i,ofi:true});
+    });
+  });});
+  // BONAR 2029 (AO29): se emitió después de la planilla. Cupón de 6 % anual que se paga todos los meses.
+  if(D.ao29&&D.corte<'2026-07-17'){
+    var v=D.ao29[0],d=new Date(hoy.getFullYear(),hoy.getMonth()+1,1);
+    while(_tsIso(d).slice(0,7)<='2029-10'){var q=_tsIso(d).slice(0,7),fin=q==='2029-10',y=q.slice(0,4);
+      rows.push({g:'usd',q:years[y]?q:y,k:'bonos',n:'AO29',cap:fin?v:0,int:v*0.005,p:v*0.005+(fin?v:0),ofi:true,ao:true});d.setMonth(d.getMonth()+1);}
+  }
+  var ms=[],mx=Object.keys(D.ofi.usd.bonos.m).sort().pop(),dd=new Date(hoy.getFullYear(),hoy.getMonth(),1);
+  while(_tsIso(dd).slice(0,7)<=mx){var qq=_tsIso(dd).slice(0,7);
+    if(qq>mes||rows.some(function(r){return r.q===mes;}))ms.push(qq); dd.setMonth(dd.getMonth()+1);}
+  return {rows:rows,sin:sin,meses:ms,mes:mes};
+}
+function _tsPer(V,g){   // períodos del gráfico y función que asigna cada fila a uno
+  if(TES_STATE.vto==='mes')return {ps:V.meses,of:function(r){return r.q.length===7?r.q:null;},lab:function(p){return _tsMes(p)+(p===V.mes?' (resto)':'');},l:function(p){return _tsMesL(p)+(p===V.mes?' (lo que falta)':'');}};
+  var y0=+V.meses[V.meses.length?0:0].slice(0,4), last=g==='pes'?2030:2036, ps=[];
+  for(var y=y0;y<=last;y++)ps.push(String(y));
+  return {ps:ps,of:function(r){var y=r.q.slice(0,4);if(g==='usd'&&+y>=2036)return '2036';return ps.indexOf(y)<0?null:y;},
+    lab:function(p){return g==='usd'&&p==='2036'?'2036+':p;},l:function(p){return g==='usd'&&p==='2036'?'2036 en adelante':p;}};
+}
+
+// ── Fiscal ──────────────────────────────────────────────────────────────────
+function _tsFiscal(){
+  var m={},src={};
+  TES_DATA.fiscal.forEach(function(r){if(r[0]>='2024'){m[r[0]]=[r[1],r[2]];}});
+  ((TES_LIVE&&TES_LIVE.raw.fis)||[]).forEach(function(r){if(!m[r[0]])m[r[0]]=[r[1],r[2]];});
+  var qs=Object.keys(m).sort(),last=qs[qs.length-1],f=null;
+  if(TES_LIVE&&TES_LIVE.raw.ipc&&TES_LIVE.raw.ipc.length){
+    var mi=function(q){return (+q.slice(0,4))*12+(+q.slice(5,7))-1;}, I=_mcIPC(TES_LIVE.raw.ipc,mi(last));
+    if(I)f=function(q){return I.L[mi(q)]?I.L[mi(last)]/I.L[mi(q)]:null;};
+  }
+  return {qs:qs,m:m,last:last,f:f};
+}
+
+// ── Pantalla ────────────────────────────────────────────────────────────────
+function _tsSeg(k,cur,opts,lab){return '<span class="pp-seg" role="group" aria-label="'+lab+'">'+opts.map(function(o){var on=cur===o[0];
+  return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="tesSet(\''+k+'\',\''+o[0]+'\')">'+o[1]+'</button>';}).join('')+'</span>';}
+function _tsLast(k){var r=TES_LIVE&&TES_LIVE.raw[k];return r&&r.length?r[r.length-1]:null;}
+function _tsTcAl(iso){var r=(TES_LIVE&&TES_LIVE.raw.tc)||[],v=null;for(var i=0;i<r.length&&r[i][0]<=iso;i++)v=r[i][1];return v;}
+function _tsLeg(g){return '<div class="ts-leg">'+TES_CAT[g].map(function(c){var on=!TES_STATE.off[g+'.'+c.k];
+  return '<button type="button" aria-pressed="'+on+'" title="Mostrar u ocultar" onclick="tesTog(\''+g+'\',\''+c.k+'\')"><i style="background:'+_tsC(c.c)+'"></i>'+c.n+'</button>';}).join('')+'</div>';}
+function renderTesoro(){
+  var root=document.getElementById('ts-root'); if(!root)return;
+  if(!TES_LIVE&&!TES_BUSY&&!TES_ERR)tesFetch(false); else if(TES_LIVE&&!TES_BUSY&&!TES_ERR&&(Date.now()-TES_LIVE.ts)>MC_TTL_H*3600e3)tesFetch(false);
+  var V=_tsVtos(),F=_tsFiscal(),cols={};
+  var on=function(r){return !TES_STATE.off[r.g+'.'+r.k];};
+  function suma(g,qs){return V.rows.reduce(function(s,r){return s+(r.g===g&&on(r)&&qs.indexOf(r.q)>=0?r.p:0);},0);}
+  // cabecera
+  var h='<div class="pp-bar"><span class="pp-lbl">Caja, resultado fiscal y vencimientos</span><span class="pp-meta"><span class="pp-dot'+(TES_LIVE?' live':'')+'"></span>'
+    +(TES_BUSY?'Leyendo el BCRA…':TES_LIVE?'BCRA leído el '+new Date(TES_LIVE.ts).toLocaleString('es-AR',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Sin datos del BCRA todavía')
+    +'<button type="button" class="mc-btn" '+(TES_BUSY?'disabled':'')+' onclick="TES_ERR=null;tesFetch(true)">Actualizar datos</button></span></div>';
+  if(TES_ERR)h+='<div class="mc-note"><b>No se pudieron leer los depósitos del BCRA</b> ('+String(TES_ERR.message||TES_ERR).replace(/</g,'&lt;')+'). '+(TES_LIVE?'Se muestran los últimos guardados.':'El resto de la solapa funciona igual.')+'</div>';
+  // números de arriba
+  var bp=_tsLast('bcraP'),bd=_tsLast('bcraD'),kp=_tsLast('bcoP'),kd=_tsLast('bcoD');
+  var bdU=bd?bd[1]/_tsTcAl(bd[0]):null, kdU=kd?kd[1]/_tsTcAl(kd[0]):null;
+  var fl=F.m[F.last],yy=F.last.slice(0,4),ac=[0,0];F.qs.forEach(function(q){if(q.slice(0,4)===yy){ac[0]+=F.m[q][0];ac[1]+=F.m[q][1];}});
+  var q1=V.meses.filter(function(q){return q>V.mes;})[0];
+  function k(l,v,s){return '<div class="ts-k"><div class="ts-k-l">'+l+'</div><div class="ts-k-v">'+v+'</div><div class="ts-k-s">'+s+'</div></div>';}
+  var esp='<span style="color:var(--mu)">'+(TES_BUSY?'…':'—')+'</span>';
+  h+='<div class="ts-kpis">'
+    +k('Caja en el Banco Central',bp?_tsPes(bp[1]):esp,bp?'más <b>'+_tsUsd(bdU)+'</b> en moneda extranjera<br>al '+_tsFe(bp[0]):'depósitos del gobierno')
+    +k('Caja en bancos',kp?_tsPes(kp[1]):esp,kp?'más <b>'+_tsUsd(kdU)+'</b> en moneda extranjera<br>al '+_tsFe(kp[0]):'administración central')
+    +k('Resultado de '+_tsMesL(F.last),_tsPes(fl[0]),'primario · financiero <b>'+_tsPes(fl[1])+'</b>')
+    +k('Acumulado '+yy+' (hasta '+_TS_MES[+F.last.slice(5,7)-1]+')',_tsPes(ac[0]),'primario · financiero <b>'+_tsPes(ac[1])+'</b>')
+    +k('Vence en pesos en '+_tsMesL(q1),_tsPes(suma('pes',[q1])),'próximos 3 meses: <b>'+_tsPes(suma('pes',V.meses.slice(0,3)))+'</b>')
+    +k('Vence en dólares en '+_tsMesL(q1),_tsUsd(suma('usd',[q1])),'próximos 3 meses: <b>'+_tsUsd(suma('usd',V.meses.slice(0,3)))+'</b>')
+    +'</div>';
+  // caja
+  var cB=['#3F8AE0','#1C6FC2'],cK=['#D98324','#C06A00'];
+  function legC(){return '<div class="ts-leg"><span><i class="ln" style="background:'+_tsC(cB)+'"></i>En el Banco Central (diario)</span><span><i class="pt" style="background:'+_tsC(cK)+'"></i>En bancos (fin de mes)</span></div>';}
+  h+='<div class="ts-sec"><b>Caja del Tesoro</b><span class="d">cuánto tiene depositado, y dónde</span><span class="mc-push">'+_tsSeg('rango',TES_STATE.rango,[['6m','6 meses'],['1a','1 año'],['all','Desde 2024']],'Período')+'</span></div>'
+    +'<div class="ts-2"><div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">En pesos</span><span class="mc-card-s">billones de $</span></div>'+legC()+'<div class="ts-cv"><canvas id="ts-ch-cp" role="img" aria-label="Depósitos del Tesoro en pesos"></canvas></div></div>'
+    +'<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">En moneda extranjera</span><span class="mc-card-s">millones de dólares, al A3500 de cada día</span></div>'+legC()+'<div class="ts-cv"><canvas id="ts-ch-cd" role="img" aria-label="Depósitos del Tesoro en moneda extranjera"></canvas></div></div></div>';
+  // vencimientos
+  var orgOff=TES_STATE.off['usd.fmi']&&TES_STATE.off['usd.org'];
+  h+='<div class="ts-sec"><b>Vencimientos de deuda</b><span class="d">capital e intereses; tocá una barra para ver el detalle</span><span class="mc-push">'+_tsSeg('vto',TES_STATE.vto,[['mes','Mes a mes'],['anio','Por año']],'Vista')
+    +'<span class="pp-seg"><button type="button" class="'+(orgOff?'':'on')+'" aria-pressed="'+!orgOff+'" onclick="tesOrg()">FMI y organismos</button></span></span></div><div class="ts-2">';
+  ['pes','usd'].forEach(function(g){
+    h+='<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">'+(g==='pes'?'Se paga en pesos':'Se paga en dólares y otras monedas')+'</span><span class="mc-card-s">'+(g==='pes'?'billones de $ del momento del pago':'millones de dólares')+'</span></div>'
+      +_tsLeg(g)+'<div class="ts-cv" style="height:300px"><canvas id="ts-ch-v'+g+'" role="img" aria-label="Vencimientos '+(g==='pes'?'en pesos':'en dólares')+'"></canvas></div>'+_tsDet(V,g,on)+'</div>';
+  });
+  h+='</div>'+_tsCob(V,on,bp,kp,bd,bdU,kd,kdU,cB,cK);
+  // fiscal
+  var real=TES_STATE.fisE==='real'&&F.f, acu=TES_STATE.fis==='acu';
+  h+='<div class="ts-sec"><b>Resultado fiscal</b><span class="d">Sector Público Nacional, base caja</span><span class="mc-push">'
+    +(acu?_tsSeg('fisM',TES_STATE.fisM,[['prim','Primario'],['fin','Financiero']],'Resultado'):'')
+    +_tsSeg('fis',TES_STATE.fis,[['mes','Por mes'],['acu','Acumulado del año']],'Vista')+_tsSeg('fisE',real?'real':'nom',[['nom','Pesos corrientes'],['real','Pesos de '+_tsMes(F.last)]],'Expresión')+'</span></div>'
+    +'<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">'+(acu?'Resultado '+(TES_STATE.fisM==='prim'?'primario':'financiero')+' acumulado en el año':'Resultado primario y financiero')+'</span><span class="mc-card-s">billones de '+(real?'pesos de '+_tsMes(F.last):'pesos')+(acu?'':'; la diferencia entre los dos son los intereses')+'</span></div>'
+    +'<div class="ts-leg" id="ts-leg-f"></div><div class="ts-cv"><canvas id="ts-ch-f" role="img" aria-label="Resultado fiscal"></canvas></div>'+_tsFisTbl(F,real)+'</div>';
+  // notas
+  var at=TES_DATA.ofi.pes.at.a[TES_DATA.corte.slice(0,4)];
+  h+='<div class="mc-foot"><p><b>Caja:</b> API del BCRA. El saldo en el Central es diario y sale con 2 o 3 días hábiles de demora. El saldo en bancos es el de la administración central, que solo se publica a fin de mes; no incluye organismos descentralizados, provincias ni empresas públicas.</p>'
+    +'<p><b>Vencimientos en pesos:</b> monto en circulación de cada bono según la planilla de deuda de Finanzas al '+_tsFe(TES_DATA.corte)+', actualizado con las licitaciones hasta el '+_tsFe(TES_DATA.ultimaLic)+' y con los canjes que muestra el boletín mensual al '+_tsFe(TES_DATA.boletin)+'. Tasa fija es el pago exacto; CER, TAMAR y dólar linked usan las proyecciones de Variables, y los duales pagan la mejor de sus dos patas. Es el total bruto: incluye lo que tienen el BCRA y otros organismos públicos, que suelen renovarlo.</p>'
+    +'<p><b>Otros en pesos, y todo lo que se paga en dólares:</b> perfil de Finanzas con la deuda al '+_tsFe(TES_DATA.corte)+(TES_DATA.ao29?', más el AO29, emitido después':'')+'. Falta lo que se haya tomado desde esa fecha con organismos'+(at?', y los adelantos del BCRA que vencían en el segundo semestre de '+TES_DATA.corte.slice(0,4)+' ('+_tsPes(at[0]*TES_DATA.tc)+') se renovaron sin que se publique la nueva fecha':'')+'. Los pagos del mes en curso no figuran.</p>'
+    +(V.sin.length?'<p><b>Sin monto todavía:</b> '+V.sin.join(', ')+'.</p>':'')
+    +'<p><b>Resultado fiscal:</b> Secretaría de Hacienda (IMIG)'+(TES_DATA.fiscalFuente?'; último mes de la <a href="'+TES_DATA.fiscalFuente+'" target="_blank" rel="noopener" style="color:var(--bl)">planilla oficial</a>':'')+'. Los pesos constantes usan el IPC del INDEC.</p></div>';
+  root.innerHTML=h;
+  _tsDrawCaja('cp',cB,cK);_tsDrawCaja('cd',cB,cK);_tsDrawV(V,'pes',on);_tsDrawV(V,'usd',on);_tsDrawFis(F,real,acu);
+}
+function _tsSelP(P,g,V){var s=TES_SEL[g];if(s&&P.ps.indexOf(s)>=0)return s;return P.ps.filter(function(p){return p>V.mes||p.length===4;})[0]||P.ps[0];}
+function _tsDet(V,g,on){
+  var P=_tsPer(V,g),s=_tsSelP(P,g,V),rs=V.rows.filter(function(r){return r.g===g&&on(r)&&P.of(r)===s;}),ag={},out=[];
+  rs.forEach(function(r){
+    if(!r.ofi){out.push(r);return;}
+    var cat=TES_CAT[g].filter(function(c){return c.k===r.k;})[0],n=r.ao?'BONAR 2029 (AO29)':(r.n||cat.n),a=ag[n];
+    if(!a){a=ag[n]={k:r.k,n:n,p:0,cap:0,int:0,ofi:true};out.push(a);} a.p+=r.p;a.cap+=r.cap;a.int+=r.int;
+  });
+  out=out.filter(function(r){return Math.abs(r.p)>=(g==='pes'?5000:0.5);}).sort(function(a,b){return b.p-a.p;});
+  var tot=out.reduce(function(t,r){return t+r.p;},0),MX=9,mas=out.slice(MX),m=mas.reduce(function(t,r){return t+r.p;},0);
+  function sw(r){return '<i class="mc-sw" style="background:'+_tsC(TES_CAT[g].filter(function(c){return c.k===r.k;})[0].c)+'"></i>';}
+  var t='<div class="mc-scroll" style="border-top:1px solid var(--bd-soft)"><table class="mc-tbl" style="min-width:0"><thead><tr><th class="l">'+P.l(s).replace(/^./,function(c){return c.toUpperCase();})+'</th>'
+    +(g==='pes'?'<th class="ts-hm">Vence</th><th class="ts-hm">En circulación</th>':'<th class="ts-hm">Capital</th><th class="ts-hm">Intereses</th>')+'<th>Pago</th><th>%</th></tr></thead><tbody>';
+  out.slice(0,MX).forEach(function(r){
+    t+='<tr><td class="l" style="white-space:normal"><span class="mc-nm">'+sw(r)+'<span>'+r.n+(r.canje?' <span class="ts-tag" title="Incluye un canje por fuera de las licitaciones: monto aproximado, según el boletín mensual">con canje</span>':'')+'</span></span></td>'
+      +(g==='pes'?'<td class="ts-hm">'+(r.f?_tsFe(r.f):'—')+'</td><td class="ts-hm">'+(r.vno?(r.usd?_tsUsd(r.vno):_tsPes(r.vno)):'—')+'</td>':'<td class="ts-hm">'+_tsN(r.cap,0)+'</td><td class="ts-hm">'+_tsN(r.int,0)+'</td>')
+      +'<td><b>'+(g==='pes'?_tsPes(r.p,2):_tsN(r.p,0))+'</b>'+(r.ex||g==='usd'?'':'<span class="mc-est" title="Estimado con las proyecciones del modelo">*</span>')+'</td><td>'+_tsN(tot?r.p/tot*100:0,0)+'%</td></tr>';
+  });
+  if(mas.length)t+='<tr><td class="l">Otros '+mas.length+'</td><td class="ts-hm"></td><td class="ts-hm"></td><td><b>'+(g==='pes'?_tsPes(m,2):_tsN(m,0))+'</b></td><td>'+_tsN(tot?m/tot*100:0,0)+'%</td></tr>';
+  t+='<tr class="tot"><td class="l">Total</td><td class="ts-hm"></td><td class="ts-hm"></td><td>'+(g==='pes'?_tsPes(tot,2):_tsN(tot,0))+'</td><td>100%</td></tr></tbody></table></div>';
+  return t+(g==='pes'?'<div class="mc-check"><span><span class="mc-est">*</span> estimado con las proyecciones de Variables</span></div>':'');
+}
+function _tsCob(V,on,bp,kp,bd,bdU,kd,kdU,cB,cK){
+  if(!bp||!kp)return '';
+  var ms=V.meses.slice(0,3),h='<div class="ts-sec"><b>Caja contra vencimientos</b><span class="d">cuánto de lo que vence podría pagar con lo que tiene hoy, sin renovar nada</span></div><div class="ts-2">';
+  ['pes','usd'].forEach(function(g){
+    var a=g==='pes'?bp[1]:bdU,b=g==='pes'?kp[1]:kdU,caja=a+b,ac=[],t=0;
+    ms.forEach(function(q){V.rows.forEach(function(r){if(r.g===g&&on(r)&&r.q===q)t+=r.p;});ac.push(t);});
+    var mx=Math.max(caja,t)||1;
+    function fila(n,s,bars,v){return '<div class="ts-cr"><span class="n">'+n+(s?'<small>'+s+'</small>':'')+'</span><span class="b">'+bars.map(function(x){return '<i style="width:'+(x[0]/mx*100).toFixed(1)+'%;background:'+x[1]+'" title="'+x[2]+'"></i>';}).join('')+'</span><span class="v">'+_tsF(g,v)+'</span></div>';}
+    var gris=_tsLt()?'#7A8C9E':'#8296AA';
+    h+='<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">'+(g==='pes'?'En pesos':'En dólares y otras monedas')+'</span></div><div class="ts-leg"><span><i style="background:'+_tsC(cB)+'"></i>Caja en el Banco Central</span><span><i style="background:'+_tsC(cK)+'"></i>Caja en bancos</span><span><i style="background:'+gris+'"></i>Vencimientos</span></div><div class="ts-cob">'
+      +fila('Caja','bancos al '+_tsFe(kp[0]),[[a,_tsC(cB),'Banco Central: '+_tsF(g,a)],[b,_tsC(cK),'Bancos: '+_tsF(g,b)]],caja)
+      +ms.map(function(q,i){return fila(i?'Hasta '+_tsMes(q):'En '+_tsMes(q),i?'acumulado':'',[[ac[i],gris,_tsF(g,ac[i])]],ac[i]);}).join('')
+      +'<div class="ts-read">La caja equivale al <b>'+_tsN(caja/ac[0]*100,0)+'%</b> de lo que vence en '+_tsMesL(ms[0])+' y al <b>'+_tsN(caja/t*100,0)+'%</b> de lo que vence hasta '+_tsMesL(ms[ms.length-1])+'.</div></div></div>';
+  });
+  return h+'</div>';
+}
+function _tsFisTbl(F,real){
+  var ys={};F.qs.forEach(function(q){var y=q.slice(0,4),f=real?F.f(q):1;ys[y]=ys[y]||[0,0,0];ys[y][0]+=F.m[q][0]*f;ys[y][1]+=F.m[q][1]*f;ys[y][2]++;});
+  return '<div class="mc-scroll" style="border-top:1px solid var(--bd-soft)"><table class="mc-tbl" style="min-width:0"><thead><tr><th class="l">Año</th><th>Primario</th><th>Intereses</th><th>Financiero</th></tr></thead><tbody>'
+    +Object.keys(ys).sort().reverse().map(function(y){var v=ys[y];return '<tr><td class="l"><b>'+y+'</b>'+(v[2]<12?' <span class="ts-tag">'+v[2]+' meses</span>':'')+'</td><td>'+_tsPes(v[0])+'</td><td>'+_tsPes(v[0]-v[1])+'</td><td><b>'+_tsPes(v[1])+'</b></td></tr>';}).join('')+'</tbody></table></div>';
+}
+
+// ── Gráficos ────────────────────────────────────────────────────────────────
+function _tsBase(){var lt=_tsLt();return {lt:lt,sup:lt?'#FFFFFF':'#0F1C2B',txt:lt?'#132536':'#DCE6F0',axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.10)':'rgba(140,180,220,.10)',zero:lt?'rgba(30,60,100,.45)':'rgba(203,217,231,.35)',
+  tip:{backgroundColor:lt?'rgba(255,255,255,.97)':'rgba(7,15,26,.95)',titleColor:lt?'#1A2C3D':'#E8EEF4',bodyColor:lt?'#1A2C3D':'#E8EEF4',footerColor:lt?'#1A2C3D':'#E8EEF4',borderColor:lt?'rgba(140,180,220,.6)':'rgba(36,58,82,1)',borderWidth:1,padding:10,boxWidth:8,boxHeight:8}};}
+function _tsNew(id,cfg){if(TES_CH[id]){try{TES_CH[id].destroy();}catch(e){}TES_CH[id]=null;}
+  var cv=document.getElementById('ts-ch-'+id);if(!cv||typeof Chart==='undefined')return null;
+  cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:16,right:8}}},cfg.options);
+  return TES_CH[id]=new Chart(cv.getContext('2d'),cfg);}
+function _tsY(B,f){return {border:{display:false},grid:{color:function(c){return c.tick&&c.tick.value===0?B.zero:B.grid;}},ticks:{color:B.axis,font:{size:11,weight:'600'},maxTicksLimit:7,callback:f}};}
+function _tsDrawCaja(id,cB,cK){
+  if(!TES_LIVE)return; var B=_tsBase(),usd=id==='cd',R=TES_LIVE.raw,hoy=_mcDn(_mcIsoToday());
+  var d0=TES_STATE.rango==='6m'?hoy-183:TES_STATE.rango==='1a'?hoy-366:_mcDn('2024-01-01');
+  function pts(rows){return (rows||[]).filter(function(r){return _mcDn(r[0])>=d0;}).map(function(r){var v=usd?r[1]/_tsTcAl(r[0]):r[1]/1e6;return {x:_mcDn(r[0]),y:isFinite(v)?v:null};});}
+  var a=pts(usd?R.bcraD:R.bcraP),b=pts(usd?R.bcoD:R.bcoP),m0=_mcMi(d0),n=Math.max(1,Math.ceil((_mcMi(hoy)-m0)/(window.innerWidth<=600?5:9)));
+  _tsNew(id,{type:'line',data:{datasets:[
+      {label:'En el Banco Central',data:a,borderColor:_tsC(cB),backgroundColor:_tsC(cB),borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0},
+      {label:'En bancos',data:b,borderColor:_tsC(cK),backgroundColor:_tsC(cK),borderWidth:2,pointRadius:TES_STATE.rango==='all'?3:4,pointBorderColor:B.sup,pointBorderWidth:1.5,pointHoverRadius:5,tension:0}]},
+    options:{interaction:{mode:'nearest',axis:'x',intersect:false},
+      plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return i.length?_mcFmt(i[0].parsed.x):'';},label:function(c){return ' '+c.dataset.label+': '+(usd?_tsUsd(c.parsed.y):_tsPes(c.parsed.y*1e6,2));}}})},
+      scales:{x:{type:'linear',min:d0,max:hoy,grid:{display:false},border:{display:false},afterBuildTicks:function(ax){var t=[];for(var m=m0+1;m<=_mcMi(hoy);m+=n)t.push({value:_mcMonStart(m)});ax.ticks=t;},
+          ticks:{color:B.axis,font:{size:11,weight:'600'},maxRotation:0,autoSkip:false,callback:function(v){return _mcMonLbl(_mcMi(v));}}},
+        y:Object.assign({beginAtZero:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
+}
+function _tsTot(g,B,sel){return {id:'tsTot',afterDatasetsDraw:function(ch){   // total arriba de cada barra
+  var c=ch.ctx,x=ch.scales.x,y=ch.scales.y,n=ch.data.labels.length;c.save();c.textAlign='center';c.textBaseline='bottom';
+  var an=x.width/n; c.font='700 '+(an<34?9.5:11)+'px Inter, sans-serif';
+  for(var i=0;i<n;i++){var t=0;ch.data.datasets.forEach(function(d){t+=d.data[i]||0;});if(!t)continue;c.fillStyle=i===sel?B.txt:B.axis;c.fillText(g==='pes'?_tsN(t,1):_tsN(t,0),x.getPixelForValue(i),y.getPixelForValue(t)-4);}
+  c.restore();}};}
+function _tsDrawV(V,g,on){
+  var B=_tsBase(),P=_tsPer(V,g),s=P.ps.indexOf(_tsSelP(P,g,V)),cs=TES_CAT[g].filter(function(c){return !TES_STATE.off[g+'.'+c.k];});
+  var ds=cs.map(function(c){return {label:c.n,stack:'v',maxBarThickness:30,backgroundColor:P.ps.map(function(p,i){return i===s?_tsC(c.c):_ipcRGB(_tsC(c.c),B.lt?.72:.70);}),borderColor:B.sup,borderWidth:{top:1.5,right:0,bottom:0,left:0},borderSkipped:false,
+    data:P.ps.map(function(p){var t=0;V.rows.forEach(function(r){if(r.g===g&&r.k===c.k&&P.of(r)===p)t+=r.p;});return g==='pes'?t/1e6:t;})};});
+  _tsNew('v'+g,{type:'bar',data:{labels:P.ps.map(P.lab),datasets:ds},plugins:[_tsTot(g,B,s)],
+    options:{interaction:{mode:'index',intersect:false},onClick:function(e,el,ch){var i=el.length?el[0].index:null;if(i==null)return;TES_SEL[g]=P.ps[i];renderTesoro();},
+      onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
+      plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{filter:function(c){return c.raw>0;},itemSort:function(a,b){return b.raw-a.raw;},callbacks:{title:function(i){return i.length?P.l(P.ps[i[0].dataIndex]):'';},
+        label:function(c){return ' '+c.dataset.label+': '+(g==='pes'?_tsPes(c.raw*1e6,2):_tsUsd(c.raw));},footer:function(i){var t=i.reduce(function(a,c){return a+c.raw;},0);return 'Total: '+(g==='pes'?_tsPes(t*1e6,2):_tsUsd(t));}}})},
+      scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:function(c){return c.index===s?B.txt:B.axis;},font:{size:11,weight:'600'},maxRotation:60,autoSkip:false}},y:Object.assign({stacked:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
+}
+function _tsDrawFis(F,real,acu){
+  var B=_tsBase(),lg=document.getElementById('ts-leg-f'),ds,lab,leg;
+  function v(q,i){return F.m[q][i]*(real?F.f(q):1)/1e6;}
+  if(!acu){
+    var c1=_tsC(['#3F8AE0','#1C6FC2']),c2=_tsC(['#17A88E','#0E8E7E']);lab=F.qs.map(_tsMes);
+    ds=[{label:'Primario',data:F.qs.map(function(q){return v(q,0);}),backgroundColor:c1,borderRadius:3,maxBarThickness:14,categoryPercentage:.8,barPercentage:.9},
+        {label:'Financiero',data:F.qs.map(function(q){return v(q,1);}),backgroundColor:c2,borderRadius:3,maxBarThickness:14,categoryPercentage:.8,barPercentage:.9}];
+    leg=[['Primario (antes de intereses)',c1,''],['Financiero (después de intereses)',c2,'']];
+  } else {
+    var ys=[];F.qs.forEach(function(q){var y=q.slice(0,4);if(ys.indexOf(y)<0)ys.push(y);});
+    var pal=[['#8296AA','#8A9BAC'],['#D98324','#C06A00'],['#3F8AE0','#1C6FC2']];lab=_TS_MES.map(function(m){return m.slice(0,3);});leg=[];
+    ds=ys.map(function(y,k){var col=_tsC(pal[Math.max(0,k-ys.length+3)]),t=0;leg.push([y,col,'ln']);
+      return {type:'line',label:y,borderColor:col,backgroundColor:col,borderWidth:k===ys.length-1?2.6:2,pointRadius:k===ys.length-1?3:0,pointHoverRadius:4,tension:0,
+        data:lab.map(function(_,i){var q=y+'-'+String(i+1).padStart(2,'0');if(!F.m[q])return null;t+=v(q,TES_STATE.fisM==='prim'?0:1);return t;})};});
+  }
+  if(lg)lg.innerHTML=leg.map(function(l){return '<span><i class="'+l[2]+'" style="background:'+l[1]+'"></i>'+l[0]+'</span>';}).join('');
+  _tsNew('f',{type:'bar',data:{labels:lab,datasets:ds},options:{interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return i.length?(acu?'Enero a '+_TS_MES[i[0].dataIndex]:_tsMesL(F.qs[i[0].dataIndex])):'';},label:function(c){return c.raw==null?'':' '+c.dataset.label+': '+_tsPes(c.raw*1e6,2);},
+      footer:function(i){return acu||i.length<2?'':'Intereses: '+_tsPes((i[0].raw-i[1].raw)*1e6,2);}}})},
+    scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11,weight:'600'},maxRotation:0,autoSkip:true,maxTicksLimit:12}},y:_tsY(B,function(x){return _tsN(x,Math.abs(x%1)>0.01?1:0);})}}});
+}
+// Si cambia el tema claro/oscuro, redibujar con la paleta correcta
+(function(){
+  function hook(){ if(!document.body||!window.MutationObserver)return; var last=_tsLt();
+    new MutationObserver(function(){var now=_tsLt();if(now!==last){last=now;if(typeof _activeTab!=='undefined'&&_activeTab==='tesoro')renderTesoro();}}).observe(document.body,{attributes:true,attributeFilter:['class']}); }
   if(document.body)hook(); else document.addEventListener('DOMContentLoaded',hook);
 })();
 </script>
@@ -13729,6 +14105,7 @@ var TAB_CTX={
   sobusd:    {name:'Soberanos USD',          c:'#5BA0F2', d:'Bonares y Globales con datos de 1816: precio, TIR, duration y volumen, curva por legislación, spread ley local contra Nueva York y su historia.'},
   provusd:   {name:'Sub-soberanos USD',      c:'#1FD4B4', d:'Bonos provinciales en dólares con datos de 1816 y su spread contra la curva soberana de Globales a igual duration.'},
   macro:     {name:'Agregados monetarios',   c:'#1FD4B4', d:'M1, M2, M3, M4 y base monetaria del BCRA, leídos en vivo de su API: saldos y variaciones mensuales e interanuales, nominales o reales.'},
+  tesoro:    {name:'Tesoro Nacional',        c:'#5BA0F2', d:'La caja del Tesoro en el Banco Central y en bancos, el resultado fiscal primario y financiero, y los próximos vencimientos de deuda en pesos y en dólares.'},
   ipc:       {name:'Predictor IPC',          c:'#F0A53E', d:'Pronóstico del IPC de INDEC del mes en curso, leído del predictor (se actualiza solo todos los días): estimación y rango, aporte por rubro y región, qué datos lo movieron y su precisión histórica.'},
   variables: {name:'Variables',              c:'#82A0BB', d:'Parámetros, proyecciones y precios que alimentan todo el modelo. Editá acá y se recalcula todo.'}
 };
@@ -23221,6 +23598,7 @@ function switchTab(name){
   if(name==='principal')renderPrincipal();
   if(name==='macro')renderMacro();
   if(name==='ipc')renderIpc();
+  if(name==='tesoro')renderTesoro();
   if(name==='sobusd')renderSobUsd();
   if(name==='provusd')renderProvUsd();
   if(name==='forward')renderForward();
