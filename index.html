@@ -3486,7 +3486,7 @@ body.light-mode #tab-tesoro{--mu:#33495D;--txt:#132536;--ts-b:#1F5FA8;--ts-k:#7C
 .ts-hd .r b{font-size:16px;font-weight:700;letter-spacing:-.3px;color:var(--txt);white-space:nowrap;display:block;line-height:1.1}
 .ts-hd .r span{font-size:11.5px;font-weight:500;color:var(--mu)}
 .ts-cv{position:relative;height:262px;padding:6px 14px 12px}
-.ts-leg{display:flex;flex-wrap:wrap;gap:5px 15px;padding:12px 18px 4px;font-size:11.5px;font-weight:600;color:var(--txt)}
+.ts-leg{display:flex;flex-wrap:wrap;gap:5px 13px;padding:12px 18px 4px;font-size:11.5px;font-weight:600;color:var(--txt)}
 .ts-leg span,.ts-leg button{display:inline-flex;align-items:center;gap:6px}
 .ts-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
 .ts-leg i.ln{height:3px;width:15px;border-radius:2px}
@@ -3496,6 +3496,27 @@ body.light-mode #tab-tesoro{--mu:#33495D;--txt:#132536;--ts-b:#1F5FA8;--ts-k:#7C
 .ts-leg button:focus-visible{outline:2px solid var(--bl);outline-offset:3px;border-radius:4px}
 .ts-leg button[aria-pressed="false"]{color:var(--mu);opacity:.7}
 .ts-leg button[aria-pressed="false"] i{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--mu)}
+/* logo en cada gráfico (al lado de las referencias, para no tapar datos) y vista ampliada */
+.ts-lr{display:flex;align-items:flex-start}
+.ts-lr .ts-leg{flex:1;min-width:0}
+.ts-logo{flex:none;height:14px;width:auto;margin:13px 18px 0 8px;opacity:.85;filter:grayscale(1) invert(1) brightness(1.15);mix-blend-mode:screen;pointer-events:none}
+body.light-mode .ts-logo{filter:none;mix-blend-mode:multiply;opacity:1}
+.ts-hd .cv-max-btn{margin-top:1px}
+.ts-hd .r+.cv-max-btn{margin-left:2px}
+.ts-hd>div:first-child{min-width:0}
+.ts-hd .x{margin-left:auto}
+.ts-mxc{display:none;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.ts-bd{position:fixed;inset:0;z-index:9400;background:rgba(3,8,16,.74);backdrop-filter:blur(2px)}
+body.light-mode .ts-bd{background:rgba(30,50,80,.45)}
+#tab-tesoro .mc-card.ts-max{position:fixed;z-index:9500;top:3vh;left:3vw;width:94vw;height:94vh;height:94dvh;display:flex;flex-direction:column;overflow:auto;border-color:var(--bd);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.ts-max .ts-mxc{display:flex}
+.ts-max .ts-cv{flex:1 1 auto;height:auto!important;min-height:46vh}
+.ts-max .ts-hd .t{font-size:16px}.ts-max .ts-hd .s{font-size:12.5px}.ts-max .ts-hd .r b{font-size:21px}
+.ts-max .ts-leg{font-size:12.5px}
+.ts-max .ts-logo{height:20px;margin-top:9px}
+.ts-max .cv-max-btn{width:32px;height:32px}
+.ts-max .cv-max-btn .i-max{display:none}.ts-max .cv-max-btn .i-min{display:inline}
+.ts-max .ts-det,.ts-max .ts-ys{flex:none}
 /* agenda */
 .ts-ag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .ts-a{position:relative;display:flex;flex-direction:column;border:1px solid var(--bd-soft);border-radius:10px;background:var(--c1);padding:10px 13px 12px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
@@ -3551,7 +3572,7 @@ body.light-mode .ts-tr i{background:#1F5FA8}
 @media (max-width:1250px){.ts-ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){#tab-tesoro{padding:14px 10px}.ts-hero,.ts-2,.ts-ys{grid-template-columns:minmax(0,1fr)}.ts-h+.ts-h,.ts-y+.ts-y{border-left:none;border-top:1px solid var(--bd-soft)}.ts-sec .mc-push{margin-left:0}.ts-sec{margin-top:26px}.ts-cv{padding:6px 8px 10px}
   .ts-ag{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:-4px}.ts-a{flex:0 0 172px;scroll-snap-align:start}}
-@media (max-width:600px){.ts-hm{display:none}.ts-h{padding-left:14px;padding-right:14px}.ts-ht{gap:6px}.ts-eb,.ts-var{font-size:11px}.ts-hd,.ts-leg,.ts-cob{padding-left:14px;padding-right:14px}.ts-det{margin-left:14px;margin-right:14px}.ts-sec span.d{flex-basis:100%}.ts-tb td.w{width:52px}}
+@media (max-width:600px){.ts-hm{display:none}.ts-h{padding-left:14px;padding-right:14px}.ts-ht{gap:6px}.ts-eb,.ts-var{font-size:11px}.ts-hd,.ts-leg,.ts-cob,.ts-mxc{padding-left:14px;padding-right:14px}.ts-logo{margin-right:14px;height:12px}#tab-tesoro .mc-card.ts-max{top:0;left:0;width:100vw;height:100vh;height:100dvh;border-radius:0}.ts-det{margin-left:14px;margin-right:14px}.ts-sec span.d{flex-basis:100%}.ts-tb td.w{width:52px}}
 @media (prefers-reduced-motion:reduce){.ts-leg button,.ts-src summary:before{transition:none}}
 </style>
 <div class="tab-content" id="tab-tesoro"><div id="ts-root"></div></div>
@@ -3575,13 +3596,13 @@ var TES_IDS={bcraP:1265,bcraD:1266,bcoP:210,bcoD:230,tc:5,ipc:27};
 var TES_CACHE_KEY='tes-cache-v1', TES_STATE_KEY='tes-state-v1';
 var TES_LIVE=null, TES_BUSY=false, TES_ERR=null, TES_CH={};
 var TES_STATE={rango:'all',fis:'mes',fisM:'fin',fisE:'nom',vto:'mes',off:{}};
-var TES_SEL={pes:null,usd:null};
+var TES_SEL={pes:null,usd:null}, TES_MAX=null;   // TES_MAX: gráfico ampliado (vpes, vusd, cp, cd o f)
 try{var _tss=JSON.parse(localStorage.getItem(TES_STATE_KEY)||'null');if(_tss)for(var _tsk in _tss)TES_STATE[_tsk]=_tss[_tsk];}catch(e){}
 if(!TES_STATE.off)TES_STATE.off={};
 // Orden de apilado: tasa fija y CER (azul y celeste en todo el modelo) quedan separadas para que no se confundan
 var TES_CAT={
   pes:[{k:'TF',n:'Tasa fija',c:['#5BA0F2','#1C6FC2']},{k:'TAMAR',n:'TAMAR y duales',c:['#F0A53E','#B5710C']},{k:'CER',n:'CER',c:['#46BBD4','#1287AC']},
-       {k:'DL',n:'Dólar linked',c:['#2FD68C','#0C8A4A']},{k:'otros',n:'Otros en pesos',c:['#8296AA','#7A8C9E']}],
+       {k:'DL',n:'Dólar linked',c:['#2FD68C','#0C8A4A']},{k:'otros',n:'Otros en pesos',s:'Otros',c:['#8296AA','#7A8C9E']}],
   usd:[{k:'bonos',n:'Bonares, Globales y otros bonos',s:'Bonos',c:['#4A8BDB','#1F5FA8']},{k:'fmi',n:'FMI',c:['#C9803A','#B0691A']},{k:'org',n:'BID, Banco Mundial y otros organismos',s:'Otros organismos',c:['#2BA38D','#0E8272']},
        {k:'intra',n:'Letras al BCRA y al sector público',s:'Letras al BCRA',c:['#8E7CD0','#6652A8']},{k:'otros',n:'Bilaterales, bancos y garantías',s:'Otros',c:['#8296AA','#7A8C9E']}]
 };
@@ -3711,7 +3732,18 @@ function _tsLeg(g){return '<div class="ts-leg">'+TES_CAT[g].map(function(c){var 
   return '<button type="button" aria-pressed="'+on+'" title="'+c.n+': mostrar u ocultar" onclick="tesTog(\''+g+'\',\''+c.k+'\')"><i style="background:'+_tsC(c.c)+'"></i>'+(c.s||c.n)+'</button>';}).join('')+'</div>';}
 function _tsDia(iso){var p=iso.split('-');return (+p[2])+' '+_TS_MES[+p[1]-1].slice(0,3);}
 function _tsSec(t,d,push){return '<div class="ts-sec"><b>'+t+'</b><span class="d">'+d+'</span>'+(push?'<span class="mc-push">'+push+'</span>':'')+'</div>';}
-function _tsHead(t,s,r,rs){return '<div class="ts-hd"><div><span class="t">'+t+'</span><span class="s">'+s+'</span></div>'+(r?'<div class="r"><b>'+r+'</b>'+(rs?'<span>'+rs+'</span>':'')+'</div>':'')+'</div>';}
+function _tsHead(id,t,s,r,rs){return '<div class="ts-hd"><div><span class="t">'+t+'</span><span class="s">'+s+'</span></div>'+(r?'<div class="r"><b>'+r+'</b>'+(rs?'<span>'+rs+'</span>':'')+'</div>':'<div class="x"></div>')+_tsBtnMax(id)+'</div>';}
+// Ampliar / volver al tamaño normal (también con Esc o tocando afuera)
+function tesMax(id){
+  var y=window.pageYOffset;TES_MAX=id&&id!==TES_MAX?id:null;
+  document.body.classList.toggle('cv-max-open',!!TES_MAX);
+  if(_activeTab==='tesoro'){renderTesoro();window.scrollTo(0,y);}
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&TES_MAX)tesMax(null);});
+function _tsCard(id){return '<div class="mc-card'+(TES_MAX===id?' ts-max" role="dialog" aria-modal="true':'')+'">';}
+function _tsBtnMax(id){var t=TES_MAX===id?'Volver al tamaño normal (Esc)':'Ampliar el gráfico';
+  return '<button type="button" class="cv-max-btn" onclick="tesMax(\''+id+'\')" title="'+t+'" aria-label="'+t+'"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="i-max" d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path><path class="i-min" d="M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5"></path></svg></button>';}
+function _tsLr(leg){return '<div class="ts-lr">'+leg+'<img class="ts-logo" src="'+LOGO_LIGHT_B64+'" alt="Argenfunds"></div>';}
 // componente de un total: nombre, monto, participación y fecha
 function _tsComp(col,n,v,pc,s){return '<div class="ts-c"><div class="ts-c-l"><i class="ts-dot" style="background:var('+col+')"></i>'+n+'</div><div class="ts-c-v">'+v+'</div><div class="ts-c-s">'+(pc==null?'':_tsN(pc*100,0)+'%'+(s?(s.indexOf('del')===0?' ':' · '):''))+(pc==null&&s.indexOf('del')===0?'':s)+'</div></div>';}
 function renderTesoro(){
@@ -3749,27 +3781,30 @@ function renderTesoro(){
   // ── vencimientos ──
   var orgOff=TES_STATE.off['usd.fmi']&&TES_STATE.off['usd.org'];
   h+=_tsSec('Próximos vencimientos en pesos','bonos y letras del Tesoro, por fecha de pago')+_tsAgenda(V);
-  h+=_tsSec('Perfil de vencimientos','capital e intereses; detalle por período al seleccionar una barra',_tsSeg('vto',TES_STATE.vto,[['mes','Mes a mes'],['anio','Por año']],'Vista')
-    +'<span class="pp-seg"><button type="button" class="'+(orgOff?'':'on')+'" aria-pressed="'+!orgOff+'" onclick="tesOrg()">Incluir FMI y organismos</button></span>')+'<div class="ts-2">';
+  var cV=_tsSeg('vto',TES_STATE.vto,[['mes','Mes a mes'],['anio','Por año']],'Vista')
+    +'<span class="pp-seg"><button type="button" class="'+(orgOff?'':'on')+'" aria-pressed="'+!orgOff+'" onclick="tesOrg()">Incluir FMI y organismos</button></span>';
+  h+=_tsSec('Perfil de vencimientos','capital e intereses; detalle por período al seleccionar una barra',cV)+'<div class="ts-2">';
   ['pes','usd'].forEach(function(g){
     var P=_tsPer(V,g),tt=0;V.rows.forEach(function(r){if(r.g===g&&on(r)&&P.of(r))tt+=r.p;});
-    h+='<div class="mc-card">'+_tsHead(g==='pes'?'Se paga en pesos':'Se paga en dólares y otras monedas',g==='pes'?'billones de $ del momento del pago':'millones de dólares',_tsF(g,tt),P.lab(P.ps[0]).replace(' (resto)','')+' a '+P.lab(P.ps[P.ps.length-1]))
-      +_tsLeg(g)+'<div class="ts-cv" style="height:306px"><canvas id="ts-ch-v'+g+'" role="img" aria-label="Vencimientos '+(g==='pes'?'en pesos':'en dólares')+'"></canvas></div>'+_tsDet(V,g,on)+'</div>';
+    h+=_tsCard('v'+g)+_tsHead('v'+g,g==='pes'?'Se paga en pesos':'Se paga en dólares y otras monedas',g==='pes'?'billones de $ del momento del pago':'millones de dólares',_tsF(g,tt),P.lab(P.ps[0]).replace(' (resto)','')+' a '+P.lab(P.ps[P.ps.length-1]))
+      +'<div class="ts-mxc">'+cV+'</div>'+_tsLr(_tsLeg(g))+'<div class="ts-cv" style="height:306px"><canvas id="ts-ch-v'+g+'" role="img" aria-label="Vencimientos '+(g==='pes'?'en pesos':'en dólares')+'"></canvas></div>'+_tsDet(V,g,on)+'</div>';
   });
   h+='</div>'+_tsCob(V,on,bp,kp,bdU,kdU);
 
   // ── caja ──
   function legC(){return '<div class="ts-leg"><span><i class="ln" style="background:var(--ts-b)"></i>Banco Central, diario</span><span><i class="pt" style="background:var(--ts-k)"></i>Bancos, fin de mes</span></div>';}
-  h+=_tsSec('Evolución de la caja','depósitos del Tesoro en el Banco Central y en bancos',_tsSeg('rango',TES_STATE.rango,[['6m','6 meses'],['1a','1 año'],['all','Desde 2024']],'Período'))
-    +'<div class="ts-2"><div class="mc-card">'+_tsHead('En pesos','billones de $')+legC()+'<div class="ts-cv"><canvas id="ts-ch-cp" role="img" aria-label="Depósitos del Tesoro en pesos"></canvas></div></div>'
-    +'<div class="mc-card">'+_tsHead('En moneda extranjera','millones de dólares, al A3500 de cada día')+legC()+'<div class="ts-cv"><canvas id="ts-ch-cd" role="img" aria-label="Depósitos del Tesoro en moneda extranjera"></canvas></div></div></div>';
+  var cR=_tsSeg('rango',TES_STATE.rango,[['6m','6 meses'],['1a','1 año'],['all','Desde 2024']],'Período');
+  h+=_tsSec('Evolución de la caja','depósitos del Tesoro en el Banco Central y en bancos',cR)
+    +'<div class="ts-2">'+_tsCard('cp')+_tsHead('cp','Caja en pesos','billones de $')+'<div class="ts-mxc">'+cR+'</div>'+_tsLr(legC())+'<div class="ts-cv"><canvas id="ts-ch-cp" role="img" aria-label="Depósitos del Tesoro en pesos"></canvas></div></div>'
+    +_tsCard('cd')+_tsHead('cd','Caja en moneda extranjera','millones de dólares, al A3500 de cada día')+'<div class="ts-mxc">'+cR+'</div>'+_tsLr(legC())+'<div class="ts-cv"><canvas id="ts-ch-cd" role="img" aria-label="Depósitos del Tesoro en moneda extranjera"></canvas></div></div></div>';
 
   // ── fiscal ──
   var real=TES_STATE.fisE==='real'&&F.f, acu=TES_STATE.fis==='acu';
-  h+=_tsSec('Resultado fiscal','Sector Público Nacional, base caja',(acu?_tsSeg('fisM',TES_STATE.fisM,[['prim','Primario'],['fin','Financiero']],'Resultado'):'')
-    +_tsSeg('fis',TES_STATE.fis,[['mes','Por mes'],['acu','Acumulado del año']],'Vista')+_tsSeg('fisE',real?'real':'nom',[['nom','Pesos corrientes'],['real','Pesos de '+_tsMes(F.last)]],'Expresión'))
-    +'<div class="mc-card">'+_tsHead(acu?'Resultado '+(TES_STATE.fisM==='prim'?'primario':'financiero')+' acumulado en el año':'Resultado primario y financiero','billones de '+(real?'pesos de '+_tsMes(F.last):'pesos')+(acu?'':'; la diferencia corresponde a intereses'))
-    +'<div class="ts-leg" id="ts-leg-f"></div><div class="ts-cv" style="height:280px"><canvas id="ts-ch-f" role="img" aria-label="Resultado fiscal"></canvas></div>'+_tsAnios(F,real)+'</div>';
+  var cF=(acu?_tsSeg('fisM',TES_STATE.fisM,[['prim','Primario'],['fin','Financiero']],'Resultado'):'')
+    +_tsSeg('fis',TES_STATE.fis,[['mes','Por mes'],['acu','Acumulado del año']],'Vista')+_tsSeg('fisE',real?'real':'nom',[['nom','Pesos corrientes'],['real','Pesos de '+_tsMes(F.last)]],'Expresión');
+  h+=_tsSec('Resultado fiscal','Sector Público Nacional, base caja',cF)
+    +_tsCard('f')+_tsHead('f',acu?'Resultado '+(TES_STATE.fisM==='prim'?'primario':'financiero')+' acumulado en el año':'Resultado primario y financiero','billones de '+(real?'pesos de '+_tsMes(F.last):'pesos')+(acu?'':'; la diferencia corresponde a intereses'))
+ +'<div class="ts-mxc">'+cF+'</div>'+_tsLr('<div class="ts-leg" id="ts-leg-f"></div>')+'<div class="ts-cv" style="height:280px"><canvas id="ts-ch-f" role="img" aria-label="Resultado fiscal"></canvas></div>'+_tsAnios(F,real)+'</div>';
 
   // ── fuentes ──
   var at=TES_DATA.ofi.pes.at.a[TES_DATA.corte.slice(0,4)];
@@ -3778,7 +3813,10 @@ function renderTesoro(){
     +'<p><b>Otros en pesos, y todo lo que se paga en dólares:</b> perfil de Finanzas con la deuda al '+_tsFe(TES_DATA.corte)+(TES_DATA.ao29?', más el AO29, emitido después':'')+'. Falta lo que se haya tomado desde esa fecha con organismos'+(at?', y los adelantos del BCRA que vencían en el segundo semestre de '+TES_DATA.corte.slice(0,4)+' ('+_tsPes(at[0]*TES_DATA.tc)+') se renovaron sin que se publique la nueva fecha':'')+'. Los pagos del mes en curso no figuran.</p>'
     +(V.sin.length?'<p><b>Sin monto informado:</b> '+V.sin.join(', ')+'.</p>':'')
     +'<p><b>Resultado fiscal:</b> Secretaría de Hacienda (IMIG)'+(TES_DATA.fiscalFuente?'; último mes de la <a href="'+TES_DATA.fiscalFuente+'" target="_blank" rel="noopener" style="color:var(--bl)">planilla oficial</a>':'')+'. Los pesos constantes usan el IPC del INDEC.</p></div></details>';
+  if(TES_MAX)h+='<div class="ts-bd" onclick="tesMax(null)"></div>';
+  var sc=root.querySelector('.ts-max'),st=sc?sc.scrollTop:0;
   root.innerHTML=h;
+  sc=root.querySelector('.ts-max');if(sc)sc.scrollTop=st;
   _tsDrawCaja('cp');_tsDrawCaja('cd');_tsDrawV(V,'pes',on);_tsDrawV(V,'usd',on);_tsDrawFis(F,real,acu);
 }
 // Próximas fechas con bonos del modelo (fecha exacta)
@@ -3833,14 +3871,14 @@ function _tsAnios(F,real){
 
 // ── Gráficos ────────────────────────────────────────────────────────────────
 function _tsVar(n){try{return getComputedStyle(document.getElementById('tab-tesoro')).getPropertyValue(n).trim();}catch(e){return '#8296AA';}}
-function _tsBase(){var lt=_tsLt();return {lt:lt,sup:lt?'#FFFFFF':'#0F1C2B',txt:lt?'#132536':'#E3ECF5',axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.08)':'rgba(140,180,220,.08)',zero:lt?'rgba(30,60,100,.40)':'rgba(203,217,231,.32)',
+function _tsBase(id){var lt=_tsLt();return {z:TES_MAX===id?1.25:1,lt:lt,sup:lt?'#FFFFFF':'#0F1C2B',txt:lt?'#132536':'#E3ECF5',axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.08)':'rgba(140,180,220,.08)',zero:lt?'rgba(30,60,100,.40)':'rgba(203,217,231,.32)',
   tip:{backgroundColor:lt?'rgba(255,255,255,.98)':'rgba(7,15,26,.96)',titleColor:lt?'#132536':'#F1F6FB',bodyColor:lt?'#132536':'#E3ECF5',footerColor:lt?'#132536':'#F1F6FB',titleFont:{size:12,weight:'700'},bodyFont:{size:12},footerFont:{size:12,weight:'700'},bodySpacing:5,cornerRadius:9,
     borderColor:lt?'rgba(140,180,220,.6)':'rgba(60,90,120,.9)',borderWidth:1,padding:12,boxWidth:9,boxHeight:9,boxPadding:4,usePointStyle:false}};}
 function _tsNew(id,cfg){if(TES_CH[id]){try{TES_CH[id].destroy();}catch(e){}TES_CH[id]=null;}
   var cv=document.getElementById('ts-ch-'+id);if(!cv||typeof Chart==='undefined')return null;
   cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:20,right:6}}},cfg.options);
   return TES_CH[id]=new Chart(cv.getContext('2d'),cfg);}
-function _tsY(B,f){return {border:{display:false},grid:{drawTicks:false,color:function(c){return c.tick&&c.tick.value===0?B.zero:B.grid;}},ticks:{padding:8,color:B.axis,font:{size:11,weight:'500'},maxTicksLimit:6,callback:f}};}
+function _tsY(B,f){return {border:{display:false},grid:{drawTicks:false,color:function(c){return c.tick&&c.tick.value===0?B.zero:B.grid;}},ticks:{padding:8,color:B.axis,font:{size:11*B.z,weight:'500'},maxTicksLimit:6,callback:f}};}
 // línea vertical al pasar el mouse y etiqueta con el último valor de cada serie
 function _tsGuia(B,fmt){return {id:'tsGuia',afterDatasetsDraw:function(ch){
   var c=ch.ctx,a=ch.chartArea,act=ch.tooltip&&ch.tooltip._active;
@@ -3850,14 +3888,14 @@ function _tsGuia(B,fmt){return {id:'tsGuia',afterDatasetsDraw:function(ch){
   L.sort(function(u,v){return u.y-v.y;});
   if(L.length>1&&L[1].y-L[0].y<23){var md=(L[0].y+L[1].y)/2;L[0].y=md-11.5;L[1].y=md+11.5;}
   if(L.length&&L[L.length-1].y>a.bottom-9){var df=L[L.length-1].y-(a.bottom-9);L.forEach(function(o){o.y-=df;});}
-  c.save();c.font='800 11.5px Inter, sans-serif';c.textBaseline='middle';c.textAlign='left';
+  c.save();c.font='800 '+(11.5*B.z)+'px Inter, sans-serif';c.textBaseline='middle';c.textAlign='left';
   L.forEach(function(o){var w=c.measureText(o.t).width+13,x=a.right+8;
     c.globalAlpha=.5;c.strokeStyle=o.c;c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(o.p.x+6,o.p.y);c.lineTo(x,o.y);c.stroke();c.setLineDash([]);c.globalAlpha=1;
     c.fillStyle=_ipcRGB(o.c,B.lt?.14:.22);c.beginPath();if(c.roundRect)c.roundRect(x,o.y-10,w,20,6);else c.rect(x,o.y-10,w,20);c.fill();
     c.fillStyle=B.txt;c.fillText(o.t,x+6.5,o.y+.5);
     c.beginPath();c.arc(o.p.x,o.p.y,4.5,0,7);c.fillStyle=o.c;c.fill();c.lineWidth=2;c.strokeStyle=B.sup;c.stroke();});c.restore();}};}
 function _tsDrawCaja(id){
-  if(!TES_LIVE)return; var B=_tsBase(),usd=id==='cd',R=TES_LIVE.raw,hoy=_mcDn(_mcIsoToday()),cb=_tsVar('--ts-b'),ck=_tsVar('--ts-k');
+  if(!TES_LIVE)return; var B=_tsBase(id),usd=id==='cd',R=TES_LIVE.raw,hoy=_mcDn(_mcIsoToday()),cb=_tsVar('--ts-b'),ck=_tsVar('--ts-k');
   var d0=TES_STATE.rango==='6m'?hoy-183:TES_STATE.rango==='1a'?hoy-366:_mcDn('2024-01-01');
   function pts(rows){return (rows||[]).filter(function(r){return _mcDn(r[0])>=d0;}).map(function(r){var v=usd?r[1]/_tsTcAl(r[0]):r[1]/1e6;return {x:_mcDn(r[0]),y:isFinite(v)?v:null};});}
   var m0=_mcMi(d0),n=Math.max(1,Math.ceil((_mcMi(hoy)-m0)/(window.innerWidth<=600?5:8)));
@@ -3865,26 +3903,26 @@ function _tsDrawCaja(id){
       {label:'Banco Central',data:pts(usd?R.bcraD:R.bcraP),borderColor:cb,borderWidth:2,borderJoinStyle:'round',pointRadius:0,pointHoverRadius:4,pointHoverBackgroundColor:cb,tension:0,fill:'origin',
         backgroundColor:function(c){var a=c.chart.chartArea;if(!a)return 'transparent';var g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,_ipcRGB(cb,B.lt?.22:.32));g.addColorStop(1,_ipcRGB(cb,.02));return g;}},
       {label:'Bancos',data:pts(usd?R.bcoD:R.bcoP),borderColor:ck,backgroundColor:ck,borderWidth:2,pointRadius:TES_STATE.rango==='all'?2.5:4,pointBorderColor:B.sup,pointBorderWidth:1.5,pointHoverRadius:5,tension:0}]},
-    options:{layout:{padding:{top:14,right:54}},interaction:{mode:'nearest',axis:'x',intersect:false},
+    options:{layout:{padding:{top:14,right:B.z>1?68:54}},interaction:{mode:'nearest',axis:'x',intersect:false},
       plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return i.length?_mcFmt(i[0].parsed.x):'';},label:function(c){return ' '+c.dataset.label+': '+(usd?_tsUsd(c.parsed.y):_tsPes(c.parsed.y*1e6,2));}}})},
       scales:{x:{type:'linear',min:d0,max:hoy,grid:{display:false},border:{display:false},afterBuildTicks:function(ax){var t=[];for(var m=m0+1;m<=_mcMi(hoy);m+=n)t.push({value:_mcMonStart(m)});ax.ticks=t;},
-          ticks:{color:B.axis,font:{size:11,weight:'500'},maxRotation:0,autoSkip:false,callback:function(v){return _mcMonLbl(_mcMi(v));}}},
+          ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:false,callback:function(v){return _mcMonLbl(_mcMi(v));}}},
         y:Object.assign({beginAtZero:true,grace:'6%'},_tsY(B,function(v){return _tsN(v,0);}))}}});
 }
 // columna elegida resaltada y total arriba de cada barra
 function _tsTot(g,B,sel){return {id:'tsTot',
   beforeDatasetsDraw:function(ch){if(sel<0)return;var c=ch.ctx,x=ch.scales.x,a=ch.chartArea,w=x.width/ch.data.labels.length,cx=x.getPixelForValue(sel);
-    c.save();c.fillStyle=B.lt?'rgba(28,111,194,.09)':'rgba(120,170,230,.12)';c.beginPath();var ww=Math.min(w-2,64);if(c.roundRect)c.roundRect(cx-ww/2,a.top-18,ww,a.bottom-a.top+18,8);else c.rect(cx-ww/2,a.top-18,ww,a.bottom-a.top+18);c.fill();c.restore();},
+    c.save();c.fillStyle=B.lt?'rgba(28,111,194,.09)':'rgba(120,170,230,.12)';c.beginPath();var ww=Math.min(w-2,B.z>1?96:64);if(c.roundRect)c.roundRect(cx-ww/2,a.top-18,ww,a.bottom-a.top+18,8);else c.rect(cx-ww/2,a.top-18,ww,a.bottom-a.top+18);c.fill();c.restore();},
   afterDatasetsDraw:function(ch){var c=ch.ctx,x=ch.scales.x,y=ch.scales.y,n=ch.data.labels.length,an=x.width/n;c.save();c.textAlign='center';c.textBaseline='bottom';
     for(var i=0;i<n;i++){var t=0;ch.data.datasets.forEach(function(d){t+=d.data[i]||0;});if(!t)continue;
-      c.font=(i===sel?'800 ':'600 ')+(an<30?9:an<44?10.5:11.5)+'px Inter, sans-serif';c.fillStyle=i===sel?B.txt:B.axis;c.fillText(g==='pes'?_tsN(t,1):an<34&&t>=1000?_tsN(t/1000,1)+'k':_tsN(t,0),x.getPixelForValue(i),y.getPixelForValue(t)-4);}
+      c.font=(i===sel?'800 ':'600 ')+(an<30?9:an<44?10.5:11.5*B.z)+'px Inter, sans-serif';c.fillStyle=i===sel?B.txt:B.axis;c.fillText(g==='pes'?_tsN(t,1):an<34&&t>=1000?_tsN(t/1000,1)+'k':_tsN(t,0),x.getPixelForValue(i),y.getPixelForValue(t)-4);}
     c.restore();}};}
 function _tsDrawV(V,g,on){
-  var B=_tsBase(),P=_tsPer(V,g),s=P.ps.indexOf(_tsSelP(P,g,V)),cs=TES_CAT[g].filter(function(c){return !TES_STATE.off[g+'.'+c.k];});
+  var B=_tsBase('v'+g),P=_tsPer(V,g),s=P.ps.indexOf(_tsSelP(P,g,V)),cs=TES_CAT[g].filter(function(c){return !TES_STATE.off[g+'.'+c.k];});
   var M=cs.map(function(c){return P.ps.map(function(p){var t=0;V.rows.forEach(function(r){if(r.g===g&&r.k===c.k&&P.of(r)===p)t+=r.p;});return g==='pes'?t/1e6:t;});});
   var mxT=Math.max.apply(null,P.ps.map(function(_,i){return M.reduce(function(a,r){return a+r[i];},0);}));
   var top=P.ps.map(function(_,i){for(var k=M.length-1;k>=0;k--)if(M[k][i]>mxT*.004)return k;return 0;});
-  var ds=cs.map(function(c,k){var col=_tsC(c.c);return {label:c.n,stack:'v',maxBarThickness:34,categoryPercentage:.74,barPercentage:1,backgroundColor:col,hoverBackgroundColor:col,borderColor:B.sup,borderWidth:{top:1.5,right:0,bottom:0,left:0},borderSkipped:false,
+  var ds=cs.map(function(c,k){var col=_tsC(c.c);return {label:c.n,stack:'v',maxBarThickness:B.z>1?64:34,categoryPercentage:.74,barPercentage:1,backgroundColor:col,hoverBackgroundColor:col,borderColor:B.sup,borderWidth:{top:1.5,right:0,bottom:0,left:0},borderSkipped:false,
     borderRadius:function(x){return top[x.dataIndex]===k?{topLeft:6,topRight:6,bottomLeft:0,bottomRight:0}:0;},data:M[k]};});
   var lab=P.ps.map(function(p,i){if(p.length===4)return P.lab(p);var m=_TS_MES[+p.slice(5,7)-1].slice(0,3);return (i===0||p.slice(5)==='01')?[m,p.slice(0,4)]:[m,''];});
   _tsNew('v'+g,{type:'bar',data:{labels:lab,datasets:ds},plugins:[_tsTot(g,B,s)],
@@ -3892,16 +3930,16 @@ function _tsDrawV(V,g,on){
       onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
       plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{filter:function(c){return c.raw>0;},itemSort:function(a,b){return b.raw-a.raw;},callbacks:{title:function(i){return i.length?P.l(P.ps[i[0].dataIndex]).replace(/^./,function(c){return c.toUpperCase();}):'';},
         label:function(c){return ' '+c.dataset.label+': '+(g==='pes'?_tsPes(c.raw*1e6,2):_tsUsd(c.raw));},footer:function(i){var t=i.reduce(function(a,c){return a+c.raw;},0);return 'Total: '+(g==='pes'?_tsPes(t*1e6,2):_tsUsd(t));}}})},
-      scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:function(c){return c.index===s?B.txt:B.axis;},font:function(c){return {size:window.innerWidth<=600?10:11.5,weight:c.index===s?'800':'500'};},maxRotation:0,autoSkip:false}},y:Object.assign({stacked:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
+      scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:function(c){return c.index===s?B.txt:B.axis;},font:function(c){return {size:(window.innerWidth<=600?10:11.5)*B.z,weight:c.index===s?'800':'500'};},maxRotation:0,autoSkip:false}},y:Object.assign({stacked:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
 }
 function _tsDrawFis(F,real,acu){
-  var B=_tsBase(),lg=document.getElementById('ts-leg-f'),cb=_tsVar('--ts-b'),cg=_tsVar('--ts-g'),ds,lab,leg,tick;
+  var B=_tsBase('f'),lg=document.getElementById('ts-leg-f'),cb=_tsVar('--ts-b'),cg=_tsVar('--ts-g'),ds,lab,leg,tick;
   function v(q,i){return F.m[q][i]*(real?F.f(q):1)/1e6;}
   if(!acu){
     var pal=_ipcRGB(cb,B.lt?.38:.45);lab=F.qs.map(_tsMes);
     // el financiero va delante del primario: lo que asoma del primario son los intereses
-    ds=[{label:'Financiero',data:F.qs.map(function(q){return v(q,1);}),backgroundColor:cg,borderRadius:3,grouped:false,categoryPercentage:.78,barPercentage:.46,maxBarThickness:12,order:1},
-        {label:'Primario',data:F.qs.map(function(q){return v(q,0);}),backgroundColor:pal,borderRadius:5,grouped:false,categoryPercentage:.78,barPercentage:1,maxBarThickness:26,order:2}];
+    ds=[{label:'Financiero',data:F.qs.map(function(q){return v(q,1);}),backgroundColor:cg,borderRadius:3,grouped:false,categoryPercentage:.78,barPercentage:.46,maxBarThickness:B.z>1?18:12,order:1},
+        {label:'Primario',data:F.qs.map(function(q){return v(q,0);}),backgroundColor:pal,borderRadius:5,grouped:false,categoryPercentage:.78,barPercentage:1,maxBarThickness:B.z>1?38:26,order:2}];
     leg=[['Primario, antes de intereses',pal,''],['Financiero, después de intereses',cg,'']];
     tick=function(val,i){var q=F.qs[i],m=+q.slice(5),chico=window.innerWidth<=600;if(m===1)return [_TS_MES[0].slice(0,3),q.slice(0,4)];return (chico?m===7:m%3===1)?[_TS_MES[m-1].slice(0,3),'']:'';};
   } else {
@@ -3916,7 +3954,7 @@ function _tsDrawFis(F,real,acu){
   _tsNew('f',{type:'bar',data:{labels:lab,datasets:ds},options:{interaction:{mode:'index',intersect:false},
     plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{itemSort:function(a,b){return acu?b.datasetIndex-a.datasetIndex:b.datasetIndex-a.datasetIndex;},callbacks:{title:function(i){return i.length?(acu?'Enero a '+_TS_MES[i[0].dataIndex]:_tsMesL(F.qs[i[0].dataIndex]).replace(/^./,function(c){return c.toUpperCase();})):'';},label:function(c){return c.raw==null?'':' '+c.dataset.label+': '+_tsPes(c.raw*1e6,2);},
       footer:function(i){if(acu||i.length<2)return '';var q=F.qs[i[0].dataIndex];return 'Intereses: '+_tsPes((v(q,0)-v(q,1))*1e6,2);}}})},
-    scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11.5,weight:'500'},maxRotation:0,autoSkip:false,callback:tick}},y:_tsY(B,function(x){return _tsN(x,Math.abs(x%1)>0.01?1:0);})}}});
+    scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11.5*B.z,weight:'500'},maxRotation:0,autoSkip:false,callback:tick}},y:_tsY(B,function(x){return _tsN(x,Math.abs(x%1)>0.01?1:0);})}}});
 }
 // Si cambia el tema claro/oscuro, redibujar con la paleta correcta
 (function(){
@@ -23708,7 +23746,7 @@ function switchTab(name){
   if(name==='principal')renderPrincipal();
   if(name==='macro')renderMacro();
   if(name==='ipc')renderIpc();
-  if(name==='tesoro')renderTesoro();
+  if(name==='tesoro')renderTesoro(); else if(TES_MAX)tesMax(null);
   if(name==='sobusd')renderSobUsd();
   if(name==='provusd')renderProvUsd();
   if(name==='forward')renderForward();
