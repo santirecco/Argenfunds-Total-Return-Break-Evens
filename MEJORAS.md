@@ -12,25 +12,48 @@ Reglas para cada mejora:
   y el commit explica cada cambio que aparezca.
 - Sin errores nuevos en ninguna solapa.
 
+## Datos de Macro que se actualizan todos los días
+
+Antes de elegir la mejora, la tarea diaria actualiza los datos de Tesoro Nacional y Banco Central que la página no lee
+en vivo (sale del pedido de Santi del 22/12/2026 de ir puliendo lo que quedó pendiente; si dice que no, borrar esta
+sección). Va en el **mismo push único** de la corrida:
+
+1. `pip install --break-system-packages openpyxl xlrd`
+2. `python3 scripts/tesoro.py` (vencimientos y resultado fiscal) y `python3 scripts/bancocentral.py` (balance cambiario,
+   sectores y deuda con organismos). Cada uno controla sus datos y solo escribe su bloque de index.html.
+3. Si un script termina con error, descartar lo que haya cambiado ese script, seguir con el resto y contarlo en el resumen.
+4. Si index.html cambió: `scripts/verificar.py` y commit local aparte, «Datos de Macro al <fecha>».
+5. Los repos del BCRA con bancos se cargan a mano (`BC_REPO` en index.html). Si el BCRA anunció uno nuevo, o una
+   cancelación, en https://www.bcra.gob.ar/noticias/, actualizar la lista con la fecha y el total vigente.
+
 ## Pendientes
 
-1. **Matriz 3D en celular: la página se corre de costado.** En un celular de 390 px la escena 3D de Plotly
-   (`#scene`) mide 1.712 px y la página entera se puede deslizar a lo ancho (4 veces la pantalla). Ajustar el
-   gráfico al ancho de su caja (y al girar o cambiar el tamaño de la ventana), sin tocar la vista en pantalla
-   ancha. No cambia ningún número.
-2. **Principal en celular sin deslizamiento lateral.** En 390 px la página mide 472 de ancho: se salen la fila de
-   familias («Todas · Tasa fija · CER · TAMAR · Dólar linked», `.pp-seg`) y unos rótulos `.prk-s`. Que la fila
-   de familias se deslice dentro de su caja (como la fila de bases de Evolución) o pase a dos renglones, y que
-   lo demás entre en la pantalla. Las tablas ya se deslizan dentro de su caja y quedan como están. No cambia
-   ningún número.
-3. **Curva Única en celular: subtítulo que se sale.** En 390 px el texto `#uni-sub` («proyectando inflación REM ·
-   TAMAR prom … · devaluación REM») se sale 18 px y corre la página. Que haga salto de línea. (Arbitrajes se pasa
-   1 px: revisarlo de paso.) No cambia ningún número.
-4. **Editor de precios ordenado por vencimiento.** En Variables → Editor de precios, los CER que pasan solos a tasa
+1. **Editor de precios ordenado por vencimiento.** En Variables → Editor de precios, los CER que pasan solos a tasa
    fija (hoy X29E7, vto 29/01/27) aparecen al final de la columna «Tasa fija», después del S31G7 (vto 31/08/27),
    porque se listan en el orden de `BONDS`. Ordenar cada columna por vencimiento, como en Principal. De paso, el
    ejemplo de «Pegar desde Excel» usa S13N6 y TX26, que ya vencieron: armarlo con dos bonos vigentes de `BONDS`.
    No cambia ningún número.
+2. **El cartel «live ✓» que queda aunque el precio no sea en vivo.** En Carry Trade el MEP guardado en el archivo aparece
+   con «live ✓» hasta que se traen los precios (con la carga automática apagada queda así: se vio $1.452 cuando el MEP real
+   era $1.665). Lo mismo en Variables → TC A3500 («live ✓ 1/12»). Mostrar «guardado» con su fecha hasta que llegue el dato.
+   No cambia ningún número.
+3. **Evolución en celular: escala encimada en «¿Cuánto se movió cada curva?».** En 390 px los números del eje se pisan
+   («+750+1000+1250»). Mostrar uno de cada dos o los que entren. No cambia ningún número.
+4. **Predictor IPC en celular.** En 390 px los títulos de sección quedan apretados en una columna al lado de su bajada, y
+   los bloques de «Qué se mide y qué se proyecta» y de la probabilidad cortan los nombres. Título arriba y bajada abajo, y
+   nombres solo donde entran. No cambia ningún número.
+5. **Etiquetas de las curvas de Bonos USD.** En Soberanos se pisan PAY0 y GD46 (y en celular varios más), y en
+   Sub-soberanos la mayoría de los puntos no tiene nombre. Usar la ubicación de rótulos de Curvas (`curve_lbl`: no pisa
+   otros rótulos ni puntos). De paso, el «TC … (MEP implícito AL30)» que se corta en celular. No cambia ningún número.
+6. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
+   un punto muestre el dato en vez de sacarlo del ajuste (ver `cvTactil`). No cambia ningún número.
+7. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
+   Dejar «Dólar linked» en todo lo que se ve (página y PDF), sin tocar claves internas. No cambia ningún número.
+8. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
+   (100.69) y Principal con coma (100,685). Unificar lo que se muestra; los casilleros editables quedan como están. No
+   cambia ningún número.
+9. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
+   Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
 
 ## En espera (decisión de Santi)
 
@@ -42,8 +65,21 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
   dependería de la CDN (sin conexión no hay gráfico).
   *21/12: Santi dijo que por ahora quede como está.*
 
+- **Plazo fijo contra LECAP.** Comparar la tasa de plazo fijo por banco (API del BCRA) con las letras cortas. Idea del
+  22/12, Santi no la pidió todavía.
+
 ## Hechas
 
+- **2026-12-22 · Monitor de Renta Fija: menú nuevo, Tesoro Nacional y Banco Central** (pedido de Santi). La página pasa a
+  llamarse Monitor de Renta Fija. Arbitrajes se integra a Curvas: el desvío en precio se ve al posicionarse sobre el papel
+  (en el celular, al tocarlo), hay una tabla plegada y un clic saca un papel del ajuste. Matriz 3D queda como vista del
+  Simulador. Nueva solapa Banco Central: reservas brutas y netas (estimadas), compras, quién vende y quién compra dólares y
+  balance cambiario. En Tesoro Nacional, el total del perfil de vencimientos suma solo los meses del gráfico (decía $ 460
+  billones y eran 257,1). En Carry Trade los días se cuentan desde la liquidación T+1, como en el resto del modelo, así que
+  cambian sus tasas anualizadas. «Menos de 30 días: Ocultar» en Curvas ahora oculta de verdad.
+- **2026-12-22 · Celular: Matriz 3D, Principal, Curva Única y Licitaciones.** Ya no se corre la página de costado; en
+  Licitaciones los gráficos van debajo de las tarjetas. También se corrigieron la columna Ops. cortada en Principal y
+  Bonos USD y los textos encimados de Predictor IPC y Tasas Forward. No cambia ningún número.
 - **2026-12-22 · Tasas Forward: título del gráfico que coincide con la familia elegida.** Al abrir la solapa
   el título decía «Forward CER · tasa real implícita por tramo» (en color CER) aunque estaba marcado «TF» y el
   gráfico era el de tasa fija. Ahora el título y su color salen de la familia elegida en cada dibujo del gráfico
