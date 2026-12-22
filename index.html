@@ -3499,9 +3499,18 @@ body.light-mode #tab-tesoro{--mu:#33495D;--txt:#132536;--ts-b:#1F5FA8;--ts-k:#7C
 /* logo en cada gráfico (al lado de las referencias, para no tapar datos) y vista ampliada */
 .ts-lr{display:flex;align-items:flex-start}
 .ts-lr .ts-leg{flex:1;min-width:0}
-.ts-logo{flex:none;height:14px;width:auto;margin:13px 18px 0 8px;opacity:.85;filter:grayscale(1) invert(1) brightness(1.15);mix-blend-mode:screen;pointer-events:none}
-body.light-mode .ts-logo{filter:none;mix-blend-mode:multiply;opacity:1}
+.ts-logo{flex:none;box-sizing:content-box;height:16px;width:auto;margin:7px 18px 0 8px;padding:4px 5px;background:#fff;border:1px solid rgba(180,210,240,.5);border-radius:4px;pointer-events:none}
 .ts-hd .cv-max-btn{margin-top:1px}
+.ts-hd .cv-max-btn+.cv-max-btn{margin-left:-5px}
+.ts-leg i.ev{width:14px;height:14px;border-radius:50%;color:#fff;font:800 9px/14px Inter,sans-serif;font-style:normal;text-align:center}
+.ts-leg i.li{width:0;height:0;border-radius:0;background:none!important;border:4.5px solid transparent;border-top:0;border-bottom:7px solid var(--mu)}
+.ts-lev{padding-top:2px;color:var(--mu);font-weight:500}
+.ts-he{display:none;margin:0 18px 16px;border-top:1px solid var(--bd-soft);padding-top:11px;grid-template-columns:repeat(auto-fill,minmax(min(100%,345px),1fr));gap:6px 28px;font-size:12px;color:var(--txt);flex:none}
+.ts-max .ts-he{display:grid}
+.ts-he div{display:grid;grid-template-columns:auto 58px 1fr auto;gap:8px;align-items:center}
+.ts-he i{width:15px;height:15px;border-radius:50%;color:#fff;font:800 9.5px/15px Inter,sans-serif;font-style:normal;text-align:center}
+.ts-he em{font-style:normal;color:var(--mu)}
+.ts-he b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ts-hd .r+.cv-max-btn{margin-left:2px}
 .ts-hd>div:first-child{min-width:0}
 .ts-hd .x{margin-left:auto}
@@ -3513,7 +3522,7 @@ body.light-mode .ts-bd{background:rgba(30,50,80,.45)}
 .ts-max .ts-cv{flex:1 1 auto;height:auto!important;min-height:46vh}
 .ts-max .ts-hd .t{font-size:16px}.ts-max .ts-hd .s{font-size:12.5px}.ts-max .ts-hd .r b{font-size:21px}
 .ts-max .ts-leg{font-size:12.5px}
-.ts-max .ts-logo{height:20px;margin-top:9px}
+.ts-max .ts-logo{height:21px;margin-top:5px}
 .ts-max .cv-max-btn{width:32px;height:32px}
 .ts-max .cv-max-btn .i-max{display:none}.ts-max .cv-max-btn .i-min{display:inline}
 .ts-max .ts-det,.ts-max .ts-ys{flex:none}
@@ -3572,7 +3581,7 @@ body.light-mode .ts-tr i{background:#1F5FA8}
 @media (max-width:1250px){.ts-ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){#tab-tesoro{padding:14px 10px}.ts-hero,.ts-2,.ts-ys{grid-template-columns:minmax(0,1fr)}.ts-h+.ts-h,.ts-y+.ts-y{border-left:none;border-top:1px solid var(--bd-soft)}.ts-sec .mc-push{margin-left:0}.ts-sec{margin-top:26px}.ts-cv{padding:6px 8px 10px}
   .ts-ag{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:-4px}.ts-a{flex:0 0 172px;scroll-snap-align:start}}
-@media (max-width:600px){.ts-hm{display:none}.ts-h{padding-left:14px;padding-right:14px}.ts-ht{gap:6px}.ts-eb,.ts-var{font-size:11px}.ts-hd,.ts-leg,.ts-cob,.ts-mxc{padding-left:14px;padding-right:14px}.ts-logo{margin-right:14px;height:12px}#tab-tesoro .mc-card.ts-max{top:0;left:0;width:100vw;height:100vh;height:100dvh;border-radius:0}.ts-det{margin-left:14px;margin-right:14px}.ts-sec span.d{flex-basis:100%}.ts-tb td.w{width:52px}}
+@media (max-width:600px){.ts-hm{display:none}.ts-h{padding-left:14px;padding-right:14px}.ts-ht{gap:6px}.ts-eb,.ts-var{font-size:11px}.ts-hd,.ts-leg,.ts-cob,.ts-mxc{padding-left:14px;padding-right:14px}.ts-logo{margin-right:14px;height:13px}#tab-tesoro .mc-card.ts-max{top:0;left:0;width:100vw;height:100vh;height:100dvh;border-radius:0}.ts-det{margin-left:14px;margin-right:14px}.ts-sec span.d{flex-basis:100%}.ts-tb td.w{width:52px}}
 @media (prefers-reduced-motion:reduce){.ts-leg button,.ts-src summary:before{transition:none}}
 </style>
 <div class="tab-content" id="tab-tesoro"><div id="ts-root"></div></div>
@@ -3583,6 +3592,7 @@ body.light-mode .ts-tr i{background:#1F5FA8}
 //   1265/1266 depósitos del gobierno en el BCRA, en pesos y en moneda extranjera (diario, en millones de $)
 //   210/230   depósitos de la administración central en bancos, en pesos y en moneda extranjera (fin de mes)
 //   5         A3500, para pasar a dólares la parte en moneda extranjera (el BCRA la publica en pesos)
+//   50/48/79  utilidades giradas al Tesoro, compras de dólares del Tesoro al BCRA y organismos: hechos del gráfico de caja
 //   27        inflación mensual (INDEC), para el resultado fiscal en pesos constantes
 // Fiscal y vencimientos: TES_DATA, que arma scripts/tesoro.py con las planillas de Hacienda y Finanzas.
 //   La API de datos.gob.ar completa sola los meses fiscales que se publiquen después.
@@ -3590,10 +3600,21 @@ body.light-mode .ts-tr i{background:#1F5FA8}
 // dólar linked: con las proyecciones elegidas en Variables).
 // ═══════════════════════════════════════════════════
 // TES_DATA:INICIO (lo escribe scripts/tesoro.py: no editar a mano)
-var TES_DATA={"corte":"2026-06-30","boletin":"2026-11-30","tc":1483.0198,"planilla":"https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx","ultimaLic":"2026-12-11","ao29":[1226.0,"2026-08-13"],"stock":{"TZV27":[1070.0,"2026-10-20"],"TZV28":[1094.4,"2026-09-22"],"TZVD8":[862.0,"2026-07-21"],"T15E7":[12482247.0,"2026-09-28"],"T30A7":[12141099.8,"2026-11-30",1],"T31Y7":[10673205.3,"2026-11-30",1],"T30J7":[24006367.7,"2026-11-30",1],"TMF27":[5044400.0,"2026-09-11"],"TMG27":[2362006.0,"2026-10-28"],"TMF28":[9984904.0,"2026-06-30"],"TMG28":[6449527.0,"2026-10-14"],"TML27":[6300226.3,"2026-09-28"],"D31M7":[1197.0,"2026-12-11"],"TZX27":[2281237.9,"2026-11-30",1],"TZX28":[7009135.0,"2026-11-26"],"TZXD7":[9092457.5,"2026-06-30"],"TZXM7":[2479797.0,"2026-10-28"],"TZXA7":[370752.3,"2026-06-30"],"TZXY7":[5858334.0,"2026-12-11"],"TZXS7":[3259203.3,"2026-06-30"],"TZXS8":[8688925.4,"2026-11-30",1],"TZXM8":[17968752.0,"2026-07-15"],"TZXM9":[906835.2,"2026-06-30"],"TZXO7":[3617478.0,"2026-12-11"],"TZXD8":[1740089.0,"2026-11-30",1],"TXMJ9":[5187451.0,"2026-12-11"],"TXMJ8":[2434341.5,"2026-06-30"],"TXMD8":[10173867.0,"2026-12-11"],"TXMD9":[7943892.2,"2026-11-30",1],"TXMJ0":[3246813.9,"2026-11-30",1],"D10Y7":[1239.0,"2026-11-26"],"TMVE8":[5241.0,"2026-11-26"],"D15E7":[5388.0,"2026-11-27"],"X29E7":[2196610.0,"2026-09-11"],"S29E7":[7008588.0,"2026-11-11"],"S26F7":[2078224.0,"2026-10-28"],"M30A7":[3513769.0,"2026-11-11"],"D29E7":[4875.0,"2026-11-27"],"S16F7":[7000000.0,"2026-11-26"],"S16L7":[3795267.0,"2026-11-26"],"M10Y7":[6100799.1,"2026-11-26"],"D12M7":[317.0,"2026-11-26"],"S16A7":[3723549.0,"2026-12-11"],"S31G7":[1863839.0,"2026-12-11"],"D30N7":[208.0,"2026-12-11"]},"ofi":{"usd":{"bonos":{"m":{"2026-07":[2706.64,1847.77],"2026-08":[0.0,20.0],"2026-09":[0.0,32.02],"2026-10":[0.0,20.0],"2026-11":[0.0,52.5],"2026-12":[3.02,20.99],"2027-01":[2706.64,1836.05],"2027-02":[0.0,18.0],"2027-03":[0.0,35.35],"2027-04":[0.0,20.0],"2027-05":[0.0,52.5],"2027-06":[3.02,20.92],"2027-07":[3826.39,1825.5],"2027-08":[0.0,20.0],"2027-09":[0.0,32.02],"2027-10":[2000.37,19.34],"2027-11":[0.0,42.84],"2027-12":[3.02,10.85]},"a":{"2026":[2709.66,1993.29],"2027":[8539.44,3933.38],"2028":[10646.39,4052.77],"2029":[9685.84,3836.19],"2030":[7902.08,3703.01],"2031":[11624.69,3376.49],"2032":[11624.69,2799.05],"2033":[11624.69,2221.61],"2034":[11618.65,1644.23],"2035":[11618.65,1067.05],"2036":[3414.31,592.26],"2037":[3414.31,424.61],"2038":[2334.38,257.39],"2039":[1095.17,171.99],"2040":[1095.17,119.06],"2041":[1095.17,66.13],"2042":[107.97,25.11],"2043":[107.97,19.82],"2044":[107.97,14.54],"2045":[107.97,9.25],"2046":[107.97,3.96]}},"fmi":{"m":{"2026-08":[0.0,796.8],"2026-09":[791.07,0.0],"2026-11":[0.0,801.29],"2026-12":[339.03,0.0],"2027-02":[0.0,791.72],"2027-03":[791.07,0.0],"2027-04":[339.03,0.0],"2027-05":[0.0,756.65],"2027-06":[847.57,0.0],"2027-08":[0.0,765.75],"2027-09":[1243.11,0.0],"2027-10":[339.03,0.0],"2027-11":[0.0,749.03],"2027-12":[847.57,0.0]},"a":{"2026":[1130.1,1598.1],"2027":[4407.38,3063.15],"2028":[6565.86,2741.26],"2029":[8064.37,2311.44],"2030":[9531.35,1770.39],"2031":[9617.58,1180.81],"2032":[8487.48,600.54],"2033":[5210.2,270.09],"2034":[3051.71,121.11],"2035":[1553.2,29.43],"2036":[86.23,1.19]}},"org":{"m":{"2026-07":[96.29,142.84],"2026-08":[89.98,73.45],"2026-09":[390.41,247.52],"2026-10":[170.27,217.8],"2026-11":[214.78,196.17],"2026-12":[118.28,132.27],"2027-01":[105.38,145.2],"2027-02":[81.67,72.98],"2027-03":[397.98,234.49],"2027-04":[177.46,212.5],"2027-05":[229.02,187.69],"2027-06":[118.14,128.3],"2027-07":[177.36,140.32],"2027-08":[86.34,69.86],"2027-09":[411.98,227.95],"2027-10":[206.05,209.16],"2027-11":[224.24,184.87],"2027-12":[113.4,125.71]},"a":{"2026":[1080.0,1010.04],"2027":[2329.01,1939.04],"2028":[2655.91,1817.8],"2029":[2728.87,1671.08],"2030":[2640.98,1530.01],"2031":[2728.14,1392.51],"2032":[2456.18,1257.34],"2033":[2263.51,1131.57],"2034":[2207.34,1016.26],"2035":[2116.23,903.22],"2036":[2029.53,796.48],"2037":[1862.07,690.91],"2038":[1592.41,597.21],"2039":[1330.46,517.34],"2040":[1193.22,450.79],"2041":[1073.85,387.91],"2042":[1018.38,332.07],"2043":[901.96,279.63],"2044":[768.36,234.68],"2045":[666.43,194.44],"2046":[538.52,160.92],"2047":[487.59,132.64],"2048":[416.98,107.65],"2049":[361.59,85.49],"2050":[301.1,66.39],"2051":[224.89,50.83],"2052":[200.13,38.83],"2053":[172.24,27.84],"2054":[148.91,18.68]}},"intra":{"m":{"2026-07":[0.0,118.33],"2026-09":[0.0,31.15],"2026-10":[0.0,26.81],"2026-12":[0.0,6.52],"2027-01":[0.0,120.29],"2027-02":[1228.16,0.0],"2027-03":[0.0,30.91],"2027-04":[0.0,26.67],"2027-06":[0.0,6.49],"2027-07":[0.0,118.33],"2027-09":[0.0,31.22],"2027-10":[0.0,26.81],"2027-12":[0.0,6.52]},"a":{"2026":[0.0,182.82],"2027":[1228.16,367.24],"2028":[0.0,368.25],"2029":[0.0,367.24],"2030":[0.0,367.24],"2031":[3.88,367.22],"2032":[8445.29,341.39],"2033":[12191.16,204.64],"2034":[9669.56,59.06]}},"otros":{"m":{"2026-07":[268.37,62.46],"2026-08":[19.18,2.72],"2026-09":[153.24,16.76],"2026-10":[20.04,3.09],"2026-11":[49.22,2.81],"2026-12":[276.76,24.26],"2027-01":[238.29,37.15],"2027-02":[11.65,2.32],"2027-03":[146.91,12.59],"2027-04":[19.76,2.56],"2027-05":[31.81,2.35],"2027-06":[8.28,19.97],"2027-07":[238.02,31.34],"2027-08":[11.65,1.84],"2027-09":[145.98,10.58],"2027-10":[19.48,2.11],"2027-11":[25.2,1.67],"2027-12":[1067.13,16.06]},"a":{"2026":[786.8,112.09],"2027":[1964.15,140.55],"2028":[1074.51,87.95],"2029":[778.96,41.05],"2030":[580.0,14.8],"2031":[335.76,7.57],"2032":[328.9,5.23],"2033":[308.06,2.99],"2034":[280.1,1.99],"2035":[362.81,1.66],"2036":[278.69,1.35],"2037":[278.69,1.04],"2038":[275.9,0.77],"2039":[229.87,0.59],"2040":[93.44,0.44],"2041":[15.79,0.32],"2042":[12.32,0.19],"2043":[4.64,0.07]}}},"pes":{"cer":{"m":{"2026-07":[0.0,4.48],"2026-08":[0.0,4.59],"2026-09":[0.0,18.69],"2026-10":[0.0,4.48],"2026-11":[188.56,30.59],"2026-12":[101.89,248.26],"2027-01":[0.0,4.59],"2027-02":[0.0,4.59],"2027-03":[0.0,18.36],"2027-04":[0.0,4.59],"2027-05":[311.7,28.36],"2027-06":[101.89,245.4],"2027-07":[0.0,4.48],"2027-08":[0.0,4.59],"2027-09":[217.95,18.69],"2027-10":[0.0,3.58],"2027-11":[311.7,23.9],"2027-12":[101.89,241.41]},"a":{"2026":[290.46,311.1],"2027":[1045.14,602.55],"2028":[827.18,567.97],"2029":[529.69,549.11],"2030":[668.44,532.53],"2031":[1408.43,488.48],"2032":[363.05,447.87],"2033":[363.05,432.03],"2034":[159.27,419.17],"2035":[159.27,415.22],"2036":[1363.01,401.31],"2037":[1363.01,357.52],"2038":[1442.64,314.22],"2039":[1203.74,268.95],"2040":[1203.74,229.1],"2041":[1203.74,189.26],"2042":[1203.74,149.41],"2043":[1203.74,109.57],"2044":[1203.74,69.73],"2045":[1203.74,29.88]}},"fijo":{"m":{"2026-07":[1.96,0.86],"2026-08":[5.64,6.53],"2026-09":[0.71,0.09],"2026-10":[65.35,5.82],"2026-11":[38.64,191.78],"2026-12":[462.61,0.06],"2027-01":[1.98,0.77],"2027-02":[5.65,4.71],"2027-03":[0.24,0.03],"2027-04":[0.24,0.66],"2027-05":[99.11,189.81],"2027-06":[0.25,0.03],"2027-07":[1.98,0.66],"2027-08":[5.65,4.1],"2027-09":[0.25,0.02],"2027-10":[0.25,0.57],"2027-11":[38.65,172.07],"2027-12":[0.26,0.02]},"a":{"2026":[574.91,205.14],"2027":[154.51,373.45],"2028":[29.75,345.68],"2029":[19.88,339.42],"2030":[1145.05,168.9],"2031":[0.6,0.07]}},"dual36":{"m":{"2026-09":[0.0,9.61],"2027-03":[0.0,9.61],"2027-09":[0.0,9.61]},"a":{"2026":[0.0,9.61],"2027":[0.0,19.23],"2028":[0.0,19.23],"2029":[0.0,19.23],"2030":[0.0,19.23],"2031":[0.0,19.23],"2032":[0.0,19.23],"2033":[0.0,19.23],"2034":[0.0,19.23],"2035":[0.0,19.23],"2036":[640.87,19.23]}},"at":{"m":{"2026-07":[75.52,0.0],"2026-08":[58.66,0.0],"2026-09":[70.13,0.0],"2026-11":[53.94,0.0],"2026-12":[730.27,0.0],"2027-01":[436.27,0.0],"2027-02":[26.97,0.0],"2027-03":[155.37,0.0],"2027-04":[317.01,0.0],"2027-05":[394.16,0.0],"2027-06":[440.32,0.0]},"a":{"2026":[988.52,0.0],"2027":[1770.1,0.0]}}}},"fiscal":[["2023-01",-203938.3,-537969.7],["2023-02",-228134.0,-485590.9],["2023-03",-257855.5,-388005.8],["2023-04",-331372.8,-407388.0],["2023-05",-247650.9,-631071.8],["2023-06",-611742.5,-708603.4],["2023-07",-334366.0,-754243.2],["2023-08",-36964.4,-384504.5],["2023-09",-380473.4,-511532.7],["2023-10",-330338.2,-454248.9],["2023-11",-210484.4,-754956.4],["2023-12",-1991316.1,-2400352.9],["2024-01",2010745.5,518407.6],["2024-02",1232524.5,338112.4],["2024-03",625034.1,276638.2],["2024-04",264951.6,17408.8],["2024-05",2332205.4,1183571.0],["2024-06",488568.8,238188.8],["2024-07",908252.5,-600957.3],["2024-08",899660.0,3530.5],["2024-09",816447.1,466630.7],["2024-10",746920.5,523398.0],["2024-11",1381545.4,357162.2],["2024-12",-1301045.8,-1557305.3],["2025-01",2434865.3,599753.2],["2025-02",1176915.3,310726.2],["2025-03",745339.5,398909.3],["2025-04",845949.1,572341.0],["2025-05",1696917.4,662122.9],["2025-06",790532.9,551234.2],["2025-07",1749385.5,-168515.2],["2025-08",1556864.0,390300.5],["2025-09",696965.1,309623.4],["2025-10",823924.8,517671.7],["2025-11",2128009.4,599953.8],["2025-12",-2876449.6,-3290301.9],["2026-01",3125737.3,1105159.0],["2026-02",1410639.7,144421.3],["2026-03",930284.1,484789.1],["2026-04",632844.1,268102.9],["2026-05",1924366.9,478613.2],["2026-06",-696842.9,-1024891.4],["2026-07",2960332.7,244897.1],["2026-08",1990321.8,635528.6],["2026-09",1427640.0,977173.4],["2026-10",1931156.3,1578626.8],["2026-11",2025403.6,33147.6]],"fiscalFuente":"https://www.argentina.gob.ar/sites/default/files/2026/12/imig_noviembre_2026-12_0.xlsx"};
+var TES_DATA={"corte":"2026-06-30","boletin":"2026-11-30","tc":1483.0198,"planilla":"https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx","ultimaLic":"2026-12-11","ao29":[1226.0,"2026-08-13"],"stock":{"TZV27":[1070.0,"2026-10-20"],"TZV28":[1094.4,"2026-09-22"],"TZVD8":[862.0,"2026-07-21"],"T15E7":[12482247.0,"2026-09-28"],"T30A7":[12141099.8,"2026-11-30",1],"T31Y7":[10673205.3,"2026-11-30",1],"T30J7":[24006367.7,"2026-11-30",1],"TMF27":[5044400.0,"2026-09-11"],"TMG27":[2362006.0,"2026-10-28"],"TMF28":[9984904.0,"2026-06-30"],"TMG28":[6449527.0,"2026-10-14"],"TML27":[6300226.3,"2026-09-28"],"D31M7":[1197.0,"2026-12-11"],"TZX27":[2281237.9,"2026-11-30",1],"TZX28":[7009135.0,"2026-11-26"],"TZXD7":[9092457.5,"2026-06-30"],"TZXM7":[2479797.0,"2026-10-28"],"TZXA7":[370752.3,"2026-06-30"],"TZXY7":[5858334.0,"2026-12-11"],"TZXS7":[3259203.3,"2026-06-30"],"TZXS8":[8688925.4,"2026-11-30",1],"TZXM8":[17968752.0,"2026-07-15"],"TZXM9":[906835.2,"2026-06-30"],"TZXO7":[3617478.0,"2026-12-11"],"TZXD8":[1740089.0,"2026-11-30",1],"TXMJ9":[5187451.0,"2026-12-11"],"TXMJ8":[2434341.5,"2026-06-30"],"TXMD8":[10173867.0,"2026-12-11"],"TXMD9":[7943892.2,"2026-11-30",1],"TXMJ0":[3246813.9,"2026-11-30",1],"D10Y7":[1239.0,"2026-11-26"],"TMVE8":[5241.0,"2026-11-26"],"D15E7":[5388.0,"2026-11-27"],"X29E7":[2196610.0,"2026-09-11"],"S29E7":[7008588.0,"2026-11-11"],"S26F7":[2078224.0,"2026-10-28"],"M30A7":[3513769.0,"2026-11-11"],"D29E7":[4875.0,"2026-11-27"],"S16F7":[7000000.0,"2026-11-26"],"S16L7":[3795267.0,"2026-11-26"],"M10Y7":[6100799.1,"2026-11-26"],"D12M7":[317.0,"2026-11-26"],"S16A7":[3723549.0,"2026-12-11"],"S31G7":[1863839.0,"2026-12-11"],"D30N7":[208.0,"2026-12-11"]},"lics":[["2025-09-26",7.34],["2025-10-15",1.75],["2025-10-29",6.87],["2025-11-05",8.5],["2025-11-26",13.99],["2025-12-11",21.27],["2026-01-14",9.37],["2026-01-28",10.34],["2026-02-11",9.02],["2026-02-25",6.74],["2026-03-12",10.42],["2026-03-27",11.04],["2026-04-15",9.92],["2026-04-28",8.11],["2026-05-13",10.71],["2026-05-27",12.57],["2026-06-10",6.12],["2026-06-26",13.22],["2026-07-15",5.44],["2026-07-29",12.21],["2026-08-12",4.49],["2026-08-27",12.16],["2026-09-11",8.41],["2026-09-28",8.62],["2026-10-14",6.61],["2026-10-28",11.56],["2026-11-11",8.87],["2026-11-26",26.71],["2026-12-11",13.59]],"ofi":{"usd":{"bonos":{"m":{"2026-07":[2706.64,1847.77],"2026-08":[0.0,20.0],"2026-09":[0.0,32.02],"2026-10":[0.0,20.0],"2026-11":[0.0,52.5],"2026-12":[3.02,20.99],"2027-01":[2706.64,1836.05],"2027-02":[0.0,18.0],"2027-03":[0.0,35.35],"2027-04":[0.0,20.0],"2027-05":[0.0,52.5],"2027-06":[3.02,20.92],"2027-07":[3826.39,1825.5],"2027-08":[0.0,20.0],"2027-09":[0.0,32.02],"2027-10":[2000.37,19.34],"2027-11":[0.0,42.84],"2027-12":[3.02,10.85]},"a":{"2026":[2709.66,1993.29],"2027":[8539.44,3933.38],"2028":[10646.39,4052.77],"2029":[9685.84,3836.19],"2030":[7902.08,3703.01],"2031":[11624.69,3376.49],"2032":[11624.69,2799.05],"2033":[11624.69,2221.61],"2034":[11618.65,1644.23],"2035":[11618.65,1067.05],"2036":[3414.31,592.26],"2037":[3414.31,424.61],"2038":[2334.38,257.39],"2039":[1095.17,171.99],"2040":[1095.17,119.06],"2041":[1095.17,66.13],"2042":[107.97,25.11],"2043":[107.97,19.82],"2044":[107.97,14.54],"2045":[107.97,9.25],"2046":[107.97,3.96]}},"fmi":{"m":{"2026-08":[0.0,796.8],"2026-09":[791.07,0.0],"2026-11":[0.0,801.29],"2026-12":[339.03,0.0],"2027-02":[0.0,791.72],"2027-03":[791.07,0.0],"2027-04":[339.03,0.0],"2027-05":[0.0,756.65],"2027-06":[847.57,0.0],"2027-08":[0.0,765.75],"2027-09":[1243.11,0.0],"2027-10":[339.03,0.0],"2027-11":[0.0,749.03],"2027-12":[847.57,0.0]},"a":{"2026":[1130.1,1598.1],"2027":[4407.38,3063.15],"2028":[6565.86,2741.26],"2029":[8064.37,2311.44],"2030":[9531.35,1770.39],"2031":[9617.58,1180.81],"2032":[8487.48,600.54],"2033":[5210.2,270.09],"2034":[3051.71,121.11],"2035":[1553.2,29.43],"2036":[86.23,1.19]}},"org":{"m":{"2026-07":[96.29,142.84],"2026-08":[89.98,73.45],"2026-09":[390.41,247.52],"2026-10":[170.27,217.8],"2026-11":[214.78,196.17],"2026-12":[118.28,132.27],"2027-01":[105.38,145.2],"2027-02":[81.67,72.98],"2027-03":[397.98,234.49],"2027-04":[177.46,212.5],"2027-05":[229.02,187.69],"2027-06":[118.14,128.3],"2027-07":[177.36,140.32],"2027-08":[86.34,69.86],"2027-09":[411.98,227.95],"2027-10":[206.05,209.16],"2027-11":[224.24,184.87],"2027-12":[113.4,125.71]},"a":{"2026":[1080.0,1010.04],"2027":[2329.01,1939.04],"2028":[2655.91,1817.8],"2029":[2728.87,1671.08],"2030":[2640.98,1530.01],"2031":[2728.14,1392.51],"2032":[2456.18,1257.34],"2033":[2263.51,1131.57],"2034":[2207.34,1016.26],"2035":[2116.23,903.22],"2036":[2029.53,796.48],"2037":[1862.07,690.91],"2038":[1592.41,597.21],"2039":[1330.46,517.34],"2040":[1193.22,450.79],"2041":[1073.85,387.91],"2042":[1018.38,332.07],"2043":[901.96,279.63],"2044":[768.36,234.68],"2045":[666.43,194.44],"2046":[538.52,160.92],"2047":[487.59,132.64],"2048":[416.98,107.65],"2049":[361.59,85.49],"2050":[301.1,66.39],"2051":[224.89,50.83],"2052":[200.13,38.83],"2053":[172.24,27.84],"2054":[148.91,18.68]}},"intra":{"m":{"2026-07":[0.0,118.33],"2026-09":[0.0,31.15],"2026-10":[0.0,26.81],"2026-12":[0.0,6.52],"2027-01":[0.0,120.29],"2027-02":[1228.16,0.0],"2027-03":[0.0,30.91],"2027-04":[0.0,26.67],"2027-06":[0.0,6.49],"2027-07":[0.0,118.33],"2027-09":[0.0,31.22],"2027-10":[0.0,26.81],"2027-12":[0.0,6.52]},"a":{"2026":[0.0,182.82],"2027":[1228.16,367.24],"2028":[0.0,368.25],"2029":[0.0,367.24],"2030":[0.0,367.24],"2031":[3.88,367.22],"2032":[8445.29,341.39],"2033":[12191.16,204.64],"2034":[9669.56,59.06]}},"otros":{"m":{"2026-07":[268.37,62.46],"2026-08":[19.18,2.72],"2026-09":[153.24,16.76],"2026-10":[20.04,3.09],"2026-11":[49.22,2.81],"2026-12":[276.76,24.26],"2027-01":[238.29,37.15],"2027-02":[11.65,2.32],"2027-03":[146.91,12.59],"2027-04":[19.76,2.56],"2027-05":[31.81,2.35],"2027-06":[8.28,19.97],"2027-07":[238.02,31.34],"2027-08":[11.65,1.84],"2027-09":[145.98,10.58],"2027-10":[19.48,2.11],"2027-11":[25.2,1.67],"2027-12":[1067.13,16.06]},"a":{"2026":[786.8,112.09],"2027":[1964.15,140.55],"2028":[1074.51,87.95],"2029":[778.96,41.05],"2030":[580.0,14.8],"2031":[335.76,7.57],"2032":[328.9,5.23],"2033":[308.06,2.99],"2034":[280.1,1.99],"2035":[362.81,1.66],"2036":[278.69,1.35],"2037":[278.69,1.04],"2038":[275.9,0.77],"2039":[229.87,0.59],"2040":[93.44,0.44],"2041":[15.79,0.32],"2042":[12.32,0.19],"2043":[4.64,0.07]}}},"pes":{"cer":{"m":{"2026-07":[0.0,4.48],"2026-08":[0.0,4.59],"2026-09":[0.0,18.69],"2026-10":[0.0,4.48],"2026-11":[188.56,30.59],"2026-12":[101.89,248.26],"2027-01":[0.0,4.59],"2027-02":[0.0,4.59],"2027-03":[0.0,18.36],"2027-04":[0.0,4.59],"2027-05":[311.7,28.36],"2027-06":[101.89,245.4],"2027-07":[0.0,4.48],"2027-08":[0.0,4.59],"2027-09":[217.95,18.69],"2027-10":[0.0,3.58],"2027-11":[311.7,23.9],"2027-12":[101.89,241.41]},"a":{"2026":[290.46,311.1],"2027":[1045.14,602.55],"2028":[827.18,567.97],"2029":[529.69,549.11],"2030":[668.44,532.53],"2031":[1408.43,488.48],"2032":[363.05,447.87],"2033":[363.05,432.03],"2034":[159.27,419.17],"2035":[159.27,415.22],"2036":[1363.01,401.31],"2037":[1363.01,357.52],"2038":[1442.64,314.22],"2039":[1203.74,268.95],"2040":[1203.74,229.1],"2041":[1203.74,189.26],"2042":[1203.74,149.41],"2043":[1203.74,109.57],"2044":[1203.74,69.73],"2045":[1203.74,29.88]}},"fijo":{"m":{"2026-07":[1.96,0.86],"2026-08":[5.64,6.53],"2026-09":[0.71,0.09],"2026-10":[65.35,5.82],"2026-11":[38.64,191.78],"2026-12":[462.61,0.06],"2027-01":[1.98,0.77],"2027-02":[5.65,4.71],"2027-03":[0.24,0.03],"2027-04":[0.24,0.66],"2027-05":[99.11,189.81],"2027-06":[0.25,0.03],"2027-07":[1.98,0.66],"2027-08":[5.65,4.1],"2027-09":[0.25,0.02],"2027-10":[0.25,0.57],"2027-11":[38.65,172.07],"2027-12":[0.26,0.02]},"a":{"2026":[574.91,205.14],"2027":[154.51,373.45],"2028":[29.75,345.68],"2029":[19.88,339.42],"2030":[1145.05,168.9],"2031":[0.6,0.07]}},"dual36":{"m":{"2026-09":[0.0,9.61],"2027-03":[0.0,9.61],"2027-09":[0.0,9.61]},"a":{"2026":[0.0,9.61],"2027":[0.0,19.23],"2028":[0.0,19.23],"2029":[0.0,19.23],"2030":[0.0,19.23],"2031":[0.0,19.23],"2032":[0.0,19.23],"2033":[0.0,19.23],"2034":[0.0,19.23],"2035":[0.0,19.23],"2036":[640.87,19.23]}},"at":{"m":{"2026-07":[75.52,0.0],"2026-08":[58.66,0.0],"2026-09":[70.13,0.0],"2026-11":[53.94,0.0],"2026-12":[730.27,0.0],"2027-01":[436.27,0.0],"2027-02":[26.97,0.0],"2027-03":[155.37,0.0],"2027-04":[317.01,0.0],"2027-05":[394.16,0.0],"2027-06":[440.32,0.0]},"a":{"2026":[988.52,0.0],"2027":[1770.1,0.0]}}}},"fiscal":[["2023-01",-203938.3,-537969.7],["2023-02",-228134.0,-485590.9],["2023-03",-257855.5,-388005.8],["2023-04",-331372.8,-407388.0],["2023-05",-247650.9,-631071.8],["2023-06",-611742.5,-708603.4],["2023-07",-334366.0,-754243.2],["2023-08",-36964.4,-384504.5],["2023-09",-380473.4,-511532.7],["2023-10",-330338.2,-454248.9],["2023-11",-210484.4,-754956.4],["2023-12",-1991316.1,-2400352.9],["2024-01",2010745.5,518407.6],["2024-02",1232524.5,338112.4],["2024-03",625034.1,276638.2],["2024-04",264951.6,17408.8],["2024-05",2332205.4,1183571.0],["2024-06",488568.8,238188.8],["2024-07",908252.5,-600957.3],["2024-08",899660.0,3530.5],["2024-09",816447.1,466630.7],["2024-10",746920.5,523398.0],["2024-11",1381545.4,357162.2],["2024-12",-1301045.8,-1557305.3],["2025-01",2434865.3,599753.2],["2025-02",1176915.3,310726.2],["2025-03",745339.5,398909.3],["2025-04",845949.1,572341.0],["2025-05",1696917.4,662122.9],["2025-06",790532.9,551234.2],["2025-07",1749385.5,-168515.2],["2025-08",1556864.0,390300.5],["2025-09",696965.1,309623.4],["2025-10",823924.8,517671.7],["2025-11",2128009.4,599953.8],["2025-12",-2876449.6,-3290301.9],["2026-01",3125737.3,1105159.0],["2026-02",1410639.7,144421.3],["2026-03",930284.1,484789.1],["2026-04",632844.1,268102.9],["2026-05",1924366.9,478613.2],["2026-06",-696842.9,-1024891.4],["2026-07",2960332.7,244897.1],["2026-08",1990321.8,635528.6],["2026-09",1427640.0,977173.4],["2026-10",1931156.3,1578626.8],["2026-11",2025403.6,33147.6]],"fiscalFuente":"https://www.argentina.gob.ar/sites/default/files/2026/12/imig_noviembre_2026-12_0.xlsx"};
 // TES_DATA:FIN
-var TES_IDS={bcraP:1265,bcraD:1266,bcoP:210,bcoD:230,tc:5,ipc:27};
-var TES_CACHE_KEY='tes-cache-v1', TES_STATE_KEY='tes-state-v1';
+var TES_IDS={bcraP:1265,bcraD:1266,bcoP:210,bcoD:230,tc:5,ipc:27,util:50,comp:48,org:79};
+var TES_CACHE_KEY='tes-cache-v2', TES_STATE_KEY='tes-state-v1';
+// Hechos que las series del BCRA muestran pero no nombran (montos de la serie; confirmados con la prensa del día).
+// Las compras de dólares, las utilidades y los ingresos nuevos de organismos se detectan solos.
+var TES_HECHOS=[
+  ['usd','2024-01-31','F','Desembolso del FMI, neto de pagos',2637],['usd','2025-04-15','F','Desembolso del FMI',12195],['usd','2025-07-29','F','Préstamo del BID',1198],
+  ['usd','2025-08-04','F','Desembolso del FMI',2069],['usd','2026-05-26','F','Desembolso del FMI',1041],
+  ['usd','2025-05-06','P','Recompra de letras al BCRA',-12000],['pes','2026-05-26','P','Recompra de letras al BCRA',-18.6e6],
+  ['usd','2024-07-08','P','Pago de Bonares y Globales',null],['usd','2025-01-08','P','Pago de Bonares y Globales',null],['usd','2025-07-08','P','Pago de Bonares y Globales',null],
+  ['usd','2026-01-08','P','Pago de Bonares y Globales',null],['usd','2026-07-13','P','Pago de Bonares y Globales',null]
+];
+var TES_TIPO={F:{n:'Organismos',c:['#C9803A','#B0691A']},C:{n:'Compra de dólares',c:['#2BA38D','#0E8272']},P:{n:'Pago de deuda',c:['#C4606C','#A63D49']},U:{n:'Utilidades del BCRA',c:['#8E7CD0','#6652A8']}};
+var TES_EXP=null;   // exportación a imagen en curso: {cv, ch}
 var TES_LIVE=null, TES_BUSY=false, TES_ERR=null, TES_CH={};
 var TES_STATE={rango:'all',fis:'mes',fisM:'fin',fisE:'nom',vto:'mes',off:{}};
 var TES_SEL={pes:null,usd:null}, TES_MAX=null;   // TES_MAX: gráfico ampliado (vpes, vusd, cp, cd o f)
@@ -3742,7 +3763,7 @@ function tesMax(id){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&TES_MAX)tesMax(null);});
 function _tsCard(id){return '<div class="mc-card'+(TES_MAX===id?' ts-max" role="dialog" aria-modal="true':'')+'">';}
 function _tsBtnMax(id){var t=TES_MAX===id?'Volver al tamaño normal (Esc)':'Ampliar el gráfico';
-  return '<button type="button" class="cv-max-btn" onclick="tesMax(\''+id+'\')" title="'+t+'" aria-label="'+t+'"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="i-max" d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path><path class="i-min" d="M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5"></path></svg></button>';}
+  return '<button type="button" class="cv-max-btn" onclick="tesPng(\''+id+'\')" title="Descargar como imagen" aria-label="Descargar como imagen"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M2.8 13.2h10.4"></path></svg></button><button type="button" class="cv-max-btn" onclick="tesMax(\''+id+'\')" title="'+t+'" aria-label="'+t+'"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="i-max" d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"></path><path class="i-min" d="M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5"></path></svg></button>';}
 function _tsLr(leg){return '<div class="ts-lr">'+leg+'<img class="ts-logo" src="'+LOGO_LIGHT_B64+'" alt="Argenfunds"></div>';}
 // componente de un total: nombre, monto, participación y fecha
 function _tsComp(col,n,v,pc,s){return '<div class="ts-c"><div class="ts-c-l"><i class="ts-dot" style="background:var('+col+')"></i>'+n+'</div><div class="ts-c-v">'+v+'</div><div class="ts-c-s">'+(pc==null?'':_tsN(pc*100,0)+'%'+(s?(s.indexOf('del')===0?' ':' · '):''))+(pc==null&&s.indexOf('del')===0?'':s)+'</div></div>';}
@@ -3792,11 +3813,14 @@ function renderTesoro(){
   h+='</div>'+_tsCob(V,on,bp,kp,bdU,kdU);
 
   // ── caja ──
-  function legC(){return '<div class="ts-leg"><span><i class="ln" style="background:var(--ts-b)"></i>Banco Central, diario</span><span><i class="pt" style="background:var(--ts-k)"></i>Bancos, fin de mes</span></div>';}
+  function legC(g){var E=_tsHechos(g),ts=['F','C','P','U'].filter(function(t){return E.some(function(e){return e.t===t;});});
+    return '<div style="flex:1;min-width:0"><div class="ts-leg"><span><i class="ln" style="background:var(--ts-b)"></i>Banco Central, diario</span><span><i class="pt" style="background:var(--ts-k)"></i>Bancos, fin de mes</span></div>'
+      +(ts.length||_tsLics(g).length?'<div class="ts-leg ts-lev">'+ts.map(function(t){return '<span><i class="ev" style="background:'+_tsC(TES_TIPO[t].c)+'">'+t+'</i>'+TES_TIPO[t].n+'</span>';}).join('')+(_tsLics(g).length?'<span><i class="li"></i>Licitación</span>':'')+'</div>':'')+'</div>';}
+  function lisC(g){var E=_tsHechos(g);return E.length?'<div class="ts-he">'+E.slice().reverse().map(function(e){return '<div><i style="background:'+_tsC(TES_TIPO[e.t].c)+'">'+e.t+'</i><em>'+_tsFe(e.f)+'</em><span>'+e.n+'</span><b>'+(e.v==null?'':_tsHv(e))+'</b></div>';}).join('')+'</div>':'';}
   var cR=_tsSeg('rango',TES_STATE.rango,[['6m','6 meses'],['1a','1 año'],['all','Desde 2024']],'Período');
   h+=_tsSec('Evolución de la caja','depósitos del Tesoro en el Banco Central y en bancos',cR)
-    +'<div class="ts-2">'+_tsCard('cp')+_tsHead('cp','Caja en pesos','billones de $')+'<div class="ts-mxc">'+cR+'</div>'+_tsLr(legC())+'<div class="ts-cv"><canvas id="ts-ch-cp" role="img" aria-label="Depósitos del Tesoro en pesos"></canvas></div></div>'
-    +_tsCard('cd')+_tsHead('cd','Caja en moneda extranjera','millones de dólares, al A3500 de cada día')+'<div class="ts-mxc">'+cR+'</div>'+_tsLr(legC())+'<div class="ts-cv"><canvas id="ts-ch-cd" role="img" aria-label="Depósitos del Tesoro en moneda extranjera"></canvas></div></div></div>';
+    +'<div class="ts-2">'+_tsCard('cp')+_tsHead('cp','Caja en pesos','billones de $')+'<div class="ts-mxc">'+cR+'</div>'+_tsLr(legC('pes'))+'<div class="ts-cv"><canvas id="ts-ch-cp" role="img" aria-label="Depósitos del Tesoro en pesos"></canvas></div>'+lisC('pes')+'</div>'
+    +_tsCard('cd')+_tsHead('cd','Caja en moneda extranjera','millones de dólares, al A3500 de cada día')+'<div class="ts-mxc">'+cR+'</div>'+_tsLr(legC('usd'))+'<div class="ts-cv"><canvas id="ts-ch-cd" role="img" aria-label="Depósitos del Tesoro en moneda extranjera"></canvas></div>'+lisC('usd')+'</div></div>';
 
   // ── fiscal ──
   var real=TES_STATE.fisE==='real'&&F.f, acu=TES_STATE.fis==='acu';
@@ -3812,12 +3836,28 @@ function renderTesoro(){
     +'<p><b>Vencimientos en pesos:</b> monto en circulación de cada bono según la planilla de deuda de Finanzas al '+_tsFe(TES_DATA.corte)+', actualizado con las licitaciones hasta el '+_tsFe(TES_DATA.ultimaLic)+' y con los canjes que muestra el boletín mensual al '+_tsFe(TES_DATA.boletin)+'. Tasa fija es el pago exacto; CER, TAMAR y dólar linked usan las proyecciones de Variables, y los duales pagan la mejor de sus dos patas. Es el total bruto: incluye lo que tienen el BCRA y otros organismos públicos, que suelen renovarlo.</p>'
     +'<p><b>Otros en pesos, y todo lo que se paga en dólares:</b> perfil de Finanzas con la deuda al '+_tsFe(TES_DATA.corte)+(TES_DATA.ao29?', más el AO29, emitido después':'')+'. Falta lo que se haya tomado desde esa fecha con organismos'+(at?', y los adelantos del BCRA que vencían en el segundo semestre de '+TES_DATA.corte.slice(0,4)+' ('+_tsPes(at[0]*TES_DATA.tc)+') se renovaron sin que se publique la nueva fecha':'')+'. Los pagos del mes en curso no figuran.</p>'
     +(V.sin.length?'<p><b>Sin monto informado:</b> '+V.sin.join(', ')+'.</p>':'')
-    +'<p><b>Resultado fiscal:</b> Secretaría de Hacienda (IMIG)'+(TES_DATA.fiscalFuente?'; último mes de la <a href="'+TES_DATA.fiscalFuente+'" target="_blank" rel="noopener" style="color:var(--bl)">planilla oficial</a>':'')+'. Los pesos constantes usan el IPC del INDEC.</p></div></details>';
+    +'<p><b>Resultado fiscal:</b> Secretaría de Hacienda (IMIG)'+(TES_DATA.fiscalFuente?'; último mes de la <a href="'+TES_DATA.fiscalFuente+'" target="_blank" rel="noopener" style="color:var(--bl)">planilla oficial</a>':'')+'. Los pesos constantes usan el IPC del INDEC.</p><p><b>Hechos marcados en la caja:</b> utilidades, compras de dólares e ingresos de organismos salen de las series del BCRA; el nombre de cada desembolso y las recompras de letras se confirmaron con las noticias del día. Los canjes de bonos no se marcan porque no mueven la caja.</p></div></details>';
   if(TES_MAX)h+='<div class="ts-bd" onclick="tesMax(null)"></div>';
   var sc=root.querySelector('.ts-max'),st=sc?sc.scrollTop:0;
   root.innerHTML=h;
   sc=root.querySelector('.ts-max');if(sc)sc.scrollTop=st;
   _tsDrawCaja('cp');_tsDrawCaja('cd');_tsDrawV(V,'pes',on);_tsDrawV(V,'usd',on);_tsDrawFis(F,real,acu);
+}
+// ── Hechos que mueven la caja ──
+function _tsD0(){var hoy=_mcDn(_mcIsoToday());return TES_STATE.rango==='6m'?hoy-183:TES_STATE.rango==='1a'?hoy-366:_mcDn('2024-01-01');}
+function _tsHv(e){return (e.v>0?'+':'')+(e.g==='pes'?_tsPes(e.v):_tsUsd(e.v));}
+function _tsHechos(g){
+  if(!TES_LIVE)return []; var R=TES_LIVE.raw,d0=_tsD0(),E=[];
+  function add(f,t,n,v){if(_mcDn(f)>=d0)E.push({g:g,f:f,x:_mcDn(f),t:t,n:n,v:v});}
+  TES_HECHOS.forEach(function(h){if(h[0]===g)add(h[1],h[2],h[3],h[4]);});
+  if(g==='pes')(R.util||[]).forEach(function(r){if(r[1]>1e6)add(r[0],'U','Giro de utilidades del BCRA',r[1]);});
+  (R.comp||[]).forEach(function(r){if(r[1]<-1.2e6){if(g==='pes')add(r[0],'C','Compra de dólares al BCRA',r[1]);else{var t=_tsTcAl(r[0]);if(t)add(r[0],'C','Compra de dólares al BCRA',-r[1]/t);}}});
+  if(g==='usd')(R.org||[]).forEach(function(r){var x=_mcDn(r[0]);if(r[1]>=900&&!TES_HECHOS.some(function(h){return h[0]==='usd'&&h[2]==='F'&&Math.abs(_mcDn(h[1])-x)<=3;}))add(r[0],'F','Ingreso de organismos internacionales',r[1]);});
+  return E.sort(function(a,b){return a.x-b.x;});
+}
+function _tsLics(g){   // en la vista larga serían demasiadas; la plata entra dos días hábiles después
+  if(g!=='pes'||TES_STATE.rango==='all')return []; var d0=_tsD0();
+  return (TES_DATA.lics||[]).map(function(l){var d=new Date(l[0]+'T00:00:00'),n=0;while(n<2){d.setDate(d.getDate()+1);if(isHabil(d))n++;}return {x:_mcDn(_tsIso(d)),f:l[0],v:l[1]};}).filter(function(l){return l.x>=d0&&l.x<=_mcDn(_mcIsoToday());});
 }
 // Próximas fechas con bonos del modelo (fecha exacta)
 function _tsAgenda(V){
@@ -3871,10 +3911,13 @@ function _tsAnios(F,real){
 
 // ── Gráficos ────────────────────────────────────────────────────────────────
 function _tsVar(n){try{return getComputedStyle(document.getElementById('tab-tesoro')).getPropertyValue(n).trim();}catch(e){return '#8296AA';}}
-function _tsBase(id){var lt=_tsLt();return {z:TES_MAX===id?1.25:1,lt:lt,sup:lt?'#FFFFFF':'#0F1C2B',txt:lt?'#132536':'#E3ECF5',axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.08)':'rgba(140,180,220,.08)',zero:lt?'rgba(30,60,100,.40)':'rgba(203,217,231,.32)',
+function _tsChico(){return !TES_EXP&&window.innerWidth<=600;}
+function _tsBase(id){var lt=_tsLt();return {z:TES_EXP||TES_MAX===id?1.25:1,lt:lt,sup:lt?'#FFFFFF':'#0F1C2B',txt:lt?'#132536':'#E3ECF5',axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.08)':'rgba(140,180,220,.08)',zero:lt?'rgba(30,60,100,.40)':'rgba(203,217,231,.32)',
   tip:{backgroundColor:lt?'rgba(255,255,255,.98)':'rgba(7,15,26,.96)',titleColor:lt?'#132536':'#F1F6FB',bodyColor:lt?'#132536':'#E3ECF5',footerColor:lt?'#132536':'#F1F6FB',titleFont:{size:12,weight:'700'},bodyFont:{size:12},footerFont:{size:12,weight:'700'},bodySpacing:5,cornerRadius:9,
     borderColor:lt?'rgba(140,180,220,.6)':'rgba(60,90,120,.9)',borderWidth:1,padding:12,boxWidth:9,boxHeight:9,boxPadding:4,usePointStyle:false}};}
-function _tsNew(id,cfg){if(TES_CH[id]){try{TES_CH[id].destroy();}catch(e){}TES_CH[id]=null;}
+function _tsNew(id,cfg){
+  if(TES_EXP){cfg.options=Object.assign({maintainAspectRatio:false,animation:false,layout:{padding:{top:20,right:6}}},cfg.options,{responsive:false,devicePixelRatio:2,events:[]});return TES_EXP.ch=new Chart(TES_EXP.cv.getContext('2d'),cfg);}
+  if(TES_CH[id]){try{TES_CH[id].destroy();}catch(e){}TES_CH[id]=null;}
   var cv=document.getElementById('ts-ch-'+id);if(!cv||typeof Chart==='undefined')return null;
   cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:20,right:6}}},cfg.options);
   return TES_CH[id]=new Chart(cv.getContext('2d'),cfg);}
@@ -3894,17 +3937,27 @@ function _tsGuia(B,fmt){return {id:'tsGuia',afterDatasetsDraw:function(ch){
     c.fillStyle=_ipcRGB(o.c,B.lt?.14:.22);c.beginPath();if(c.roundRect)c.roundRect(x,o.y-10,w,20,6);else c.rect(x,o.y-10,w,20);c.fill();
     c.fillStyle=B.txt;c.fillText(o.t,x+6.5,o.y+.5);
     c.beginPath();c.arc(o.p.x,o.p.y,4.5,0,7);c.fillStyle=o.c;c.fill();c.lineWidth=2;c.strokeStyle=B.sup;c.stroke();});c.restore();}};}
+// hechos: letra arriba y línea fina hasta la serie; licitaciones: triángulo sobre el eje
+function _tsMarcas(B,E,L){return {id:'tsMarcas',beforeDatasetsDraw:function(ch){
+  var c=ch.ctx,a=ch.chartArea,x=ch.scales.x,rr=B.z>1?8.5:6.5,y=a.top-rr-6,ux=-99,nv=0;c.save();
+  L.forEach(function(l){var p=x.getPixelForValue(l.x);c.fillStyle=B.axis;c.beginPath();c.moveTo(p,a.bottom-7);c.lineTo(p-4,a.bottom);c.lineTo(p+4,a.bottom);c.closePath();c.fill();});
+  E.forEach(function(e){var p=x.getPixelForValue(e.x),col=_tsC(TES_TIPO[e.t].c);c.strokeStyle=_ipcRGB(col,.55);c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(p,a.top-5);c.lineTo(p,a.bottom);c.stroke();c.setLineDash([]);});
+  E.forEach(function(e){var p=Math.max(x.getPixelForValue(e.x),ux+rr*2+1);ux=p;   // si caen pegados, se corren para no taparse
+    c.fillStyle=_tsC(TES_TIPO[e.t].c);c.beginPath();c.arc(p,y,rr,0,7);c.fill();c.fillStyle='#fff';c.font='800 '+(rr*1.4).toFixed(1)+'px Inter, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(e.t,p,y+.6);});
+  c.restore();}};}
 function _tsDrawCaja(id){
   if(!TES_LIVE)return; var B=_tsBase(id),usd=id==='cd',R=TES_LIVE.raw,hoy=_mcDn(_mcIsoToday()),cb=_tsVar('--ts-b'),ck=_tsVar('--ts-k');
-  var d0=TES_STATE.rango==='6m'?hoy-183:TES_STATE.rango==='1a'?hoy-366:_mcDn('2024-01-01');
+  var d0=_tsD0(),E=_tsHechos(usd?'usd':'pes'),L=_tsLics(usd?'usd':'pes'),tol=Math.max(1,(hoy-d0)/110);
   function pts(rows){return (rows||[]).filter(function(r){return _mcDn(r[0])>=d0;}).map(function(r){var v=usd?r[1]/_tsTcAl(r[0]):r[1]/1e6;return {x:_mcDn(r[0]),y:isFinite(v)?v:null};});}
-  var m0=_mcMi(d0),n=Math.max(1,Math.ceil((_mcMi(hoy)-m0)/(window.innerWidth<=600?5:8)));
-  _tsNew(id,{type:'line',plugins:[_tsGuia(B,function(v){return usd?_tsN(v,0):_tsN(v,v<9.95?2:1);})],data:{datasets:[
+  var m0=_mcMi(d0),n=Math.max(1,Math.ceil((_mcMi(hoy)-m0)/(_tsChico()?5:8)));
+  _tsNew(id,{type:'line',plugins:[_tsMarcas(B,E,L),_tsGuia(B,function(v){return usd?_tsN(v,0):_tsN(v,v<9.95?2:1);})],data:{datasets:[
       {label:'Banco Central',data:pts(usd?R.bcraD:R.bcraP),borderColor:cb,borderWidth:2,borderJoinStyle:'round',pointRadius:0,pointHoverRadius:4,pointHoverBackgroundColor:cb,tension:0,fill:'origin',
         backgroundColor:function(c){var a=c.chart.chartArea;if(!a)return 'transparent';var g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,_ipcRGB(cb,B.lt?.22:.32));g.addColorStop(1,_ipcRGB(cb,.02));return g;}},
       {label:'Bancos',data:pts(usd?R.bcoD:R.bcoP),borderColor:ck,backgroundColor:ck,borderWidth:2,pointRadius:TES_STATE.rango==='all'?2.5:4,pointBorderColor:B.sup,pointBorderWidth:1.5,pointHoverRadius:5,tension:0}]},
-    options:{layout:{padding:{top:14,right:B.z>1?68:54}},interaction:{mode:'nearest',axis:'x',intersect:false},
-      plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return i.length?_mcFmt(i[0].parsed.x):'';},label:function(c){return ' '+c.dataset.label+': '+(usd?_tsUsd(c.parsed.y):_tsPes(c.parsed.y*1e6,2));}}})},
+    options:{layout:{padding:{top:E.length?26:14,right:B.z>1?68:54}},interaction:{mode:'nearest',axis:'x',intersect:false},
+      plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return i.length?_mcFmt(i[0].parsed.x):'';},label:function(c){return ' '+c.dataset.label+': '+(usd?_tsUsd(c.parsed.y):_tsPes(c.parsed.y*1e6,2));},
+        footer:function(i){if(!i.length)return '';var x=i[0].parsed.x;return E.filter(function(e){return Math.abs(e.x-x)<=tol;}).map(function(e){return _tsFe(e.f).slice(0,5)+' · '+e.n+(e.v==null?'':': '+_tsHv(e));})
+          .concat(L.filter(function(l){return Math.abs(l.x-x)<=Math.min(tol,1.5);}).map(function(l){return 'Licitación del '+_tsFe(l.f).slice(0,5)+': adjudicó $ '+_tsN(l.v,1)+' bill.';}));}}})},
       scales:{x:{type:'linear',min:d0,max:hoy,grid:{display:false},border:{display:false},afterBuildTicks:function(ax){var t=[];for(var m=m0+1;m<=_mcMi(hoy);m+=n)t.push({value:_mcMonStart(m)});ax.ticks=t;},
           ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:false,callback:function(v){return _mcMonLbl(_mcMi(v));}}},
         y:Object.assign({beginAtZero:true,grace:'6%'},_tsY(B,function(v){return _tsN(v,0);}))}}});
@@ -3918,7 +3971,7 @@ function _tsTot(g,B,sel){return {id:'tsTot',
       c.font=(i===sel?'800 ':'600 ')+(an<30?9:an<44?10.5:11.5*B.z)+'px Inter, sans-serif';c.fillStyle=i===sel?B.txt:B.axis;c.fillText(g==='pes'?_tsN(t,1):an<34&&t>=1000?_tsN(t/1000,1)+'k':_tsN(t,0),x.getPixelForValue(i),y.getPixelForValue(t)-4);}
     c.restore();}};}
 function _tsDrawV(V,g,on){
-  var B=_tsBase('v'+g),P=_tsPer(V,g),s=P.ps.indexOf(_tsSelP(P,g,V)),cs=TES_CAT[g].filter(function(c){return !TES_STATE.off[g+'.'+c.k];});
+  var B=_tsBase('v'+g),P=_tsPer(V,g),s=TES_EXP?-1:P.ps.indexOf(_tsSelP(P,g,V)),cs=TES_CAT[g].filter(function(c){return !TES_STATE.off[g+'.'+c.k];});
   var M=cs.map(function(c){return P.ps.map(function(p){var t=0;V.rows.forEach(function(r){if(r.g===g&&r.k===c.k&&P.of(r)===p)t+=r.p;});return g==='pes'?t/1e6:t;});});
   var mxT=Math.max.apply(null,P.ps.map(function(_,i){return M.reduce(function(a,r){return a+r[i];},0);}));
   var top=P.ps.map(function(_,i){for(var k=M.length-1;k>=0;k--)if(M[k][i]>mxT*.004)return k;return 0;});
@@ -3930,7 +3983,7 @@ function _tsDrawV(V,g,on){
       onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
       plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{filter:function(c){return c.raw>0;},itemSort:function(a,b){return b.raw-a.raw;},callbacks:{title:function(i){return i.length?P.l(P.ps[i[0].dataIndex]).replace(/^./,function(c){return c.toUpperCase();}):'';},
         label:function(c){return ' '+c.dataset.label+': '+(g==='pes'?_tsPes(c.raw*1e6,2):_tsUsd(c.raw));},footer:function(i){var t=i.reduce(function(a,c){return a+c.raw;},0);return 'Total: '+(g==='pes'?_tsPes(t*1e6,2):_tsUsd(t));}}})},
-      scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:function(c){return c.index===s?B.txt:B.axis;},font:function(c){return {size:(window.innerWidth<=600?10:11.5)*B.z,weight:c.index===s?'800':'500'};},maxRotation:0,autoSkip:false}},y:Object.assign({stacked:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
+      scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:function(c){return c.index===s?B.txt:B.axis;},font:function(c){return {size:(_tsChico()?10:11.5)*B.z,weight:c.index===s?'800':'500'};},maxRotation:0,autoSkip:false}},y:Object.assign({stacked:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
 }
 function _tsDrawFis(F,real,acu){
   var B=_tsBase('f'),lg=document.getElementById('ts-leg-f'),cb=_tsVar('--ts-b'),cg=_tsVar('--ts-g'),ds,lab,leg,tick;
@@ -3941,7 +3994,7 @@ function _tsDrawFis(F,real,acu){
     ds=[{label:'Financiero',data:F.qs.map(function(q){return v(q,1);}),backgroundColor:cg,borderRadius:3,grouped:false,categoryPercentage:.78,barPercentage:.46,maxBarThickness:B.z>1?18:12,order:1},
         {label:'Primario',data:F.qs.map(function(q){return v(q,0);}),backgroundColor:pal,borderRadius:5,grouped:false,categoryPercentage:.78,barPercentage:1,maxBarThickness:B.z>1?38:26,order:2}];
     leg=[['Primario, antes de intereses',pal,''],['Financiero, después de intereses',cg,'']];
-    tick=function(val,i){var q=F.qs[i],m=+q.slice(5),chico=window.innerWidth<=600;if(m===1)return [_TS_MES[0].slice(0,3),q.slice(0,4)];return (chico?m===7:m%3===1)?[_TS_MES[m-1].slice(0,3),'']:'';};
+    tick=function(val,i){var q=F.qs[i],m=+q.slice(5),chico=_tsChico();if(m===1)return [_TS_MES[0].slice(0,3),q.slice(0,4)];return (chico?m===7:m%3===1)?[_TS_MES[m-1].slice(0,3),'']:'';};
   } else {
     var ys=[];F.qs.forEach(function(q){var y=q.slice(0,4);if(ys.indexOf(y)<0)ys.push(y);});
     var pc=[_tsVar('--ts-gr'),_tsC(['#D98324','#C06A00']),cb];lab=_TS_MES.map(function(m){return m.slice(0,3);});leg=[];
@@ -3950,11 +4003,62 @@ function _tsDrawFis(F,real,acu){
         data:lab.map(function(_,i){var q=y+'-'+String(i+1).padStart(2,'0');if(!F.m[q])return null;t+=v(q,TES_STATE.fisM==='prim'?0:1);return t;})};});
     tick=function(val,i){return lab[i];};
   }
-  if(lg)lg.innerHTML=leg.map(function(l){return '<span><i class="'+l[2]+'" style="background:'+l[1]+'"></i>'+l[0]+'</span>';}).join('');
+  if(lg&&!TES_EXP)lg.innerHTML=leg.map(function(l){return '<span><i class="'+l[2]+'" style="background:'+l[1]+'"></i>'+l[0]+'</span>';}).join('');
   _tsNew('f',{type:'bar',data:{labels:lab,datasets:ds},options:{interaction:{mode:'index',intersect:false},
     plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{itemSort:function(a,b){return acu?b.datasetIndex-a.datasetIndex:b.datasetIndex-a.datasetIndex;},callbacks:{title:function(i){return i.length?(acu?'Enero a '+_TS_MES[i[0].dataIndex]:_tsMesL(F.qs[i[0].dataIndex]).replace(/^./,function(c){return c.toUpperCase();})):'';},label:function(c){return c.raw==null?'':' '+c.dataset.label+': '+_tsPes(c.raw*1e6,2);},
       footer:function(i){if(acu||i.length<2)return '';var q=F.qs[i[0].dataIndex];return 'Intereses: '+_tsPes((v(q,0)-v(q,1))*1e6,2);}}})},
     scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11.5*B.z,weight:'500'},maxRotation:0,autoSkip:false,callback:tick}},y:_tsY(B,function(x){return _tsN(x,Math.abs(x%1)>0.01?1:0);})}}});
+}
+// ── Descargar un gráfico como imagen (2.400 × 1.350, con título, referencias, fuente y logo) ──
+function tesPng(id){
+  var V=_tsVtos(),F=_tsFiscal(),on=function(r){return !TES_STATE.off[r.g+'.'+r.k];},W=1200,H=675,g=id==='vpes'||id==='cp'?'pes':'usd';
+  var acu=TES_STATE.fis==='acu',real=TES_STATE.fisE==='real'&&F.f,B,tit,sub,fte,leg=[],lev=[];
+  var hoy=_tsFe(_tsIso(_tsHoy()));
+  if(id[0]==='v'){var P=_tsPer(V,g),tt=0;V.rows.forEach(function(r){if(r.g===g&&on(r)&&P.of(r))tt+=r.p;});
+    tit='Tesoro Nacional: vencimientos '+(g==='pes'?'en pesos':'en dólares y otras monedas');sub=(g==='pes'?'Billones de $ del momento del pago':'Millones de dólares')+' · capital e intereses · total '+P.lab(P.ps[0]).replace(' (resto)','')+' a '+P.lab(P.ps[P.ps.length-1])+': '+_tsF(g,tt);
+    TES_CAT[g].forEach(function(c){if(!TES_STATE.off[g+'.'+c.k])leg.push([_tsC(c.c),c.s||c.n,'']);});
+    fte='Fuente: Secretaría de Finanzas'+(g==='pes'?' y proyecciones de Argenfunds para CER, TAMAR y dólar linked':', deuda al '+_tsFe(TES_DATA.corte))+'. Montos brutos.';
+  } else if(id[0]==='c'){if(!TES_LIVE)return;
+    tit='Tesoro Nacional: caja '+(g==='pes'?'en pesos':'en moneda extranjera');sub=(g==='pes'?'Billones de $':'Millones de dólares')+' · depósitos en el Banco Central y en bancos';
+    leg=[[_tsVar('--ts-b'),'Banco Central, diario','ln'],[_tsVar('--ts-k'),'Bancos, fin de mes','pt']];
+    var E=_tsHechos(g);['F','C','P','U'].forEach(function(t){if(E.some(function(e){return e.t===t;}))lev.push([_tsC(TES_TIPO[t].c),TES_TIPO[t].n,t]);});
+    if(_tsLics(g).length)lev.push([null,'Licitación','li']);
+    fte='Fuente: BCRA. Último dato: Banco Central al '+_tsFe(_tsLast('bcraP')[0])+', bancos al '+_tsFe(_tsLast('bcoP')[0])+'.';
+  } else {
+    tit='Sector Público Nacional: resultado '+(acu?(TES_STATE.fisM==='prim'?'primario':'financiero')+' acumulado':'primario y financiero');sub='Billones de '+(real?'pesos de '+_tsMes(F.last):'pesos')+' · base caja'+(acu?'':' · la diferencia corresponde a intereses');
+    fte='Fuente: Secretaría de Hacienda'+(real?' e INDEC':'')+'. Último dato: '+_tsMesL(F.last)+'.';
+  }
+  var img=new Image();
+  img.onload=function(){
+    var top=lev.length?132:108,cv=document.createElement('canvas');cv.width=W-56;cv.height=H-top-46;cv.style.width=(W-56)+'px';cv.style.height=(H-top-46)+'px';
+    // fuera de la vista pero dentro de la página: si no, Chart.js no lo calcula
+    var caja=document.createElement('div');caja.style.cssText='position:fixed;left:-9999px;top:0;width:'+(W-56)+'px;height:'+(H-top-46)+'px';caja.appendChild(cv);document.body.appendChild(caja);
+    TES_EXP={cv:cv,ch:null};
+    try{
+      B=_tsBase(id);
+      if(id[0]==='v')_tsDrawV(V,g,on);else if(id[0]==='c')_tsDrawCaja(id);else _tsDrawFis(F,real,acu);
+      var ch=TES_EXP.ch;if(!ch)return;
+      ch.draw();   // sin esperar al próximo cuadro
+      if(id==='f')ch.data.datasets.slice().sort(function(a,b){return (b.order||0)-(a.order||0);}).forEach(function(d){leg.push([d.backgroundColor,d.label,acu?'ln':'']);});
+      var o=document.createElement('canvas');o.width=W*2;o.height=H*2;var c=o.getContext('2d');c.scale(2,2);
+      c.fillStyle=B.sup;c.fillRect(0,0,W,H);c.textBaseline='alphabetic';
+      c.fillStyle=B.txt;c.font='700 23px Inter, sans-serif';c.fillText(tit,32,45);
+      c.fillStyle=B.axis;c.font='500 14px Inter, sans-serif';c.fillText(sub,32,68);
+      function fila(l,y){var x=32;l.forEach(function(r){
+          if(r[2]==='li'){c.fillStyle=B.axis;c.beginPath();c.moveTo(x+6,y-10);c.lineTo(x+1,y);c.lineTo(x+11,y);c.fill();}
+          else {c.fillStyle=r[0];c.beginPath();if(r[2]==='ln')c.rect(x,y-6,15,3);else if(r[2]==='pt'||r[2].length===1)c.arc(x+7,y-5,r[2]==='pt'?5:7.5,0,7);else c.rect(x,y-10,11,11);c.fill();
+            if(r[2].length===1){c.fillStyle='#fff';c.font='800 10px Inter, sans-serif';c.textAlign='center';c.fillText(r[2],x+7,y-1.3);c.textAlign='left';}}
+          c.fillStyle=B.txt;c.font='600 13px Inter, sans-serif';c.fillText(r[1],x+20,y);x+=c.measureText(r[1]).width+42;});}
+      fila(leg,97);if(lev.length)fila(lev,122);
+      c.drawImage(cv,28,top,W-56,H-top-46);
+      var lw=132,lh=Math.round(lw*img.height/img.width),bx=W-32-lw-14,by=24;c.fillStyle='#fff';c.beginPath();if(c.roundRect)c.roundRect(bx,by,lw+14,lh+13,5);else c.rect(bx,by,lw+14,lh+13);c.fill();c.strokeStyle='rgba(180,210,240,.5)';c.lineWidth=1;c.stroke();c.drawImage(img,bx+7,by+6.5,lw,lh);
+      c.fillStyle=B.axis;c.font='500 12px Inter, sans-serif';c.fillText(fte,32,H-20);c.textAlign='right';c.fillText('Argenfunds · '+hoy,W-32,H-20);
+      o.toBlob(function(b){if(!b)return;var a=document.createElement('a');a.href=URL.createObjectURL(b);
+        a.download='Argenfunds - '+{vpes:'Vencimientos en pesos',vusd:'Vencimientos en dolares',cp:'Caja del Tesoro en pesos',cd:'Caja del Tesoro en dolares',f:'Resultado fiscal'}[id]+' - '+_tsIso(_tsHoy())+'.png';
+        document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},5000);},'image/png');
+    } finally { if(TES_EXP&&TES_EXP.ch)try{TES_EXP.ch.destroy();}catch(e){} TES_EXP=null;caja.remove(); }
+  };
+  img.src=LOGO_LIGHT_B64;
 }
 // Si cambia el tema claro/oscuro, redibujar con la paleta correcta
 (function(){

@@ -227,9 +227,9 @@ def perfil(filas):
 
 
 # ── Licitaciones y conversiones posteriores ──────────────────────────────────────────────────────
-def notas():
+def notas(paginas=12):
     vistos = []
-    for p in range(0, 12):
+    for p in range(0, paginas):
         for u in re.findall(r'href="(/noticias/[^"]+)"', bajar(f"{WEB}/economia/finanzas/noticias?page={p}")):
             if u not in vistos:
                 vistos.append(u)
@@ -274,6 +274,30 @@ def movimientos(urls, desde, bonos):
             if val:
                 out.append((f, "suma" if conv else "circ", idb, val, numero(nums[1])))
     return sorted(out, key=lambda x: (x[0], x[1] == "circ")), sorted(leidas)
+
+
+def licitaciones(s, urls):
+    """[[fecha, valor efectivo adjudicado en billones de $]] de los últimos 15 meses, para marcarlas en el gráfico
+    de caja. Las ya cargadas en index.html no se vuelven a bajar."""
+    m = re.search(r'"lics":(\[\[.*?\]\])', s)
+    d = {f: v for f, v in json.loads(m[1])} if m else {}
+    lim = (dt.date.today() - dt.timedelta(days=460)).isoformat()
+    if not d:
+        urls = notas(45)
+    ult = max(d) if d else lim
+    for u in urls:
+        if not re.search(r"/resultado-de-(la-)?licitacion", u) or "conversion-de-la" in u or "conversion-del" in u:
+            continue
+        ls = renglones(bajar(WEB + u))
+        f = fecha_nota(ls)
+        if not f or f <= ult:
+            if f and d and f < ult:
+                break
+            continue
+        v = next((x for x in (re.search(r"adjudic[óo][^$]*\$\s*([\d.,]+) billones", l) for l in ls) if x), None)
+        if v:
+            d[f] = round(d.get(f, 0) + float(v[1].rstrip(".,").replace(".", "").replace(",", ".")), 3)
+    return [[f, d[f]] for f in sorted(d) if f >= lim]
 
 
 # ── Boletín mensual: operaciones por fuera de las licitaciones ────────────────────────────────────
@@ -497,7 +521,7 @@ def main():
                 errores.append(f"perfil {grupo}/{x} {sig}: meses {sm:.1f} contra año {sa:.1f}")
     fis, api, fuente = fiscal(urls)
     data = {"corte": corte, "boletin": cierre, "tc": tc, "planilla": url, "ultimaLic": leidas[-1][0] if leidas else corte,
-            "ao29": stock.pop("AO29", None), "stock": stock, "ofi": ofi, "fiscal": fis, "fiscalFuente": fuente}
+            "ao29": stock.pop("AO29", None), "stock": stock, "lics": licitaciones(s, urls), "ofi": ofi, "fiscal": fis, "fiscalFuente": fuente}
     print("Planilla:", url, "· A3500", tc)
     print("Boletín mensual:", urlb)
     print("Por fuera de licitaciones (millones de VNO):", {k: round(v) for k, v in resto.items()} or "nada")
@@ -505,6 +529,7 @@ def main():
     for b in bonos:
         print(f"  {b['id']:6} {b['tipo']:5} {b['mat']}", stock.get(b["id"], "planilla (con cupones)" if b["flujos"] else "FALTA"))
     print("AO29", data["ao29"])
+    print("Licitaciones:", len(data["lics"]), data["lics"][:1], data["lics"][-1:])
     print("Fiscal: API hasta", api, "· total hasta", fis[-1])
     if errores:
         print("ERRORES:\n  " + "\n  ".join(errores))
