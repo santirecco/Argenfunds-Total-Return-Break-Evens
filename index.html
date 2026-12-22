@@ -1485,7 +1485,7 @@ table td{font-size:11.5px}
   <div class="tb-title">
     <div class="tb-name" id="tb-name">Principal</div>
     <div class="tb-desc" id="tb-desc">Tablero de mercado: precios, puntas, volumen y tasas de todos los bonos en pesos, con la variación del día.</div>
-    <div class="tb-views" id="tb-views"><span class="tb-vg" data-g="curvas" role="group" aria-label="Vista" hidden><button type="button" data-v="curvas" onclick="switchTab('curvas')">Por tipo</button><button type="button" data-v="curvaunica" onclick="switchTab('curvaunica')">Todos en pesos</button></span><span class="tb-vg" data-g="sobusd" role="group" aria-label="Vista" hidden><button type="button" data-v="sobusd" onclick="switchTab('sobusd')">Soberanos</button><button type="button" data-v="provusd" onclick="switchTab('provusd')">Sub-soberanos</button></span><span class="tb-vg" data-g="ranking" role="group" aria-label="Vista" hidden><button type="button" data-v="ranking" onclick="switchTab('ranking')">Ranking</button><button type="button" data-v="matriz3d" onclick="switchTab('matriz3d')">Matriz 3D</button></span><span class="tb-vg" data-g="bcra" role="group" aria-label="Vista" hidden><button type="button" data-v="bcra" onclick="switchTab('bcra')">Reservas y dólares</button><button type="button" data-v="macro" onclick="switchTab('macro')">Agregados monetarios</button></span></div>
+    <div class="tb-views" id="tb-views"><span class="tb-vg" data-g="sobusd" role="group" aria-label="Vista" hidden><button type="button" data-v="sobusd" onclick="switchTab('sobusd')">Soberanos</button><button type="button" data-v="provusd" onclick="switchTab('provusd')">Sub-soberanos</button></span><span class="tb-vg" data-g="ranking" role="group" aria-label="Vista" hidden><button type="button" data-v="ranking" onclick="switchTab('ranking')">Ranking</button><button type="button" data-v="matriz3d" onclick="switchTab('matriz3d')">Matriz 3D</button></span></div>
   </div>
   <div class="tb-actions">
     <div class="tb-data">
@@ -1513,6 +1513,15 @@ table td{font-size:11.5px}
   <div class="sb-sec">Mercado</div>
   <button class="tab-nav-btn active" data-tab="principal" onclick="switchTab('principal')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"></rect><path d="M2.5 8h15"></path><path d="M7.5 8v8.5"></path><path d="M10.5 11h4"></path><path d="M10.5 13.8h2.5"></path></svg></span>Principal<i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="sobusd" onclick="switchTab('sobusd')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"></circle><path d="M12.4 7.2c-.5-.8-1.4-1.2-2.4-1.2-1.4 0-2.4.8-2.4 1.9 0 2.6 4.9 1.4 4.9 4.1 0 1.1-1.1 2-2.5 2-1.1 0-2.1-.5-2.6-1.3M10 4.5v1.5M10 14v1.5"></path></svg></span>Bonos USD<i class="tab-i">ⓘ</i></button>
+  <div class="sb-sec">Análisis</div>
+  <button class="tab-nav-btn" data-tab="curvas" onclick="switchTab('curvas')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3.5 0 5-8.5 13-10"></path><path d="M3 3v14h14"></path></svg></span>Curvas<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="curvaunica" onclick="switchTab('curvaunica')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16c3.2 0 5.3-9 15-10.5"></path><circle cx="5.5" cy="13.2" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="9" cy="9.4" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13" cy="7.2" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="16.8" cy="5.2" r="1.3" fill="currentColor" stroke="none"></circle></svg></span>Curva Única<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="breakevens" onclick="switchTab('breakevens')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13"></path><path d="M4 7h12"></path><path d="M4 7 1.8 12.2a3 3 0 0 0 4.4 0Z"></path><path d="M16 7l2.2 5.2a3 3 0 0 1-4.4 0Z"></path></svg></span>Break-Evens<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="forward" onclick="switchTab('forward')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 8.5 8.5 12 12l5-8"></path><path d="M13.5 4H17v3.5"></path></svg></span>Tasas Forward<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="evolucion" onclick="switchTab('evolucion')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.2 13.2 17.5 17.5"></path></svg></span>Evolución<i class="tab-i">ⓘ</i></button>
+  <div class="sb-sec">Estrategias</div>
+  <button class="tab-nav-btn" data-tab="ranking" onclick="switchTab('ranking')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5V11"></path><path d="M8.5 16.5V5.5"></path><path d="M13.5 16.5V8.5"></path><path d="M18 16.5h-16"></path></svg></span>Simulador Retornos<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="carry" onclick="switchTab('carry')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"></rect><circle cx="10" cy="10" r="2.2"></circle></svg></span>Carry Trade<i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="licitacion" onclick="switchTab('licitacion')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h10v15H5Z"></path><path d="M8 6.5h4"></path><path d="M8 10h4"></path><path d="M8 13.5h2.5"></path></svg></span>Licitaciones<i class="tab-i">ⓘ</i><span class="lic-nav-caret" id="lic-nav-caret" onclick="event.stopPropagation();toggleLicNav()" title="Ver licitaciones">▾</span></button>
   <div class="lic-nav-sub" id="lic-nav-sub">
     <button class="lic-nav-item act" id="lic-navitem-1112" onclick="goLic('1112')">11/12/2026<span class="lic-nav-tag">vigente</span></button>
@@ -1525,18 +1534,11 @@ table td{font-size:11.5px}
     <button class="lic-nav-item" id="lic-navitem-2708" onclick="goLic('2708')">27/08/2026</button>
     <button class="lic-nav-item" id="lic-navitem-2907" onclick="goLic('2907')">29/07/2026</button>
   </div>
-  <div class="sb-sec">Análisis</div>
-  <button class="tab-nav-btn" data-tab="curvas" onclick="switchTab('curvas')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3.5 0 5-8.5 13-10"></path><path d="M3 3v14h14"></path></svg></span>Curvas<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="breakevens" onclick="switchTab('breakevens')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13"></path><path d="M4 7h12"></path><path d="M4 7 1.8 12.2a3 3 0 0 0 4.4 0Z"></path><path d="M16 7l2.2 5.2a3 3 0 0 1-4.4 0Z"></path></svg></span>Break-Evens<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="forward" onclick="switchTab('forward')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 8.5 8.5 12 12l5-8"></path><path d="M13.5 4H17v3.5"></path></svg></span>Tasas Forward<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="evolucion" onclick="switchTab('evolucion')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.2 13.2 17.5 17.5"></path></svg></span>Evolución<i class="tab-i">ⓘ</i></button>
-  <div class="sb-sec">Estrategias</div>
-  <button class="tab-nav-btn" data-tab="ranking" onclick="switchTab('ranking')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5V11"></path><path d="M8.5 16.5V5.5"></path><path d="M13.5 16.5V8.5"></path><path d="M18 16.5h-16"></path></svg></span>Simulador Retornos<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="carry" onclick="switchTab('carry')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"></rect><circle cx="10" cy="10" r="2.2"></circle></svg></span>Carry Trade<i class="tab-i">ⓘ</i></button>
   <div class="sb-sec">Macro</div>
   <button class="tab-nav-btn" data-tab="ipc" onclick="switchTab('ipc')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 4.5 15.5"></path><circle cx="6" cy="6" r="2.2"></circle><circle cx="14" cy="14" r="2.2"></circle></svg></span>Predictor IPC<i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="tesoro" onclick="switchTab('tesoro')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"></rect><circle cx="10" cy="10" r="2.3"></circle><path d="M5.3 10h.01M14.7 10h.01"></path></svg></span>Tesoro Nacional<span class="sb-new">Nuevo</span><i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="bcra" onclick="switchTab('bcra')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11.5M11.5 4.8 14.7 8l-3.2 3.2M17 13.2H5.5M8.5 10l-3.2 3.2 3.2 3.2"></path></svg></span>Banco Central<span class="sb-new">Nuevo</span><i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="macro" onclick="switchTab('macro')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5"></rect><rect x="5.5" y="7" width="9" height="8" rx="1.8"></rect><rect x="8.2" y="10.6" width="3.6" height="3.4" rx="1"></rect></svg></span>Agregados monetarios<i class="tab-i">ⓘ</i></button>
   <div class="sb-sec">Configuración del modelo</div>
   <button class="tab-nav-btn" data-tab="variables" onclick="switchTab('variables')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"></circle><path d="M10 2.5v2.2M10 15.3v2.2M3.7 10H1.5M18.5 10h-2.2M5.5 5.5 4 4M16 16l-1.5-1.5M14.5 5.5 16 4M4 16l1.5-1.5"></path></svg></span>Variables y precios<i class="tab-i">ⓘ</i></button>
   <div class="sb-foot">Argenfunds<br>Monitor de Letras del Tesoro</div>
@@ -5884,13 +5886,6 @@ TX26	753.40"></textarea>
           <button class="cseg-btn active" id="curve-short-hide" onclick="setCurveShort(true)" title="Saca de las curvas y del ajuste los bonos que vencen en menos de 30 días, cuyas tasas son muy sensibles a un tick de precio">Ocultar</button>
         </div>
       </div>
-      <div class="curve-ctrl-blk">
-        <span class="curve-modes-lbl">Desvío en precio</span>
-        <div class="curve-seg">
-          <button class="cseg-btn active" id="curve-pct-show" onclick="setCurvePct(true)" title="Cuánto subiría o bajaría el precio de cada papel si convergiera a la curva">Mostrar</button>
-          <button class="cseg-btn" id="curve-pct-hide" onclick="setCurvePct(false)">Ocultar</button>
-        </div>
-      </div>
       <span class="curve-conv-tag" id="curve-conv-tag" style="display: none; color: var(--bl); border-color: rgba(91, 160, 242, 0.55); background: rgba(91, 160, 242, 0.12);">TNA plazo/365</span>
     </div>
   </div>
@@ -5934,7 +5929,7 @@ TX26	753.40"></textarea>
   </details>
   <details class="af-fold" data-key="curvas-foot" data-af-l="1"><summary>Notas y fórmulas</summary><div class="curve-foot-note">
     <span class="curve-foot-lbl">Fórmulas</span>
-    <span><b>TEM</b> = (1+TEA)<sup>1/12</sup> − 1 · <b>TIR</b> = (VF/P)<sup>365/plazo</sup> − 1 · <b>TNA plazo/365</b> = (VF/P − 1) × 365/plazo · <b>TNA 32/365</b> = ((1+TIR)<sup>32/365</sup> − 1) × 365/32.<br>La línea es la curva suavizada (regresión logarítmica sobre los papeles) y la banda punteada, ±1 desvío. El porcentaje al lado de cada papel es lo que subiría (verde, barato) o bajaría (rojo, caro) su precio si su tasa convergiera a la curva; depende de la métrica elegida. Tocá un punto para sacarlo del ajuste. Pasá el mouse para ver tasa, desvío y precio; el botón de la esquina amplía el gráfico. El chip del encabezado resume cuántos bonos entran en la curva, el rango de plazos y el rango de tasas. La convención elegida vale para las cuatro curvas y arrastra también a las miniaturas del panel de ranking.</span>
+    <span><b>TEM</b> = (1+TEA)<sup>1/12</sup> − 1 · <b>TIR</b> = (VF/P)<sup>365/plazo</sup> − 1 · <b>TNA plazo/365</b> = (VF/P − 1) × 365/plazo · <b>TNA 32/365</b> = ((1+TIR)<sup>32/365</sup> − 1) × 365/32.<br>La línea es la curva suavizada (regresión logarítmica sobre los papeles) y la banda punteada, ±1 desvío. Pasá el mouse por un punto para ver tasa, precio y desvío en precio: lo que subiría (verde, barato) o bajaría (rojo, caro) si su tasa convergiera a la curva, según la métrica elegida. Tocalo para sacarlo del ajuste; el botón de la esquina amplía el gráfico. El chip del encabezado resume cuántos bonos entran en la curva, el rango de plazos y el rango de tasas. La convención elegida vale para las cuatro curvas y arrastra también a las miniaturas del panel de ranking.</span>
   </div></details>
 </div>
 
@@ -12023,7 +12018,7 @@ function updateCurveConvUI(){
     var b=document.getElementById('curve-x-'+x);
     if(b) b.classList.toggle('active',_curveXScale===x);
   });
-  [['curve-short-show',!_curveHideShort],['curve-short-hide',_curveHideShort],['curve-pct-show',_cvPct],['curve-pct-hide',!_cvPct]].forEach(function(x){var b=document.getElementById(x[0]);if(b)b.classList.toggle('active',x[1]);});
+  [['curve-short-show',!_curveHideShort],['curve-short-hide',_curveHideShort]].forEach(function(x){var b=document.getElementById(x[0]);if(b)b.classList.toggle('active',x[1]);});
   var tag=document.getElementById('curve-conv-tag');
   if(tag){
     if(on){
@@ -12143,24 +12138,20 @@ function initCurveLabels(){
     var sobreCurva=function(r,w,h){if(!c.$cv||c.$cv.a==null)return false;return [r.x,r.x+w/2,r.x+w].some(function(x){var y=ys.getPixelForValue(c.$cv.a+c.$cv.b*Math.log(Math.max(1,c.scales.x.getValueForPixel(x))));return y>r.y-2&&y<r.y+h+2;});};
     order.forEach(function(i){
       var el=meta.data[i],pt=data[i]; if(!el)return;
-      var pct=_cvPct&&pt.pct!=null?cvPct(pt.pct):null, wt=ctx.measureText(pt.id).width, best=null;
-      [pct,null].forEach(function(pc,v){ // si con el porcentaje no entra, va el ticker solo
-        if(best||(v&&!pct))return;
-        var w=Math.max(wt,pc?ctx.measureText(pc).width*.95:0)+_lk(6), h=_lk((pc?23:12)*z), g=_lk(8*z);
-        var ar={x:el.x-w/2,y:el.y-g-h}, ab={x:el.x-w/2,y:el.y+g}, cand=pt.dev!=null&&pt.dev<0?[ab,ar]:[ar,ab];
-        cand.push({x:el.x+g,y:el.y-h/2},{x:el.x-g-w,y:el.y-h/2},{x:el.x+g*.5,y:el.y-g*.6-h},{x:el.x-g*.5-w,y:el.y-g*.6-h},{x:el.x+g*.5,y:el.y+g*.6},{x:el.x-g*.5-w,y:el.y+g*.6});
-        [0,1].forEach(function(vuelta){cand.forEach(function(r){
-          if(best)return;
-          if(r.x<a.left) r.x=a.left; if(r.x+w>a.right) r.x=a.right-w;
-          if(r.y<a.top-_lk(2)||r.y+h>a.bottom+_lk(2)) return;
-          if(pisa(r,w,h,i)&&!(i===hoverIdx&&vuelta)) return;
-          if(!vuelta&&sobreCurva(r,w,h)) return;
-          best={r:r,w:w,h:h,pc:pc};
-        });});
-      });
+      var best=null, w=ctx.measureText(pt.id).width+_lk(6), h=_lk(12*z), g=_lk(8*z);
+      var ar={x:el.x-w/2,y:el.y-g-h}, ab={x:el.x-w/2,y:el.y+g}, cand=pt.dev!=null&&pt.dev<0?[ab,ar]:[ar,ab]; // primero, el lado opuesto a la curva
+      cand.push({x:el.x+g,y:el.y-h/2},{x:el.x-g-w,y:el.y-h/2},{x:el.x+g*.5,y:el.y-g*.6-h},{x:el.x-g*.5-w,y:el.y-g*.6-h},{x:el.x+g*.5,y:el.y+g*.6},{x:el.x-g*.5-w,y:el.y+g*.6});
+      [0,1].forEach(function(vuelta){cand.forEach(function(r){
+        if(best)return;
+        if(r.x<a.left) r.x=a.left; if(r.x+w>a.right) r.x=a.right-w;
+        if(r.y<a.top-_lk(2)||r.y+h>a.bottom+_lk(2)) return;
+        if(pisa(r,w,h,i)&&!(i===hoverIdx&&vuelta)) return;
+        if(!vuelta&&sobreCurva(r,w,h)) return;
+        best={r:r,w:w,h:h};
+      });});
       if(!best)return;
       placed.push({x:best.r.x,y:best.r.y,w:best.w,h:best.h});
-      draw.push({i:i,id:pt.id,cx:best.r.x+best.w/2,y:best.r.y,pc:best.pc,c:pt.incl===false?txt:pt.pct>.005?(dark?'#2FD68C':'#0A7040'):pt.pct<-.005?(dark?'#FF8A8A':'#B3282D'):txt,ex:pt.incl===false});
+      draw.push({i:i,id:pt.id,cx:best.r.x+best.w/2,y:best.r.y,ex:pt.incl===false});
     });
     ctx.lineJoin='round';ctx.lineWidth=_lk(3);ctx.strokeStyle=dark?'rgba(15,28,43,.88)':'rgba(255,255,255,.9)'; // borde del color del fondo, para que se lea sobre las líneas
     draw.forEach(function(d){
@@ -12168,7 +12159,6 @@ function initCurveLabels(){
       ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=txt;
       ctx.globalAlpha=d.ex?.55:1;
       ctx.strokeText(d.id,d.cx,d.y);ctx.fillText(d.id,d.cx,d.y);
-      if(d.pc){ctx.font=_lf('700',9.5*z);ctx.strokeText(d.pc,d.cx,d.y+_lk(11.5*z));ctx.fillStyle=d.c;ctx.fillText(d.pc,d.cx,d.y+_lk(11.5*z));}
       ctx.globalAlpha=1;
     });
     ctx.restore();
@@ -12185,11 +12175,11 @@ function initCurveLabels(){
     var rows='<div class="at-row"><span class="at-k">'+curveYLabel()+'</span><span class="at-v">'+p.y.toFixed(2)+'%</span></div>';
     if(p.curveRate!=null)rows+='<div class="at-row"><span class="at-k">Curva suavizada</span><span class="at-v">'+p.curveRate.toFixed(2)+'%</span></div>';
     if(p.dev!=null)rows+='<div class="at-row"><span class="at-k">Desvío</span><span class="at-v" style="color:'+(p.dev>0.02?'var(--gr)':p.dev<-0.02?'var(--rd)':'var(--txt)')+'">'+(p.dev>=0?'+':'')+(p.dev*100).toFixed(0)+' bps</span></div>';
-    if(p.precioCurva!=null)rows+='<div class="at-row"><span class="at-k">Precio según la curva</span><span class="at-v">'+(p.precioCurva>999?Math.round(p.precioCurva).toLocaleString('es-AR'):p.precioCurva.toFixed(3))+'</span></div>';
     if(ft){ft.style.display=p.pct==null?'none':'';
       if(p.pct!=null){var fl=ft.querySelector('.at-ft-l'),fv=ft.querySelector('.at-ft-v');if(fl)fl.textContent='Desvío en precio';fv.textContent=cvPct(p.pct);fv.style.color=p.pct>.005?'var(--gr)':p.pct<-.005?'var(--rd)':'var(--txt)';
-        ft.querySelector('.at-ft-s').textContent=p.incl?(p.pct>=0?'subiría':'bajaría')+' si converge a la curva · clic: sacarlo del ajuste':'fuera del ajuste · clic: volver a usarlo';}}
+        ft.querySelector('.at-ft-s').textContent=p.incl?(p.pct>=0?'subiría':'bajaría')+' si converge a la curva'+(cvTactil()?'':' · clic: sacarlo del ajuste'):'fuera del ajuste'+(cvTactil()?'':' · clic: volver a usarlo');}}
     if(p.precio!=null)rows+='<div class="at-row"><span class="at-k">Precio</span><span class="at-v">'+(p.precio>999?Math.round(p.precio).toLocaleString('es-AR'):p.precio.toFixed(3))+'</span></div>';
+    if(p.precioCurva!=null)rows+='<div class="at-row"><span class="at-k">Precio según la curva</span><span class="at-v">'+(p.precioCurva>999?Math.round(p.precioCurva).toLocaleString('es-AR'):p.precioCurva.toFixed(3))+'</span></div>';
     tip.querySelector('.at-bd').innerHTML=rows;
     var r=ctx.chart.canvas.getBoundingClientRect();
     tip.classList.add('on');
@@ -12209,6 +12199,7 @@ function initCurveLabels(){
       interaction:{mode:'nearest',intersect:true},
       onClick:function(evt,active,c){
         var a=active&&active[0],d=a&&c.data.datasets[a.datasetIndex];if(!d||!d._cvPts)return;
+        if(cvTactil())return; // en pantallas táctiles el toque muestra el desvío; para excluir está la tabla
         arbTipEl().classList.remove('on');cvExcluir(d.data[a.index].id);
       },
       onHover:function(evt,active,c){
@@ -12354,7 +12345,7 @@ function arbTipEl(){
 }
 // ── Desvío en precio de cada papel contra su curva (solapa Curvas) ───────────
 // Es lo que subiría el precio si la tasa del papel convergiera a la curva, en la métrica elegida.
-var _cvExcl={}, _cvRes={}, _cvPct=true, _cvTipo='tf';
+var _cvExcl={}, _cvRes={}, _cvTipo='tf';
 var CV_TIPOS=[['tf','Tasa fija'],['cer','CER'],['tam','TAMAR'],['dl','Dólar linked']];
 function cvPrecioCurva(p,rate){
   var m=arbBase(_curveMode), tna=m.conv==='tna'?_tnaConv:null, info=p.info;
@@ -12363,9 +12354,9 @@ function cvPrecioCurva(p,rate){
   return isFinite(v)&&v>0?v:null;
 }
 function cvPct(v,d){return (v>=0?'+':'−')+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})+'%';}
+function cvTactil(){return !!(window.matchMedia&&matchMedia('(hover: none)').matches);}
 function cvExcluir(id){_cvExcl[id]=!_cvExcl[id];drawCurve();}
 function cvRestablecer(key){(_cvRes[key]||[]).forEach(function(p){delete _cvExcl[p.id];});drawCurve();}
-function setCurvePct(on){_cvPct=!!on;updateCurveConvUI();drawCurve();}
 function setCvTipo(t){_cvTipo=t;renderCurvasTabla();}
 function cvTablaAbierta(d){try{localStorage.setItem('cv-dev',d.open?'1':'0');}catch(e){}}
 function renderCurvasTabla(){
@@ -14463,8 +14454,8 @@ var TAB_CTX={
   principal: {name:'Principal',              c:'#5BA0F2', d:'Tablero de mercado: precios, puntas, volumen y tasas de todos los bonos en pesos, con la variación del día.'},
   ranking:   {name:'Simulador de Retornos', c:'#5BA0F2', d:'Retorno total en pesos de cada bono al horizonte elegido, según tus proyecciones de inflación, TAMAR y depreciación.'},
   evolucion: {name:'Evolución',              c:'#1FD4B4', d:'Cambio de precios y tasas de hoy contra el cierre del día, la semana, el mes o el año anterior.'},
-  curvaunica:{name:'Curvas',                 c:'#5BA0F2', d:'Todos los instrumentos en una sola curva: CER, TAMAR y dólar linked convertidos a tasa fija equivalente con las proyecciones del modelo. El desvío a la curva fair muestra qué familia conviene en pesos bajo tu escenario.'},
-  curvas:    {name:'Curvas',                 c:'#5BA0F2', d:'Curvas de rendimiento de cada tipo de instrumento, con el desvío en precio de cada papel contra su curva: en verde, barato; en rojo, caro.'},
+  curvaunica:{name:'Curva Única',            c:'#5BA0F2', d:'Todos los instrumentos en una sola curva: CER, TAMAR y dólar linked convertidos a tasa fija equivalente con las proyecciones del modelo. El desvío a la curva fair muestra qué familia conviene en pesos bajo tu escenario.'},
+  curvas:    {name:'Curvas',                 c:'#5BA0F2', d:'Curvas de rendimiento (TNA o TIR vs. plazo) de cada tipo de instrumento. Al posicionarte sobre un papel ves cuánto se desvía su precio de la curva.'},
   breakevens:{name:'Break-Evens',            c:'#46BBD4', d:'Niveles de inflación, TAMAR y dólar implícitos que igualan el retorno de dos instrumentos.'},
   forward:   {name:'Tasas Forward',          c:'#F0A53E', d:'Tasas futuras implícitas en la curva actual: el rendimiento que descuenta hoy el mercado para tramos futuros.'},
   carry:     {name:'Carry Trade',            c:'#2FD68C', d:'Rendimiento en dólares de posiciones en pesos según tu senda de tipo de cambio.'},
@@ -14472,7 +14463,7 @@ var TAB_CTX={
   licitacion:{name:'Licitaciones',           c:'#5BA0F2', d:'Análisis de las licitaciones del Tesoro y comparación de los instrumentos con el mercado secundario. Elegí la licitación en el desplegable.'},
   sobusd:    {name:'Bonos USD',              c:'#5BA0F2', d:'Bonares y Globales con datos de 1816: precio, TIR, duration y volumen, curva por legislación, spread ley local contra Nueva York y su historia.'},
   provusd:   {name:'Bonos USD',              c:'#1FD4B4', d:'Bonos provinciales en dólares con datos de 1816 y su spread contra la curva soberana de Globales a igual duration.'},
-  macro:     {name:'Banco Central',          c:'#1FD4B4', d:'M1, M2, M3, M4 y base monetaria del BCRA, leídos en vivo de su API: saldos y variaciones mensuales e interanuales, nominales o reales.'},
+  macro:     {name:'Agregados monetarios',   c:'#1FD4B4', d:'M1, M2, M3, M4 y base monetaria del BCRA, leídos en vivo de su API: saldos y variaciones mensuales e interanuales, nominales o reales.'},
   tesoro:    {name:'Tesoro Nacional',        c:'#5BA0F2', d:'La caja del Tesoro en el Banco Central y en bancos, el resultado fiscal primario y financiero, y los próximos vencimientos de deuda en pesos y en dólares.'},
   bcra:      {name:'Banco Central',          c:'#2BA38D', d:'Reservas y compras de divisas del BCRA día a día, qué movió las reservas, y el balance cambiario mensual: de dónde vienen y a dónde van los dólares.'},
   ipc:       {name:'Predictor IPC',          c:'#F0A53E', d:'Pronóstico del IPC de INDEC del mes en curso, leído del predictor (se actualiza solo todos los días): estimación y rango, aporte por rubro y región, qué datos lo movieron y su precisión histórica.'},
@@ -23956,7 +23947,7 @@ function restoreSlidersFromVars(){
   cp.style.display='none';
 }
 // Solapas con más de una vista: la vista se elige arriba, al lado del título, y en el menú queda una sola entrada
-var TAB_GRUPO={curvaunica:'curvas',provusd:'sobusd',matriz3d:'ranking',macro:'bcra'};
+var TAB_GRUPO={provusd:'sobusd',matriz3d:'ranking'};
 function syncVistas(){
   var g=TAB_GRUPO[_activeTab]||_activeTab;
   document.querySelectorAll('.tb-vg').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g;});
