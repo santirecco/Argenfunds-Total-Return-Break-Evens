@@ -243,13 +243,22 @@ tr:hover td{background:rgba(91,160,242,.07)}
 .p-inp:focus{border-color:var(--hi);background:rgba(31,212,180,.06)}
 .p-ret{font-size:11px;font-weight:700;width:52px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
 .p-delta{font-size:10px;font-weight:600;width:90px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
-/* === Solapa Arbitrajes === */
+/* === Curvas: desvíos papel por papel === */
+#cv-dev{border:1px solid var(--bd-soft);border-radius:12px;background:var(--c1);margin:14px 0 12px;box-shadow:var(--shadow)}
+#cv-dev summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:5px 11px;flex-wrap:wrap;padding:13px 16px;font-size:13px;color:var(--txt)}
+#cv-dev summary::-webkit-details-marker{display:none}
+#cv-dev summary:before{content:'';width:6px;height:6px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(-45deg);align-self:center;margin-right:2px}
+#cv-dev[open] summary:before{transform:rotate(45deg)}
+#cv-dev summary span,.cv-dev-n{font-size:11.5px;color:var(--mu);font-weight:500}
+.cv-dev-b{padding:0 16px 14px}.cv-dev-h{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:9px}
+.cv-rest{cursor:pointer;color:var(--bl);text-decoration:underline;text-underline-offset:2px}
+/* === Curvas: tabla y etiqueta al pasar el mouse === */
 .arb-t-btn,.arb-m-btn{font-family:'Inter',sans-serif;font-weight:700;border-radius:7px;cursor:pointer;border:1.5px solid var(--bd);background:transparent;color:var(--mu);transition:all .14s}
 .arb-t-btn{font-size:11px;padding:6px 13px}
 .arb-m-btn{font-size:10.5px;padding:6px 12px}
 .arb-t-btn:hover,.arb-m-btn:hover{color:var(--txt);border-color:var(--mu)}
 .arb-seg{display:flex;gap:4px;background:var(--c2);border:1px solid var(--bd-soft);border-radius:9px;padding:3px}
-/* Tooltip de Arbitrajes */
+/* Etiqueta al pasar el mouse por un papel */
 #arb-tip,#om-tip{position:fixed;z-index:9999;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;min-width:200px;background:linear-gradient(180deg,rgba(17,32,51,.985),rgba(9,18,31,.985));border:1px solid var(--bd);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.5);font-family:'Inter',sans-serif;overflow:hidden}
 #arb-tip.on,#om-tip.on{opacity:1;transform:translateY(0)}
 body.light-mode #arb-tip,body.light-mode #om-tip{background:#FFFFFF;border-color:var(--bd-soft);box-shadow:0 12px 30px rgba(20,50,90,.16)}
@@ -1008,6 +1017,13 @@ body.light-mode .af-hdr{background:#FFFFFF}
 .tb-title{min-width:0}
 .tb-name{font-size:17px;font-weight:800;letter-spacing:-.35px;color:var(--txt);line-height:1.15}
 body.light-mode .tb-name{color:#0A2840}
+.tb-vg{display:inline-flex;gap:3px;margin-top:11px;padding:3px;border-radius:10px;background:var(--c2);border:1px solid var(--bd)}
+.tb-vg[hidden]{display:none}
+.tb-vg button{all:unset;box-sizing:border-box;cursor:pointer;font:600 12.5px/1 Inter,sans-serif;color:var(--txt);padding:8px 16px;border-radius:7px;white-space:nowrap;opacity:.82}
+.tb-vg button:hover{opacity:1;background:rgba(91,160,242,.12)}
+.tb-vg button.on{background:var(--bl);color:#fff;opacity:1;font-weight:700}
+body.light-mode .tb-vg button.on{background:#1560A8}
+.tb-vg button:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
 .tb-desc{font-size:10.5px;color:var(--mu);margin-top:3px;max-width:640px;line-height:1.4;text-wrap:pretty}
 .tb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .tb-data{display:flex;align-items:center;gap:9px}
@@ -1469,6 +1485,7 @@ table td{font-size:11.5px}
   <div class="tb-title">
     <div class="tb-name" id="tb-name">Principal</div>
     <div class="tb-desc" id="tb-desc">Tablero de mercado: precios, puntas, volumen y tasas de todos los bonos en pesos, con la variación del día.</div>
+    <div class="tb-views" id="tb-views"><span class="tb-vg" data-g="curvas" role="group" aria-label="Vista" hidden><button type="button" data-v="curvas" onclick="switchTab('curvas')">Por tipo</button><button type="button" data-v="curvaunica" onclick="switchTab('curvaunica')">Todos en pesos</button></span><span class="tb-vg" data-g="sobusd" role="group" aria-label="Vista" hidden><button type="button" data-v="sobusd" onclick="switchTab('sobusd')">Soberanos</button><button type="button" data-v="provusd" onclick="switchTab('provusd')">Sub-soberanos</button></span><span class="tb-vg" data-g="ranking" role="group" aria-label="Vista" hidden><button type="button" data-v="ranking" onclick="switchTab('ranking')">Ranking</button><button type="button" data-v="matriz3d" onclick="switchTab('matriz3d')">Matriz 3D</button></span><span class="tb-vg" data-g="bcra" role="group" aria-label="Vista" hidden><button type="button" data-v="bcra" onclick="switchTab('bcra')">Reservas y dólares</button><button type="button" data-v="macro" onclick="switchTab('macro')">Agregados monetarios</button></span></div>
   </div>
   <div class="tb-actions">
     <div class="tb-data">
@@ -1495,18 +1512,7 @@ table td{font-size:11.5px}
   </div>
   <div class="sb-sec">Mercado</div>
   <button class="tab-nav-btn active" data-tab="principal" onclick="switchTab('principal')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"></rect><path d="M2.5 8h15"></path><path d="M7.5 8v8.5"></path><path d="M10.5 11h4"></path><path d="M10.5 13.8h2.5"></path></svg></span>Principal<i class="tab-i">ⓘ</i></button>
-  <div class="sb-sec">Análisis</div>
-  <button class="tab-nav-btn" data-tab="curvas" onclick="switchTab('curvas')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3.5 0 5-8.5 13-10"></path><path d="M3 3v14h14"></path></svg></span>Curvas<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="curvaunica" onclick="switchTab('curvaunica')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16c3.2 0 5.3-9 15-10.5"></path><circle cx="5.5" cy="13.2" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="9" cy="9.4" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="13" cy="7.2" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="16.8" cy="5.2" r="1.3" fill="currentColor" stroke="none"></circle></svg></span>Curva Única<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="breakevens" onclick="switchTab('breakevens')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13"></path><path d="M4 7h12"></path><path d="M4 7 1.8 12.2a3 3 0 0 0 4.4 0Z"></path><path d="M16 7l2.2 5.2a3 3 0 0 1-4.4 0Z"></path></svg></span>Break-Evens<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="forward" onclick="switchTab('forward')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 8.5 8.5 12 12l5-8"></path><path d="M13.5 4H17v3.5"></path></svg></span>Tasas Forward<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="evolucion" onclick="switchTab('evolucion')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.2 13.2 17.5 17.5"></path></svg></span>Evolución<i class="tab-i">ⓘ</i></button>
-  <div class="sb-sec">Estrategias</div>
-  <button class="tab-nav-btn" data-tab="ranking" onclick="switchTab('ranking')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5V11"></path><path d="M8.5 16.5V5.5"></path><path d="M13.5 16.5V8.5"></path><path d="M18 16.5h-16"></path></svg></span>Simulador Retornos<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="arbitrajes" onclick="switchTab('arbitrajes')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"></circle><circle cx="10" cy="10" r="3"></circle><circle cx="10" cy="10" r="0.5" fill="currentColor"></circle></svg></span>Arbitrajes<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="carry" onclick="switchTab('carry')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"></rect><circle cx="10" cy="10" r="2.2"></circle></svg></span>Carry Trade<i class="tab-i">ⓘ</i></button>
-  <div class="sb-sec">Otros análisis</div>
-  <button class="tab-nav-btn" data-tab="matriz3d" onclick="switchTab('matriz3d')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5 17.5 6.5v7L10 17.5 2.5 13.5v-7Z"></path><path d="M2.5 6.5 10 10.5l7.5-4"></path><path d="M10 10.5v7"></path></svg></span>Matriz 3D<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="sobusd" onclick="switchTab('sobusd')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"></circle><path d="M12.4 7.2c-.5-.8-1.4-1.2-2.4-1.2-1.4 0-2.4.8-2.4 1.9 0 2.6 4.9 1.4 4.9 4.1 0 1.1-1.1 2-2.5 2-1.1 0-2.1-.5-2.6-1.3M10 4.5v1.5M10 14v1.5"></path></svg></span>Bonos USD<i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="licitacion" onclick="switchTab('licitacion')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h10v15H5Z"></path><path d="M8 6.5h4"></path><path d="M8 10h4"></path><path d="M8 13.5h2.5"></path></svg></span>Licitaciones<i class="tab-i">ⓘ</i><span class="lic-nav-caret" id="lic-nav-caret" onclick="event.stopPropagation();toggleLicNav()" title="Ver licitaciones">▾</span></button>
   <div class="lic-nav-sub" id="lic-nav-sub">
     <button class="lic-nav-item act" id="lic-navitem-1112" onclick="goLic('1112')">11/12/2026<span class="lic-nav-tag">vigente</span></button>
@@ -1519,14 +1525,18 @@ table td{font-size:11.5px}
     <button class="lic-nav-item" id="lic-navitem-2708" onclick="goLic('2708')">27/08/2026</button>
     <button class="lic-nav-item" id="lic-navitem-2907" onclick="goLic('2907')">29/07/2026</button>
   </div>
-  <div class="sb-sec">Bonos USD</div>
-  <button class="tab-nav-btn" data-tab="sobusd" onclick="switchTab('sobusd')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5"></circle><path d="M12.4 7.2c-.5-.8-1.4-1.2-2.4-1.2-1.4 0-2.4.8-2.4 1.9 0 2.6 4.9 1.4 4.9 4.1 0 1.1-1.1 2-2.5 2-1.1 0-2.1-.5-2.6-1.3M10 4.5v1.5M10 14v1.5"></path></svg></span>Soberanos USD<i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="provusd" onclick="switchTab('provusd')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5h14M4.5 17.5V9.5M8.2 17.5V9.5M11.8 17.5V9.5M15.5 17.5V9.5M2.5 7.5 10 3l7.5 4.5z"></path></svg></span>Sub-soberanos USD<i class="tab-i">ⓘ</i></button>
+  <div class="sb-sec">Análisis</div>
+  <button class="tab-nav-btn" data-tab="curvas" onclick="switchTab('curvas')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3.5 0 5-8.5 13-10"></path><path d="M3 3v14h14"></path></svg></span>Curvas<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="breakevens" onclick="switchTab('breakevens')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13"></path><path d="M4 7h12"></path><path d="M4 7 1.8 12.2a3 3 0 0 0 4.4 0Z"></path><path d="M16 7l2.2 5.2a3 3 0 0 1-4.4 0Z"></path></svg></span>Break-Evens<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="forward" onclick="switchTab('forward')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 8.5 8.5 12 12l5-8"></path><path d="M13.5 4H17v3.5"></path></svg></span>Tasas Forward<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="evolucion" onclick="switchTab('evolucion')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"></circle><path d="M13.2 13.2 17.5 17.5"></path></svg></span>Evolución<i class="tab-i">ⓘ</i></button>
+  <div class="sb-sec">Estrategias</div>
+  <button class="tab-nav-btn" data-tab="ranking" onclick="switchTab('ranking')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5V11"></path><path d="M8.5 16.5V5.5"></path><path d="M13.5 16.5V8.5"></path><path d="M18 16.5h-16"></path></svg></span>Simulador Retornos<i class="tab-i">ⓘ</i></button>
+  <button class="tab-nav-btn" data-tab="carry" onclick="switchTab('carry')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"></rect><circle cx="10" cy="10" r="2.2"></circle></svg></span>Carry Trade<i class="tab-i">ⓘ</i></button>
   <div class="sb-sec">Macro</div>
   <button class="tab-nav-btn" data-tab="ipc" onclick="switchTab('ipc')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 4.5 15.5"></path><circle cx="6" cy="6" r="2.2"></circle><circle cx="14" cy="14" r="2.2"></circle></svg></span>Predictor IPC<i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="tesoro" onclick="switchTab('tesoro')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"></rect><circle cx="10" cy="10" r="2.3"></circle><path d="M5.3 10h.01M14.7 10h.01"></path></svg></span>Tesoro Nacional<span class="sb-new">Nuevo</span><i class="tab-i">ⓘ</i></button>
   <button class="tab-nav-btn" data-tab="bcra" onclick="switchTab('bcra')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11.5M11.5 4.8 14.7 8l-3.2 3.2M17 13.2H5.5M8.5 10l-3.2 3.2 3.2 3.2"></path></svg></span>Banco Central<span class="sb-new">Nuevo</span><i class="tab-i">ⓘ</i></button>
-  <button class="tab-nav-btn" data-tab="macro" onclick="switchTab('macro')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5"></rect><rect x="5.5" y="7" width="9" height="8" rx="1.8"></rect><rect x="8.2" y="10.6" width="3.6" height="3.4" rx="1"></rect></svg></span>Agregados monetarios<i class="tab-i">ⓘ</i></button>
   <div class="sb-sec">Configuración del modelo</div>
   <button class="tab-nav-btn" data-tab="variables" onclick="switchTab('variables')"><span class="sb-ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"></circle><path d="M10 2.5v2.2M10 15.3v2.2M3.7 10H1.5M18.5 10h-2.2M5.5 5.5 4 4M16 16l-1.5-1.5M14.5 5.5 16 4M4 16l1.5-1.5"></path></svg></span>Variables y precios<i class="tab-i">ⓘ</i></button>
   <div class="sb-foot">Argenfunds<br>Monitor de Letras del Tesoro</div>
@@ -5874,6 +5884,13 @@ TX26	753.40"></textarea>
           <button class="cseg-btn active" id="curve-short-hide" onclick="setCurveShort(true)" title="Saca de las curvas y del ajuste los bonos que vencen en menos de 30 días, cuyas tasas son muy sensibles a un tick de precio">Ocultar</button>
         </div>
       </div>
+      <div class="curve-ctrl-blk">
+        <span class="curve-modes-lbl">Desvío en precio</span>
+        <div class="curve-seg">
+          <button class="cseg-btn active" id="curve-pct-show" onclick="setCurvePct(true)" title="Cuánto subiría o bajaría el precio de cada papel si convergiera a la curva">Mostrar</button>
+          <button class="cseg-btn" id="curve-pct-hide" onclick="setCurvePct(false)">Ocultar</button>
+        </div>
+      </div>
       <span class="curve-conv-tag" id="curve-conv-tag" style="display: none; color: var(--bl); border-color: rgba(91, 160, 242, 0.55); background: rgba(91, 160, 242, 0.12);">TNA plazo/365</span>
     </div>
   </div>
@@ -5911,9 +5928,13 @@ TX26	753.40"></textarea>
       <div class="bei-chart-wrap"><canvas id="ch-curve-dl" style="display: block; box-sizing: border-box; height: 460px; width: 744px;" width="1488" height="920"></canvas></div>
     </div>
   </div>
+  <details id="cv-dev" ontoggle="cvTablaAbierta(this)"><summary><b>Desvíos a la curva, papel por papel</b><span>precio de mercado contra precio según la curva, ordenado por oportunidad</span></summary>
+    <div class="cv-dev-b"><div class="cv-dev-h"><span class="pp-seg" role="group" aria-label="Tipo de instrumento"><button type="button" data-t="tf" onclick="setCvTipo('tf')">Tasa fija</button><button type="button" data-t="cer" onclick="setCvTipo('cer')">CER</button><button type="button" data-t="tam" onclick="setCvTipo('tam')">TAMAR</button><button type="button" data-t="dl" onclick="setCvTipo('dl')">Dólar linked</button></span><span class="cv-dev-n">Destildá un papel, o tocalo en el gráfico, para sacarlo del ajuste de la curva.</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th style="text-align:center">Ajuste</th><th>Bono</th><th>Días</th><th id="arb-th-rate">Tasa</th><th>Tasa curva</th><th>Desvío</th><th>Precio</th><th>Precio curva</th><th>Desvío en precio</th></tr></thead><tbody id="arb-tbody"></tbody></table></div></div>
+  </details>
   <details class="af-fold" data-key="curvas-foot" data-af-l="1"><summary>Notas y fórmulas</summary><div class="curve-foot-note">
     <span class="curve-foot-lbl">Fórmulas</span>
-    <span><b>TEM</b> = (1+TEA)<sup>1/12</sup> − 1 · <b>TIR</b> = (VF/P)<sup>365/plazo</sup> − 1 · <b>TNA plazo/365</b> = (VF/P − 1) × 365/plazo · <b>TNA 32/365</b> = ((1+TIR)<sup>32/365</sup> − 1) × 365/32.<br>La línea es la curva suavizada (regresión logarítmica sobre los papeles) y la banda punteada, ±1 desvío. Pasá el mouse por un punto para ver tasa, desvío contra la curva y precio; el botón de la esquina amplía el gráfico. El chip del encabezado resume cuántos bonos entran en la curva, el rango de plazos y el rango de tasas. La convención elegida vale para las cuatro curvas y arrastra también a las miniaturas del panel de ranking.</span>
+    <span><b>TEM</b> = (1+TEA)<sup>1/12</sup> − 1 · <b>TIR</b> = (VF/P)<sup>365/plazo</sup> − 1 · <b>TNA plazo/365</b> = (VF/P − 1) × 365/plazo · <b>TNA 32/365</b> = ((1+TIR)<sup>32/365</sup> − 1) × 365/32.<br>La línea es la curva suavizada (regresión logarítmica sobre los papeles) y la banda punteada, ±1 desvío. El porcentaje al lado de cada papel es lo que subiría (verde, barato) o bajaría (rojo, caro) su precio si su tasa convergiera a la curva; depende de la métrica elegida. Tocá un punto para sacarlo del ajuste. Pasá el mouse para ver tasa, desvío y precio; el botón de la esquina amplía el gráfico. El chip del encabezado resume cuántos bonos entran en la curva, el rango de plazos y el rango de tasas. La convención elegida vale para las cuatro curvas y arrastra también a las miniaturas del panel de ranking.</span>
   </div></details>
 </div>
 
@@ -5985,51 +6006,6 @@ TX26	753.40"></textarea>
   </div>
   <details class="uni-units"><summary>Unidades: TIR, TEM y TNA</summary><div class="fml-note"><b>Unidades</b>: <b>TIR</b> = TEA nominal en pesos, comparable entre familias sin ambigüedad. <b>TEM</b> = misma TEA en base mensual. <b>TNA</b> = convención plazo/365 para <i>todos</i> los tipos, incluido TAMAR — por eso difiere de la TNA 32/365 de la solapa TAMAR, y en el tramo largo infla el número por el efecto de interés simple: para comparar todo el espectro de plazos conviene TIR o TEM. · Los papeles duales aparecen dos veces (una por cada pata) porque cada una se proyecta distinto.</div></details>
 <div id="af-uni-bottom"><div class="af-uni-h">Lectura de la curva <span>desvío promedio de cada familia contra la curva fair</span></div><div class="uni-kpis" id="uni-kpis"><div class="uni-dv uni-dv-eq"><div class="uni-dv-l">Curva fair</div><div class="uni-dv-v">TIR = 8.57 + 4.47·ln(d)</div><div class="uni-dv-s">σ 623 pb · 45 papeles</div></div><div class="uni-dv"><div class="uni-dv-l"><i class="uni-dot" style="background:#5BA0F2"></i>Tasa fija</div><div class="uni-dv-v" style="color:var(--gr)">+378 pb</div><div class="uni-dv-s">barata · top TY30P</div></div><div class="uni-dv"><div class="uni-dv-l"><i class="uni-dot" style="background:#46BBD4"></i>CER</div><div class="uni-dv-v" style="color:var(--rd)">−246 pb</div><div class="uni-dv-s">cara · top X29E7</div></div><div class="uni-dv"><div class="uni-dv-l"><i class="uni-dot" style="background:#F0A53E"></i>TAMAR</div><div class="uni-dv-v" style="color:var(--gr)">+179 pb</div><div class="uni-dv-s">barata · top TMG28</div></div><div class="uni-dv"><div class="uni-dv-l"><i class="uni-dot" style="background:#2FD68C"></i>Dólar-linked</div><div class="uni-dv-v" style="color:var(--rd)">−322 pb</div><div class="uni-dv-s">cara · top TZV28</div></div></div></div></div>
-
-
-<!-- SOLAPA: Arbitrajes -->
-<div class="tab-content" id="tab-arbitrajes" style="">
-  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px">
-    <div>
-      <details class="af-fold" data-key="arb-intro" data-af-l="1"><summary>Cómo se lee esta solapa</summary><div style="font-size:11px;color:var(--mu);line-height:1.5;max-width:640px">Curva suavizada por regresión (a + b·ln días) sobre la nube de puntos. El desvío a la curva mide riqueza/baratura y su equivalente en precio (% px desarbitrado).</div></details>
-    </div>
-    <div style="display:flex;gap:8px;margin-left:auto;align-items:center">
-      <span style="font-size:10.5px;font-weight:700;color:var(--mu)">Tipo</span>
-      <div class="arb-seg">
-        <button class="arb-t-btn on" data-t="TF" onclick="setArbType('TF')" style="background: rgb(91, 160, 242); color: rgb(255, 255, 255); border-color: rgb(91, 160, 242);">Tasa Fija</button>
-        <button class="arb-t-btn" data-t="CER" onclick="setArbType('CER')" style="background: transparent; color: var(--mu); border-color: transparent;">CER</button>
-        <button class="arb-t-btn" data-t="TAMAR" onclick="setArbType('TAMAR')" style="background: transparent; color: var(--mu); border-color: transparent;">TAMAR</button>
-        <button class="arb-t-btn" data-t="DL" onclick="setArbType('DL')" style="background: transparent; color: var(--mu); border-color: transparent;">Dólar-Linked</button>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span style="font-size:10.5px;font-weight:700;color:var(--mu)">Métrica</span>
-      <div class="arb-seg" id="arb-m-seg"><button class="arb-m-btn" data-m="tem" onclick="setArbMetric('tem')" style="background:transparent;color:var(--mu);border-color:transparent">TEM</button><button class="arb-m-btn" data-m="tna" onclick="setArbMetric('tna')" style="background:transparent;color:var(--mu);border-color:transparent">TNA</button><button class="arb-m-btn on" data-m="tir" onclick="setArbMetric('tir')" style="background:var(--bl);color:#fff;border-color:var(--bl)">TIR</button></div>
-    </div>
-  </div>
-  <div class="arb-kpis" id="arb-kpis"><div class="arb-kpi" style="--k:#5BA0F2"><div class="arb-kpi-l">Curva fair</div><div class="arb-kpi-v">Tasa Fija</div><div class="arb-kpi-s">TIR = 21.21 + 2.15·ln(d)</div></div><div class="arb-kpi" style="--k:#82A0BB"><div class="arb-kpi-l">Dispersión (σ)</div><div class="arb-kpi-v">112 pb</div><div class="arb-kpi-s">10 bonos en el ajuste</div></div><div class="arb-kpi" style="--k:#2FD68C"><div class="arb-kpi-l">Baratos</div><div class="arb-kpi-v">4</div><div class="arb-kpi-s">rinden sobre la curva</div></div><div class="arb-kpi" style="--k:#F25571"><div class="arb-kpi-l">Caros</div><div class="arb-kpi-v">3</div><div class="arb-kpi-s">rinden bajo la curva</div></div><div class="arb-kpi" style="--k:#F0A53E"><div class="arb-kpi-l">Mejor oportunidad</div><div class="arb-kpi-v">T31Y7</div><div class="arb-kpi-s">+0,42% px desarbitrado</div></div></div>
-  <div class="bei-chart-panel" style="margin-bottom:12px">
-    <div class="bei-chart-hdr"><span class="bei-chart-ttl" id="arb-ttl">Curva fair · Tasa Fija (TIR)</span>
-      <div class="bei-legend" style="margin-left:auto">
-        <div class="bei-li"><div style="width:8px;height:8px;border-radius:50%;background:#2FD68C"></div>Barato (rinde &gt; curva)</div>
-        <div class="bei-li"><div style="width:8px;height:8px;border-radius:50%;background:#F25571"></div>Caro (rinde &lt; curva)</div>
-        <div class="bei-li"><div class="bei-ln" style="background:#5BA0F2;height:3px"></div>Curva fair</div>
-        <div class="bei-li"><div class="bei-ln" style="background:rgba(140,170,205,.4);height:2px"></div>±1σ</div>
-      </div>
-    </div>
-    <div class="arb-explain-wrap">
-      <div class="arb-explain-tgl" id="arb-explain-tgl" onclick="toggleArbExplain()">▸ Cómo se lee esta curva</div>
-      <div id="arb-explain" style="display: none; margin-top: 4px; padding: 7px 11px; font-size: 11px; line-height: 1.5; color: var(--mu); background: rgba(91, 160, 242, 0.06); border-left: 3px solid rgb(91, 160, 242); border-radius: 4px;"><div style="font-weight:700;color:var(--txt);margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid var(--bd-soft)">El % que aparece al lado de cada bono es cuánto subiría su precio si converge a la curva fair.</div><b style="color:#5BA0F2">Cómo se lee:</b> curva ajustada por mínimos cuadrados: <b>TIR = 21.21 + 2.15·ln(días)</b>. <b>Desvío</b> = tasa mkt − tasa curva (pb); positivo ⇒ rinde de más ⇒ <b>barato</b>. <b>Precio curva</b> = precio si el bono cotizara sobre la curva; <b>% px desarbitrado</b> = (precio curva − precio mkt)/precio mkt. σ de los residuos: 112 pb · Señal de valor relativo, no certeza (liquidez, impuestos y bonos por vencer pueden justificar desvíos).</div>
-    </div>
-    <div class="bei-chart-wrap"><canvas id="ch-arb" height="573" style="display: block; box-sizing: border-box; height: 573px; width: 1544px;" width="1544"></canvas></div>
-  </div>
-  <div class="card">
-    <div class="card-hdr"><span class="ttl">Desvíos a la curva · ordenados por oportunidad</span><span style="font-size:10px;color:var(--mu);margin-left:8px">Destildá un bono para excluirlo del ajuste de la curva</span></div>
-    <table><thead><tr>
-      <th style="text-align:center">Fit</th><th>Bono</th><th>Días</th><th id="arb-th-rate">Tasa mkt (TIR)</th><th>Tasa curva</th><th>Desvío</th><th>Precio mkt</th><th>Precio curva</th><th>$ px desarb.</th><th>% px desarb.</th>
-    </tr></thead><tbody id="arb-tbody"><tr class="arb-top"><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('T31Y7')"></td><td style="font-weight:700">T31Y7 <span style="font-size:7.5px;font-weight:800;background:var(--gr);color:#05291b;padding:1px 5px;border-radius:8px;vertical-align:middle">TOP</span></td><td>185</td><td>33,53%</td><td>32,43%</td><td style="color:var(--gr);font-weight:700">+111 pb</td><td>130.90</td><td>131.45</td><td style="color:var(--gr);font-weight:700">+0.55</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="left:50%;width:50%;background:#2FD68C"></i></span><span style="color:var(--gr);font-weight:800">+0,42%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('T30A7')"></td><td style="font-weight:700">T30A7</td><td>154</td><td>33,06%</td><td>32,03%</td><td style="color:var(--gr);font-weight:700">+102 pb</td><td>139.48</td><td>139.93</td><td style="color:var(--gr);font-weight:700">+0.46</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="left:50%;width:38.58508990018489%;background:#2FD68C"></i></span><span style="color:var(--gr);font-weight:800">+0,33%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('TY30P')"></td><td style="font-weight:700">TY30P</td><td>185</td><td>33,06%</td><td>32,43%</td><td style="color:var(--gr);font-weight:700">+63 pb</td><td>114.00</td><td>114.28</td><td style="color:var(--gr);font-weight:700">+0.28</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="left:50%;width:28.530639541044938%;background:#2FD68C"></i></span><span style="color:var(--gr);font-weight:800">+0,24%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('T30J7')"></td><td style="font-weight:700">T30J7</td><td>215</td><td>33,27%</td><td>32,75%</td><td style="color:var(--gr);font-weight:700">+52 pb</td><td>131.75</td><td>132.05</td><td style="color:var(--gr);font-weight:700">+0.30</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="left:50%;width:27.364265054512078%;background:#2FD68C"></i></span><span style="color:var(--gr);font-weight:800">+0,23%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('S30N6')"></td><td style="font-weight:700">S30N6</td><td>3</td><td>25,00%</td><td>23,57%</td><td style="color:var(--gr);font-weight:700">+143 pb</td><td>129.65</td><td>129.66</td><td style="color:var(--gr);font-weight:700">+0.01</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="left:50%;width:1.12030300260372%;background:#2FD68C"></i></span><span style="color:var(--gr);font-weight:800">+0,01%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('X30N6')"></td><td style="font-weight:700">X30N6</td><td>3</td><td>23,36%</td><td>23,57%</td><td style="color:var(--rd);font-weight:700">-21 pb</td><td>131.60</td><td>131.60</td><td style="color:var(--rd);font-weight:700">-0.00</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="right:50%;width:0.1631254761799614%;background:#F25571"></i></span><span style="color:var(--rd);font-weight:800">-0,00%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('TZXD6')"></td><td style="font-weight:700">TZXD6</td><td>18</td><td>27,35%</td><td>27,42%</td><td style="color:var(--rd);font-weight:700">-6 pb</td><td>320.20</td><td>320.19</td><td style="color:var(--rd);font-weight:700">-0.01</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="right:50%;width:0.2961210342534442%;background:#F25571"></i></span><span style="color:var(--rd);font-weight:800">-0,00%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('S26F7')"></td><td style="font-weight:700">S26F7</td><td>91</td><td>30,24%</td><td>30,90%</td><td style="color:var(--rd);font-weight:700">-67 pb</td><td>101.46</td><td>101.33</td><td style="color:var(--rd);font-weight:700">-0.13</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="right:50%;width:15.01651668737356%;background:#F25571"></i></span><span style="color:var(--rd);font-weight:800">-0,13%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('T15E7')"></td><td style="font-weight:700">T15E7</td><td>49</td><td>27,72%</td><td>29,57%</td><td style="color:var(--rd);font-weight:700">-186 pb</td><td>155.90</td><td>155.60</td><td style="color:var(--rd);font-weight:700">-0.30</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="right:50%;width:22.87219304239449%;background:#F25571"></i></span><span style="color:var(--rd);font-weight:800">-0,19%</span></td></tr><tr class=""><td style="text-align:center"><input type="checkbox" checked="" onchange="toggleArbExcl('S29E7')"></td><td style="font-weight:700">S29E7</td><td>63</td><td>28,19%</td><td>30,11%</td><td style="color:var(--rd);font-weight:700">-192 pb</td><td>107.00</td><td>106.72</td><td style="color:var(--rd);font-weight:700">-0.27</td><td style="text-align:right;white-space:nowrap"><span class="arb-dbar"><span class="zero"></span><i style="right:50%;width:30.3572578796868%;background:#F25571"></i></span><span style="color:var(--rd);font-weight:800">-0,26%</span></td></tr></tbody></table>
-  </div>
-</div>
 
 
 <!-- SOLAPA: Tasas Forward -->
@@ -11938,16 +11914,17 @@ function renderCurvasBig(tfpts,cerpts,tampts,dlpts){
     setCurveChip(key,pts);
     ch.data.datasets=[];
     ch.$cv=null;
+    _cvRes[key]=[];
     if(pts.length<1){ch.update('none');return;}
     var light=_lblDark()?false:true;
-    // Curva suavizada: regresión a + b·ln(días) sobre la nube (misma que Arbitrajes)
-    var fa=null,fb=null,sd=0;
-    if(pts.length>=2){
-      var n=pts.length,sx=0,sy=0,sxx=0,sxy=0;
-      pts.forEach(function(p){var lx=Math.log(Math.max(1,p.d));sx+=lx;sy+=p.val;sxx+=lx*lx;sxy+=lx*p.val;});
+    // Curva suavizada: regresión a + b·ln(días) sobre la nube, sin los papeles que se sacaron del ajuste
+    var fa=null,fb=null,sd=0,fit=pts.filter(function(p){return !_cvExcl[p.id];});
+    if(fit.length>=2){
+      var n=fit.length,sx=0,sy=0,sxx=0,sxy=0;
+      fit.forEach(function(p){var lx=Math.log(Math.max(1,p.d));sx+=lx;sy+=p.val;sxx+=lx*lx;sxy+=lx*p.val;});
       var mx_=sx/n,my_=sy/n,den=sxx-n*mx_*mx_;
       fb=den!==0?(sxy-n*mx_*my_)/den:0; fa=my_-fb*mx_;
-      var sse=0; pts.forEach(function(p){var e=p.val-(fa+fb*Math.log(Math.max(1,p.d)));sse+=e*e;});
+      var sse=0; fit.forEach(function(p){var e=p.val-(fa+fb*Math.log(Math.max(1,p.d)));sse+=e*e;});
       sd=Math.sqrt(sse/n);
     }
     var lo=[],hi=[];
@@ -11975,10 +11952,14 @@ function renderCurvasBig(tfpts,cerpts,tampts,dlpts){
     // Papeles
     var ptsData=pts.map(function(p){
       var cr=fa!=null?fa+fb*Math.log(Math.max(1,p.d)):null;
-      return {x:p.d,y:p.val,id:p.id,label:p.id,precio:p.P,dias:p.d,curveRate:cr,dev:cr!=null?p.val-cr:null};
+      var pc=cvPrecioCurva(p,cr);
+      return {x:p.d,y:p.val,id:p.id,label:p.id,precio:p.P,dias:p.d,curveRate:cr,dev:cr!=null?p.val-cr:null,precioCurva:pc,pct:pc!=null&&p.P?(pc/p.P-1)*100:null,incl:!_cvExcl[p.id]};
     });
+    _cvRes[key]=ptsData.map(function(p){return {id:p.id,d:p.x,rate:p.y,curva:p.curveRate,dev:p.dev,P:p.precio,pc:p.precioCurva,pct:p.pct,incl:p.incl};});
+    var chip=document.getElementById('curva-stat-'+key),nx=pts.length-fit.length;
+    if(chip&&nx)chip.innerHTML+=' · <a class="cv-rest" onclick="cvRestablecer(\''+key+'\')" title="Volver a usar todos los papeles en el ajuste">'+nx+(nx===1?' excluido':' excluidos')+' ↺</a>';
     ch.data.datasets.push({_cvPts:true,type:'scatter',label:'Bonos',data:ptsData,
-      backgroundColor:color,borderColor:color,
+      backgroundColor:ptsData.map(function(p){return p.incl?color:'transparent';}),borderColor:color,
       pointRadius:5.5,pointHoverRadius:8,pointBorderWidth:1.5,pointHoverBorderWidth:2.5,showLine:false,order:0});
     ch.$cv={a:fa,b:fb,sd:sd,color:color,key:key};
     ch.options.scales.y.min=mn-rng*0.10;ch.options.scales.y.max=mx+rng*0.16;
@@ -11988,6 +11969,7 @@ function renderCurvasBig(tfpts,cerpts,tampts,dlpts){
   updateCurveChart(CH_CURVE_CER,cerpts,'#46BBD4','rgba(70,187,212,.12)','cer');
   updateCurveChart(CH_CURVE_TAM,tampts,'#F0A53E','rgba(240,165,62,.12)','tam');
   updateCurveChart(CH_CURVE_DL,dlpts,'#2FD68C','rgba(47,214,140,.12)','dl');
+  renderCurvasTabla();
   updateCurveConvUI();
 }
 
@@ -12041,6 +12023,7 @@ function updateCurveConvUI(){
     var b=document.getElementById('curve-x-'+x);
     if(b) b.classList.toggle('active',_curveXScale===x);
   });
+  [['curve-short-show',!_curveHideShort],['curve-short-hide',_curveHideShort],['curve-pct-show',_cvPct],['curve-pct-hide',!_cvPct]].forEach(function(x){var b=document.getElementById(x[0]);if(b)b.classList.toggle('active',x[1]);});
   var tag=document.getElementById('curve-conv-tag');
   if(tag){
     if(on){
@@ -12053,11 +12036,10 @@ function updateCurveConvUI(){
     } else { tag.style.display='none'; }
   }
 }
-var _curveHideShort=false;
+var _curveHideShort=true;
 function setCurveShort(on){
   _curveHideShort=!!on;
-  var a=document.getElementById('curve-short-show'), b=document.getElementById('curve-short-hide');
-  if(a) a.classList.toggle('active',!on); if(b) b.classList.toggle('active',!!on);
+  updateCurveConvUI();
   drawCurve();
 }
 function setTnaConv(c){
@@ -12154,30 +12136,40 @@ function initCurveLabels(){
     ctx.save();ctx.font=_lf('700',10*z);
     // Ticker arriba del punto; si pisa a otro, abajo; si tampoco entra, se omite (queda en el tooltip)
     var order=data.map(function(_,i){return i;}).sort(function(i,j){return (i===hoverIdx?-1:0)-(j===hoverIdx?-1:0);});
-    var draw=[];
+    var draw=[],rp=_lk(6*z),ys=c.scales.y;
+    // un rótulo no puede pisar otro rótulo ni un punto; la curva se evita si hay otro lugar
+    var pisa=function(r,w,h,i){return placed.some(function(q){return !(r.x+w<=q.x||q.x+q.w<=r.x||r.y+h<=q.y||q.y+q.h<=r.y);})
+      ||meta.data.some(function(e,k){return k!==i&&e.x>r.x-rp&&e.x<r.x+w+rp&&e.y>r.y-rp&&e.y<r.y+h+rp;});};
+    var sobreCurva=function(r,w,h){if(!c.$cv||c.$cv.a==null)return false;return [r.x,r.x+w/2,r.x+w].some(function(x){var y=ys.getPixelForValue(c.$cv.a+c.$cv.b*Math.log(Math.max(1,c.scales.x.getValueForPixel(x))));return y>r.y-2&&y<r.y+h+2;});};
     order.forEach(function(i){
       var el=meta.data[i],pt=data[i]; if(!el)return;
-      var w=ctx.measureText(pt.id).width+_lk(6), h=_lk(12*z);
-      var cand=[{x:el.x-w/2,y:el.y-_lk(8*z)-h},{x:el.x-w/2,y:el.y+_lk(8*z)}];
-      // preferir el lado opuesto a la curva para no taparla
-      if(pt.dev!=null&&pt.dev<0) cand.reverse();
-      // si arriba y abajo están ocupados, probar a la derecha y a la izquierda del punto
-      cand.push({x:el.x+_lk(8*z),y:el.y-h/2},{x:el.x-_lk(8*z)-w,y:el.y-h/2});
-      for(var k=0;k<cand.length;k++){
-        var r=cand[k];
-        if(r.x<a.left) r.x=a.left; if(r.x+w>a.right) r.x=a.right-w;
-        if(r.y<a.top-_lk(2)||r.y+h>a.bottom+_lk(2)) continue;
-        var hit=placed.some(function(q){return !(r.x+w<=q.x||q.x+q.w<=r.x||r.y+h<=q.y||q.y+q.h<=r.y);});
-        if(hit&&i!==hoverIdx) continue;
-        placed.push({x:r.x,y:r.y,w:w,h:h});
-        draw.push({i:i,id:pt.id,cx:r.x+w/2,y:r.y});
-        break;
-      }
+      var pct=_cvPct&&pt.pct!=null?cvPct(pt.pct):null, wt=ctx.measureText(pt.id).width, best=null;
+      [pct,null].forEach(function(pc,v){ // si con el porcentaje no entra, va el ticker solo
+        if(best||(v&&!pct))return;
+        var w=Math.max(wt,pc?ctx.measureText(pc).width*.95:0)+_lk(6), h=_lk((pc?23:12)*z), g=_lk(8*z);
+        var ar={x:el.x-w/2,y:el.y-g-h}, ab={x:el.x-w/2,y:el.y+g}, cand=pt.dev!=null&&pt.dev<0?[ab,ar]:[ar,ab];
+        cand.push({x:el.x+g,y:el.y-h/2},{x:el.x-g-w,y:el.y-h/2},{x:el.x+g*.5,y:el.y-g*.6-h},{x:el.x-g*.5-w,y:el.y-g*.6-h},{x:el.x+g*.5,y:el.y+g*.6},{x:el.x-g*.5-w,y:el.y+g*.6});
+        [0,1].forEach(function(vuelta){cand.forEach(function(r){
+          if(best)return;
+          if(r.x<a.left) r.x=a.left; if(r.x+w>a.right) r.x=a.right-w;
+          if(r.y<a.top-_lk(2)||r.y+h>a.bottom+_lk(2)) return;
+          if(pisa(r,w,h,i)&&!(i===hoverIdx&&vuelta)) return;
+          if(!vuelta&&sobreCurva(r,w,h)) return;
+          best={r:r,w:w,h:h,pc:pc};
+        });});
+      });
+      if(!best)return;
+      placed.push({x:best.r.x,y:best.r.y,w:best.w,h:best.h});
+      draw.push({i:i,id:pt.id,cx:best.r.x+best.w/2,y:best.r.y,pc:best.pc,c:pt.incl===false?txt:pt.pct>.005?(dark?'#2FD68C':'#0A7040'):pt.pct<-.005?(dark?'#FF8A8A':'#B3282D'):txt,ex:pt.incl===false});
     });
+    ctx.lineJoin='round';ctx.lineWidth=_lk(3);ctx.strokeStyle=dark?'rgba(15,28,43,.88)':'rgba(255,255,255,.9)'; // borde del color del fondo, para que se lea sobre las líneas
     draw.forEach(function(d){
       ctx.font=(d.i===hoverIdx)?_lf('800',11*z):_lf('700',10*z);
       ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=txt;
-      ctx.fillText(d.id,d.cx,d.y);
+      ctx.globalAlpha=d.ex?.55:1;
+      ctx.strokeText(d.id,d.cx,d.y);ctx.fillText(d.id,d.cx,d.y);
+      if(d.pc){ctx.font=_lf('700',9.5*z);ctx.strokeText(d.pc,d.cx,d.y+_lk(11.5*z));ctx.fillStyle=d.c;ctx.fillText(d.pc,d.cx,d.y+_lk(11.5*z));}
+      ctx.globalAlpha=1;
     });
     ctx.restore();
   }};
@@ -12187,13 +12179,16 @@ function initCurveLabels(){
     var dp=tt.dataPoints&&tt.dataPoints[0], p=dp&&dp.raw;
     if(!p||p.id===undefined){tip.classList.remove('on');return;}
     var cv=ctx.chart.$cv||{};
-    if(ft) ft.style.display='none';
     tip.querySelector('.at-bar').style.background=cv.color||'#5BA0F2';
     tip.querySelector('.at-id').textContent=p.id;
     tip.querySelector('.at-d').textContent=Math.round(p.x)+' días';
     var rows='<div class="at-row"><span class="at-k">'+curveYLabel()+'</span><span class="at-v">'+p.y.toFixed(2)+'%</span></div>';
     if(p.curveRate!=null)rows+='<div class="at-row"><span class="at-k">Curva suavizada</span><span class="at-v">'+p.curveRate.toFixed(2)+'%</span></div>';
     if(p.dev!=null)rows+='<div class="at-row"><span class="at-k">Desvío</span><span class="at-v" style="color:'+(p.dev>0.02?'var(--gr)':p.dev<-0.02?'var(--rd)':'var(--txt)')+'">'+(p.dev>=0?'+':'')+(p.dev*100).toFixed(0)+' bps</span></div>';
+    if(p.precioCurva!=null)rows+='<div class="at-row"><span class="at-k">Precio según la curva</span><span class="at-v">'+(p.precioCurva>999?Math.round(p.precioCurva).toLocaleString('es-AR'):p.precioCurva.toFixed(3))+'</span></div>';
+    if(ft){ft.style.display=p.pct==null?'none':'';
+      if(p.pct!=null){var fl=ft.querySelector('.at-ft-l'),fv=ft.querySelector('.at-ft-v');if(fl)fl.textContent='Desvío en precio';fv.textContent=cvPct(p.pct);fv.style.color=p.pct>.005?'var(--gr)':p.pct<-.005?'var(--rd)':'var(--txt)';
+        ft.querySelector('.at-ft-s').textContent=p.incl?(p.pct>=0?'subiría':'bajaría')+' si converge a la curva · clic: sacarlo del ajuste':'fuera del ajuste · clic: volver a usarlo';}}
     if(p.precio!=null)rows+='<div class="at-row"><span class="at-k">Precio</span><span class="at-v">'+(p.precio>999?Math.round(p.precio).toLocaleString('es-AR'):p.precio.toFixed(3))+'</span></div>';
     tip.querySelector('.at-bd').innerHTML=rows;
     var r=ctx.chart.canvas.getBoundingClientRect();
@@ -12212,6 +12207,10 @@ function initCurveLabels(){
       animation:{duration:200},
       layout:{padding:{top:14,right:14,bottom:2,left:2}},
       interaction:{mode:'nearest',intersect:true},
+      onClick:function(evt,active,c){
+        var a=active&&active[0],d=a&&c.data.datasets[a.datasetIndex];if(!d||!d._cvPts)return;
+        arbTipEl().classList.remove('on');cvExcluir(d.data[a.index].id);
+      },
       onHover:function(evt,active,c){
         var dsIdx=-1; c.data.datasets.forEach(function(d,i){if(d._cvPts)dsIdx=i;});
         var hi=(active&&active.length&&active[0].datasetIndex===dsIdx)?active[0].index:-1;
@@ -12245,11 +12244,8 @@ function initCurveLabels(){
 }
 
 // ═══════════════════════════════════════════════════
-// ARBITRAJES · curva fair (regresión log) + recorrido vs curva
+// Tasas, precios y conversiones que comparten Curvas y Curva Única
 // ═══════════════════════════════════════════════════
-var _arbType='TF', _arbMetric='tir', _arbExcluded={}, CH_ARB=null;
-var _arbTypeName={TF:'Tasa Fija',CER:'CER',TAMAR:'TAMAR',DL:'Dólar-Linked'};
-var _arbTypeColor={TF:'#5BA0F2',CER:'#46BBD4',TAMAR:'#F0A53E',DL:'#2FD68C'};
 function arbVF(b){
   if(b.type==='TF') return b.vtMat;
   if(b.type==='CER') return getVtCERhoy(b);
@@ -12295,7 +12291,6 @@ function curvaMeta(type){
   }
   return {metric:m, titulo:'Curva '+({TF:'tasa fija',CER:'CER',TAMAR:'TAMAR',DL:'dollar-linked'}[type])+' · '+m+' por plazo', nota:nota};
 }
-function arbMetricsFor(type){ return type==='TF'?['tem','tna','tir']:['tem','tna_real','tna_proy','tir_real','tir_proy']; }
 function arbBase(metric){ if(metric==='tem')return {conv:'tem',base:'tem'}; return {conv:(/tna/.test(metric)?'tna':'tir'),base:(/real/.test(metric)?'real':'nom')}; }
 // VF + tea por (tipo, base). base 'nom'=proyectada nominal · 'real'=margen/real sobre el índice · 'tem'=default (como estaba)
 function arbRateInfo(b,d,base){
@@ -12312,7 +12307,7 @@ function arbConvFromTea(tea,conv,type,d,tnaConv){
   if(conv==='tem') return (Math.pow(1+tea,1/12)-1)*100;
   if(conv==='tir') return tea*100;
   // Convencion de TNA. Si no se pasa explicita, se mantiene el default historico:
-  // TAMAR en 32/365 y el resto en plazo remanente/365 (lo que usa Arbitrajes).
+  // TAMAR en 32/365 y el resto en plazo remanente/365 (el valor histórico).
   var cv=tnaConv||(type==='TAMAR'?'d32':'plazo');
   if(cv==='d32') return (Math.pow(1+tea,32/365)-1)*(365/32)*100;
   return ((Math.pow(1+tea,d/365)-1)*365/d)*100;
@@ -12329,7 +12324,7 @@ function arbPriceFromCurve(info,d,teaCurve){
   if(info.isMargin){ var mTna=(Math.pow(1+teaCurve,32/365)-1)*(365/32)*100; var teaBono=teaFromTNA32((info.benchTna!=null?info.benchTna:0)+mTna); return info.vf/Math.pow(1+teaBono,d/365); }
   return info.vf/Math.pow(1+teaCurve,d/365);
 }
-// tasa (%) de un bono para (conv,base) — la usan Arbitrajes y Curvas
+// tasa (%) de un bono para (conv,base) — la usan Curvas y Curva Única
 // Margen TAMAR (métrica «real» de TAMAR): es una diferencia de tasas, no se recapitaliza.
 //   TNA 32/365   → TNA del bono en 32/365 − última TAMAR publicada.
 //   TNA plazo/365→ TNA del bono en plazo/365 − última TAMAR publicada (tal cual se publica).
@@ -12350,87 +12345,6 @@ function marginPrice(info,d,m,conv,tnaConv){
 }
 function bondMetricRate(b,d,conv,base,tnaConv){ var info=arbRateInfo(b,d,base); if(!info)return null; if(info.isMargin) return marginRate(info,conv,d,tnaConv); return arbConvFromTea(info.tea,conv,b.type,d,tnaConv); }
 function arbFmtP(v){return v>=1000?Math.round(v).toLocaleString('es-AR'):v.toFixed(2);}
-function calcArb(){
-  var mb=arbBase(_arbMetric), conv=mb.conv, base=mb.base;
-  var pts=[];
-  BONDS.forEach(function(b){
-    if(b.type!==_arbType) return;
-    var d=daysTo(b.mat); if(d<=0) return;
-    if(!b.P||b.P<=0) return;
-    var info=arbRateInfo(b,d,base); if(!info||info.vf==null||!isFinite(info.tea)) return;
-    var rate=info.isMargin?marginRate(info,conv,d):arbConvFromTea(info.tea,conv,b.type,d);
-    pts.push({id:b.id,d:d,P:b.P,info:info,tea:info.tea,rate:rate,x:Math.log(d),incl:!_arbExcluded[b.id]});
-  });
-  pts.sort(function(a,b){return a.d-b.d;});
-  var fit=pts.filter(function(p){return p.incl;});
-  var a=null,bb=null;
-  if(fit.length>=2){
-    var n=fit.length,sx=0,sy=0,sxx=0,sxy=0;
-    fit.forEach(function(p){sx+=p.x;sy+=p.rate;sxx+=p.x*p.x;sxy+=p.x*p.rate;});
-    var mx=sx/n,my=sy/n,den=sxx-n*mx*mx;
-    bb=den!==0?(sxy-n*mx*my)/den:0; a=my-bb*mx;
-  }
-  var sse=0,nc=0;
-  pts.forEach(function(p){
-    if(a==null){p.curveRate=null;p.dev=null;p.pnl=null;p.pnlPct=null;return;}
-    p.curveRate=a+bb*p.x;
-    p.dev=p.rate-p.curveRate;
-    if(p.info.isMargin){ p.priceCurve=marginPrice(p.info,p.d,p.curveRate,conv); } // Arbitrajes: TNA de TAMAR en 32/365
-    else { var teaC=arbTeaFromConv(p.curveRate,conv,_arbType,p.d); p.priceCurve=arbPriceFromCurve(p.info,p.d,teaC); }
-    p.pnl=p.priceCurve-p.P;
-    p.pnlPct=p.P?p.pnl/p.P*100:null;
-    if(p.incl){sse+=p.dev*p.dev;nc++;}
-  });
-  var sd=nc>1?Math.sqrt(sse/nc):0;
-  return {pts:pts,a:a,b:bb,sd:sd};
-}
-var arbLabelPlugin={id:'arbLabel',
-beforeDatasetsDraw:function(c){
-  var idx=-1; c.data.datasets.forEach(function(d,i){if(d._arbPts)idx=i;}); if(idx<0)return;
-  var meta=c.getDatasetMeta(idx),ctx=c.ctx,ys=c.scales.y,xs=c.scales.x;
-  // Rótulo ±1σ sobre la banda superior (borde derecho)
-  if(c.$arb && c.$arb.a!=null && c.$arb.sd>0){
-    var dmaxPx=xs.right-6;
-    var dVal=xs.getValueForPixel(dmaxPx);
-    var yTop=c.$arb.a + c.$arb.b*Math.log(Math.max(1,dVal)) + c.$arb.sd;
-    var py=ys.getPixelForValue(yTop);
-    ctx.save();
-    ctx.font='600 8.5px Inter,sans-serif';ctx.textAlign='right';ctx.textBaseline='bottom';
-    ctx.fillStyle=document.body.classList.contains('light-mode')?'rgba(90,110,140,.9)':'rgba(150,175,205,.75)';
-    ctx.fillText('±1σ (dispersión normal)',dmaxPx,py-3);
-    ctx.restore();
-  }
-  // Líneas de conexión punto → curva fair
-  c.data.datasets[idx].data.forEach(function(pt,i){
-    var el=meta.data[i]; if(!el||pt.curveRate==null)return;
-    var yCurve=ys.getPixelForValue(pt.curveRate);
-    var up=pt.dev>0; // barato: rinde por encima de la curva
-    var hov=(c._arbHoverIdx===i);
-    var lc=!pt.incl?'rgba(123,135,148,.28)':(hov?'rgba(150,180,215,.85)':'rgba(140,175,215,.42)');
-    ctx.save();
-    ctx.strokeStyle=lc;ctx.lineWidth=1.5;ctx.setLineDash([3,3]);
-    ctx.beginPath();ctx.moveTo(el.x,el.y);ctx.lineTo(el.x,yCurve);ctx.stroke();
-    ctx.restore();
-  });
-},
-afterDatasetsDraw:function(c){
-  var idx=-1; c.data.datasets.forEach(function(d,i){if(d._arbPts)idx=i;}); if(idx<0)return;
-  var meta=c.getDatasetMeta(idx),ctx=c.ctx;
-  var light=document.body.classList.contains('light-mode');
-  var muted=light?'rgba(20,45,80,.8)':'rgba(170,195,220,.95)';
-  var neutralTxt=light?'#16283A':'#EAF3FC';
-  var dimTxt=light?'rgba(74,99,119,.75)':'rgba(130,160,187,.75)';
-  var hoverIdx=c._arbHoverIdx!=null?c._arbHoverIdx:-1;
-  c.data.datasets[idx].data.forEach(function(pt,i){
-    var el=meta.data[i]; if(!el)return;
-    ctx.save();ctx.textAlign='center';
-    // id arriba: verde/rojo si es barato/caro claro; blanco/negro (según modo) en el resto
-    ctx.font=(i===hoverIdx?'800 11px':'700 10px')+' Inter,sans-serif';ctx.textBaseline='bottom';
-    ctx.fillStyle=!pt.incl?dimTxt:neutralTxt;
-    ctx.fillText(pt.id,el.x,el.y-8);
-    ctx.restore();
-  });
-}};
 function arbTipEl(){
   var e=document.getElementById('arb-tip');
   if(!e){e=document.createElement('div');e.id='arb-tip';
@@ -12438,181 +12352,44 @@ function arbTipEl(){
     document.body.appendChild(e);}
   return e;
 }
-function arbExternalTip(ctx){
-  var tip=arbTipEl(), tt=ctx.tooltip;
-  if(!tt||!tt.opacity){tip.classList.remove('on');return;}
-  var dp=tt.dataPoints&&tt.dataPoints[0], p=dp&&dp.raw;
-  if(!p||p.id===undefined){tip.classList.remove('on');return;}
-  var mlabel=ARB_MLABEL[_arbMetric]||_arbMetric;
-  var _ft=tip.querySelector('.at-ft'); if(_ft)_ft.style.display='';
-  tip.querySelector('.at-bar').style.background=_arbTypeColor[_arbType]||'#5BA0F2';
-  tip.querySelector('.at-id').textContent=p.id;
-  tip.querySelector('.at-d').textContent=Math.round(p.x)+' días';
-  var rows='<div class="at-row"><span class="at-k">Tasa mkt · '+mlabel+'</span><span class="at-v">'+p.y.toFixed(2)+'%</span></div>';
-  if(p.curveRate!=null)rows+='<div class="at-row"><span class="at-k">Curva fair</span><span class="at-v">'+p.curveRate.toFixed(2)+'%</span></div>';
-  if(p.dev!=null){
-    var st=p.dev>0.02?'barato':p.dev<-0.02?'caro':'en curva';
-    rows+='<div class="at-row"><span class="at-k">Desvío</span><span class="at-v">'+(p.dev>=0?'+':'')+(p.dev*100).toFixed(0)+' bps · '+st+'</span></div>';
-  }
-  if(!p.incl)rows+='<div class="at-row"><span class="at-k">Ajuste</span><span class="at-v">excluido</span></div>';
-  tip.querySelector('.at-bd').innerHTML=rows;
-  var fv=tip.querySelector('.at-ft-v'), fs=tip.querySelector('.at-ft-s');
-  if(p.pnlPct!=null){
-    fv.textContent=(p.pnlPct>=0?'+':'')+p.pnlPct.toFixed(2)+'%';
-    fv.style.color=p.pnlPct>0.01?'var(--gr)':p.pnlPct<-0.01?'var(--rd)':'var(--txt)';
-    fs.textContent=(p.pnlPct>=0?'subiría':'bajaría')+' si converge a la curva';
-  }else{fv.textContent='—';fv.style.color='var(--mu)';fs.textContent='';}
-  var r=ctx.chart.canvas.getBoundingClientRect();
-  tip.classList.add('on');
-  var w=tip.offsetWidth,h=tip.offsetHeight;
-  var x=r.left+tt.caretX+16, y=r.top+tt.caretY-h/2;
-  if(x+w>window.innerWidth-8) x=r.left+tt.caretX-w-16;
-  x=Math.max(8,x);
-  y=Math.max(8,Math.min(y,window.innerHeight-h-8));
-  tip.style.left=x+'px';tip.style.top=y+'px';
+// ── Desvío en precio de cada papel contra su curva (solapa Curvas) ───────────
+// Es lo que subiría el precio si la tasa del papel convergiera a la curva, en la métrica elegida.
+var _cvExcl={}, _cvRes={}, _cvPct=true, _cvTipo='tf';
+var CV_TIPOS=[['tf','Tasa fija'],['cer','CER'],['tam','TAMAR'],['dl','Dólar linked']];
+function cvPrecioCurva(p,rate){
+  var m=arbBase(_curveMode), tna=m.conv==='tna'?_tnaConv:null, info=p.info;
+  if(!info||rate==null)return null;
+  var v=info.isMargin?marginPrice(info,p.d,rate,m.conv,tna):arbPriceFromCurve(info,p.d,arbTeaFromConv(rate,m.conv,p.type,p.d,tna));
+  return isFinite(v)&&v>0?v:null;
 }
-function ensureArbChart(){
-  if(CH_ARB) return;
-  var ctx=document.getElementById('ch-arb'); if(!ctx) return;
-  CH_ARB=new Chart(ctx.getContext('2d'),{type:'scatter',plugins:[arbLabelPlugin],data:{datasets:[]},options:{
-    responsive:true,maintainAspectRatio:false,animation:{duration:200},layout:{padding:{top:20,right:18,bottom:22,left:4}},
-    interaction:{mode:'nearest',intersect:true},
-    onHover:function(evt,active,c){
-      var dsIdx=-1; c.data.datasets.forEach(function(d,i){if(d._arbPts)dsIdx=i;});
-      var hi=(active&&active.length&&active[0].datasetIndex===dsIdx)?active[0].index:-1;
-      if(c._arbHoverIdx!==hi){c._arbHoverIdx=hi;c.draw();}
-    },
-    plugins:{legend:{display:false},tooltip:{enabled:false,external:arbExternalTip}},
-    scales:{
-      x:{type:'linear',title:{display:true,text:'Plazo (días)',color:'#82A0BB',font:{size:10,weight:'600'}},grid:{color:'rgba(140,180,220,.18)',lineWidth:.5},border:{color:'transparent'},ticks:{font:{size:9},color:'#82A0BB',callback:function(v){return Math.round(v)+'d';}}},
-      y:{title:{display:true,text:'%',color:'#82A0BB',font:{size:10,weight:'600'}},grid:{color:'rgba(140,180,220,.18)',lineWidth:.5},border:{color:'transparent'},ticks:{font:{size:11,weight:'600'},color:'#82A0BB',callback:function(v){return v.toFixed(2)+'%';}}}
-    }
-  }});
+function cvPct(v,d){return (v>=0?'+':'−')+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})+'%';}
+function cvExcluir(id){_cvExcl[id]=!_cvExcl[id];drawCurve();}
+function cvRestablecer(key){(_cvRes[key]||[]).forEach(function(p){delete _cvExcl[p.id];});drawCurve();}
+function setCurvePct(on){_cvPct=!!on;updateCurveConvUI();drawCurve();}
+function setCvTipo(t){_cvTipo=t;renderCurvasTabla();}
+function cvTablaAbierta(d){try{localStorage.setItem('cv-dev',d.open?'1':'0');}catch(e){}}
+function renderCurvasTabla(){
+  var tb=document.getElementById('arb-tbody');if(!tb)return;
+  document.querySelectorAll('#cv-dev .pp-seg button').forEach(function(b){var on=b.dataset.t===_cvTipo;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  var n2=function(v){return v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var th=document.getElementById('arb-th-rate');if(th)th.textContent='Tasa · '+(CURVE_MLABEL[_curveMode]||_curveMode);
+  var L=(_cvRes[_cvTipo]||[]).slice().sort(function(a,b){return (b.pct==null?-1e9:b.pct)-(a.pct==null?-1e9:a.pct);});
+  var mx=L.reduce(function(m,p){return p.incl&&p.pct!=null?Math.max(m,Math.abs(p.pct)):m;},.01);
+  tb.innerHTML=L.length?L.map(function(p){
+    var c=p.pct==null?'var(--mu)':p.pct>.005?'var(--gr)':p.pct<-.005?'var(--rd)':'var(--mu)',w=p.pct==null?0:Math.min(Math.abs(p.pct)/mx,1)*50;
+    return '<tr class="'+(p.incl?'':'arb-excl')+'"><td style="text-align:center"><input type="checkbox" '+(p.incl?'checked ':'')+'aria-label="Usar '+p.id+' en el ajuste de la curva" onchange="cvExcluir(\''+p.id+'\')"></td><td style="font-weight:700">'+p.id+'</td><td>'+p.d+'</td><td>'+n2(p.rate)+'%</td><td>'+(p.curva==null?'—':n2(p.curva)+'%')+'</td>'
+      +'<td style="color:'+c+';font-weight:700">'+(p.dev==null?'—':(p.dev>=0?'+':'−')+Math.abs(p.dev*100).toFixed(0)+' pb')+'</td><td>'+arbFmtP(p.P)+'</td><td>'+(p.pc==null?'—':arbFmtP(p.pc))+'</td>'
+      +'<td style="text-align:right;white-space:nowrap">'+(p.pct==null?'—':'<span class="arb-dbar"><span class="zero"></span><i style="'+(p.pct>=0?'left':'right')+':50%;width:'+w+'%;background:'+c+'"></i></span><span style="color:'+c+';font-weight:800">'+cvPct(p.pct)+'</span>')+'</td></tr>';
+  }).join(''):'<tr><td colspan="9" style="text-align:center;color:var(--mu)">Sin papeles para mostrar</td></tr>';
 }
-function renderArbChart(res){
-  ensureArbChart(); if(!CH_ARB) return;
-  var _curveHex={TF:'#5BA0F2',CER:'#46BBD4',TAMAR:'#F0A53E',DL:'#2FD68C'};
-  var _curveCol=_curveHex[_arbType]||'#5BA0F2';
-  // bono TOP (mayor % px desarbitrado entre incluidos)
-  var _topId=null,_topV=-1e9;
-  res.pts.forEach(function(p){ if(p.incl&&p.pnlPct!=null&&p.pnlPct>_topV){_topV=p.pnlPct;_topId=p.id;} });
-  var ds=[];
-  if(res.a!=null && res.pts.length){
-    var dmin=Math.min.apply(null,res.pts.map(function(p){return p.d;}));
-    var dmax=Math.max.apply(null,res.pts.map(function(p){return p.d;}));
-    dmin=Math.max(1,dmin*0.85); dmax=dmax*1.06;
-    var curve=[],bandU=[],bandL=[];
-    for(var k=0;k<=60;k++){
-      var dd=dmin+(dmax-dmin)*k/60, yy=res.a+res.b*Math.log(dd);
-      curve.push({x:dd,y:yy}); bandU.push({x:dd,y:yy+res.sd}); bandL.push({x:dd,y:yy-res.sd});
-    }
-    ds.push({label:'+σ',data:bandU,type:'line',borderColor:'rgba(140,170,205,.32)',borderWidth:1,borderDash:[3,3],pointRadius:0,fill:false,order:5});
-    ds.push({label:'-σ',data:bandL,type:'line',borderColor:'rgba(140,170,205,.32)',borderWidth:1,borderDash:[3,3],pointRadius:0,fill:'-1',backgroundColor:'rgba(120,150,190,.05)',order:5});
-    ds.push({label:'Curva',data:curve,type:'line',borderColor:_curveCol,borderWidth:2.5,pointRadius:0,fill:false,order:4,tension:0});
-  }
-  var ptsData=res.pts.map(function(p){
-    var _dk=_lblDark();
-    var c=!p.incl?'#7B8794':(p.dev!=null&&p.dev<0?(_dk?'#F25571':'#CE2540'):(_dk?'#2FD68C':'#0C8A4A'));
-    return {x:p.d,y:p.rate,id:p.id,_col:c,_neutral:true,curveRate:p.curveRate,dev:p.dev,pnlPct:p.pnlPct,incl:p.incl,_top:(p.id===_topId)};
-  });
-  ds.push({_arbPts:true,label:'bonos',data:ptsData,type:'scatter',
-    pointBackgroundColor:ptsData.map(function(p){return p.incl?p._col:'transparent';}),
-    pointBorderColor:ptsData.map(function(p){return p._col;}),
-    pointRadius:5.5,pointHoverRadius:8,pointBorderWidth:1.5,pointHoverBorderWidth:2.5,order:0});
-  CH_ARB.$arb={a:res.a,b:res.b,sd:res.sd,color:_curveCol};
-  CH_ARB.data.datasets=ds;
-  CH_ARB.update('none');
-}
-function renderArbTable(res){
-  var tb=document.getElementById('arb-tbody'); if(!tb) return;
-  var mlabel=ARB_MLABEL[_arbMetric]||_arbMetric;
-  var th=document.getElementById('arb-th-rate'); if(th)th.textContent='Tasa mkt ('+mlabel+')';
-  var rows=res.pts.slice().sort(function(a,b){return (b.pnlPct==null?-1e9:b.pnlPct)-(a.pnlPct==null?-1e9:a.pnlPct);});
-  var maxAbs=0; rows.forEach(function(p){ if(p.incl&&p.pnlPct!=null&&Math.abs(p.pnlPct)>maxAbs)maxAbs=Math.abs(p.pnlPct); }); if(maxAbs<0.01)maxAbs=0.01;
-  var topId=null,topV=-1e9; rows.forEach(function(p){ if(p.incl&&p.pnlPct!=null&&p.pnlPct>topV){topV=p.pnlPct;topId=p.id;} });
-  var html='';
-  rows.forEach(function(p){
-    var devc=p.dev==null?'var(--mu)':(p.dev>0.02?'var(--gr)':p.dev<-0.02?'var(--rd)':'var(--mu)');
-    var pnlc=p.pnl==null?'var(--mu)':(p.pnl>0?'var(--gr)':p.pnl<0?'var(--rd)':'var(--mu)');
-    var cls=(!p.incl?'arb-excl':(p.id===topId?'arb-top':''));
-    var dbar='--';
-    if(p.pnlPct!=null){
-      var half=Math.min(Math.abs(p.pnlPct)/maxAbs,1)*50;
-      var pos=p.pnlPct>=0, bcol=pos?'#2FD68C':'#F25571';
-      var fill=(pos?'left:50%;width:':'right:50%;width:')+half+'%';
-      dbar='<span class="arb-dbar"><span class="zero"></span><i style="'+fill+';background:'+bcol+'"></i></span>'
-        +'<span style="color:'+pnlc+';font-weight:800">'+(p.pnlPct>=0?'+':'')+p.pnlPct.toFixed(2)+'%</span>';
-    }
-    html+='<tr class="'+cls+'">'+
-      '<td style="text-align:center"><input type="checkbox" '+(p.incl?'checked':'')+' onchange="toggleArbExcl(\''+p.id+'\')"></td>'+
-      '<td style="font-weight:700">'+p.id+(p.id===topId?' <span style="font-size:7.5px;font-weight:800;background:var(--gr);color:#05291b;padding:1px 5px;border-radius:8px;vertical-align:middle">TOP</span>':'')+'</td>'+
-      '<td>'+p.d+'</td>'+
-      '<td>'+p.rate.toFixed(2)+'%</td>'+
-      '<td>'+(p.curveRate!=null?p.curveRate.toFixed(2)+'%':'--')+'</td>'+
-      '<td style="color:'+devc+';font-weight:700">'+(p.dev!=null?(p.dev>=0?'+':'')+(p.dev*100).toFixed(0)+'bps':'--')+'</td>'+
-      '<td>'+arbFmtP(p.P)+'</td>'+
-      '<td>'+(p.priceCurve!=null?arbFmtP(p.priceCurve):'--')+'</td>'+
-      '<td style="color:'+pnlc+';font-weight:700">'+(p.pnl!=null?(p.pnl>=0?'+':'')+arbFmtP(p.pnl):'--')+'</td>'+
-      '<td style="text-align:right;white-space:nowrap">'+dbar+'</td>'+
-      '</tr>';
-  });
-  tb.innerHTML=html;
-  if(typeof renderArbKpis==='function')renderArbKpis(res, rows, topId, topV);
-  var t=document.getElementById('arb-ttl'); if(t)t.textContent='Curva fair · '+_arbTypeName[_arbType]+' ('+mlabel+')';
-  var ex=document.getElementById('arb-explain');
-  if(ex){
-    var eqn=res.a!=null?(mlabel+' = '+res.a.toFixed(2)+' + '+res.b.toFixed(2)+'·ln(días)'):'—';
-    var mnote=_arbType==='TF'?'':(' <b>Métrica:</b> '+(/real/.test(_arbMetric)?'<b>real</b> = margen sobre '+(_arbType==='CER'?'CER (tasa real)':_arbType==='TAMAR'?'la última TAMAR publicada ('+tamarUltima().toFixed(2)+'%)':'el dólar (rendimiento USD)'):'<b>proy</b> = rendimiento nominal en pesos con proyecciones del modelo')+(_arbType==='TAMAR'?' · margen = TNA 32/365 del bono − última TAMAR publicada.':'.'));
-    ex.innerHTML='<div style="font-weight:700;color:var(--txt);margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid var(--bd-soft)">El % que aparece al lado de cada bono es cuánto subiría su precio si converge a la curva fair.</div><b style="color:#5BA0F2">Cómo se lee:</b> curva ajustada por mínimos cuadrados: <b>'+eqn+'</b>.'+mnote+' <b>Desvío</b> = tasa mkt − tasa curva (bps); positivo ⇒ rinde de más ⇒ <b>barato</b>. <b>Precio curva</b> = precio si el bono cotizara sobre la curva; <b>% px desarbitrado</b> = (precio curva − precio mkt)/precio mkt. σ de los residuos: '+(res.sd*100).toFixed(0)+' bps · Señal de valor relativo, no certeza (liquidez, impuestos y bonos por vencer pueden justificar desvíos).';
-  }
-}
-function updateArbBtns(){
-  document.querySelectorAll('.arb-t-btn').forEach(function(b){var on=b.dataset.t===_arbType,c=_arbTypeColor[b.dataset.t];b.classList.toggle('on',on);b.style.background=on?c:'transparent';b.style.color=on?'#fff':'var(--mu)';b.style.borderColor=on?c:'transparent';});
-  document.querySelectorAll('.arb-m-btn').forEach(function(b){var on=b.dataset.m===_arbMetric;b.classList.toggle('on',on);b.style.background=on?'var(--bl)':'transparent';b.style.color=on?'#fff':'var(--mu)';b.style.borderColor=on?'var(--bl)':'transparent';});
-}
-function renderArbKpis(res, rows, topId, topV){
-  var el=document.getElementById('arb-kpis'); if(!el)return;
-  var incl=rows.filter(function(p){return p.incl;});
-  var baratos=incl.filter(function(p){return p.pnlPct!=null&&p.pnlPct>0.02;}).length;
-  var caros=incl.filter(function(p){return p.pnlPct!=null&&p.pnlPct<-0.02;}).length;
-  var mlabel=ARB_MLABEL[_arbMetric]||_arbMetric, c=_arbTypeColor[_arbType];
-  var eqn=res.a!=null?(mlabel+' = '+res.a.toFixed(2)+' + '+res.b.toFixed(2)+'·ln(d)'):'—';
-  function kpi(k,l,v,s){return '<div class="arb-kpi" style="--k:'+k+'"><div class="arb-kpi-l">'+l+'</div><div class="arb-kpi-v">'+v+'</div>'+(s?'<div class="arb-kpi-s">'+s+'</div>':'')+'</div>';}
-  el.innerHTML=
-    kpi(c,'Curva fair',_arbTypeName[_arbType],eqn)+
-    kpi('#82A0BB','Dispersión (σ)',(res.sd*100).toFixed(0)+' bps',incl.length+' bonos en el ajuste')+
-    kpi('#2FD68C','Baratos',baratos,'rinden sobre la curva')+
-    kpi('#F25571','Caros',caros,'rinden bajo la curva')+
-    kpi('#F0A53E','Mejor oportunidad',topId||'—',topV>-1e9?('+'+topV.toFixed(2)+'% px desarbitrado'):'');
-}
-function toggleArbExplain(){
-  var e=document.getElementById('arb-explain'), t=document.getElementById('arb-explain-tgl');
-  if(!e)return; var open=e.style.display!=='none';
-  e.style.display=open?'none':'block';
-  if(t)t.textContent=(open?'▸':'▾')+' Cómo se lee esta curva';
-}
-function updateArbBtns_OLD(){
-  var tbtns=document.querySelectorAll('.arb-t-btn');
-  tbtns.forEach(function(b){var on=b.dataset.t===_arbType,c=_arbTypeColor[b.dataset.t];b.style.background=on?c:'transparent';b.style.color=on?'#fff':'var(--mu)';b.style.borderColor=on?c:'var(--bd)';});
-  document.querySelectorAll('.arb-m-btn').forEach(function(b){var on=b.dataset.m===_arbMetric;b.classList.toggle('on',on);b.style.background=on?'var(--bl)':'transparent';b.style.color=on?'#fff':'var(--mu)';b.style.borderColor=on?'var(--bl)':'var(--bd)';});
-}
-function renderArbMetricBtns(){
-  var seg=document.getElementById('arb-m-seg'); if(!seg)return;
-  seg.innerHTML=arbMetricsFor(_arbType).map(function(m){
-    var on=m===_arbMetric;
-    return '<button class="arb-m-btn'+(on?' on':'')+'" data-m="'+m+'" onclick="setArbMetric(\''+m+'\')" style="background:'+(on?'var(--bl)':'transparent')+';color:'+(on?'#fff':'var(--mu)')+';border-color:'+(on?'var(--bl)':'transparent')+'">'+ARB_MLABEL[m]+'</button>';
-  }).join('');
-}
-function renderArb(){ensureArbChart();renderArbMetricBtns();var res=calcArb();renderArbChart(res);renderArbTable(res);updateArbBtns();}
-function setArbType(t){_arbType=t;_arbExcluded={};if(arbMetricsFor(t).indexOf(_arbMetric)<0)_arbMetric=(t==='TF'?'tir':'tir_proy');renderArb();}
-function setArbMetric(m){_arbMetric=m;renderArb();}
-function toggleArbExcl(id){_arbExcluded[id]=!_arbExcluded[id];renderArb();}
+(function(){function abrir(){var d=document.getElementById('cv-dev');try{if(d&&localStorage.getItem('cv-dev')==='1')d.open=true;}catch(e){}}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',abrir);else abrir();})();
 
 
 // ═══════════════════════════════════════════════════
 // CURVA ÚNICA · todos los instrumentos en pesos
 // Lleva CER / TAMAR / DL a tasa fija equivalente usando arbRateInfo con base
-// 'nom' — la misma conversión que las curvas "proy" de Arbitrajes y Curvas, que
+// 'nom' — la misma conversión que las curvas "proy" de Curvas, que
 // aplica la senda de inflación, de TAMAR y de depreciación fijadas en el modelo.
 // Con todo en la misma unidad, ajusta UNA sola curva fair sobre la nube completa
 // y mide el desvío de cada papel contra el conjunto, no contra su propia familia.
@@ -13057,7 +12834,7 @@ function drawCurve(){
     var d=daysTo(b.mat);if(d<=0)return;
     var rate=bondMetricRate(b,d,_cvConv,_cvBase,_cvTna);
     if(rate==null||!isFinite(rate))return;
-    var pt={d:d,val:rate,tir:rate,id:b.id,P:b.P};
+    var pt={d:d,val:rate,tir:rate,id:b.id,P:b.P,type:b.type,info:arbRateInfo(b,d,_cvBase)};
     if(b.type==='TF')tfpts.push(pt);
     else if(b.type==='CER')cerpts.push(pt);
     else if(b.type==='TAMAR')tampts.push(pt);
@@ -13068,7 +12845,6 @@ function drawCurve(){
   drawCurveGeneric('curve-tam',tampts,'#F0A53E','rgba(240,165,62,.10)');
   drawCurveGeneric('curve-dl',dlpts,'#2FD68C','rgba(47,214,140,.10)');
   renderCurvasBig(tfpts,cerpts,tampts,dlpts);
-  if(CH_ARB&&_activeTab==='arbitrajes')renderArb();
   if(_activeTab==='curvaunica')renderUni();
 }
 
@@ -14687,17 +14463,16 @@ var TAB_CTX={
   principal: {name:'Principal',              c:'#5BA0F2', d:'Tablero de mercado: precios, puntas, volumen y tasas de todos los bonos en pesos, con la variación del día.'},
   ranking:   {name:'Simulador de Retornos', c:'#5BA0F2', d:'Retorno total en pesos de cada bono al horizonte elegido, según tus proyecciones de inflación, TAMAR y depreciación.'},
   evolucion: {name:'Evolución',              c:'#1FD4B4', d:'Cambio de precios y tasas de hoy contra el cierre del día, la semana, el mes o el año anterior.'},
-  curvaunica:{name:'Curva Única',            c:'#5BA0F2', d:'Todos los instrumentos en una sola curva: CER, TAMAR y dólar linked convertidos a tasa fija equivalente con las proyecciones del modelo. El desvío a la curva fair muestra qué familia conviene en pesos bajo tu escenario.'},
-  curvas:    {name:'Curvas',                 c:'#5BA0F2', d:'Curvas de rendimiento (TNA o TIR vs. plazo) de cada tipo de instrumento.'},
-  arbitrajes:{name:'Arbitrajes',             c:'#5BA0F2', d:'Curva fair suavizada por regresión sobre la nube de puntos. Mide el desvío de cada bono a la curva y lo traduce a precio y ganancia/pérdida potencial si arbitra a la curva.'},
+  curvaunica:{name:'Curvas',                 c:'#5BA0F2', d:'Todos los instrumentos en una sola curva: CER, TAMAR y dólar linked convertidos a tasa fija equivalente con las proyecciones del modelo. El desvío a la curva fair muestra qué familia conviene en pesos bajo tu escenario.'},
+  curvas:    {name:'Curvas',                 c:'#5BA0F2', d:'Curvas de rendimiento de cada tipo de instrumento, con el desvío en precio de cada papel contra su curva: en verde, barato; en rojo, caro.'},
   breakevens:{name:'Break-Evens',            c:'#46BBD4', d:'Niveles de inflación, TAMAR y dólar implícitos que igualan el retorno de dos instrumentos.'},
   forward:   {name:'Tasas Forward',          c:'#F0A53E', d:'Tasas futuras implícitas en la curva actual: el rendimiento que descuenta hoy el mercado para tramos futuros.'},
   carry:     {name:'Carry Trade',            c:'#2FD68C', d:'Rendimiento en dólares de posiciones en pesos según tu senda de tipo de cambio.'},
-  matriz3d:  {name:'Matriz 3D',              c:'#46BBD4', d:'Retorno de los instrumentos CER, TAMAR o dólar linked como superficie: un eje es el plazo y el otro, el supuesto macro. Sirve para ver si el bono que conviene cambia según el escenario.'},
+  matriz3d:  {name:'Simulador de Retornos', c:'#46BBD4', d:'Retorno de los instrumentos CER, TAMAR o dólar linked como superficie: un eje es el plazo y el otro, el supuesto macro. Sirve para ver si el bono que conviene cambia según el escenario.'},
   licitacion:{name:'Licitaciones',           c:'#5BA0F2', d:'Análisis de las licitaciones del Tesoro y comparación de los instrumentos con el mercado secundario. Elegí la licitación en el desplegable.'},
-  sobusd:    {name:'Soberanos USD',          c:'#5BA0F2', d:'Bonares y Globales con datos de 1816: precio, TIR, duration y volumen, curva por legislación, spread ley local contra Nueva York y su historia.'},
-  provusd:   {name:'Sub-soberanos USD',      c:'#1FD4B4', d:'Bonos provinciales en dólares con datos de 1816 y su spread contra la curva soberana de Globales a igual duration.'},
-  macro:     {name:'Agregados monetarios',   c:'#1FD4B4', d:'M1, M2, M3, M4 y base monetaria del BCRA, leídos en vivo de su API: saldos y variaciones mensuales e interanuales, nominales o reales.'},
+  sobusd:    {name:'Bonos USD',              c:'#5BA0F2', d:'Bonares y Globales con datos de 1816: precio, TIR, duration y volumen, curva por legislación, spread ley local contra Nueva York y su historia.'},
+  provusd:   {name:'Bonos USD',              c:'#1FD4B4', d:'Bonos provinciales en dólares con datos de 1816 y su spread contra la curva soberana de Globales a igual duration.'},
+  macro:     {name:'Banco Central',          c:'#1FD4B4', d:'M1, M2, M3, M4 y base monetaria del BCRA, leídos en vivo de su API: saldos y variaciones mensuales e interanuales, nominales o reales.'},
   tesoro:    {name:'Tesoro Nacional',        c:'#5BA0F2', d:'La caja del Tesoro en el Banco Central y en bancos, el resultado fiscal primario y financiero, y los próximos vencimientos de deuda en pesos y en dólares.'},
   bcra:      {name:'Banco Central',          c:'#2BA38D', d:'Reservas y compras de divisas del BCRA día a día, qué movió las reservas, y el balance cambiario mensual: de dónde vienen y a dónde van los dólares.'},
   ipc:       {name:'Predictor IPC',          c:'#F0A53E', d:'Pronóstico del IPC de INDEC del mes en curso, leído del predictor (se actualiza solo todos los días): estimación y rango, aporte por rubro y región, qué datos lo movieron y su precisión histórica.'},
@@ -24180,7 +23955,15 @@ function restoreSlidersFromVars(){
   }
   cp.style.display='none';
 }
+// Solapas con más de una vista: la vista se elige arriba, al lado del título, y en el menú queda una sola entrada
+var TAB_GRUPO={curvaunica:'curvas',provusd:'sobusd',matriz3d:'ranking',macro:'bcra'};
+function syncVistas(){
+  var g=TAB_GRUPO[_activeTab]||_activeTab;
+  document.querySelectorAll('.tb-vg').forEach(function(e){e.hidden=e.getAttribute('data-g')!==g;});
+  document.querySelectorAll('.tb-vg button').forEach(function(b){var on=b.getAttribute('data-v')===_activeTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+}
 function switchTab(name){
+  if(name==='arbitrajes')name='curvas'; // Arbitrajes pasó a Curvas
   if(name===_activeTab)return;
   try{if(document.querySelector('.bei-chart-panel.cv-max'))cvToggleMax(null);}catch(e){}
   _activeTab=name;
@@ -24208,8 +23991,9 @@ function switchTab(name){
   if(name==='variables')mirrorSlidersToVars();
   // Activar botón correspondiente
   document.querySelectorAll('.tab-nav-btn').forEach(function(btn){
-    if(btn.getAttribute('data-tab')===name)btn.classList.add('active');
+    if(btn.getAttribute('data-tab')===(TAB_GRUPO[name]||name))btn.classList.add('active');
   });
+  syncVistas();
   if(typeof syncHdrCtx==='function')syncHdrCtx();
   if(window.innerWidth<=900)toggleNav(false);
   if(name==='breakevens')setTimeout(function(){[CH_BEI,CH_TBE,CH_DL,CH_TR,CH_TCR].forEach(function(ch){if(ch&&ch.resize)try{ch.resize();}catch(e){}});},60);
@@ -24227,9 +24011,6 @@ function switchTab(name){
   }
   if(name==='ranking'){
     setTimeout(function(){go();},50);
-  }
-  if(name==='arbitrajes'){
-    setTimeout(function(){renderArb();if(CH_ARB)CH_ARB.resize();},60);
   }
   if(name==='curvaunica'){
     setTimeout(function(){renderUni();if(CH_UNI)CH_UNI.resize();},60);
@@ -24954,7 +24735,7 @@ function _evTheme(){
 }
 function _evDirCol(dir,th){ return dir<0?th.dn:dir>0?th.up:th.flat; }
 
-// Regresión a + b·ln(días), la misma forma que usan Curvas y Arbitrajes
+// Regresión a + b·ln(días), la misma forma que usa Curvas
 function _evFit(pts){
   pts=pts.filter(function(p){return p.x>0&&isFinite(p.y);});
   var n=pts.length; if(n<2) return null;
@@ -28537,7 +28318,7 @@ function toggleSidebar(force){
   try{localStorage.setItem('af-nav-collapsed',col?'1':'0');}catch(e){}
   var b=document.getElementById('sb-collapse');if(b)b.innerHTML=col?'&#187;':'&#171;';
   setTimeout(function(){
-    [CH_BEI,CH_TBE,CH_DL,CH_TR,CH_TCR,CH_CURVE_TF,CH_CURVE_CER,CH_CURVE_TAM,CH_CURVE_DL,CH_ARB,CH_UNI].forEach(function(c){if(c&&c.resize)try{c.resize();}catch(e){}});
+    [CH_BEI,CH_TBE,CH_DL,CH_TR,CH_TCR,CH_CURVE_TF,CH_CURVE_CER,CH_CURVE_TAM,CH_CURVE_DL,CH_UNI].forEach(function(c){if(c&&c.resize)try{c.resize();}catch(e){}});
     window.dispatchEvent(new Event('resize'));
   },260);
 }
@@ -28643,8 +28424,8 @@ body.light-mode .be-tab.on{background:#FFFFFF}
 .af-ct-row>#ct-kpis{flex:1;margin-bottom:0!important}
 .af-ct-row>div:first-child{justify-content:center;min-width:150px}
 @media (max-width:700px){.af-ct-row{flex-direction:column}}
-/* Arbitrajes: la columna Bono alineada a la izquierda */
-#tab-arbitrajes table th:nth-child(2),#arb-tbody td:nth-child(2){text-align:left!important}
+/* Desvíos a la curva: la columna Bono alineada a la izquierda */
+#cv-dev table th:nth-child(2),#arb-tbody td:nth-child(2){text-align:left!important}
 
 /* Licitaciones: datos clave de cada tarjeta */
 .af-lic-keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;margin:2px 0 8px}
@@ -28994,7 +28775,6 @@ function _afFold(el,label,key){
 }
 var _AF_FOLDS=[
   ['#tab-curvaunica div[style*="max-width:640px"]','Cómo se lee esta solapa','uni-intro'],
-  ['#tab-arbitrajes div[style*="max-width:640px"]','Cómo se lee esta solapa','arb-intro'],
   ['#tab-forward .fw-intro','Cómo se lee esta solapa','fwd-intro'],
   ['#tab-carry div[style*="line-height:1.55"]','Cómo se lee esta solapa','carry-intro'],
   ['#m3d-desc','Cómo se lee esta solapa','m3d-intro'],
