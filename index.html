@@ -5061,7 +5061,7 @@ TX26	753.40"></textarea>
   <div class="fw-head">
     <div class="fw-head-l">
       <span class="fw-eb">Tasas forward</span>
-      <span class="fw-t" id="fwd-chart-title" style="color: var(--cer);">Forward CER · tasa real implícita por tramo</span>
+      <span class="fw-t" id="fwd-chart-title" style="color: var(--bl);">Forward TF · tasa implícita por tramo</span>
       <span class="fw-shape up" id="fwd-curve-shape">▲ Curva normal · forwards crecientes</span>
     </div>
     <div class="af-seg fw-seg">
@@ -16066,11 +16066,17 @@ var _activeTab='principal';
 // ═══════════════════════════════════════════════════
 var _fwdType='tf';
 
-function setFwdType(type){
-  _fwdType=type;
+// Título del gráfico (texto y color) según la familia elegida. Lo llama renderForward en cada dibujo,
+// así coincide con _fwdType desde el primer render y no solo después de tocar un botón.
+function _fwdSetTitle(type){
   var colors={tf:'var(--bl)',cer:'var(--cer)',tamar:'var(--ta)',dl:'var(--gr)'};
   var labels={tf:'Forward TF · tasa implícita por tramo',cer:'Forward CER · tasa real implícita por tramo',tamar:'Forward TAMAR · tasa implícita por tramo',dl:'Forward Dólar Link · tasa en dólares implícita por tramo'};
-  setEl('fwd-chart-title',labels[type],colors[type]);
+  if(labels[type]) setEl('fwd-chart-title',labels[type],colors[type]);
+}
+
+function setFwdType(type){
+  _fwdType=type;
+  _fwdSetTitle(type);
   ['tf','cer','tamar','dl'].forEach(function(t){
     var btn=document.getElementById('fwdbtn-'+t);
     if(!btn)return;
@@ -28328,6 +28334,7 @@ function _fwPp(v){ return (v>=0?'+':'−')+Math.abs(v).toFixed(2).replace('.',',
 function _fwKpi(l,v,s,c,cls){ return '<div class="fw-kpi'+(cls?' '+cls:'')+'"><div class="fw-kpi-l">'+l+'</div><div class="fw-kpi-v" style="color:'+(c||'var(--txt)')+'">'+v+'</div><div class="fw-kpi-s">'+s+'</div></div>'; }
 function renderForward(){
   var res=calcForwardRates(_fwdType), th=_evTheme(), col=_fwCols()[_fwdType]||'#5BA0F2';
+  try{ _fwdSetTitle(_fwdType); }catch(e){}
   initFwdCustom();
   var t1=getT1(), MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   function dLab(days){var dt=new Date(t1.getTime()+days*86400000);return MN[dt.getMonth()]+'-'+String(dt.getFullYear()).slice(2);}

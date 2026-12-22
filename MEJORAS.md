@@ -14,24 +14,19 @@ Reglas para cada mejora:
 
 ## Pendientes
 
-1. **Tasas Forward: título del gráfico que coincide con la familia elegida.** Al abrir la solapa está marcado «TF»
-   y el gráfico muestra la escalera de tasa fija, pero el título dice «Forward CER · tasa real implícita por tramo»
-   (y en color CER): es el texto que quedó guardado en el HTML. `_fwdType` arranca en 'tf' pero `setFwdType` no se
-   llama al cargar, así que el título solo se corrige al tocar un botón. Que el título (y su color) salga de
-   `_fwdType` desde el primer render. No cambia ningún número.
-2. **Matriz 3D en celular: la página se corre de costado.** En un celular de 390 px la escena 3D de Plotly
+1. **Matriz 3D en celular: la página se corre de costado.** En un celular de 390 px la escena 3D de Plotly
    (`#scene`) mide 1.712 px y la página entera se puede deslizar a lo ancho (4 veces la pantalla). Ajustar el
    gráfico al ancho de su caja (y al girar o cambiar el tamaño de la ventana), sin tocar la vista en pantalla
    ancha. No cambia ningún número.
-3. **Principal en celular sin deslizamiento lateral.** En 390 px la página mide 472 de ancho: se salen la fila de
+2. **Principal en celular sin deslizamiento lateral.** En 390 px la página mide 472 de ancho: se salen la fila de
    familias («Todas · Tasa fija · CER · TAMAR · Dólar linked», `.pp-seg`) y unos rótulos `.prk-s`. Que la fila
    de familias se deslice dentro de su caja (como la fila de bases de Evolución) o pase a dos renglones, y que
    lo demás entre en la pantalla. Las tablas ya se deslizan dentro de su caja y quedan como están. No cambia
    ningún número.
-4. **Curva Única en celular: subtítulo que se sale.** En 390 px el texto `#uni-sub` («proyectando inflación REM ·
+3. **Curva Única en celular: subtítulo que se sale.** En 390 px el texto `#uni-sub` («proyectando inflación REM ·
    TAMAR prom … · devaluación REM») se sale 18 px y corre la página. Que haga salto de línea. (Arbitrajes se pasa
    1 px: revisarlo de paso.) No cambia ningún número.
-5. **Editor de precios ordenado por vencimiento.** En Variables → Editor de precios, los CER que pasan solos a tasa
+4. **Editor de precios ordenado por vencimiento.** En Variables → Editor de precios, los CER que pasan solos a tasa
    fija (hoy X29E7, vto 29/01/27) aparecen al final de la columna «Tasa fija», después del S31G7 (vto 31/08/27),
    porque se listan en el orden de `BONDS`. Ordenar cada columna por vencimiento, como en Principal. De paso, el
    ejemplo de «Pegar desde Excel» usa S13N6 y TX26, que ya vencieron: armarlo con dos bonos vigentes de `BONDS`.
@@ -49,6 +44,11 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-22 · Tasas Forward: título del gráfico que coincide con la familia elegida.** Al abrir la solapa
+  el título decía «Forward CER · tasa real implícita por tramo» (en color CER) aunque estaba marcado «TF» y el
+  gráfico era el de tasa fija. Ahora el título y su color salen de la familia elegida en cada dibujo del gráfico
+  (nueva `_fwdSetTitle`, que llaman `setFwdType` y `renderForward`), y el texto guardado en el HTML arranca en TF.
+  No cambia ningún número.
 - **2026-12-18 · Evolución: ejes y tickers que se leen, y película con foco en una curva.** En todos los gráficos de
   Evolución (curvas, break-evens, película y la barra de «¿Cuánto se movió cada curva?») los números de los ejes,
   sus títulos y los tickers pasan a un tono mucho más contrastado en modo oscuro y claro, un punto más grandes y en
