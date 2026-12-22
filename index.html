@@ -3450,7 +3450,7 @@ body.light-mode #tab-tesoro{--mu:#33495D;--txt:#132536;--ts-b:#1F5FA8;--ts-k:#7C
 #tab-tesoro .mc-note{font-size:12px}
 /* cabecera */
 .ts-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--c1);box-shadow:var(--shadow)}
-.ts-h{padding:12px 18px 13px;min-width:0}
+.ts-h{padding:13px 18px 14px;min-width:0}
 .ts-h+.ts-h{border-left:1px solid var(--bd-soft)}
 .ts-ht{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .ts-eb{font-size:11.5px;font-weight:600;color:var(--mu);white-space:nowrap}
@@ -3459,11 +3459,13 @@ body.light-mode #tab-tesoro{--mu:#33495D;--txt:#132536;--ts-b:#1F5FA8;--ts-k:#7C
 .ts-var{font-size:11.5px;font-weight:500;color:var(--mu);white-space:nowrap}
 .ts-var b{font-weight:700;color:var(--txt)}
 .ts-var.up b{color:var(--ts-up)}.ts-var.dn b{color:var(--ts-dn)}
-.ts-h .ts-split{height:4px;gap:2px;margin:9px 0 8px}
-.ts-cmp{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:12px;font-weight:500;color:var(--mu)}
-.ts-cmp span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.ts-cmp b{font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums}
-.ts-cmp .ts-dot{width:7px;height:7px;border-radius:2px}
+.ts-h .ts-split{height:5px;gap:2px;margin:10px 0 11px}
+.ts-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.ts-c+.ts-c{border-left:1px solid var(--bd-soft);padding-left:16px}
+.ts-c-l{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--txt);white-space:nowrap}
+.ts-c-l .ts-dot{width:8px;height:8px;border-radius:2px}
+.ts-c-v{font-size:15px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px;line-height:1.3}
+.ts-c-s{font-size:11.5px;font-weight:500;color:var(--mu);white-space:nowrap}
 .ts-split{display:flex;gap:3px;height:9px;margin:16px 0 11px}
 .ts-split i{display:block;height:100%;border-radius:3px;min-width:4px}
 .ts-split i:first-child{border-radius:6px 3px 3px 6px}.ts-split i:last-child{border-radius:3px 6px 6px 3px}
@@ -3710,6 +3712,8 @@ function _tsLeg(g){return '<div class="ts-leg">'+TES_CAT[g].map(function(c){var 
 function _tsDia(iso){var p=iso.split('-');return (+p[2])+' '+_TS_MES[+p[1]-1].slice(0,3);}
 function _tsSec(t,d,push){return '<div class="ts-sec"><b>'+t+'</b><span class="d">'+d+'</span>'+(push?'<span class="mc-push">'+push+'</span>':'')+'</div>';}
 function _tsHead(t,s,r,rs){return '<div class="ts-hd"><div><span class="t">'+t+'</span><span class="s">'+s+'</span></div>'+(r?'<div class="r"><b>'+r+'</b>'+(rs?'<span>'+rs+'</span>':'')+'</div>':'')+'</div>';}
+// componente de un total: nombre, monto, participación y fecha
+function _tsComp(col,n,v,pc,s){return '<div class="ts-c"><div class="ts-c-l"><i class="ts-dot" style="background:var('+col+')"></i>'+n+'</div><div class="ts-c-v">'+v+'</div><div class="ts-c-s">'+(pc==null?'':_tsN(pc*100,0)+'%'+(s?(s.indexOf('del')===0?' ':' · '):''))+(pc==null&&s.indexOf('del')===0?'':s)+'</div></div>';}
 function renderTesoro(){
   var root=document.getElementById('ts-root'); if(!root)return;
   if(!TES_LIVE&&!TES_BUSY&&!TES_ERR)tesFetch(false); else if(TES_LIVE&&!TES_BUSY&&!TES_ERR&&(Date.now()-TES_LIVE.ts)>MC_TTL_H*3600e3)tesFetch(false);
@@ -3725,7 +3729,6 @@ function renderTesoro(){
   var bp=_tsLast('bcraP'),bd=_tsLast('bcraD'),kp=_tsLast('bcoP'),kd=_tsLast('bcoD');
   var bdU=bd?bd[1]/_tsTcAl(bd[0]):null, kdU=kd?kd[1]/_tsTcAl(kd[0]):null;
   function hace30(iso){return new Date((_mcDn(iso)-30)*864e5).toISOString().slice(0,10);}
-  function cor(g,v){return g==='pes'?_tsN(v/1e6,v<9.95e6?2:1):_tsN(v,0);}   // sin unidad: la da el total
   function caja(g){
     var a=g==='pes'?bp&&bp[1]:bdU,b=g==='pes'?kp&&kp[1]:kdU,t=g==='pes'?'Caja en pesos':'<span title="Incluye otras monedas, pasadas a dólares">Caja en dólares</span>';
     if(a==null||b==null)return '<div class="ts-h"><div class="ts-eb">'+t+'</div><div class="ts-big" style="color:var(--mu)">'+(TES_BUSY?'…':'—')+'</div></div>';
@@ -3733,7 +3736,7 @@ function renderTesoro(){
     return '<div class="ts-h"><div class="ts-ht"><span class="ts-eb">'+t+'</span>'+(d==null?'':'<span class="ts-var '+(d>=0?'up':'dn')+'" title="Variación del saldo en el Banco Central contra 30 días antes">30 días en BCRA: <b>'+(d>=0?'+':'−')+_tsF(g,Math.abs(d)).replace(/^USD /,'USD ')+'</b></span>')+'</div>'
       +'<div class="ts-big">'+(g==='pes'?'$ '+_tsN(tot/1e6,1)+'<small>billones</small>':'USD '+_tsN(tot,0)+'<small>millones</small>')+'</div>'
       +'<div class="ts-split"><i style="flex:'+(a/tot).toFixed(4)+';background:var(--ts-b)"></i><i style="flex:'+(b/tot).toFixed(4)+';background:var(--ts-k)"></i></div>'
-      +'<div class="ts-cmp"><span title="Saldo al '+_tsFe(iso)+'"><i class="ts-dot" style="background:var(--ts-b)"></i>BCRA <b>'+cor(g,a)+'</b> al '+_tsFe(iso).slice(0,5)+'</span><span title="Saldo al '+_tsFe(g==='pes'?kp[0]:kd[0])+'"><i class="ts-dot" style="background:var(--ts-k)"></i>Bancos <b>'+cor(g,b)+'</b> al '+_tsFe(g==='pes'?kp[0]:kd[0]).slice(0,5)+'</span></div></div>';
+      +'<div class="ts-cmp">'+_tsComp('--ts-b','Banco Central',_tsF(g,a),a/tot,'al '+_tsFe(iso).slice(0,5))+_tsComp('--ts-k','Bancos',_tsF(g,b),b/tot,'al '+_tsFe(g==='pes'?kp[0]:kd[0]).slice(0,5))+'</div></div>';
   }
   var fl=F.m[F.last],yy=F.last.slice(0,4),ac=[0,0];F.qs.forEach(function(q){if(q.slice(0,4)===yy){ac[0]+=F.m[q][0];ac[1]+=F.m[q][1];}});
   var ok=fl[0]>0&&fl[1]>=0;
@@ -3741,7 +3744,7 @@ function renderTesoro(){
     +'<div class="ts-h"><div class="ts-ht"><span class="ts-eb">Resultado primario, '+_tsMes(F.last)+'</span><span class="ts-var" title="Resultado financiero acumulado en el año">Financiero '+yy+': <b>'+_tsPes(ac[1])+'</b></span></div>'
     +'<div class="ts-big">'+(fl[0]<0?'−':'')+'$ '+_tsN(Math.abs(fl[0])/1e6,2)+'<small>billones</small></div>'
     +(ok?'<div class="ts-split" title="El primario se reparte entre intereses y resultado financiero"><i style="flex:'+((fl[0]-fl[1])/fl[0]).toFixed(4)+';background:var(--ts-gr)"></i><i style="flex:'+(fl[1]/fl[0]).toFixed(4)+';background:var(--ts-g)"></i></div>':'<div style="height:21px"></div>')
-    +'<div class="ts-cmp"><span><i class="ts-dot" style="background:var(--ts-gr)"></i>Intereses <b>'+cor('pes',fl[0]-fl[1])+'</b></span><span><i class="ts-dot" style="background:var(--ts-g)"></i>Financiero <b>'+cor('pes',fl[1])+'</b></span></div></div></div>';
+    +'<div class="ts-cmp">'+_tsComp('--ts-gr','Intereses',_tsPes(fl[0]-fl[1]),ok?(fl[0]-fl[1])/fl[0]:null,'del primario')+_tsComp('--ts-g','Resultado financiero',_tsPes(fl[1]),ok?fl[1]/fl[0]:null,'del primario')+'</div></div></div>';
 
   // ── vencimientos ──
   var orgOff=TES_STATE.off['usd.fmi']&&TES_STATE.off['usd.org'];
