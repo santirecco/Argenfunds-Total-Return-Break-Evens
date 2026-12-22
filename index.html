@@ -3443,56 +3443,113 @@ function _mcDrawChart(C){
 
 <!-- ══════════════ SOLAPA: Macro · Tesoro Nacional (depósitos, resultado fiscal y vencimientos) ══════════════ -->
 <style id="tesoro-css">
-#tab-tesoro{padding:18px 20px 16px;--mu:#A6BCD0;--txt:#DCE6F0}
-body.light-mode #tab-tesoro{--mu:#283C4E;--txt:#132536;--ta:#A65F00;--gr:#0A7040}
+#tab-tesoro{padding:18px 20px 16px;--mu:#A6BCD0;--txt:#E3ECF5;--ts-b:#4F97EE;--ts-k:#E0913A;--ts-g:#1FB89C;--ts-gr:#8296AA;--ts-up:#2FD68C;--ts-dn:#FF8A8A;--ts-soft:rgba(140,180,220,.09);--ts-hatch:rgba(166,188,208,.30)}
+body.light-mode #tab-tesoro{--mu:#33495D;--txt:#132536;--ts-b:#1C6FC2;--ts-k:#C06A00;--ts-g:#0E8E7E;--ts-gr:#7A8C9E;--ts-up:#0A7040;--ts-dn:#B3282D;--ts-soft:rgba(40,90,150,.07);--ts-hatch:rgba(60,90,120,.28);--ta:#A65F00}
 #tab-tesoro .pp-meta,#tab-tesoro .pp-lbl{font-size:11.5px;font-weight:600}
-#tab-tesoro .mc-card{box-shadow:var(--shadow)}
-#tab-tesoro .mc-card-t{font-size:14px}
-#tab-tesoro .mc-card-s{font-size:11.5px;font-weight:500;line-height:1.45}
-#tab-tesoro .mc-chip{font-size:11px}
-#tab-tesoro .mc-foot{font-size:11.5px;font-weight:500;max-width:1200px}
-#tab-tesoro .mc-tbl{font-size:12px;min-width:640px}
-#tab-tesoro .mc-tbl th{font-size:11px;font-weight:700}
-#tab-tesoro .mc-tbl td{padding:7px 14px}
-#tab-tesoro .mc-tbl tr.tot td{font-weight:800;border-top:1px solid var(--bd);background:var(--c2)}
-.ts-kpis{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--bd);border-radius:12px;background:var(--c1);margin-bottom:6px;overflow:hidden;box-shadow:var(--shadow)}
-.ts-k{padding:13px 15px 12px;border-left:1px solid var(--bd-soft);min-width:0}
-.ts-k:first-child{border-left:none}
-.ts-k-l{font-size:11px;font-weight:700;color:var(--mu);line-height:1.3;min-height:29px}
-.ts-k-v{font-family:'Instrument Sans',Inter,sans-serif;font-size:22px;font-weight:700;letter-spacing:-.5px;color:var(--txt);margin-top:3px;white-space:nowrap}
-.ts-k-v small{font-size:12px;font-weight:700;letter-spacing:0;margin-left:3px;color:var(--mu)}
-.ts-k-s{font-size:11px;font-weight:500;color:var(--mu);margin-top:3px;line-height:1.4}
-.ts-k-s b{color:var(--txt);font-weight:700}
-.ts-sec{display:flex;align-items:baseline;gap:6px 10px;margin:22px 2px 10px;flex-wrap:wrap}
-.ts-sec b{font-family:'Instrument Sans',Inter,sans-serif;font-size:16px;font-weight:700;color:var(--txt);letter-spacing:-.2px}
-.ts-sec span.d{font-size:12px;font-weight:500;color:var(--mu)}
+#tab-tesoro .mc-card{box-shadow:var(--shadow);border-radius:14px;margin-bottom:0;border-color:var(--bd-soft)}
+#tab-tesoro .mc-note{font-size:12px}
+/* cabecera */
+.ts-hero{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--bd);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  background:radial-gradient(720px 320px at 0% 0%,rgba(79,151,238,.20),transparent 62%),radial-gradient(620px 300px at 50% 110%,rgba(224,145,58,.10),transparent 62%),radial-gradient(700px 320px at 100% 0%,rgba(31,184,156,.16),transparent 62%),var(--c1)}
+body.light-mode .ts-hero{background:radial-gradient(720px 320px at 0% 0%,rgba(28,111,194,.11),transparent 62%),radial-gradient(620px 300px at 50% 110%,rgba(192,106,0,.06),transparent 62%),radial-gradient(700px 320px at 100% 0%,rgba(14,142,126,.10),transparent 62%),var(--c1)}
+.ts-h{padding:20px 24px 18px;min-width:0;display:flex;flex-direction:column}
+.ts-h+.ts-h{border-left:1px solid var(--bd-soft)}
+.ts-eb{font-size:12px;font-weight:700;color:var(--mu);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ts-big{font-family:'Instrument Sans',Inter,sans-serif;font-size:50px;line-height:1.02;font-weight:700;letter-spacing:-1.8px;margin:10px 0 2px;color:var(--txt);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ts-big small{font-size:17px;font-weight:600;letter-spacing:-.2px;color:var(--mu);margin-left:7px}
+.ts-big .s{font-size:27px;font-weight:600;letter-spacing:-.5px;color:var(--mu);margin-right:5px}
+.ts-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--ts-soft);color:var(--txt);white-space:nowrap}
+.ts-pill.up b{color:var(--ts-up)}.ts-pill.dn b{color:var(--ts-dn)}
+.ts-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ts-split{display:flex;gap:3px;height:9px;margin:16px 0 11px}
+.ts-split i{display:block;height:100%;border-radius:3px;min-width:4px}
+.ts-split i:first-child{border-radius:6px 3px 3px 6px}.ts-split i:last-child{border-radius:3px 6px 6px 3px}
+.ts-ln{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;font-size:12.5px;color:var(--txt);padding:3px 0;font-weight:600}
+.ts-ln em{font-style:normal;font-size:11.5px;font-weight:500;color:var(--mu);margin-left:5px}
+.ts-ln b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ts-dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none;align-self:center}
+/* secciones */
+.ts-sec{display:flex;align-items:center;gap:6px 11px;margin:30px 2px 13px;flex-wrap:wrap}
+.ts-sec b{font-family:'Instrument Sans',Inter,sans-serif;font-size:19px;font-weight:700;color:var(--txt);letter-spacing:-.4px}
+.ts-sec span.d{font-size:12.5px;font-weight:500;color:var(--mu)}
 .ts-sec .mc-push{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.ts-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ts-2>.mc-card{margin-bottom:0}
-.ts-cv{position:relative;height:270px;padding:4px 12px 10px}
-.ts-leg{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 14px 2px;font-size:11.5px;font-weight:600;color:var(--txt)}
-.ts-leg span{display:inline-flex;align-items:center;gap:6px}
-.ts-leg i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
-.ts-leg i.ln{height:3px;width:14px;border-radius:2px}
+.ts-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ts-hd{display:flex;align-items:flex-start;gap:12px;padding:16px 18px 0}
+.ts-hd .t{font-size:13px;font-weight:700;color:var(--txt)}
+.ts-hd .s{display:block;font-size:11.5px;font-weight:500;color:var(--mu);margin-top:2px}
+.ts-hd .r{margin-left:auto;text-align:right}
+.ts-hd .r b{font-family:'Instrument Sans',Inter,sans-serif;font-size:21px;font-weight:700;letter-spacing:-.5px;color:var(--txt);white-space:nowrap;display:block;line-height:1.1}
+.ts-hd .r span{font-size:11.5px;font-weight:500;color:var(--mu)}
+.ts-cv{position:relative;height:262px;padding:6px 14px 12px}
+.ts-leg{display:flex;flex-wrap:wrap;gap:5px 15px;padding:12px 18px 4px;font-size:11.5px;font-weight:600;color:var(--txt)}
+.ts-leg span,.ts-leg button{display:inline-flex;align-items:center;gap:6px}
+.ts-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.ts-leg i.ln{height:3px;width:15px;border-radius:2px}
 .ts-leg i.pt{border-radius:50%;width:9px;height:9px}
-.ts-leg button{all:unset;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--txt)}
-.ts-leg button:focus-visible{outline:2px solid var(--bl);outline-offset:2px;border-radius:4px}
-.ts-leg button[aria-pressed="false"]{color:var(--mu);text-decoration:line-through}
+.ts-leg button{all:unset;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--txt);transition:opacity .15s}
+.ts-leg button:hover{opacity:.75}
+.ts-leg button:focus-visible{outline:2px solid var(--bl);outline-offset:3px;border-radius:4px}
+.ts-leg button[aria-pressed="false"]{color:var(--mu);opacity:.7}
 .ts-leg button[aria-pressed="false"] i{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--mu)}
-.ts-cob{padding:12px 16px 14px}
-.ts-cr{display:grid;grid-template-columns:118px 1fr 92px;gap:10px;align-items:center;padding:5px 0;font-size:12px;color:var(--txt)}
-.ts-cr .n{font-weight:700;line-height:1.25}
-.ts-cr .n small{display:block;font-size:11px;font-weight:500;color:var(--mu)}
-.ts-cr .b{display:flex;gap:2px;height:16px}
-.ts-cr .b i{display:block;height:100%;border-radius:2px;min-width:2px}
-.ts-cr .b i:last-child{border-radius:2px 4px 4px 2px}
-.ts-cr .v{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ts-read{font-size:12.5px;line-height:1.55;color:var(--txt);border-left:2px solid var(--bl);padding:2px 0 2px 10px;margin:10px 0 2px}
-.ts-tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid var(--bd);color:var(--mu)}
-@media (max-width:1150px){.ts-kpis{grid-template-columns:repeat(3,1fr)}.ts-k:nth-child(4){border-left:none}.ts-k:nth-child(n+4){border-top:1px solid var(--bd-soft)}}
-@media (max-width:900px){#tab-tesoro{padding:14px 10px}.ts-2{grid-template-columns:minmax(0,1fr)}.ts-cv{height:240px;padding:4px 6px 8px}.ts-sec .mc-push{margin-left:0}}
-@media (max-width:600px){.ts-kpis{grid-template-columns:1fr 1fr}.ts-k:nth-child(n){border-left:1px solid var(--bd-soft)}.ts-k:nth-child(odd){border-left:none}.ts-k:nth-child(n+3){border-top:1px solid var(--bd-soft)}.ts-k{padding:11px 12px}.ts-k-v{font-size:19px}
-  .ts-cr{grid-template-columns:92px 1fr 80px;gap:8px}#tab-tesoro .mc-tbl{min-width:0}#tab-tesoro .mc-tbl th,#tab-tesoro .mc-tbl td{padding-left:7px;padding-right:7px}.ts-hm{display:none}}
+/* agenda */
+.ts-ag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.ts-a{position:relative;display:flex;flex-direction:column;border:1px solid var(--bd-soft);border-radius:14px;background:var(--c1);padding:13px 14px 14px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.ts-a.p{background:linear-gradient(160deg,rgba(79,151,238,.20),transparent 70%),var(--c1);border-color:rgba(79,151,238,.45)}
+body.light-mode .ts-a.p{background:linear-gradient(160deg,rgba(28,111,194,.12),transparent 70%),var(--c1);border-color:rgba(28,111,194,.35)}
+.ts-a-d{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13px;font-weight:700;color:var(--txt);white-space:nowrap}
+.ts-a-d span{font-size:11px;font-weight:600;color:var(--mu)}
+.ts-a-v{font-family:'Instrument Sans',Inter,sans-serif;font-size:23px;font-weight:700;letter-spacing:-.7px;color:var(--txt);margin:9px 0 1px;white-space:nowrap}
+.ts-a-v small{font-size:12px;font-weight:600;letter-spacing:0;color:var(--mu);margin-left:4px}
+.ts-a-n{font-size:11.5px;font-weight:600;color:var(--mu);line-height:1.4;margin-bottom:11px}
+.ts-a-b{display:flex;gap:2px;height:5px;margin-top:auto;border-radius:3px;overflow:hidden;background:var(--ts-soft)}
+.ts-a-b i{display:block;height:100%}
+/* detalle */
+.ts-det{margin:4px 18px 16px;border-top:1px solid var(--bd-soft);padding-top:12px}
+.ts-det-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ts-det-h b{font-size:13px;font-weight:700;color:var(--txt)}
+.ts-det-h span{font-size:13px;font-weight:800;color:var(--txt);font-variant-numeric:tabular-nums}
+.ts-tb{width:100%!important;min-width:0!important;display:table!important;border-collapse:collapse;font-size:12px;color:var(--txt)}
+.ts-tb th{font-size:11px;font-weight:600;color:var(--mu);text-align:right;padding:5px 0 5px 12px;white-space:nowrap;text-transform:none;letter-spacing:0}
+.ts-tb td{padding:7px 0 7px 12px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;border-top:1px solid var(--bd-soft);vertical-align:middle}
+.ts-tb .l{text-align:left;padding-left:0;white-space:normal}
+.ts-tb td.l span.nm{display:inline-flex;align-items:center;gap:8px;font-weight:700;line-height:1.3}
+.ts-tb td.w{width:76px}
+.ts-tb td.m{color:var(--mu);font-weight:500}
+.ts-bar{display:block;height:6px;border-radius:3px;background:var(--ts-soft);overflow:hidden}
+.ts-bar i{display:block;height:100%;border-radius:3px}
+.ts-tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--ts-soft);color:var(--mu);white-space:nowrap}
+.ts-min{font-size:11px;font-weight:500;color:var(--mu);margin-top:8px}
+/* cobertura */
+.ts-cob{padding:14px 18px 18px}
+.ts-cr{padding:9px 0}
+.ts-cr .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.ts-cr .h b{white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}
+.ts-cr .h em{font-style:normal;color:var(--mu);font-weight:500}
+.ts-tr{display:flex;height:22px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--bd-soft);background:repeating-linear-gradient(135deg,var(--ts-hatch) 0 1.5px,transparent 1.5px 7px)}
+.ts-tr i{display:flex;align-items:center;justify-content:flex-end;height:100%;border-radius:7px 3px 3px 7px;padding-right:9px;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#2E6FC4,#3F8AE0)}
+body.light-mode .ts-tr i{background:linear-gradient(90deg,#165A9F,#1C6FC2)}
+.ts-cbig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:6px}
+.ts-cbig b{font-family:'Instrument Sans',Inter,sans-serif;font-size:38px;font-weight:700;letter-spacing:-1.4px;color:var(--txt);line-height:1}
+.ts-cbig span{font-size:12.5px;font-weight:500;color:var(--mu);line-height:1.45;flex:1;min-width:180px}
+/* años fiscales */
+.ts-ys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--bd-soft)}
+.ts-y{padding:15px 18px 17px;min-width:0}
+.ts-y+.ts-y{border-left:1px solid var(--bd-soft)}
+.ts-y-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--txt);margin-bottom:9px}
+.ts-y .ts-split{margin:0 0 9px;height:8px}
+.ts-src{margin-top:26px;border:1px solid var(--bd-soft);border-radius:14px;background:var(--c1)}
+.ts-src summary{cursor:pointer;padding:13px 18px;font-size:12.5px;font-weight:700;color:var(--txt);list-style:none;display:flex;align-items:center;gap:8px}
+.ts-src summary::-webkit-details-marker{display:none}
+.ts-src summary:before{content:'';width:7px;height:7px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(-45deg);transition:transform .18s;margin-right:3px}
+.ts-src[open] summary:before{transform:rotate(45deg)}
+.ts-src summary:focus-visible{outline:2px solid var(--bl);border-radius:14px}
+.ts-src div{padding:0 18px 14px;font-size:12px;line-height:1.7;color:var(--mu);max-width:1100px}
+.ts-src p{margin:0 0 8px}.ts-src p b{color:var(--txt);font-weight:700}
+@media (max-width:1250px){.ts-ag{grid-template-columns:repeat(3,minmax(0,1fr))}.ts-big{font-size:42px}.ts-h{padding:18px 18px 16px}}
+@media (max-width:900px){#tab-tesoro{padding:14px 10px}.ts-hero,.ts-2,.ts-ys{grid-template-columns:minmax(0,1fr)}.ts-h+.ts-h,.ts-y+.ts-y{border-left:none;border-top:1px solid var(--bd-soft)}.ts-sec .mc-push{margin-left:0}.ts-sec{margin-top:26px}.ts-cv{padding:6px 8px 10px}
+  .ts-ag{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:-4px}.ts-a{flex:0 0 172px;scroll-snap-align:start}}
+@media (max-width:600px){.ts-hm{display:none}.ts-hd,.ts-leg,.ts-cob{padding-left:14px;padding-right:14px}.ts-det{margin-left:14px;margin-right:14px}.ts-sec span.d{flex-basis:100%}.ts-tb td.w{width:52px}}
+@media (prefers-reduced-motion:reduce){.ts-leg button,.ts-src summary:before{transition:none}}
 </style>
 <div class="tab-content" id="tab-tesoro"><div id="ts-root"></div></div>
 <script>
@@ -3522,8 +3579,8 @@ if(!TES_STATE.off)TES_STATE.off={};
 var TES_CAT={
   pes:[{k:'TF',n:'Tasa fija',c:['#5BA0F2','#1C6FC2']},{k:'TAMAR',n:'TAMAR y duales',c:['#F0A53E','#B5710C']},{k:'CER',n:'CER',c:['#46BBD4','#1287AC']},
        {k:'DL',n:'Dólar linked',c:['#2FD68C','#0C8A4A']},{k:'otros',n:'Otros en pesos',c:['#8296AA','#7A8C9E']}],
-  usd:[{k:'bonos',n:'Bonares, Globales y otros bonos',c:['#3F8AE0','#1C6FC2']},{k:'fmi',n:'FMI',c:['#D98324','#C06A00']},{k:'org',n:'BID, Banco Mundial y otros organismos',c:['#17A88E','#0E8E7E']},
-       {k:'intra',n:'Letras al BCRA y al sector público',c:['#9A78EA','#6A4BC4']},{k:'otros',n:'Bilaterales, bancos y garantías',c:['#8296AA','#7A8C9E']}]
+  usd:[{k:'bonos',n:'Bonares, Globales y otros bonos',s:'Bonos',c:['#3F8AE0','#1C6FC2']},{k:'fmi',n:'FMI',c:['#D98324','#C06A00']},{k:'org',n:'BID, Banco Mundial y otros organismos',s:'Otros organismos',c:['#17A88E','#0E8E7E']},
+       {k:'intra',n:'Letras al BCRA y al sector público',s:'Letras al BCRA',c:['#9A78EA','#6A4BC4']},{k:'otros',n:'Bilaterales, bancos y garantías',s:'Otros',c:['#8296AA','#7A8C9E']}]
 };
 function _tsLt(){return document.body.classList.contains('light-mode');}
 function _tsC(c){return _tsLt()?c[1]:c[0];}
@@ -3644,169 +3701,220 @@ function _tsFiscal(){
 function _tsSeg(k,cur,opts,lab){return '<span class="pp-seg" role="group" aria-label="'+lab+'">'+opts.map(function(o){var on=cur===o[0];
   return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="tesSet(\''+k+'\',\''+o[0]+'\')">'+o[1]+'</button>';}).join('')+'</span>';}
 function _tsLast(k){var r=TES_LIVE&&TES_LIVE.raw[k];return r&&r.length?r[r.length-1]:null;}
-function _tsTcAl(iso){var r=(TES_LIVE&&TES_LIVE.raw.tc)||[],v=null;for(var i=0;i<r.length&&r[i][0]<=iso;i++)v=r[i][1];return v;}
+function _tsAl(k,iso){var r=(TES_LIVE&&TES_LIVE.raw[k])||[],v=null;for(var i=0;i<r.length&&r[i][0]<=iso;i++)v=r[i];return v;}
+function _tsTcAl(iso){var v=_tsAl('tc',iso);return v?v[1]:null;}
+function _tsCat(g,k){return TES_CAT[g].filter(function(c){return c.k===k;})[0];}
 function _tsLeg(g){return '<div class="ts-leg">'+TES_CAT[g].map(function(c){var on=!TES_STATE.off[g+'.'+c.k];
-  return '<button type="button" aria-pressed="'+on+'" title="Mostrar u ocultar" onclick="tesTog(\''+g+'\',\''+c.k+'\')"><i style="background:'+_tsC(c.c)+'"></i>'+c.n+'</button>';}).join('')+'</div>';}
+  return '<button type="button" aria-pressed="'+on+'" title="'+c.n+': mostrar u ocultar" onclick="tesTog(\''+g+'\',\''+c.k+'\')"><i style="background:'+_tsC(c.c)+'"></i>'+(c.s||c.n)+'</button>';}).join('')+'</div>';}
+function _tsDia(iso){var p=iso.split('-');return (+p[2])+' '+_TS_MES[+p[1]-1].slice(0,3);}
+function _tsDelta(v,txt,f){var u=v>=0;return '<span class="ts-pill '+(u?'up':'dn')+'"><b>'+(u?'▲':'▼')+' '+f(Math.abs(v))+'</b> '+txt+'</span>';}
+function _tsSec(t,d,push){return '<div class="ts-sec"><b>'+t+'</b><span class="d">'+d+'</span>'+(push?'<span class="mc-push">'+push+'</span>':'')+'</div>';}
+function _tsHead(t,s,r,rs){return '<div class="ts-hd"><div><span class="t">'+t+'</span><span class="s">'+s+'</span></div>'+(r?'<div class="r"><b>'+r+'</b>'+(rs?'<span>'+rs+'</span>':'')+'</div>':'')+'</div>';}
 function renderTesoro(){
   var root=document.getElementById('ts-root'); if(!root)return;
   if(!TES_LIVE&&!TES_BUSY&&!TES_ERR)tesFetch(false); else if(TES_LIVE&&!TES_BUSY&&!TES_ERR&&(Date.now()-TES_LIVE.ts)>MC_TTL_H*3600e3)tesFetch(false);
-  var V=_tsVtos(),F=_tsFiscal(),cols={};
+  var V=_tsVtos(),F=_tsFiscal(),abierto=!!root.querySelector('.ts-src[open]');
   var on=function(r){return !TES_STATE.off[r.g+'.'+r.k];};
   function suma(g,qs){return V.rows.reduce(function(s,r){return s+(r.g===g&&on(r)&&qs.indexOf(r.q)>=0?r.p:0);},0);}
-  // cabecera
-  var h='<div class="pp-bar"><span class="pp-lbl">Caja, resultado fiscal y vencimientos</span><span class="pp-meta"><span class="pp-dot'+(TES_LIVE?' live':'')+'"></span>'
+  var h='<div class="pp-bar"><span class="pp-lbl">Caja, vencimientos y resultado fiscal</span><span class="pp-meta"><span class="pp-dot'+(TES_LIVE?' live':'')+'"></span>'
     +(TES_BUSY?'Leyendo el BCRA…':TES_LIVE?'BCRA leído el '+new Date(TES_LIVE.ts).toLocaleString('es-AR',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'Sin datos del BCRA todavía')
     +'<button type="button" class="mc-btn" '+(TES_BUSY?'disabled':'')+' onclick="TES_ERR=null;tesFetch(true)">Actualizar datos</button></span></div>';
   if(TES_ERR)h+='<div class="mc-note"><b>No se pudieron leer los depósitos del BCRA</b> ('+String(TES_ERR.message||TES_ERR).replace(/</g,'&lt;')+'). '+(TES_LIVE?'Se muestran los últimos guardados.':'El resto de la solapa funciona igual.')+'</div>';
-  // números de arriba
+
+  // ── cabecera: caja en pesos · caja en dólares · último resultado fiscal ──
   var bp=_tsLast('bcraP'),bd=_tsLast('bcraD'),kp=_tsLast('bcoP'),kd=_tsLast('bcoD');
   var bdU=bd?bd[1]/_tsTcAl(bd[0]):null, kdU=kd?kd[1]/_tsTcAl(kd[0]):null;
+  function hace30(iso){return new Date((_mcDn(iso)-30)*864e5).toISOString().slice(0,10);}
+  function caja(g){
+    var a=g==='pes'?bp&&bp[1]:bdU,b=g==='pes'?kp&&kp[1]:kdU,t=g==='pes'?'Caja en pesos':'Caja en dólares y otras monedas';
+    if(a==null||b==null)return '<div class="ts-h"><div class="ts-eb">'+t+'</div><div class="ts-big" style="color:var(--mu)">'+(TES_BUSY?'…':'—')+'</div></div>';
+    var iso=g==='pes'?bp[0]:bd[0],ant=_tsAl(g==='pes'?'bcraP':'bcraD',hace30(iso)),d=ant?a-(g==='pes'?ant[1]:ant[1]/_tsTcAl(ant[0])):null,tot=a+b;
+    return '<div class="ts-h"><div class="ts-eb">'+t+'</div><div class="ts-big">'+(g==='pes'?'<span class="s">$</span>'+_tsN(tot/1e6,1)+'<small>billones</small>':'<span class="s">USD</span>'+_tsN(tot,0)+'<small>millones</small>')+'</div>'
+      +'<div class="ts-split"><i style="flex:'+(a/tot).toFixed(4)+';background:var(--ts-b)"></i><i style="flex:'+(b/tot).toFixed(4)+';background:var(--ts-k)"></i></div>'
+      +'<div class="ts-ln"><i class="ts-dot" style="background:var(--ts-b)"></i><span>Banco Central<em>al '+_tsDia(iso)+'</em></span><b>'+_tsF(g,a)+'</b></div>'
+      +'<div class="ts-ln"><i class="ts-dot" style="background:var(--ts-k)"></i><span>Bancos<em>al '+_tsDia(g==='pes'?kp[0]:kd[0])+'</em></span><b>'+_tsF(g,b)+'</b></div>'
+      +(d==null?'':'<div class="ts-pills">'+_tsDelta(d,'en 30 días en el Banco Central',function(x){return _tsF(g,x);})+'</div>')+'</div>';
+  }
   var fl=F.m[F.last],yy=F.last.slice(0,4),ac=[0,0];F.qs.forEach(function(q){if(q.slice(0,4)===yy){ac[0]+=F.m[q][0];ac[1]+=F.m[q][1];}});
-  var q1=V.meses.filter(function(q){return q>V.mes;})[0];
-  function k(l,v,s){return '<div class="ts-k"><div class="ts-k-l">'+l+'</div><div class="ts-k-v">'+v+'</div><div class="ts-k-s">'+s+'</div></div>';}
-  var esp='<span style="color:var(--mu)">'+(TES_BUSY?'…':'—')+'</span>';
-  h+='<div class="ts-kpis">'
-    +k('Caja en el Banco Central',bp?_tsPes(bp[1]):esp,bp?'más <b>'+_tsUsd(bdU)+'</b> en moneda extranjera<br>al '+_tsFe(bp[0]):'depósitos del gobierno')
-    +k('Caja en bancos',kp?_tsPes(kp[1]):esp,kp?'más <b>'+_tsUsd(kdU)+'</b> en moneda extranjera<br>al '+_tsFe(kp[0]):'administración central')
-    +k('Resultado de '+_tsMesL(F.last),_tsPes(fl[0]),'primario · financiero <b>'+_tsPes(fl[1])+'</b>')
-    +k('Acumulado '+yy+' (hasta '+_TS_MES[+F.last.slice(5,7)-1]+')',_tsPes(ac[0]),'primario · financiero <b>'+_tsPes(ac[1])+'</b>')
-    +k('Vence en pesos en '+_tsMesL(q1),_tsPes(suma('pes',[q1])),'próximos 3 meses: <b>'+_tsPes(suma('pes',V.meses.slice(0,3)))+'</b>')
-    +k('Vence en dólares en '+_tsMesL(q1),_tsUsd(suma('usd',[q1])),'próximos 3 meses: <b>'+_tsUsd(suma('usd',V.meses.slice(0,3)))+'</b>')
-    +'</div>';
-  // caja
-  var cB=['#3F8AE0','#1C6FC2'],cK=['#D98324','#C06A00'];
-  function legC(){return '<div class="ts-leg"><span><i class="ln" style="background:'+_tsC(cB)+'"></i>En el Banco Central (diario)</span><span><i class="pt" style="background:'+_tsC(cK)+'"></i>En bancos (fin de mes)</span></div>';}
-  h+='<div class="ts-sec"><b>Caja del Tesoro</b><span class="d">cuánto tiene depositado, y dónde</span><span class="mc-push">'+_tsSeg('rango',TES_STATE.rango,[['6m','6 meses'],['1a','1 año'],['all','Desde 2024']],'Período')+'</span></div>'
-    +'<div class="ts-2"><div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">En pesos</span><span class="mc-card-s">billones de $</span></div>'+legC()+'<div class="ts-cv"><canvas id="ts-ch-cp" role="img" aria-label="Depósitos del Tesoro en pesos"></canvas></div></div>'
-    +'<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">En moneda extranjera</span><span class="mc-card-s">millones de dólares, al A3500 de cada día</span></div>'+legC()+'<div class="ts-cv"><canvas id="ts-ch-cd" role="img" aria-label="Depósitos del Tesoro en moneda extranjera"></canvas></div></div></div>';
-  // vencimientos
+  var sg=function(v){return v<0?'<span class="s">−$</span>':'<span class="s">$</span>';}, ok=fl[0]>0&&fl[1]>=0;
+  h+='<div class="ts-hero">'+caja('pes')+caja('usd')
+    +'<div class="ts-h"><div class="ts-eb">Resultado primario de '+_tsMesL(F.last)+'</div><div class="ts-big">'+sg(fl[0])+_tsN(Math.abs(fl[0])/1e6,2)+'<small>billones</small></div>'
+    +(ok?'<div class="ts-split" title="El primario se reparte entre intereses y resultado financiero"><i style="flex:'+((fl[0]-fl[1])/fl[0]).toFixed(4)+';background:var(--ts-gr)"></i><i style="flex:'+(fl[1]/fl[0]).toFixed(4)+';background:var(--ts-g)"></i></div>':'<div style="height:16px"></div>')
+    +'<div class="ts-ln"><i class="ts-dot" style="background:var(--ts-gr)"></i><span>Intereses</span><b>'+_tsPes(fl[0]-fl[1])+'</b></div>'
+    +'<div class="ts-ln"><i class="ts-dot" style="background:var(--ts-g)"></i><span>Resultado financiero</span><b>'+_tsPes(fl[1])+'</b></div>'
+    +'<div class="ts-pills"><span class="ts-pill">'+yy+': financiero <b>'+_tsPes(ac[1])+'</b></span></div></div></div>';
+
+  // ── vencimientos ──
   var orgOff=TES_STATE.off['usd.fmi']&&TES_STATE.off['usd.org'];
-  h+='<div class="ts-sec"><b>Vencimientos de deuda</b><span class="d">capital e intereses; tocá una barra para ver el detalle</span><span class="mc-push">'+_tsSeg('vto',TES_STATE.vto,[['mes','Mes a mes'],['anio','Por año']],'Vista')
-    +'<span class="pp-seg"><button type="button" class="'+(orgOff?'':'on')+'" aria-pressed="'+!orgOff+'" onclick="tesOrg()">FMI y organismos</button></span></span></div><div class="ts-2">';
+  h+=_tsSec('Lo que viene en pesos','próximas fechas de pago y cuánto vence en cada una')+_tsAgenda(V);
+  h+=_tsSec('Vencimientos de deuda','capital e intereses; tocá una barra para ver el detalle',_tsSeg('vto',TES_STATE.vto,[['mes','Mes a mes'],['anio','Por año']],'Vista')
+    +'<span class="pp-seg"><button type="button" class="'+(orgOff?'':'on')+'" aria-pressed="'+!orgOff+'" onclick="tesOrg()">Con FMI y organismos</button></span>')+'<div class="ts-2">';
   ['pes','usd'].forEach(function(g){
-    h+='<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">'+(g==='pes'?'Se paga en pesos':'Se paga en dólares y otras monedas')+'</span><span class="mc-card-s">'+(g==='pes'?'billones de $ del momento del pago':'millones de dólares')+'</span></div>'
-      +_tsLeg(g)+'<div class="ts-cv" style="height:300px"><canvas id="ts-ch-v'+g+'" role="img" aria-label="Vencimientos '+(g==='pes'?'en pesos':'en dólares')+'"></canvas></div>'+_tsDet(V,g,on)+'</div>';
+    var P=_tsPer(V,g),tt=0;V.rows.forEach(function(r){if(r.g===g&&on(r)&&P.of(r))tt+=r.p;});
+    h+='<div class="mc-card">'+_tsHead(g==='pes'?'Se paga en pesos':'Se paga en dólares y otras monedas',g==='pes'?'billones de $ del momento del pago':'millones de dólares',_tsF(g,tt),P.lab(P.ps[0]).replace(' (resto)','')+' a '+P.lab(P.ps[P.ps.length-1]))
+      +_tsLeg(g)+'<div class="ts-cv" style="height:306px"><canvas id="ts-ch-v'+g+'" role="img" aria-label="Vencimientos '+(g==='pes'?'en pesos':'en dólares')+'"></canvas></div>'+_tsDet(V,g,on)+'</div>';
   });
-  h+='</div>'+_tsCob(V,on,bp,kp,bd,bdU,kd,kdU,cB,cK);
-  // fiscal
+  h+='</div>'+_tsCob(V,on,bp,kp,bdU,kdU);
+
+  // ── caja ──
+  function legC(){return '<div class="ts-leg"><span><i class="ln" style="background:var(--ts-b)"></i>Banco Central, diario</span><span><i class="pt" style="background:var(--ts-k)"></i>Bancos, fin de mes</span></div>';}
+  h+=_tsSec('Evolución de la caja','cuánto tuvo depositado el Tesoro, y dónde',_tsSeg('rango',TES_STATE.rango,[['6m','6 meses'],['1a','1 año'],['all','Desde 2024']],'Período'))
+    +'<div class="ts-2"><div class="mc-card">'+_tsHead('En pesos','billones de $')+legC()+'<div class="ts-cv"><canvas id="ts-ch-cp" role="img" aria-label="Depósitos del Tesoro en pesos"></canvas></div></div>'
+    +'<div class="mc-card">'+_tsHead('En moneda extranjera','millones de dólares, al A3500 de cada día')+legC()+'<div class="ts-cv"><canvas id="ts-ch-cd" role="img" aria-label="Depósitos del Tesoro en moneda extranjera"></canvas></div></div></div>';
+
+  // ── fiscal ──
   var real=TES_STATE.fisE==='real'&&F.f, acu=TES_STATE.fis==='acu';
-  h+='<div class="ts-sec"><b>Resultado fiscal</b><span class="d">Sector Público Nacional, base caja</span><span class="mc-push">'
-    +(acu?_tsSeg('fisM',TES_STATE.fisM,[['prim','Primario'],['fin','Financiero']],'Resultado'):'')
-    +_tsSeg('fis',TES_STATE.fis,[['mes','Por mes'],['acu','Acumulado del año']],'Vista')+_tsSeg('fisE',real?'real':'nom',[['nom','Pesos corrientes'],['real','Pesos de '+_tsMes(F.last)]],'Expresión')+'</span></div>'
-    +'<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">'+(acu?'Resultado '+(TES_STATE.fisM==='prim'?'primario':'financiero')+' acumulado en el año':'Resultado primario y financiero')+'</span><span class="mc-card-s">billones de '+(real?'pesos de '+_tsMes(F.last):'pesos')+(acu?'':'; la diferencia entre los dos son los intereses')+'</span></div>'
-    +'<div class="ts-leg" id="ts-leg-f"></div><div class="ts-cv"><canvas id="ts-ch-f" role="img" aria-label="Resultado fiscal"></canvas></div>'+_tsFisTbl(F,real)+'</div>';
-  // notas
+  h+=_tsSec('Resultado fiscal','Sector Público Nacional, base caja',(acu?_tsSeg('fisM',TES_STATE.fisM,[['prim','Primario'],['fin','Financiero']],'Resultado'):'')
+    +_tsSeg('fis',TES_STATE.fis,[['mes','Por mes'],['acu','Acumulado del año']],'Vista')+_tsSeg('fisE',real?'real':'nom',[['nom','Pesos corrientes'],['real','Pesos de '+_tsMes(F.last)]],'Expresión'))
+    +'<div class="mc-card">'+_tsHead(acu?'Resultado '+(TES_STATE.fisM==='prim'?'primario':'financiero')+' acumulado en el año':'Resultado primario y financiero','billones de '+(real?'pesos de '+_tsMes(F.last):'pesos')+(acu?'':'; lo que separa a uno del otro son los intereses'))
+    +'<div class="ts-leg" id="ts-leg-f"></div><div class="ts-cv" style="height:280px"><canvas id="ts-ch-f" role="img" aria-label="Resultado fiscal"></canvas></div>'+_tsAnios(F,real)+'</div>';
+
+  // ── fuentes ──
   var at=TES_DATA.ofi.pes.at.a[TES_DATA.corte.slice(0,4)];
-  h+='<div class="mc-foot"><p><b>Caja:</b> API del BCRA. El saldo en el Central es diario y sale con 2 o 3 días hábiles de demora. El saldo en bancos es el de la administración central, que solo se publica a fin de mes; no incluye organismos descentralizados, provincias ni empresas públicas.</p>'
+  h+='<details class="ts-src"'+(abierto?' open':'')+'><summary>Fuentes y cómo se calcula</summary><div><p><b>Caja:</b> API del BCRA. El saldo en el Central es diario y sale con 2 o 3 días hábiles de demora. El saldo en bancos es el de la administración central, que solo se publica a fin de mes; no incluye organismos descentralizados, provincias ni empresas públicas. La parte en moneda extranjera se pasa a dólares con el A3500 del mismo día. No cuenta como caja la plata acordada que todavía no entró, ni la que tiene el Banco Central (reservas, swap con China).</p>'
     +'<p><b>Vencimientos en pesos:</b> monto en circulación de cada bono según la planilla de deuda de Finanzas al '+_tsFe(TES_DATA.corte)+', actualizado con las licitaciones hasta el '+_tsFe(TES_DATA.ultimaLic)+' y con los canjes que muestra el boletín mensual al '+_tsFe(TES_DATA.boletin)+'. Tasa fija es el pago exacto; CER, TAMAR y dólar linked usan las proyecciones de Variables, y los duales pagan la mejor de sus dos patas. Es el total bruto: incluye lo que tienen el BCRA y otros organismos públicos, que suelen renovarlo.</p>'
     +'<p><b>Otros en pesos, y todo lo que se paga en dólares:</b> perfil de Finanzas con la deuda al '+_tsFe(TES_DATA.corte)+(TES_DATA.ao29?', más el AO29, emitido después':'')+'. Falta lo que se haya tomado desde esa fecha con organismos'+(at?', y los adelantos del BCRA que vencían en el segundo semestre de '+TES_DATA.corte.slice(0,4)+' ('+_tsPes(at[0]*TES_DATA.tc)+') se renovaron sin que se publique la nueva fecha':'')+'. Los pagos del mes en curso no figuran.</p>'
     +(V.sin.length?'<p><b>Sin monto todavía:</b> '+V.sin.join(', ')+'.</p>':'')
-    +'<p><b>Resultado fiscal:</b> Secretaría de Hacienda (IMIG)'+(TES_DATA.fiscalFuente?'; último mes de la <a href="'+TES_DATA.fiscalFuente+'" target="_blank" rel="noopener" style="color:var(--bl)">planilla oficial</a>':'')+'. Los pesos constantes usan el IPC del INDEC.</p></div>';
+    +'<p><b>Resultado fiscal:</b> Secretaría de Hacienda (IMIG)'+(TES_DATA.fiscalFuente?'; último mes de la <a href="'+TES_DATA.fiscalFuente+'" target="_blank" rel="noopener" style="color:var(--bl)">planilla oficial</a>':'')+'. Los pesos constantes usan el IPC del INDEC.</p></div></details>';
   root.innerHTML=h;
-  _tsDrawCaja('cp',cB,cK);_tsDrawCaja('cd',cB,cK);_tsDrawV(V,'pes',on);_tsDrawV(V,'usd',on);_tsDrawFis(F,real,acu);
+  _tsDrawCaja('cp');_tsDrawCaja('cd');_tsDrawV(V,'pes',on);_tsDrawV(V,'usd',on);_tsDrawFis(F,real,acu);
+}
+// Próximas fechas con bonos del modelo (fecha exacta)
+function _tsAgenda(V){
+  var d={};V.rows.forEach(function(r){if(!r.f)return;(d[r.f]=d[r.f]||[]).push(r);});
+  return '<div class="ts-ag">'+Object.keys(d).sort().slice(0,6).map(function(f,i){
+    var rs=d[f].sort(function(a,b){return b.p-a.p;}),t=rs.reduce(function(s,r){return s+r.p;},0),n=daysTo(f);
+    return '<div class="ts-a'+(i?'':' p')+'"><div class="ts-a-d">'+_tsDia(f)+'<span>'+(n<=0?'hoy':n===1?'mañana':'en '+n+' días')+'</span></div><div class="ts-a-v">$ '+_tsN(t/1e6,1)+'<small>bill.</small></div><div class="ts-a-n">'+rs.map(function(r){return r.n;}).join(' · ')+'</div>'
+      +'<div class="ts-a-b">'+rs.map(function(r){return '<i style="flex:'+(r.p/t).toFixed(4)+';background:'+_tsC(_tsCat('pes',r.k).c)+'" title="'+r.n+': '+_tsPes(r.p,2)+'"></i>';}).join('')+'</div></div>';}).join('')+'</div>';
 }
 function _tsSelP(P,g,V){var s=TES_SEL[g];if(s&&P.ps.indexOf(s)>=0)return s;return P.ps.filter(function(p){return p>V.mes||p.length===4;})[0]||P.ps[0];}
 function _tsDet(V,g,on){
-  var P=_tsPer(V,g),s=_tsSelP(P,g,V),rs=V.rows.filter(function(r){return r.g===g&&on(r)&&P.of(r)===s;}),ag={},out=[];
+  var P=_tsPer(V,g),s=_tsSelP(P,g,V),rs=V.rows.filter(function(r){return r.g===g&&on(r)&&P.of(r)===s;}),ag={},out=[],pes=g==='pes';
   rs.forEach(function(r){
     if(!r.ofi){out.push(r);return;}
-    var cat=TES_CAT[g].filter(function(c){return c.k===r.k;})[0],n=r.ao?'BONAR 2029 (AO29)':(r.n||cat.n),a=ag[n];
+    var cat=_tsCat(g,r.k),n=r.ao?'BONAR 2029 (AO29)':(r.n||cat.n),a=ag[n];
     if(!a){a=ag[n]={k:r.k,n:n,p:0,cap:0,int:0,ofi:true};out.push(a);} a.p+=r.p;a.cap+=r.cap;a.int+=r.int;
   });
-  out=out.filter(function(r){return Math.abs(r.p)>=(g==='pes'?5000:0.5);}).sort(function(a,b){return b.p-a.p;});
-  var tot=out.reduce(function(t,r){return t+r.p;},0),MX=9,mas=out.slice(MX),m=mas.reduce(function(t,r){return t+r.p;},0);
-  function sw(r){return '<i class="mc-sw" style="background:'+_tsC(TES_CAT[g].filter(function(c){return c.k===r.k;})[0].c)+'"></i>';}
-  var t='<div class="mc-scroll" style="border-top:1px solid var(--bd-soft)"><table class="mc-tbl" style="min-width:0"><thead><tr><th class="l">'+P.l(s).replace(/^./,function(c){return c.toUpperCase();})+'</th>'
-    +(g==='pes'?'<th class="ts-hm">Vence</th><th class="ts-hm">En circulación</th>':'<th class="ts-hm">Capital</th><th class="ts-hm">Intereses</th>')+'<th>Pago</th><th>%</th></tr></thead><tbody>';
-  out.slice(0,MX).forEach(function(r){
-    t+='<tr><td class="l" style="white-space:normal"><span class="mc-nm">'+sw(r)+'<span>'+r.n+(r.canje?' <span class="ts-tag" title="Incluye un canje por fuera de las licitaciones: monto aproximado, según el boletín mensual">con canje</span>':'')+'</span></span></td>'
-      +(g==='pes'?'<td class="ts-hm">'+(r.f?_tsFe(r.f):'—')+'</td><td class="ts-hm">'+(r.vno?(r.usd?_tsUsd(r.vno):_tsPes(r.vno)):'—')+'</td>':'<td class="ts-hm">'+_tsN(r.cap,0)+'</td><td class="ts-hm">'+_tsN(r.int,0)+'</td>')
-      +'<td><b>'+(g==='pes'?_tsPes(r.p,2):_tsN(r.p,0))+'</b>'+(r.ex||g==='usd'?'':'<span class="mc-est" title="Estimado con las proyecciones del modelo">*</span>')+'</td><td>'+_tsN(tot?r.p/tot*100:0,0)+'%</td></tr>';
-  });
-  if(mas.length)t+='<tr><td class="l">Otros '+mas.length+'</td><td class="ts-hm"></td><td class="ts-hm"></td><td><b>'+(g==='pes'?_tsPes(m,2):_tsN(m,0))+'</b></td><td>'+_tsN(tot?m/tot*100:0,0)+'%</td></tr>';
-  t+='<tr class="tot"><td class="l">Total</td><td class="ts-hm"></td><td class="ts-hm"></td><td>'+(g==='pes'?_tsPes(tot,2):_tsN(tot,0))+'</td><td>100%</td></tr></tbody></table></div>';
-  return t+(g==='pes'?'<div class="mc-check"><span><span class="mc-est">*</span> estimado con las proyecciones de Variables</span></div>':'');
+  out=out.filter(function(r){return Math.abs(r.p)>=(pes?5000:0.5);}).sort(function(a,b){return b.p-a.p;});
+  var tot=out.reduce(function(t,r){return t+r.p;},0),MX=6,ver=out.length>MX+1?out.slice(0,MX):out,mas=out.slice(ver.length),mx=out.length?out[0].p:1;
+  function fila(n,k,c1,c2,p,est,tag){var pc=tot?p/tot*100:0,col=k?_tsC(_tsCat(g,k).c):'var(--ts-gr)';
+    return '<tr><td class="l"><span class="nm">'+(k?'<i class="ts-dot" style="background:'+col+'"></i>':'')+'<span>'+n+(tag||'')+'</span></span></td><td class="m ts-hm">'+c1+'</td><td class="m ts-hm">'+c2+'</td><td><b>'+(pes?_tsN(p/1e6,2):_tsN(p,0))+'</b>'+(est?'<span class="mc-est" title="Estimado con las proyecciones del modelo">*</span>':'')+'</td>'
+      +'<td class="w" title="'+_tsN(pc,1)+'% del total">'+(k?'<span class="ts-bar"><i style="width:'+Math.max(2,Math.min(100,p/mx*100)).toFixed(0)+'%;background:'+col+'"></i></span>':'<span style="color:var(--mu);font-weight:500">'+_tsN(pc,0)+'%</span>')+'</td></tr>';}
+  var hayE=false,t='<div class="ts-det"><div class="ts-det-h"><b>'+P.l(s).replace(/^./,function(c){return c.toUpperCase();})+'</b><span>'+_tsF(g,tot)+'</span></div><table class="ts-tb"><thead><tr><th class="l"></th>'
+    +(pes?'<th class="ts-hm">Vence</th><th class="ts-hm">En circulación</th><th>Pago, bill. $</th>':'<th class="ts-hm">Capital</th><th class="ts-hm">Intereses</th><th>Pago, USD M</th>')+'<th></th></tr></thead><tbody>';
+  ver.forEach(function(r){var est=pes&&!r.ex;if(est)hayE=true;
+    t+=fila(r.n,r.k,pes?(r.f?_tsDia(r.f):'—'):_tsN(r.cap,0),pes?(r.vno?(r.usd?_tsUsd(r.vno):_tsPes(r.vno)):'—'):_tsN(r.int,0),r.p,est,r.canje?' <span class="ts-tag" title="Incluye un canje por fuera de las licitaciones: monto aproximado, según el boletín mensual">con canje</span>':'');});
+  if(mas.length)t+=fila('Otros '+mas.length,null,'','',mas.reduce(function(x,r){return x+r.p;},0),false);
+  return t+'</tbody></table>'+(hayE?'<div class="ts-min"><span class="mc-est">*</span> estimado con las proyecciones de Variables</div>':'')+'</div>';
 }
-function _tsCob(V,on,bp,kp,bd,bdU,kd,kdU,cB,cK){
+function _tsCob(V,on,bp,kp,bdU,kdU){
   if(!bp||!kp)return '';
-  var ms=V.meses.slice(0,3),h='<div class="ts-sec"><b>Caja contra vencimientos</b><span class="d">cuánto de lo que vence podría pagar con lo que tiene hoy, sin renovar nada</span></div><div class="ts-2">';
+  var ms=V.meses.slice(0,3),h=_tsSec('¿Alcanza la caja?','cuánto de lo que vence podría pagar con lo que tiene hoy, sin renovar nada')+'<div class="ts-2">';
   ['pes','usd'].forEach(function(g){
-    var a=g==='pes'?bp[1]:bdU,b=g==='pes'?kp[1]:kdU,caja=a+b,ac=[],t=0;
+    var caja=g==='pes'?bp[1]+kp[1]:bdU+kdU,ac=[],t=0;
     ms.forEach(function(q){V.rows.forEach(function(r){if(r.g===g&&on(r)&&r.q===q)t+=r.p;});ac.push(t);});
-    var mx=Math.max(caja,t)||1;
-    function fila(n,s,bars,v){return '<div class="ts-cr"><span class="n">'+n+(s?'<small>'+s+'</small>':'')+'</span><span class="b">'+bars.map(function(x){return '<i style="width:'+(x[0]/mx*100).toFixed(1)+'%;background:'+x[1]+'" title="'+x[2]+'"></i>';}).join('')+'</span><span class="v">'+_tsF(g,v)+'</span></div>';}
-    var gris=_tsLt()?'#7A8C9E':'#8296AA';
-    h+='<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">'+(g==='pes'?'En pesos':'En dólares y otras monedas')+'</span></div><div class="ts-leg"><span><i style="background:'+_tsC(cB)+'"></i>Caja en el Banco Central</span><span><i style="background:'+_tsC(cK)+'"></i>Caja en bancos</span><span><i style="background:'+gris+'"></i>Vencimientos</span></div><div class="ts-cob">'
-      +fila('Caja','bancos al '+_tsFe(kp[0]),[[a,_tsC(cB),'Banco Central: '+_tsF(g,a)],[b,_tsC(cK),'Bancos: '+_tsF(g,b)]],caja)
-      +ms.map(function(q,i){return fila(i?'Hasta '+_tsMes(q):'En '+_tsMes(q),i?'acumulado':'',[[ac[i],gris,_tsF(g,ac[i])]],ac[i]);}).join('')
-      +'<div class="ts-read">La caja equivale al <b>'+_tsN(caja/ac[0]*100,0)+'%</b> de lo que vence en '+_tsMesL(ms[0])+' y al <b>'+_tsN(caja/t*100,0)+'%</b> de lo que vence hasta '+_tsMesL(ms[ms.length-1])+'.</div></div></div>';
+    h+='<div class="mc-card"><div class="ts-cob"><div class="ts-cbig"><b>'+_tsN(Math.min(999,caja/ac[0]*100),0)+'%</b><span>de lo que vence '+(g==='pes'?'en pesos':'en dólares')+' en '+_tsMesL(ms[0])+' está cubierto con '+_tsF(g,caja).replace(/ /g,'\u00a0')+' de caja</span></div>'
+      +ms.map(function(q,i){var pc=ac[i]?Math.min(100,caja/ac[i]*100):100;
+        return '<div class="ts-cr"><div class="h"><span>'+(i?_tsMesL(ms[0]).split(' ')[0].replace(/^./,function(c){return c.toUpperCase();})+' a '+_tsMesL(q):_tsMesL(q).replace(/^./,function(c){return c.toUpperCase();}))+' <em>'+(pc>=100?'':'faltan '+_tsF(g,ac[i]-caja).replace(/ /g,'\u00a0'))+'</em></span><b>'+_tsF(g,ac[i])+'</b></div>'
+          +'<div class="ts-tr" style="width:'+Math.max(18,ac[i]/t*100).toFixed(1)+'%"><i style="width:'+pc.toFixed(1)+'%">'+(pc>=16?_tsN(pc,0)+'%':'')+'</i></div></div>';}).join('')+'</div></div>';
   });
   return h+'</div>';
 }
-function _tsFisTbl(F,real){
+function _tsAnios(F,real){
   var ys={};F.qs.forEach(function(q){var y=q.slice(0,4),f=real?F.f(q):1;ys[y]=ys[y]||[0,0,0];ys[y][0]+=F.m[q][0]*f;ys[y][1]+=F.m[q][1]*f;ys[y][2]++;});
-  return '<div class="mc-scroll" style="border-top:1px solid var(--bd-soft)"><table class="mc-tbl" style="min-width:0"><thead><tr><th class="l">Año</th><th>Primario</th><th>Intereses</th><th>Financiero</th></tr></thead><tbody>'
-    +Object.keys(ys).sort().reverse().map(function(y){var v=ys[y];return '<tr><td class="l"><b>'+y+'</b>'+(v[2]<12?' <span class="ts-tag">'+v[2]+' meses</span>':'')+'</td><td>'+_tsPes(v[0])+'</td><td>'+_tsPes(v[0]-v[1])+'</td><td><b>'+_tsPes(v[1])+'</b></td></tr>';}).join('')+'</tbody></table></div>';
+  return '<div class="ts-ys">'+Object.keys(ys).sort().slice(-3).map(function(y){var v=ys[y],i=v[0]-v[1],ok=v[0]>0&&v[1]>=0;
+    return '<div class="ts-y"><div class="ts-y-h">'+y+(v[2]<12?' <span class="ts-tag">'+v[2]+' meses</span>':'')+'</div>'
+      +(ok?'<div class="ts-split"><i style="flex:'+(i/v[0]).toFixed(4)+';background:var(--ts-gr)"></i><i style="flex:'+(v[1]/v[0]).toFixed(4)+';background:var(--ts-g)"></i></div>':'')
+      +'<div class="ts-ln"><i class="ts-dot" style="background:var(--ts-b);opacity:.45"></i><span>Primario</span><b>'+_tsPes(v[0])+'</b></div><div class="ts-ln"><i class="ts-dot" style="background:var(--ts-gr)"></i><span>Intereses</span><b>'+_tsPes(i)+'</b></div>'
+      +'<div class="ts-ln"><i class="ts-dot" style="background:var(--ts-g)"></i><span>Financiero</span><b>'+_tsPes(v[1])+'</b></div></div>';}).join('')+'</div>';
 }
 
 // ── Gráficos ────────────────────────────────────────────────────────────────
-function _tsBase(){var lt=_tsLt();return {lt:lt,sup:lt?'#FFFFFF':'#0F1C2B',txt:lt?'#132536':'#DCE6F0',axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.10)':'rgba(140,180,220,.10)',zero:lt?'rgba(30,60,100,.45)':'rgba(203,217,231,.35)',
-  tip:{backgroundColor:lt?'rgba(255,255,255,.97)':'rgba(7,15,26,.95)',titleColor:lt?'#1A2C3D':'#E8EEF4',bodyColor:lt?'#1A2C3D':'#E8EEF4',footerColor:lt?'#1A2C3D':'#E8EEF4',borderColor:lt?'rgba(140,180,220,.6)':'rgba(36,58,82,1)',borderWidth:1,padding:10,boxWidth:8,boxHeight:8}};}
+function _tsVar(n){try{return getComputedStyle(document.getElementById('tab-tesoro')).getPropertyValue(n).trim();}catch(e){return '#8296AA';}}
+function _tsBase(){var lt=_tsLt();return {lt:lt,sup:lt?'#FFFFFF':'#0F1C2B',txt:lt?'#132536':'#E3ECF5',axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.08)':'rgba(140,180,220,.08)',zero:lt?'rgba(30,60,100,.40)':'rgba(203,217,231,.32)',
+  tip:{backgroundColor:lt?'rgba(255,255,255,.98)':'rgba(7,15,26,.96)',titleColor:lt?'#132536':'#F1F6FB',bodyColor:lt?'#132536':'#E3ECF5',footerColor:lt?'#132536':'#F1F6FB',titleFont:{size:12,weight:'700'},bodyFont:{size:12},footerFont:{size:12,weight:'700'},bodySpacing:5,cornerRadius:9,
+    borderColor:lt?'rgba(140,180,220,.6)':'rgba(60,90,120,.9)',borderWidth:1,padding:12,boxWidth:9,boxHeight:9,boxPadding:4,usePointStyle:false}};}
 function _tsNew(id,cfg){if(TES_CH[id]){try{TES_CH[id].destroy();}catch(e){}TES_CH[id]=null;}
   var cv=document.getElementById('ts-ch-'+id);if(!cv||typeof Chart==='undefined')return null;
-  cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:16,right:8}}},cfg.options);
+  cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{top:20,right:6}}},cfg.options);
   return TES_CH[id]=new Chart(cv.getContext('2d'),cfg);}
-function _tsY(B,f){return {border:{display:false},grid:{color:function(c){return c.tick&&c.tick.value===0?B.zero:B.grid;}},ticks:{color:B.axis,font:{size:11,weight:'600'},maxTicksLimit:7,callback:f}};}
-function _tsDrawCaja(id,cB,cK){
-  if(!TES_LIVE)return; var B=_tsBase(),usd=id==='cd',R=TES_LIVE.raw,hoy=_mcDn(_mcIsoToday());
+function _tsY(B,f){return {border:{display:false},grid:{drawTicks:false,color:function(c){return c.tick&&c.tick.value===0?B.zero:B.grid;}},ticks:{padding:8,color:B.axis,font:{size:11,weight:'500'},maxTicksLimit:6,callback:f}};}
+// línea vertical al pasar el mouse y etiqueta con el último valor de cada serie
+function _tsGuia(B,fmt){return {id:'tsGuia',afterDatasetsDraw:function(ch){
+  var c=ch.ctx,a=ch.chartArea,act=ch.tooltip&&ch.tooltip._active;
+  if(act&&act.length){c.save();c.strokeStyle=B.zero;c.lineWidth=1;c.beginPath();c.moveTo(act[0].element.x,a.top);c.lineTo(act[0].element.x,a.bottom);c.stroke();c.restore();}
+  // etiquetas en el margen derecho, a la altura del último valor
+  var L=[];ch.data.datasets.forEach(function(d,i){var m=ch.getDatasetMeta(i),n=m.data.length;if(n)L.push({p:m.data[n-1],t:fmt(d.data[n-1].y),c:d.borderColor,y:m.data[n-1].y});});
+  L.sort(function(u,v){return u.y-v.y;});
+  if(L.length>1&&L[1].y-L[0].y<23){var md=(L[0].y+L[1].y)/2;L[0].y=md-11.5;L[1].y=md+11.5;}
+  if(L.length&&L[L.length-1].y>a.bottom-9){var df=L[L.length-1].y-(a.bottom-9);L.forEach(function(o){o.y-=df;});}
+  c.save();c.font='800 11.5px Inter, sans-serif';c.textBaseline='middle';c.textAlign='left';
+  L.forEach(function(o){var w=c.measureText(o.t).width+13,x=a.right+8;
+    c.globalAlpha=.5;c.strokeStyle=o.c;c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(o.p.x+6,o.p.y);c.lineTo(x,o.y);c.stroke();c.setLineDash([]);c.globalAlpha=1;
+    c.fillStyle=_ipcRGB(o.c,B.lt?.14:.22);c.beginPath();if(c.roundRect)c.roundRect(x,o.y-10,w,20,6);else c.rect(x,o.y-10,w,20);c.fill();
+    c.fillStyle=B.txt;c.fillText(o.t,x+6.5,o.y+.5);
+    c.beginPath();c.arc(o.p.x,o.p.y,4.5,0,7);c.fillStyle=o.c;c.fill();c.lineWidth=2;c.strokeStyle=B.sup;c.stroke();});c.restore();}};}
+function _tsDrawCaja(id){
+  if(!TES_LIVE)return; var B=_tsBase(),usd=id==='cd',R=TES_LIVE.raw,hoy=_mcDn(_mcIsoToday()),cb=_tsVar('--ts-b'),ck=_tsVar('--ts-k');
   var d0=TES_STATE.rango==='6m'?hoy-183:TES_STATE.rango==='1a'?hoy-366:_mcDn('2024-01-01');
   function pts(rows){return (rows||[]).filter(function(r){return _mcDn(r[0])>=d0;}).map(function(r){var v=usd?r[1]/_tsTcAl(r[0]):r[1]/1e6;return {x:_mcDn(r[0]),y:isFinite(v)?v:null};});}
-  var a=pts(usd?R.bcraD:R.bcraP),b=pts(usd?R.bcoD:R.bcoP),m0=_mcMi(d0),n=Math.max(1,Math.ceil((_mcMi(hoy)-m0)/(window.innerWidth<=600?5:9)));
-  _tsNew(id,{type:'line',data:{datasets:[
-      {label:'En el Banco Central',data:a,borderColor:_tsC(cB),backgroundColor:_tsC(cB),borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0},
-      {label:'En bancos',data:b,borderColor:_tsC(cK),backgroundColor:_tsC(cK),borderWidth:2,pointRadius:TES_STATE.rango==='all'?3:4,pointBorderColor:B.sup,pointBorderWidth:1.5,pointHoverRadius:5,tension:0}]},
-    options:{interaction:{mode:'nearest',axis:'x',intersect:false},
+  var m0=_mcMi(d0),n=Math.max(1,Math.ceil((_mcMi(hoy)-m0)/(window.innerWidth<=600?5:8)));
+  _tsNew(id,{type:'line',plugins:[_tsGuia(B,function(v){return usd?_tsN(v,0):_tsN(v,v<9.95?2:1);})],data:{datasets:[
+      {label:'Banco Central',data:pts(usd?R.bcraD:R.bcraP),borderColor:cb,borderWidth:2,borderJoinStyle:'round',pointRadius:0,pointHoverRadius:4,pointHoverBackgroundColor:cb,tension:0,fill:'origin',
+        backgroundColor:function(c){var a=c.chart.chartArea;if(!a)return 'transparent';var g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,_ipcRGB(cb,B.lt?.22:.32));g.addColorStop(1,_ipcRGB(cb,.02));return g;}},
+      {label:'Bancos',data:pts(usd?R.bcoD:R.bcoP),borderColor:ck,backgroundColor:ck,borderWidth:2,pointRadius:TES_STATE.rango==='all'?2.5:4,pointBorderColor:B.sup,pointBorderWidth:1.5,pointHoverRadius:5,tension:0}]},
+    options:{layout:{padding:{top:14,right:54}},interaction:{mode:'nearest',axis:'x',intersect:false},
       plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return i.length?_mcFmt(i[0].parsed.x):'';},label:function(c){return ' '+c.dataset.label+': '+(usd?_tsUsd(c.parsed.y):_tsPes(c.parsed.y*1e6,2));}}})},
       scales:{x:{type:'linear',min:d0,max:hoy,grid:{display:false},border:{display:false},afterBuildTicks:function(ax){var t=[];for(var m=m0+1;m<=_mcMi(hoy);m+=n)t.push({value:_mcMonStart(m)});ax.ticks=t;},
-          ticks:{color:B.axis,font:{size:11,weight:'600'},maxRotation:0,autoSkip:false,callback:function(v){return _mcMonLbl(_mcMi(v));}}},
-        y:Object.assign({beginAtZero:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
+          ticks:{color:B.axis,font:{size:11,weight:'500'},maxRotation:0,autoSkip:false,callback:function(v){return _mcMonLbl(_mcMi(v));}}},
+        y:Object.assign({beginAtZero:true,grace:'6%'},_tsY(B,function(v){return _tsN(v,0);}))}}});
 }
-function _tsTot(g,B,sel){return {id:'tsTot',afterDatasetsDraw:function(ch){   // total arriba de cada barra
-  var c=ch.ctx,x=ch.scales.x,y=ch.scales.y,n=ch.data.labels.length;c.save();c.textAlign='center';c.textBaseline='bottom';
-  var an=x.width/n; c.font='700 '+(an<34?9.5:11)+'px Inter, sans-serif';
-  for(var i=0;i<n;i++){var t=0;ch.data.datasets.forEach(function(d){t+=d.data[i]||0;});if(!t)continue;c.fillStyle=i===sel?B.txt:B.axis;c.fillText(g==='pes'?_tsN(t,1):_tsN(t,0),x.getPixelForValue(i),y.getPixelForValue(t)-4);}
-  c.restore();}};}
+// columna elegida resaltada y total arriba de cada barra
+function _tsTot(g,B,sel){return {id:'tsTot',
+  beforeDatasetsDraw:function(ch){if(sel<0)return;var c=ch.ctx,x=ch.scales.x,a=ch.chartArea,w=x.width/ch.data.labels.length,cx=x.getPixelForValue(sel);
+    c.save();c.fillStyle=B.lt?'rgba(28,111,194,.09)':'rgba(120,170,230,.12)';c.beginPath();var ww=Math.min(w-2,64);if(c.roundRect)c.roundRect(cx-ww/2,a.top-18,ww,a.bottom-a.top+18,8);else c.rect(cx-ww/2,a.top-18,ww,a.bottom-a.top+18);c.fill();c.restore();},
+  afterDatasetsDraw:function(ch){var c=ch.ctx,x=ch.scales.x,y=ch.scales.y,n=ch.data.labels.length,an=x.width/n;c.save();c.textAlign='center';c.textBaseline='bottom';
+    for(var i=0;i<n;i++){var t=0;ch.data.datasets.forEach(function(d){t+=d.data[i]||0;});if(!t)continue;
+      c.font=(i===sel?'800 ':'600 ')+(an<30?9:an<44?10.5:11.5)+'px Inter, sans-serif';c.fillStyle=i===sel?B.txt:B.axis;c.fillText(g==='pes'?_tsN(t,1):an<34&&t>=1000?_tsN(t/1000,1)+'k':_tsN(t,0),x.getPixelForValue(i),y.getPixelForValue(t)-4);}
+    c.restore();}};}
 function _tsDrawV(V,g,on){
   var B=_tsBase(),P=_tsPer(V,g),s=P.ps.indexOf(_tsSelP(P,g,V)),cs=TES_CAT[g].filter(function(c){return !TES_STATE.off[g+'.'+c.k];});
-  var ds=cs.map(function(c){return {label:c.n,stack:'v',maxBarThickness:30,backgroundColor:P.ps.map(function(p,i){return i===s?_tsC(c.c):_ipcRGB(_tsC(c.c),B.lt?.72:.70);}),borderColor:B.sup,borderWidth:{top:1.5,right:0,bottom:0,left:0},borderSkipped:false,
-    data:P.ps.map(function(p){var t=0;V.rows.forEach(function(r){if(r.g===g&&r.k===c.k&&P.of(r)===p)t+=r.p;});return g==='pes'?t/1e6:t;})};});
-  _tsNew('v'+g,{type:'bar',data:{labels:P.ps.map(P.lab),datasets:ds},plugins:[_tsTot(g,B,s)],
+  var M=cs.map(function(c){return P.ps.map(function(p){var t=0;V.rows.forEach(function(r){if(r.g===g&&r.k===c.k&&P.of(r)===p)t+=r.p;});return g==='pes'?t/1e6:t;});});
+  var mxT=Math.max.apply(null,P.ps.map(function(_,i){return M.reduce(function(a,r){return a+r[i];},0);}));
+  var top=P.ps.map(function(_,i){for(var k=M.length-1;k>=0;k--)if(M[k][i]>mxT*.004)return k;return 0;});
+  var ds=cs.map(function(c,k){var col=_tsC(c.c);return {label:c.n,stack:'v',maxBarThickness:34,categoryPercentage:.74,barPercentage:1,backgroundColor:col,hoverBackgroundColor:col,borderColor:B.sup,borderWidth:{top:1.5,right:0,bottom:0,left:0},borderSkipped:false,
+    borderRadius:function(x){return top[x.dataIndex]===k?{topLeft:6,topRight:6,bottomLeft:0,bottomRight:0}:0;},data:M[k]};});
+  var lab=P.ps.map(function(p,i){if(p.length===4)return P.lab(p);var m=_TS_MES[+p.slice(5,7)-1].slice(0,3);return (i===0||p.slice(5)==='01')?[m,p.slice(0,4)]:[m,''];});
+  _tsNew('v'+g,{type:'bar',data:{labels:lab,datasets:ds},plugins:[_tsTot(g,B,s)],
     options:{interaction:{mode:'index',intersect:false},onClick:function(e,el,ch){var i=el.length?el[0].index:null;if(i==null)return;TES_SEL[g]=P.ps[i];renderTesoro();},
       onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
-      plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{filter:function(c){return c.raw>0;},itemSort:function(a,b){return b.raw-a.raw;},callbacks:{title:function(i){return i.length?P.l(P.ps[i[0].dataIndex]):'';},
+      plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{filter:function(c){return c.raw>0;},itemSort:function(a,b){return b.raw-a.raw;},callbacks:{title:function(i){return i.length?P.l(P.ps[i[0].dataIndex]).replace(/^./,function(c){return c.toUpperCase();}):'';},
         label:function(c){return ' '+c.dataset.label+': '+(g==='pes'?_tsPes(c.raw*1e6,2):_tsUsd(c.raw));},footer:function(i){var t=i.reduce(function(a,c){return a+c.raw;},0);return 'Total: '+(g==='pes'?_tsPes(t*1e6,2):_tsUsd(t));}}})},
-      scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:function(c){return c.index===s?B.txt:B.axis;},font:{size:11,weight:'600'},maxRotation:60,autoSkip:false}},y:Object.assign({stacked:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
+      scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:function(c){return c.index===s?B.txt:B.axis;},font:function(c){return {size:window.innerWidth<=600?10:11.5,weight:c.index===s?'800':'500'};},maxRotation:0,autoSkip:false}},y:Object.assign({stacked:true},_tsY(B,function(v){return _tsN(v,0);}))}}});
 }
 function _tsDrawFis(F,real,acu){
-  var B=_tsBase(),lg=document.getElementById('ts-leg-f'),ds,lab,leg;
+  var B=_tsBase(),lg=document.getElementById('ts-leg-f'),cb=_tsVar('--ts-b'),cg=_tsVar('--ts-g'),ds,lab,leg,tick;
   function v(q,i){return F.m[q][i]*(real?F.f(q):1)/1e6;}
   if(!acu){
-    var c1=_tsC(['#3F8AE0','#1C6FC2']),c2=_tsC(['#17A88E','#0E8E7E']);lab=F.qs.map(_tsMes);
-    ds=[{label:'Primario',data:F.qs.map(function(q){return v(q,0);}),backgroundColor:c1,borderRadius:3,maxBarThickness:14,categoryPercentage:.8,barPercentage:.9},
-        {label:'Financiero',data:F.qs.map(function(q){return v(q,1);}),backgroundColor:c2,borderRadius:3,maxBarThickness:14,categoryPercentage:.8,barPercentage:.9}];
-    leg=[['Primario (antes de intereses)',c1,''],['Financiero (después de intereses)',c2,'']];
+    var pal=_ipcRGB(cb,B.lt?.38:.45);lab=F.qs.map(_tsMes);
+    // el financiero va delante del primario: lo que asoma del primario son los intereses
+    ds=[{label:'Financiero',data:F.qs.map(function(q){return v(q,1);}),backgroundColor:cg,borderRadius:3,grouped:false,categoryPercentage:.78,barPercentage:.46,maxBarThickness:12,order:1},
+        {label:'Primario',data:F.qs.map(function(q){return v(q,0);}),backgroundColor:pal,borderRadius:5,grouped:false,categoryPercentage:.78,barPercentage:1,maxBarThickness:26,order:2}];
+    leg=[['Primario, antes de intereses',pal,''],['Financiero, después de intereses',cg,'']];
+    tick=function(val,i){var q=F.qs[i],m=+q.slice(5),chico=window.innerWidth<=600;if(m===1)return [_TS_MES[0].slice(0,3),q.slice(0,4)];return (chico?m===7:m%3===1)?[_TS_MES[m-1].slice(0,3),'']:'';};
   } else {
     var ys=[];F.qs.forEach(function(q){var y=q.slice(0,4);if(ys.indexOf(y)<0)ys.push(y);});
-    var pal=[['#8296AA','#8A9BAC'],['#D98324','#C06A00'],['#3F8AE0','#1C6FC2']];lab=_TS_MES.map(function(m){return m.slice(0,3);});leg=[];
-    ds=ys.map(function(y,k){var col=_tsC(pal[Math.max(0,k-ys.length+3)]),t=0;leg.push([y,col,'ln']);
-      return {type:'line',label:y,borderColor:col,backgroundColor:col,borderWidth:k===ys.length-1?2.6:2,pointRadius:k===ys.length-1?3:0,pointHoverRadius:4,tension:0,
+    var pc=[_tsVar('--ts-gr'),_tsVar('--ts-k'),cb];lab=_TS_MES.map(function(m){return m.slice(0,3);});leg=[];
+    ds=ys.map(function(y,k){var col=pc[Math.max(0,k-ys.length+3)],t=0,ul=k===ys.length-1;leg.push([y,col,'ln']);
+      return {type:'line',label:y,borderColor:col,backgroundColor:col,borderWidth:ul?3:2,pointRadius:ul?3.5:0,pointBorderColor:B.sup,pointBorderWidth:1.5,pointHoverRadius:5,tension:0,
         data:lab.map(function(_,i){var q=y+'-'+String(i+1).padStart(2,'0');if(!F.m[q])return null;t+=v(q,TES_STATE.fisM==='prim'?0:1);return t;})};});
+    tick=function(val,i){return lab[i];};
   }
   if(lg)lg.innerHTML=leg.map(function(l){return '<span><i class="'+l[2]+'" style="background:'+l[1]+'"></i>'+l[0]+'</span>';}).join('');
   _tsNew('f',{type:'bar',data:{labels:lab,datasets:ds},options:{interaction:{mode:'index',intersect:false},
-    plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return i.length?(acu?'Enero a '+_TS_MES[i[0].dataIndex]:_tsMesL(F.qs[i[0].dataIndex])):'';},label:function(c){return c.raw==null?'':' '+c.dataset.label+': '+_tsPes(c.raw*1e6,2);},
-      footer:function(i){return acu||i.length<2?'':'Intereses: '+_tsPes((i[0].raw-i[1].raw)*1e6,2);}}})},
-    scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11,weight:'600'},maxRotation:0,autoSkip:true,maxTicksLimit:12}},y:_tsY(B,function(x){return _tsN(x,Math.abs(x%1)>0.01?1:0);})}}});
+    plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{itemSort:function(a,b){return acu?b.datasetIndex-a.datasetIndex:b.datasetIndex-a.datasetIndex;},callbacks:{title:function(i){return i.length?(acu?'Enero a '+_TS_MES[i[0].dataIndex]:_tsMesL(F.qs[i[0].dataIndex]).replace(/^./,function(c){return c.toUpperCase();})):'';},label:function(c){return c.raw==null?'':' '+c.dataset.label+': '+_tsPes(c.raw*1e6,2);},
+      footer:function(i){if(acu||i.length<2)return '';var q=F.qs[i[0].dataIndex];return 'Intereses: '+_tsPes((v(q,0)-v(q,1))*1e6,2);}}})},
+    scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11.5,weight:'500'},maxRotation:0,autoSkip:false,callback:tick}},y:_tsY(B,function(x){return _tsN(x,Math.abs(x%1)>0.01?1:0);})}}});
 }
 // Si cambia el tema claro/oscuro, redibujar con la paleta correcta
 (function(){
