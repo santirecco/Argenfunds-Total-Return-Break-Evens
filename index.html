@@ -4118,18 +4118,26 @@ body.light-mode .bc-kp{background:linear-gradient(160deg,rgba(31,95,168,.08),tra
 .bc-kp .v{font-size:32px;font-weight:700;letter-spacing:-1.1px;line-height:1.15;color:var(--txt);margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bc-kp .v small{font-size:14px;font-weight:600;letter-spacing:0;color:var(--mu);margin-right:6px}
 .bc-kp .d{font-size:11.5px;font-weight:500;color:var(--mu)}
-.bc-nt{border-top:1px solid var(--bd-soft);padding:10px 0 11px;margin-top:11px}
-.bc-nt .l{display:flex;align-items:center;gap:8px}
-.bc-kp .v2{font-size:25px;font-weight:700;letter-spacing:-.7px;line-height:1.2;color:var(--txt);margin-top:3px;font-variant-numeric:tabular-nums}
-.bc-kp .v2 small{font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--mu);margin-right:5px}
-.bc-nt .d b{font-weight:700}
+.bc-q:not(.ts-max){container-type:inline-size}
+.bc-q{background:linear-gradient(170deg,rgba(74,139,219,.10),transparent 46%),var(--c1)}
+.bc-q+.bc-q{background:linear-gradient(170deg,rgba(43,163,141,.11),transparent 46%),var(--c1)}
+body.light-mode .bc-q{background:linear-gradient(170deg,rgba(31,95,168,.07),transparent 46%),var(--c1)}
+body.light-mode .bc-q+.bc-q{background:linear-gradient(170deg,rgba(14,130,114,.07),transparent 46%),var(--c1)}
+.bc-qh{display:flex;align-items:flex-start;gap:10px 14px;padding:15px 18px 4px;flex-wrap:wrap}
+.bc-qh .l{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--txt)}
+.bc-qh .v{font-size:29px;font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--txt);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bc-qh .v small{font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--mu);margin-right:6px}
+.bc-qh .d{font-size:11.5px;font-weight:500;color:var(--mu);white-space:nowrap}
+.bc-qh .bc-dl{margin:3px 0 0;grid-template-columns:repeat(2,minmax(74px,auto))}
+.bc-qh .ct{display:flex;align-items:center;gap:7px;margin-left:auto}
+.bc-qh .ts-logo{margin:0 1px 0 0}
 .bc-dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0 9px}
 .bc-dl div{background:var(--ts-soft);border-radius:8px;padding:7px 10px 8px}
 .bc-dl b{display:block;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .bc-dl span{font-size:11px;font-weight:500;color:var(--mu)}
 #tab-bcra .up{color:var(--ts-up)}#tab-bcra .dn{color:var(--ts-dn)}
 .bc-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--bd-soft);font-size:12px;font-weight:600;color:var(--txt);line-height:1.3}
-.bc-f em,.bc-r em,.bc-tt em{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--mu)}
+.bc-f em,.bc-r em,.bc-tt em,.bc-cc em{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--mu)}
 .bc-f b{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ts-2 .bc-hd .ct{display:contents}
 .ts-2 .bc-hd .sg{order:3;flex:1 0 100%}
@@ -4154,13 +4162,16 @@ body.light-mode .bc-kp{background:linear-gradient(160deg,rgba(31,95,168,.08),tra
 .bc-r .b:before{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mu);opacity:.4}
 .bc-r .b i{position:absolute;top:0;height:8px;border-radius:2px}
 .bc-r>b{grid-row:1/3;grid-column:4;align-self:center;text-align:right;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bc-tt{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--mu);padding-top:9px;font-size:12.5px;font-weight:700;color:var(--txt)}
+.bc-cc{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--mu);padding:7px 0;font-size:12px;font-weight:600;color:var(--txt)}
+.bc-cc>b{font-size:13px;font-variant-numeric:tabular-nums}
+.bc-tt{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--bd-soft);padding-top:9px;font-size:12.5px;font-weight:700;color:var(--txt)}
 .bc-tt>b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ts-max .bc-kp{display:none}.ts-max .bc-hg,.ts-max .bc-bg{flex:1 1 auto}
 .ts-max .bc-dt{border-left:0;border-top:1px solid var(--bd-soft);display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 26px;flex:none}
 .ts-max .bc-dh{grid-column:1/-1}
 .ts-max .bc-hd .t{font-size:16px}.ts-max .bc-hd .s{font-size:12.5px}
 @media(max-width:1080px){.bc-57,.bc-bal.mc-card:not(.ts-max){grid-template-columns:minmax(0,1fr)}.bc-dt{border-left:0;border-top:1px solid var(--bd-soft)}.bc-r{padding:8px 0}}
+@container (max-width:545px){.bc-qh .f{flex:1 1 130px}.bc-qh .bc-dl{order:3;flex:1 0 100%;grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.bc-hero.mc-card:not(.ts-max){grid-template-columns:minmax(0,1fr)}.bc-kp{border-right:0;border-bottom:1px solid var(--bd-soft)}.bc-hd{padding:14px 14px 0;gap:8px 6px}.bc-hd .tt{flex:1 1 118px}.bc-hd .ct{display:contents}.bc-hd .sg{order:3;flex:1 0 100%}.bc-lead{margin:11px 14px 6px}.bc-dt{padding:14px 14px 12px}}
 </style>
 <div class="tab-content" id="tab-bcra"><div id="bc-root"></div></div>
@@ -4267,34 +4278,39 @@ function renderBcra(){
     +'<button type="button" class="mc-btn" '+(BC_BUSY?'disabled':'')+' onclick="BC_ERR=null;bcFetch(true)">Actualizar datos</button></span></div>';
   if(BC_ERR)h+='<div class="mc-note"><b>No se pudieron leer las reservas del BCRA</b> ('+String(BC_ERR.message||BC_ERR).replace(/</g,'&lt;')+'). '+(L?'Se muestran las últimas guardadas.':'El balance cambiario funciona igual.')+'</div>';
 
-  // ── reservas: cifra y gráfico en una sola pieza ──
+  // ── reservas: brutas y netas, lado a lado ──
   function fila(n,s,v,cl){return '<div class="bc-f"><span>'+n+'<em>'+s+'</em></span><b'+(cl?' class="'+cl+'"':'')+'>'+v+'</b></div>';}
-  function sg(v){return v==null?'—':(v>=0?'+':'−')+_tsN(Math.abs(v),0);}
-  function cl(v){return v==null?'':v>=0?'up':'dn';}
-  var cc=gu.bie+gu.ser+gu.ren,izq='<div class="bc-kp"><div class="l">Reservas internacionales brutas</div>';
-  if(L){
-    var R=L.raw,r=R.res[R.res.length-1],at=function(iso){var v=null;R.res.forEach(function(x){if(x[0]<=iso)v=x[1];});return v;},yy=r[0].slice(0,4),fin=at((+yy-1)+'-12-31'),r30=at(new Date((_mcDn(r[0])-30)*864e5).toISOString().slice(0,10));
-    var C=R.com,uc=C[C.length-1],mm=uc[0].slice(0,7);
-    var NT=_bcNetas(),nu=NT[NT.length-1],hN='',nAl=function(iso){var v=null;NT.forEach(function(x){if(x.f<=iso)v=x.n;});return v;};
-    if(nu){var n30=nu.n-nAl(new Date((_mcDn(nu.f)-30)*864e5).toISOString().slice(0,10)),nA=nu.n-nAl((+yy-1)+'-12-31');
-      hN='<div class="bc-nt"><div class="l">Reservas netas<span class="ts-tag">estimadas</span></div><div class="v2"><small>USD</small>'+_bcN(nu.n)+'</div><div class="d"><b class="'+cl(n30)+'">'+sg(n30)+'</b> en 30 días · <b class="'+cl(nA)+'">'+sg(nA)+'</b> en '+yy+'</div></div>';}
-    izq+='<div class="v"><small>USD</small>'+_tsN(r[1],0)+'</div><div class="d">millones, al '+_tsFe(r[0])+'</div><div class="bc-dl"><div><b class="'+cl(r[1]-r30)+'">'+sg(r[1]-r30)+'</b><span>en 30 días</span></div><div><b class="'+cl(r[1]-fin)+'">'+sg(r[1]-fin)+'</b><span>en '+yy+'</span></div></div>'+hN
-      +fila('Compras de '+_TS_MES[+mm.slice(5)-1],'al '+_tsFe(uc[0]).slice(0,5),_bcN(_bcSuma('com',mm+'-01')))+fila('Compras en '+mm.slice(0,4),'acumulado neto',_bcN(_bcSuma('com',mm.slice(0,4)+'-01-01')));
-  } else izq+='<div class="v" style="color:var(--mu)">'+(BC_BUSY?'…':'—')+'</div><div class="d">'+(BC_BUSY?'leyendo el BCRA':'sin datos')+'</div>';
-  izq+=fila('Cuenta corriente cambiaria',_tsMesL(u.q),sg(cc),cl(cc))+'</div>';
-  h+=_tsCard('bcres').replace('mc-card','mc-card bc-hero')+izq+'<div class="bc-hg">'+_bcHead('bcres','Evolución diaria','miles de millones de dólares',_bcSeg('rango',BC_STATE.rango,[['3m','3 meses'],['1a','1 año'],['all','Desde 2024']],'Período'))+_bcCv('bcres',258,'Reservas internacionales')+'</div></div>';
-
-  // ── de brutas a netas ──
+  function sg(v){return v==null||!isFinite(v)?'—':(v>=0?'+':'−')+_tsN(Math.abs(v),0);}
+  function cl(v){return v==null||!isFinite(v)?'':v>=0?'up':'dn';}
+  var cc=gu.bie+gu.ser+gu.ren,cR=_bcSeg('rango',BC_STATE.rango,[['3m','3 meses'],['1a','1 año'],['all','Desde 2024']],'Período');
+  // S: [[fecha, valor]]; compara el último dato con el de 30 días antes y con el cierre del año anterior
+  function cuadro(id,t,tag,S,lab){
+    var u=S[S.length-1],at=function(iso){var v=null;S.forEach(function(x){if(x[0]<=iso)v=x[1];});return v;},vacio='<span style="color:var(--mu)">'+(BC_BUSY?'…':'—')+'</span>',v30=null,vA=null,yy='';
+    if(u){yy=u[0].slice(0,4);var p30=at(new Date((_mcDn(u[0])-30)*864e5).toISOString().slice(0,10)),pA=at((+yy-1)+'-12-31');v30=p30==null?null:u[1]-p30;vA=pA==null?null:u[1]-pA;}
+    return _tsCard(id).replace('mc-card','mc-card bc-q')+'<div class="bc-qh"><div class="f"><div class="l">'+t+(tag?'<span class="ts-tag">'+tag+'</span>':'')+'</div><div class="v"><small>USD</small>'+(u?_bcN(u[1]):vacio)+'</div><div class="d">millones'+(u?', al '+_tsFe(u[0]):'')+'</div></div>'
+      +'<div class="bc-dl"><div><b class="'+cl(v30)+'">'+sg(v30)+'</b><span>en 30 días</span></div><div><b class="'+cl(vA)+'">'+sg(vA)+'</b><span>'+(yy?'en '+yy:'en el año')+'</span></div></div>'
+      +'<div class="ct"><img class="ts-logo" src="'+LOGO_LIGHT_B64+'" alt="Argenfunds">'+_tsBtnMax(id)+'</div></div><div class="ts-mxc">'+cR+'</div>'+_bcCv(id,226,lab)+'</div>';}
   var nz=L?_bcNetas():[],un=nz[nz.length-1];
-  if(un)h+=_tsSec('De reservas brutas a netas','qué parte es propia; estimación, el BCRA no publica las netas')+'<div class="ts-2 bc-57">'
-    +_tsCard('bcnet')+_bcHead('bcnet','Qué se descuenta','millones de dólares, al '+_tsFe(un.f))+_bcCv('bcnet',292,'De reservas brutas a netas')+'</div>'
-    +_tsCard('bcnel')+_bcHead('bcnel','Evolución de las netas','miles de millones de dólares',_bcSeg('rango',BC_STATE.rango,[['3m','3 meses'],['1a','1 año'],['all','Desde 2024']],'Período'))+_bcCv('bcnel',256,'Reservas netas estimadas')+'</div></div>';
+  h+=_tsSec('Reservas internacionales','gráficos en miles de millones de dólares',cR)+'<div class="ts-2">'
+    +cuadro('bcres','Reservas brutas','',L?L.raw.res:[],'Reservas internacionales brutas')
+    +cuadro('bcnel','Reservas netas','estimadas',nz.map(function(x){return [x.f,x.n];}),'Reservas netas estimadas')+'</div>';
 
-  // ── qué movió las reservas y compras ──
+  // ── de brutas a netas y qué las movió ──
   var pf=L?_bcFacPer():null;
-  h+=_tsSec('Qué movió las reservas','qué sumó y qué restó en el período')+'<div class="ts-2 bc-57">'
-    +_tsCard('bcfac')+_bcHead('bcfac','Puente de reservas',pf?pf.t:'millones de dólares',pf?_bcSeg('fac',BC_STATE.fac,pf.o,'Período'):'')+_bcCv('bcfac',300,'Factores que explican la variación de reservas')+'</div>'
-    +_tsCard('bccom')+_bcHead('bccom','Compras netas del BCRA','millones de dólares por '+(BC_STATE.com==='dia'?'rueda, últimas 30':'mes; el último, en curso'),_bcSeg('com',BC_STATE.com,[['mes','Mes'],['dia','Rueda']],'Frecuencia'))+_bcCv('bccom',300,'Compras de divisas del BCRA')+'</div></div>';
+  h+='<div class="ts-2" style="margin-top:16px">'
+    +_tsCard('bcnet')+_bcHead('bcnet','De brutas a netas','millones de dólares'+(un?', al '+_tsFe(un.f):'')+'; las netas son una estimación')+_bcCv('bcnet',300,'De reservas brutas a netas')+'</div>'
+    +_tsCard('bcfac')+_bcHead('bcfac','Qué movió las brutas',pf?pf.t:'millones de dólares',pf?_bcSeg('fac',BC_STATE.fac,pf.o,'Período'):'')+_bcCv('bcfac',264,'Factores que explican la variación de reservas')+'</div></div>';
+
+  // ── compras del BCRA ──
+  var izq='<div class="bc-kp">';
+  if(L){
+    var C=L.raw.com,uc=C[C.length-1],mm=uc[0].slice(0,7),y0=mm.slice(0,4),r5=C.slice(-5),Mx={};C.forEach(function(x){if(x[0].slice(0,4)===y0)Mx[x[0].slice(0,7)]=(Mx[x[0].slice(0,7)]||0)+x[1];});
+    var mj=Object.keys(Mx).sort(function(a,b){return Mx[b]-Mx[a];})[0];
+    izq+='<div class="l">Compras en '+y0+'</div><div class="v"><small>USD</small>'+_bcN(_bcSuma('com',y0+'-01-01'))+'</div><div class="d" style="margin-bottom:12px">millones, netas de ventas, al '+_tsFe(uc[0]).slice(0,5)+'</div>'
+      +fila(_bcCap(_TS_MES[+mm.slice(5)-1]),'en curso',_bcN(_bcSuma('com',mm+'-01')))+fila('Últimas 5 ruedas','del '+_tsFe(r5[0][0]).slice(0,5)+' al '+_tsFe(uc[0]).slice(0,5),_bcN(r5.reduce(function(t,x){return t+x[1];},0)))+fila('Mejor mes de '+y0,_TS_MES[+mj.slice(5)-1],_bcN(Mx[mj]));
+  } else izq+='<div class="l">Compras del BCRA</div><div class="v" style="color:var(--mu)">'+(BC_BUSY?'…':'—')+'</div>';
+  h+=_tsSec('Compras de divisas del BCRA','lo que el Central compró en el mercado, menos lo que vendió')
+    +_tsCard('bccom').replace('mc-card','mc-card bc-hero')+izq+'</div><div class="bc-hg">'+_bcHead('bccom','Compras netas','millones de dólares por '+(BC_STATE.com==='dia'?'rueda, últimas 30':'mes; el último, en curso'),_bcSeg('com',BC_STATE.com,[['mes','Mes'],['dia','Rueda']],'Frecuencia'))+_bcCv('bccom',232,'Compras de divisas del BCRA')+'</div></div>';
 
   // ── quién vende y quién compra ──
   var K=_bcMkt();
@@ -4357,7 +4373,7 @@ function _bcDet(x,i,n){
   function fl(d,ok,t){return '<button type="button" '+(ok?'':'disabled ')+'onclick="bcMes('+d+')" aria-label="'+t+'" title="'+t+'"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?'M10 3 5 8l5 5':'M6 3l5 5-5 5')+'"></path></svg></button>';}
   return '<div class="bc-dt"><div class="bc-dh"><b>'+_bcCap(x.l)+'</b><span>'+fl(-1,i>0,'Período anterior')+fl(1,i<n-1,'Período siguiente')+'</span></div>'
     +BC_GRU.map(function(q){var a=g[q.k],w=Math.max(.8,Math.abs(a)/mx*50).toFixed(1);return '<div class="bc-r"><i class="ts-dot" style="background:'+_tsC(q.c)+'"></i><span class="n">'+(q.d||q.n)+'</span><span class="b"><i style="background:'+_tsC(q.c)+';width:'+w+'%;'+(a<0?'right:50%':'left:50%')+'"></i></span><b>'+_bcN(a)+'</b><em>'+D[q.k]+'</em></div>';}).join('')
-    +'<div class="bc-tt"><span>Variación de reservas<em>por transacciones; con valuación, '+_bcN(v[4003])+'</em></span><b class="'+(v[4002]<0?'dn':'up')+'">'+(v[4002]>0?'+':'')+_bcN(v[4002])+'</b></div></div>';
+    +'<div class="bc-cc"><span>Cuenta corriente<em>bienes, servicios e intereses</em></span><b>'+_bcN(g.bie+g.ser+g.ren)+'</b></div><div class="bc-tt"><span>Variación de reservas<em>por transacciones; con valuación, '+_bcN(v[4003])+'</em></span><b class="'+(v[4002]<0?'dn':'up')+'">'+(v[4002]>0?'+':'')+_bcN(v[4002])+'</b></div></div>';
 }
 
 // ── Gráficos ────────────────────────────────────────────────────────────────
