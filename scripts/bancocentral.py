@@ -2,6 +2,8 @@
 
 Arma el bloque BC_DATA de index.html con la API «Evolución del mercado de cambios» del BCRA
 (/indicadorescambiarios/v1/balance y /mercado, un pedido por mes, desde enero de 2003).
+También arma BC_SEC (quién vende y quién compra, desde enero de 2024) con /sectores: por mes, el neto de los
+sectores 1 a 29, los dólares comprados para tarjeta (código 6000) y las compras del BCRA (serie 78).
 Las reservas y las compras diarias no pasan por acá: la página las lee en vivo.
 
 Uso:
@@ -66,6 +68,35 @@ def mes(q):
     return q, [round(b.get(c, 0), 1) for c in BAL] + [round(m.get(c, 0), 1) for c in MER]
 
 
+def compras():
+    u = "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias/78?desde=2024-01-01&limit=3000"
+    r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60)
+    out = {}
+    for x in json.loads(r.read())["results"][0]["detalle"]:
+        out[x["fecha"][:7]] = out.get(x["fecha"][:7], 0) + x["valor"]
+    return out
+
+
+def sectores(q):
+    p = q.replace("-", "")
+    for k in range(5):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(f"{API}/sectores?periodo={p}", headers={"User-Agent": "Mozilla/5.0"}), timeout=90)
+            S = json.loads(r.read())[0]["Sectores"]
+            break
+        except Exception:
+            time.sleep(2 * (k + 1))
+    else:
+        raise SystemExit(f"La API del BCRA no respondió los sectores de {q}")
+    v = [0.0] * 30
+    for x in S:
+        v[x["sector"]] += x["monto"] / 1e6
+    m = plano(pedir(f"/mercado?periodo={p}"))
+    if abs(sum(v[1:]) - v[0]) > 10 or abs(v[0] - m[5000]) > 10:
+        raise SystemExit(f"ERROR: los sectores de {q} no suman el total del mercado")
+    return q, [round(x, 1) for x in v[1:]] + [round(m.get(6000, 0), 1)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--todo", action="store_true")
@@ -93,8 +124,15 @@ def main():
     if malos or faltan:
         print("ERRORES:", malos[:12], "faltan", faltan[:12])
         return 1
+    m = re.search(r"var BC_SEC=(\[.*?\]);\n", s[i:k])
+    sec = {} if a.todo or not m else {f[0]: f[1:31] for f in json.loads(m[1])}
+    with cf.ThreadPoolExecutor(3) as ex:
+        sec.update(ex.map(sectores, [q for q in sorted(d) if q >= "2024-01" and (q not in sec or q in pedir_[-12:])]))
+    com = compras()
+    sec = [[q] + sec[q] + [round(com.get(q, 0), 1)] for q in sorted(sec)]
+    print("Sectores:", len(sec), "meses de", sec[0][0], "a", sec[-1][0])
     dat = {"cod": BAL + MER, "m": [[q] + [int(x) if x == int(x) else x for x in d[q]] for q in sorted(d)]}
-    bloque = f"{INI} (lo escribe scripts/bancocentral.py: no editar a mano)\nvar BC_DATA={json.dumps(dat, separators=(',', ':'))};\n"
+    bloque = f"{INI} (lo escribe scripts/bancocentral.py: no editar a mano)\nvar BC_DATA={json.dumps(dat, separators=(',', ':'))};\nvar BC_SEC={json.dumps(sec, separators=(',', ':'))};\n"
     if s[i:k] != bloque:
         ruta.write_text(s[:i] + bloque + s[k:], encoding="utf-8")
         print("index.html actualizado")
