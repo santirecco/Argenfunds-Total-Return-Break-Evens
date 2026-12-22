@@ -3861,34 +3861,41 @@ body:not(.light-mode) i.k4{color:#F0A53E}
 @media (max-width:1100px){.ipc-rbh,.ipc-rb summary,.ipc-rb-tot{grid-template-columns:minmax(110px,1fr) 66px 84px 84px 98px 22px}}
 
 /* ══ Modo claro más legible (01/12): grises más oscuros, letra chica un punto más grande, colores con más contraste ══ */
+/* (22/12: los tamaños de letra de este bloque valen también en modo oscuro; los colores siguen siendo solo del claro) */
 body.light-mode #tab-ipc{--mu:#33495D;--ta:#A65F00;--gr:#0A7040;--hi:#0A7A6C;--bl:#1763B5;--ipc-up:#A65F00;--ipc-dn:#0A7040;--bd-soft:rgba(30,60,100,.13)}
 body.light-mode #tab-ipc .ipc-rb .m .c b.on,body.light-mode #tab-ipc .ipc-rb-tot .c b,body.light-mode #tab-ipc .ipc-mk>div.hi b,body.light-mode #tab-ipc i.k2{color:#0A7A6C}
 body.light-mode #tab-ipc i.k4{color:#A65F00}
 body.light-mode #tab-ipc i.k1{color:#33495D}
-body.light-mode #tab-ipc .ipc-eyebrow,body.light-mode #tab-ipc .ipc-tleg,body.light-mode #tab-ipc th{font-size:11px}
-body.light-mode #tab-ipc .ipc-chip,body.light-mode #tab-ipc .ipc-rb .m .ipc-chip{font-size:11px}
-body.light-mode #tab-ipc .ipc-rb .m .c b,body.light-mode #tab-ipc .ipc-rb-tot .m .c b{font-size:11px;font-weight:800}
-body.light-mode #tab-ipc .ipc-rb .n small,body.light-mode #tab-ipc .ipc-rb-tot .n small{font-size:11px;font-weight:600}
-body.light-mode #tab-ipc .ipc-rb-0{font-size:11px;font-weight:600}
-body.light-mode #tab-ipc .ipc-rbh{font-size:10px}
-body.light-mode #tab-ipc .ipc-rbh i{width:15px;height:15px;font-size:9.5px}
-body.light-mode #tab-ipc .ipc-rb-how i{font-size:10px}
-body.light-mode #tab-ipc .ipc-rb-how{font-size:11.5px}
-body.light-mode #tab-ipc .ipc-rb .rl small,body.light-mode #tab-ipc .ipc-rb-tot .rl small{font-size:10px;font-weight:700}
-body.light-mode #tab-ipc .ipc-rbh .rc small,body.light-mode #tab-ipc .ipc-trk-s em{font-size:10.5px}
-body.light-mode #tab-ipc .ipc-rbh .rc{padding-bottom:16px}
-body.light-mode #tab-ipc .ipc-mk small{font-size:10.5px}
-body.light-mode #tab-ipc .ipc-mk span,body.light-mode #tab-ipc .ipc-pill,body.light-mode #tab-ipc .ipc-mnote,body.light-mode #tab-ipc .pp-lbl{font-size:11.5px;font-weight:600}
-body.light-mode #tab-ipc .ipc-rg,body.light-mode #tab-ipc .ipc-step i,body.light-mode #tab-ipc .ipc-sec i{font-size:10.5px}
-body.light-mode #tab-ipc small{font-weight:600}
-body.light-mode #tab-ipc .w small,body.light-mode #tab-ipc div.n small,body.light-mode #tab-ipc td.l small,body.light-mode #tab-ipc .ipc-mk div small{font-size:11px}
-body.light-mode #tab-ipc .ipc-bk-leg,body.light-mode #tab-ipc .ipc-bk-xs,body.light-mode #tab-ipc .ipc-bk-xs b{font-size:12px;font-weight:600}
-body.light-mode #tab-ipc .ipc-sec span,body.light-mode #tab-ipc .mc-card-s{font-weight:600}
-body.light-mode #tab-ipc td,body.light-mode #tab-ipc .ipc-pp.sm,body.light-mode #tab-ipc tr.g td{font-size:max(11px,1em)}
-body.light-mode #tab-ipc table th{font-size:11px!important}
-body.light-mode #tab-ipc .ipc-rbh{font-size:10.5px}
-body.light-mode #tab-ipc .ipc-rb .rl small,body.light-mode #tab-ipc .ipc-rb-tot .rl small{font-size:10.5px}
-body.light-mode #tab-ipc div>small,body.light-mode #tab-ipc .ipc-dist-leg span,body.light-mode #tab-ipc .ipc-rg{font-size:11px}
+#tab-ipc .ipc-eyebrow,#tab-ipc .ipc-tleg,#tab-ipc th{font-size:11px}
+#tab-ipc .ipc-chip,#tab-ipc .ipc-rb .m .ipc-chip{font-size:11px}
+#tab-ipc .ipc-rb .m .c b,#tab-ipc .ipc-rb-tot .m .c b{font-size:11px;font-weight:800}
+#tab-ipc .ipc-rb .n small,#tab-ipc .ipc-rb-tot .n small{font-size:11px;font-weight:600}
+#tab-ipc .ipc-rb-0{font-size:11px;font-weight:600}
+#tab-ipc .ipc-rbh{font-size:10px}
+#tab-ipc .ipc-rbh i{width:15px;height:15px;font-size:9.5px}
+#tab-ipc .ipc-rb-how i{font-size:10px}
+#tab-ipc .ipc-rb-how{font-size:11.5px}
+#tab-ipc .ipc-rb .rl small,#tab-ipc .ipc-rb-tot .rl small{font-size:10px;font-weight:700}
+#tab-ipc .ipc-rbh .rc small,#tab-ipc .ipc-trk-s em{font-size:10.5px}
+#tab-ipc .ipc-rbh .rc{padding-bottom:16px}
+#tab-ipc .ipc-mk small{font-size:10.5px}
+#tab-ipc .ipc-mk span,#tab-ipc .ipc-pill,#tab-ipc .ipc-mnote,#tab-ipc .pp-lbl{font-size:11.5px;font-weight:600}
+#tab-ipc .ipc-rg,#tab-ipc .ipc-step i,#tab-ipc .ipc-sec i{font-size:10.5px}
+#tab-ipc small{font-weight:600}
+#tab-ipc .w small,#tab-ipc div.n small,#tab-ipc td.l small,#tab-ipc .ipc-mk div small{font-size:11px}
+#tab-ipc .ipc-bk-leg,#tab-ipc .ipc-bk-xs,#tab-ipc .ipc-bk-xs b{font-size:12px;font-weight:600}
+#tab-ipc .ipc-sec span,#tab-ipc .mc-card-s{font-weight:600}
+#tab-ipc td,#tab-ipc .ipc-pp.sm,#tab-ipc tr.g td{font-size:max(11px,1em)}
+#tab-ipc table th{font-size:11px!important}
+#tab-ipc .ipc-rbh{font-size:10.5px}
+#tab-ipc .ipc-rb .rl small,#tab-ipc .ipc-rb-tot .rl small{font-size:10.5px}
+#tab-ipc div>small,#tab-ipc .ipc-dist-leg span,#tab-ipc .ipc-rg{font-size:11px}
+/* ══ Textos grises más legibles en los dos modos (22/12): gris más claro sobre fondo oscuro, más oscuro sobre fondo claro ══ */
+#tab-ipc{--mu:#A6BCD0;--txt:#DCE6F0}
+body.light-mode #tab-ipc{--mu:#283C4E;--txt:#132536}
+#tab-ipc small,#tab-ipc .ipc-eyebrow,#tab-ipc th,#tab-ipc .ipc-rbh{font-weight:700}
+#tab-ipc .ipc-big small{font-size:28px}   /* el «%» del pronóstico no se achica con la regla general de div>small */
+#tab-ipc .ipc-dist-h{flex-wrap:wrap;justify-content:flex-start;gap:2px 10px}#tab-ipc .ipc-dist-h .ipc-eyebrow{white-space:nowrap}
 @media (min-width:1101px){.ipc-rbh,.ipc-rb summary,.ipc-rb-tot{grid-template-columns:minmax(150px,1fr) minmax(215px,1.35fr) 66px 84px 90px 98px minmax(140px,1fr) 22px}}
 </style>
 <style id="sb-polish">
@@ -4280,7 +4287,7 @@ function renderIpc(){
 
 function _ipcBase(){
   var lt=_ipcLight();
-  return {lt:lt,axis:lt?'#5A7488':'#7392AC',grid:lt?'rgba(30,60,100,.10)':'rgba(140,180,220,.10)',
+  return {lt:lt,axis:lt?'#3A5266':'#A6BCD0',grid:lt?'rgba(30,60,100,.10)':'rgba(140,180,220,.10)',
     bl:_ipcVar('--bl','#5BA0F2'),ta:_ipcVar('--ta','#F0A53E'),gr:_ipcVar('--gr','#2FD68C'),hi:_ipcVar('--hi','#1FD4B4'),mu:_ipcVar('--mu','#82A0BB'),txt:_ipcVar('--txt','#CBD9E7'),
     tip:{backgroundColor:lt?'rgba(255,255,255,.96)':'rgba(7,15,26,.94)',titleColor:lt?'#1A2C3D':'#E8EEF4',bodyColor:lt?'#1A2C3D':'#E8EEF4',
       borderColor:lt?'rgba(140,180,220,.6)':'rgba(36,58,82,1)',borderWidth:1,padding:10,boxWidth:8,boxHeight:8}};
