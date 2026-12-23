@@ -28,31 +28,26 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **Editor de precios ordenado por vencimiento.** En Variables → Editor de precios, los CER que pasan solos a tasa
-   fija (hoy X29E7, vto 29/01/27) aparecen al final de la columna «Tasa fija», después del S31G7 (vto 31/08/27),
-   porque se listan en el orden de `BONDS`. Ordenar cada columna por vencimiento, como en Principal. De paso, el
-   ejemplo de «Pegar desde Excel» usa S13N6 y TX26, que ya vencieron: armarlo con dos bonos vigentes de `BONDS`.
-   No cambia ningún número.
-2. **El cartel «live ✓» que queda aunque el precio no sea en vivo.** En Carry Trade el MEP guardado en el archivo aparece
+1. **El cartel «live ✓» que queda aunque el precio no sea en vivo.** En Carry Trade el MEP guardado en el archivo aparece
    con «live ✓» hasta que se traen los precios (con la carga automática apagada queda así: se vio $1.452 cuando el MEP real
    era $1.665). Lo mismo en Variables → TC A3500 («live ✓ 1/12»). Mostrar «guardado» con su fecha hasta que llegue el dato.
    No cambia ningún número.
-3. **Evolución en celular: escala encimada en «¿Cuánto se movió cada curva?».** En 390 px los números del eje se pisan
+2. **Evolución en celular: escala encimada en «¿Cuánto se movió cada curva?».** En 390 px los números del eje se pisan
    («+750+1000+1250»). Mostrar uno de cada dos o los que entren. No cambia ningún número.
-4. **Predictor IPC en celular.** En 390 px los títulos de sección quedan apretados en una columna al lado de su bajada, y
+3. **Predictor IPC en celular.** En 390 px los títulos de sección quedan apretados en una columna al lado de su bajada, y
    los bloques de «Qué se mide y qué se proyecta» y de la probabilidad cortan los nombres. Título arriba y bajada abajo, y
    nombres solo donde entran. No cambia ningún número.
-5. **Etiquetas de las curvas de Bonos USD.** En Soberanos se pisan PAY0 y GD46 (y en celular varios más), y en
+4. **Etiquetas de las curvas de Bonos USD.** En Soberanos se pisan PAY0 y GD46 (y en celular varios más), y en
    Sub-soberanos la mayoría de los puntos no tiene nombre. Usar la ubicación de rótulos de Curvas (`curve_lbl`: no pisa
    otros rótulos ni puntos). De paso, el «TC … (MEP implícito AL30)» que se corta en celular. No cambia ningún número.
-6. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
+5. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
    un punto muestre el dato en vez de sacarlo del ajuste (ver `cvTactil`). No cambia ningún número.
-7. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
+6. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
    Dejar «Dólar linked» en todo lo que se ve (página y PDF), sin tocar claves internas. No cambia ningún número.
-8. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
+7. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
    (100.69) y Principal con coma (100,685). Unificar lo que se muestra; los casilleros editables quedan como están. No
    cambia ningún número.
-9. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
+8. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
    Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
 
 ## En espera (decisión de Santi)
@@ -70,6 +65,11 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-23 · Editor de precios ordenado por vencimiento.** En Variables → Editor de precios cada columna se
+  ordena por vencimiento, como en Principal: el X29E7, que pasó solo a tasa fija, ahora aparece entre el S29E7 y el S16F7
+  y no al final. El pegado de una sola columna de precios (sin ticker) sigue el mismo orden que se ve. El ejemplo de
+  «Pegar desde Excel» se arma solo con el primer tasa fija y el primer CER vigentes (hoy T15E7 y TZXM7), así no vuelve a
+  quedar con bonos vencidos. No cambia ningún número.
 - **2026-12-22 · Monitor de Renta Fija: menú nuevo, Tesoro Nacional y Banco Central** (pedido de Santi). La página pasa a
   llamarse Monitor de Renta Fija. Arbitrajes se integra a Curvas: el desvío en precio se ve al posicionarse sobre el papel
   (en el celular, al tocarlo), hay una tabla plegada y un clic saca un papel del ajuste. Matriz 3D queda como vista del

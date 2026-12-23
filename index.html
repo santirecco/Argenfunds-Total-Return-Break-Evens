@@ -5473,8 +5473,8 @@ function _ipcDrawBt(D,sel){
     <div class="price-group"><div class="pg-hdr"><span style="color:var(--gr)">Dollar-Linked</span><span title="Retorno total al horizonte elegido">Ret.</span><span title="Variación % del precio contra la base fijada (pasá el mouse para ver la diferencia en precio)">vs base</span></div><div id="pg-DL"><div class="prow"><span class="p-id">D15E7</span><input type="number" class="p-inp" id="pi-D15E7" value="160270" step="10" oninput="onPI('D15E7',this.value)"><span class="p-ret" id="pr-D15E7" style="color:var(--gr)">+2,63%</span><span id="pd-D15E7" class="p-delta" title="Base 160.270 · +50" style="color: var(--gr);">+0,03%</span></div><div class="prow"><span class="p-id">D29E7</span><input type="number" class="p-inp" id="pi-D29E7" value="160000" step="10" oninput="onPI('D29E7',this.value)"><span class="p-ret" id="pr-D29E7" style="color:var(--gr)">+2,48%</span><span id="pd-D29E7" class="p-delta" title="Base 160.000 · -10" style="color: var(--rd);">-0,01%</span></div><div class="prow"><span class="p-id">D12M7</span><input type="number" class="p-inp" id="pi-D12M7" value="160250" step="10" oninput="onPI('D12M7',this.value)"><span class="p-ret" id="pr-D12M7" style="color:var(--gr)">+2,01%</span><span id="pd-D12M7" class="p-delta" title="Base 160.250 · +650" style="color: var(--gr);">+0,41%</span></div><div class="prow"><span class="p-id">D31M7</span><input type="number" class="p-inp" id="pi-D31M7" value="160190" step="10" oninput="onPI('D31M7',this.value)"><span class="p-ret" id="pr-D31M7" style="color:var(--gr)">+2,06%</span><span id="pd-D31M7" class="p-delta" title="Base 160.190 · -50" style="color: var(--rd);">-0,03%</span></div><div class="prow"><span class="p-id">D10Y7</span><input type="number" class="p-inp" id="pi-D10Y7" value="160000" step="10" oninput="onPI('D10Y7',this.value)"><span class="p-ret" id="pr-D10Y7" style="color:var(--gr)">+1,97%</span><span id="pd-D10Y7" class="p-delta" title="" style="color: var(--mu);">—</span></div><div class="prow"><span class="p-id">TZV27</span><input type="number" class="p-inp" id="pi-TZV27" value="159690" step="10" oninput="onPI('TZV27',this.value)"><span class="p-ret" id="pr-TZV27" style="color:var(--gr)">+2,05%</span><span id="pd-TZV27" class="p-delta" title="Base 159.690 · +10" style="color: var(--gr);">+0,01%</span></div><div class="prow"><span class="p-id">TMVE8D</span><input type="number" class="p-inp" id="pi-TMVE8D" value="149420" step="10" oninput="onPI('TMVE8D',this.value)"><span class="p-ret" id="pr-TMVE8D" style="color:var(--gr)">+2,45%</span><span id="pd-TMVE8D" class="p-delta" title="Base 149.420 · -420" style="color: var(--rd);">-0,28%</span></div><div class="prow"><span class="p-id">TZV28</span><input type="number" class="p-inp" id="pi-TZV28" value="133200" step="10" oninput="onPI('TZV28',this.value)"><span class="p-ret" id="pr-TZV28" style="color:var(--gr)">+2,71%</span><span id="pd-TZV28" class="p-delta" title="Base 133.200 · +300" style="color: var(--gr);">+0,23%</span></div><div class="prow"><span class="p-id">TZVD8</span><input type="number" class="p-inp" id="pi-TZVD8" value="123000" step="10" oninput="onPI('TZVD8',this.value)"><span class="p-ret" id="pr-TZVD8" style="color:var(--gr)">+2,72%</span><span id="pd-TZVD8" class="p-delta" title="Base 123.000 · -600" style="color: var(--rd);">-0,49%</span></div></div></div>
     <div class="paste-col">
       <div class="paste-side"><div class="paste-lbl">Pegar desde Excel</div><span class="paste-hint">Ticker + Tab + Precio, uno por línea</span></div>
-      <textarea class="paste-area" id="paste-area" rows="2" placeholder="S13N6	107.04
-TX26	753.40"></textarea>
+      <textarea class="paste-area" id="paste-area" rows="2" placeholder="T15E7	156.66
+TZXM7	239.95"></textarea>
       <button class="paste-btn" id="paste-btn" onclick="applyPaste()">Aplicar pegado</button>
     </div>
   </div>
@@ -10654,12 +10654,27 @@ function resetPrecioBase(){
   if(btn){btn.textContent='✓ Base fijada';setTimeout(function(){btn.textContent='Fijar base';},1500);}
 }
 
+// Bonos del editor de precios en el orden en que se ven: columna por columna (TF, CER, TAMAR, DL) y,
+// dentro de cada una, por vencimiento (a igual vencimiento, el orden de BONDS). Sin los vencidos.
+// Lo usan el armado de las columnas y el pegado de una sola columna de precios.
+var PE_TIPOS=['TF','CER','TAMAR','DL'];
+function ordenEditorPrecios(){
+  var lst=[];
+  BONDS.forEach(function(b,i){ if(PE_TIPOS.indexOf(b.type)>=0&&daysTo(b.mat)>0) lst.push({b:b,i:i}); });
+  lst.sort(function(x,y){
+    var t=PE_TIPOS.indexOf(x.b.type)-PE_TIPOS.indexOf(y.b.type);
+    if(t) return t;
+    if(x.b.mat!==y.b.mat) return x.b.mat<y.b.mat?-1:1;
+    return x.i-y.i;
+  });
+  return lst.map(function(e){ return e.b; });
+}
 function buildPriceGroups(){
-  ['TF','CER','TAMAR','DL'].forEach(function(type){
+  var orden=ordenEditorPrecios();
+  PE_TIPOS.forEach(function(type){
     var html='';
-    BONDS.forEach(function(b){
+    orden.forEach(function(b){
       if(b.type!==type)return;
-      if(daysTo(b.mat)<=0)return; // vencidos: no se muestran en el editor
       var r=getR(b);
       var valStr = b.type==='DL' ? Math.round(b.P).toString() : fp(b.P,b.P>999?0:3);
       var stepStr = b.type==='DL' ? '10' : (b.P>999?10:0.001);
@@ -10669,6 +10684,12 @@ function buildPriceGroups(){
     });
     document.getElementById('pg-'+type).innerHTML=html;
   });
+  // Ejemplo de «Pegar desde Excel» con dos bonos vigentes (el primer tasa fija y el primer CER)
+  var pa=document.getElementById('paste-area'),ej=[];
+  ['TF','CER'].forEach(function(type){
+    for(var i=0;i<orden.length;i++){ if(orden[i].type===type){ ej.push(orden[i].id+'\t'+orden[i].P.toFixed(2)); break; } }
+  });
+  if(pa&&ej.length) pa.placeholder=ej.join('\n');
 }
 function onPI(id,val){var p=parseFloat(val);for(var i=0;i<BONDS.length;i++){if(BONDS[i].id===id){if(!isNaN(p)&&p>0)BONDS[i].P=p;break;}}go();saveState();}
 function syncPriceRetCells(){BONDS.forEach(function(b){var r=getR(b),el=document.getElementById('pr-'+b.id);if(!el)return;el.textContent=f2(r.ret);el.style.color=retColor(r.ret,b.type);});}
@@ -11907,7 +11928,7 @@ function applyPaste(){
   var lines=txt.split('\n'),map={},hasTab=false;
   for(var i=0;i<lines.length;i++){if(lines[i].indexOf('\t')>=0){hasTab=true;break;}}
   if(hasTab){lines.forEach(function(l){var pts=l.split(/\t/),k=norm(pts[0]),v=parseFloat((pts[1]||'').replace(',','.'));if(k&&v>0)map[k]=v;});}
-  else{var idx=0;BONDS.forEach(function(b){if(idx>=lines.length)return;var v=parseFloat(lines[idx].replace(',','.'));if(!isNaN(v)&&v>0){map[b.id]=v;idx++;}});}
+  else{var idx=0;ordenEditorPrecios().forEach(function(b){if(idx>=lines.length)return;var v=parseFloat(lines[idx].replace(',','.'));if(!isNaN(v)&&v>0){map[b.id]=v;idx++;}});}
   var hits=0;BONDS.forEach(function(b){if(map[norm(b.id)]){b.P=map[norm(b.id)];hits++;}});
   syncPriceInputs();
   var now=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
