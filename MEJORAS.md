@@ -28,27 +28,26 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **El cartel «live ✓» que queda aunque el precio no sea en vivo.** En Carry Trade el MEP guardado en el archivo aparece
-   con «live ✓» hasta que se traen los precios (con la carga automática apagada queda así: se vio $1.452 cuando el MEP real
-   era $1.665). Lo mismo en Variables → TC A3500 («live ✓ 1/12»). Mostrar «guardado» con su fecha hasta que llegue el dato.
-   No cambia ningún número.
-2. **Evolución en celular: escala encimada en «¿Cuánto se movió cada curva?».** En 390 px los números del eje se pisan
+1. **Evolución en celular: escala encimada en «¿Cuánto se movió cada curva?».** En 390 px los números del eje se pisan
    («+750+1000+1250»). Mostrar uno de cada dos o los que entren. No cambia ningún número.
-3. **Predictor IPC en celular.** En 390 px los títulos de sección quedan apretados en una columna al lado de su bajada, y
+2. **Predictor IPC en celular.** En 390 px los títulos de sección quedan apretados en una columna al lado de su bajada, y
    los bloques de «Qué se mide y qué se proyecta» y de la probabilidad cortan los nombres. Título arriba y bajada abajo, y
    nombres solo donde entran. No cambia ningún número.
-4. **Etiquetas de las curvas de Bonos USD.** En Soberanos se pisan PAY0 y GD46 (y en celular varios más), y en
+3. **Etiquetas de las curvas de Bonos USD.** En Soberanos se pisan PAY0 y GD46 (y en celular varios más), y en
    Sub-soberanos la mayoría de los puntos no tiene nombre. Usar la ubicación de rótulos de Curvas (`curve_lbl`: no pisa
    otros rótulos ni puntos). De paso, el «TC … (MEP implícito AL30)» que se corta en celular. No cambia ningún número.
-5. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
+4. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
    un punto muestre el dato en vez de sacarlo del ajuste (ver `cvTactil`). No cambia ningún número.
-6. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
+5. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
    Dejar «Dólar linked» en todo lo que se ve (página y PDF), sin tocar claves internas. No cambia ningún número.
-7. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
+6. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
    (100.69) y Principal con coma (100,685). Unificar lo que se muestra; los casilleros editables quedan como están. No
    cambia ningún número.
-8. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
+7. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
    Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
+8. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
+   se ve el último «✓ 46/46 · hora» de cuando se exportó la página, aunque al abrirla no se trajo nada en vivo. Mostrar
+   «precios guardados» (con la fecha del archivo) hasta que se traigan los de data912. No cambia ningún número.
 
 ## En espera (decisión de Santi)
 
@@ -65,6 +64,11 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-24 · El cartel «live ✓» solo con dato en vivo.** En Carry Trade (TC MEP) y en Variables (TC A3500) el cartel
+  dice «guardado DD/MM» (en gris, con la fecha del valor del archivo en el tooltip) hasta que llegan los precios; con el
+  dato en vivo vuelve a «live ✓», si se escribe a mano dice «manual» y si DolarAPI falla, «TC ✗ · guardado DD/MM».
+  Hoy se ve «guardado 04/06» en el MEP ($1.452 viene del archivo del 04/06/2026) y «guardado 01/12» en el A3500.
+  «↓ HTML» / «↑ GitHub» ahora también guardan el MEP y la fecha de cada TC. No cambia ningún número.
 - **2026-12-23 · Editor de precios ordenado por vencimiento.** En Variables → Editor de precios cada columna se
   ordena por vencimiento, como en Principal: el X29E7, que pasó solo a tasa fija, ahora aparece entre el S29E7 y el S16F7
   y no al final. El pegado de una sola columna de precios (sin ticker) sigue el mismo orden que se ve. El ejemplo de

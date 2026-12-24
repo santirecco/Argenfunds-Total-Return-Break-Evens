@@ -5798,7 +5798,7 @@ TZXM7	239.95"></textarea>
   </div>
   <div class="ctrl-data">
     <div class="cd-cell">
-      <div class="cd-h"><span class="cd-l" style="color:var(--gr)">TC A3500 spot</span><span class="cd-s"><span id="tc-spot-status" style="font-size: 9px; color: var(--gr);">live ✓ 1/12, 12:27 p. m.</span></span></div>
+      <div class="cd-h"><span class="cd-l" style="color:var(--gr)">TC A3500 spot</span><span class="cd-s"><span id="tc-spot-status" style="font-size: 9px; color: var(--mu);">guardado 01/12</span></span></div>
       <div class="cd-b"><span class="cd-u">ARS/USD</span><input type="number" id="tc-spot-input" value="1617.0000" step="0.01" min="100" max="99999" style="background:var(--c2);border:1px solid rgba(47,214,140,.3);border-radius:4px;color:var(--gr);font-size:11px;font-weight:700;padding:3px 7px;width:90px;text-align:right;outline:none;font-family:'Inter',monospace;-moz-appearance:textfield" oninput="onTCSpotChange(this.value)"></div>
     </div>
     <div class="cd-cell">
@@ -7842,7 +7842,7 @@ TZXM7	239.95"></textarea>
         <div style="display:flex;align-items:center;gap:7px">
           <span style="font-size:13px;font-weight:700;color:var(--mu)">$</span>
           <input id="ct-mep-input" type="number" value="1452" step="1" style="width:88px;background:var(--c2);border:1px solid var(--bd);border-radius:6px;color:var(--txt);font-size:14px;font-weight:800;padding:5px 8px;text-align:right" oninput="renderCarryTrade()">
-          <span id="ct-mep-status" style="font-size:9.5px;color:var(--gr);font-weight:700">live ✓</span>
+          <span id="ct-mep-status" style="font-size:9.5px;color:var(--mu);font-weight:700">guardado 04/06</span>
         </div>
       </div><div id="ct-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-bottom:12px"><div style="background:var(--c1);border:1px solid var(--bd);border-radius:9px;padding:10px 12px"><div style="font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:800">Mayor colchón</div><div style="font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1;margin-top:5px;color:var(--gr)">+18,4%</div><div style="font-size:9.5px;color:var(--mu);margin-top:5px">T30J7 · BE $1.970 · 216d</div></div><div style="background:var(--c1);border:1px solid var(--bd);border-radius:9px;padding:10px 12px"><div style="font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:800">Menor colchón</div><div style="font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1;margin-top:5px;color:var(--rd)">+0,2%</div><div style="font-size:9.5px;color:var(--mu);margin-top:5px">X30N6 · BE $1.666 · 4d</div></div><div style="background:var(--c1);border:1px solid var(--bd);border-radius:9px;padding:10px 12px"><div style="font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:800">Mejor tasa de cobertura</div><div style="font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1;margin-top:5px;color:var(--bl)">+33,3%</div><div style="font-size:9.5px;color:var(--mu);margin-top:5px">T31Y7 · dev. anualizada tolerada</div></div><div style="background:var(--c1);border:1px solid var(--bd);border-radius:9px;padding:10px 12px"><div style="font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:800">Colchón promedio</div><div style="font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1;margin-top:5px;color:var(--txt)">+7,9%</div><div style="font-size:9.5px;color:var(--mu);margin-top:5px">devaluación total implícita de la curva</div></div><div style="background:var(--c1);border:1px solid var(--bd);border-radius:9px;padding:10px 12px"><div style="font-size:8.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);font-weight:800">Letras con carry positivo</div><div style="font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1;margin-top:5px;color:var(--gr)">10 / 10</div><div style="font-size:9.5px;color:var(--mu);margin-top:5px">break-even por encima del MEP de $1.663</div></div></div></div>
 
@@ -9436,6 +9436,54 @@ function getCERorigen(b){
 // ═══════════════════════════════════════════════════
 var TC_SPOT=161700.0, TC_SPOT_DISPLAY=1617.00;
 var TC_MEP=1452; // TC MEP (actualizado con precios en vivo)
+// Día al que corresponde cada TC guardado en el archivo. Mientras no llegue el dato en vivo, el cartel dice
+// «guardado DD/MM» (antes decía «live ✓» aunque fuera el valor viejo del archivo). Al exportar (↓ HTML o
+// ↑ GitHub) se guardan el valor y su fecha: la del dato en vivo o, si se escribió a mano, la del día.
+var TC_SPOT_FECHA='2026-12-01'; // A3500 mayorista de DolarAPI del 01/12/2026
+var TC_MEP_FECHA='2026-06-04';  // MEP 1452: valor del archivo desde el 04/06/2026
+var _tcSpotLive=false, _tcMepLive=false;
+function _tcHoyISO(){
+  var d=new Date();
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+// '2026-12-01' → '01/12' (con el año si no es el actual)
+function _tcFechaCorta(iso,larga){
+  var p=String(iso||'').split('-');
+  if(p.length<3) return '';
+  var s=p[2]+'/'+p[1];
+  if(larga||+p[0]!==new Date().getFullYear()) s+='/'+(larga?p[0]:p[0].slice(2));
+  return s;
+}
+// Cartel de cada TC: «guardado DD/MM» hasta que llega el dato en vivo; «manual» si se escribe a mano
+function _tcMarcarEstado(cual,estado){
+  var el=document.getElementById(cual==='mep'?'ct-mep-status':'tc-spot-status');
+  if(!el) return;
+  var f=cual==='mep'?TC_MEP_FECHA:TC_SPOT_FECHA, nom=cual==='mep'?'TC MEP':'TC A3500';
+  if(estado==='manual'){
+    el.textContent='manual'; el.style.color='var(--gd)';
+    el.title=nom+' escrito a mano: no es el dato en vivo.';
+  }else if(estado==='error'){
+    el.textContent='TC ✗ · guardado '+_tcFechaCorta(f); el.style.color='var(--rd)';
+    el.title='No se pudo traer el '+nom+' en vivo; se usa el valor guardado en el archivo ('+_tcFechaCorta(f,true)+').';
+  }else{
+    el.textContent='guardado '+_tcFechaCorta(f); el.style.color='var(--mu)';
+    el.title='Valor guardado en el archivo ('+_tcFechaCorta(f,true)+'). Se reemplaza por el dato en vivo al traer los precios.';
+  }
+}
+function _tcInitEstado(){
+  var mi=document.getElementById('ct-mep-input');
+  if(mi&&!_tcMepLive) mi.value=TC_MEP.toFixed(0);
+  if(!_tcSpotLive) _tcMarcarEstado('spot','guardado');
+  if(!_tcMepLive) _tcMarcarEstado('mep','guardado');
+  // Solo lo que escribe el usuario (el evento input no salta con los cambios hechos por código)
+  var si=document.getElementById('tc-spot-input');
+  if(si&&!si._tcEst){ si._tcEst=true; si.addEventListener('input',function(){
+    if(!(parseFloat(si.value)>0)) return;
+    _tcSpotLive=false; TC_SPOT_FECHA=_tcHoyISO(); _tcMarcarEstado('spot','manual'); }); }
+  if(mi&&!mi._tcEst){ mi._tcEst=true; mi.addEventListener('input',function(){
+    var v=parseFloat(mi.value); if(!(v>0)) return;
+    _tcMepLive=false; TC_MEP=v; TC_MEP_FECHA=_tcHoyISO(); _tcMarcarEstado('mep','manual'); }); }
+}
 
 
 // ═══════════════════════════════════════════════════
@@ -10883,7 +10931,8 @@ function fetchLivePrecios(){
       var ctInp=document.getElementById('ct-mep-input');
       if(ctInp){ctInp.value=TC_MEP.toFixed(0);}
       var ctSt=document.getElementById('ct-mep-status');
-      if(ctSt){ctSt.textContent='live ✓';ctSt.style.color='var(--gr)';}
+      _tcMepLive=true; TC_MEP_FECHA=_tcHoyISO();
+      if(ctSt){ctSt.textContent='live ✓';ctSt.style.color='var(--gr)';ctSt.title='MEP en vivo (AL30 en pesos / AL30D, data912).';}
     }
 
     // ── Fetch TC A3500 Spot desde DolarAPI (mayorista) ───────────────────
@@ -10897,10 +10946,14 @@ function fetchLivePrecios(){
           var inp=document.getElementById('tc-spot-input');
           if(inp) inp.value=venta.toFixed(2);
           var stEl=document.getElementById('tc-spot-status');
+          var _fa=new Date(d.fechaActualizacion);
+          _tcSpotLive=true;
+          TC_SPOT_FECHA=isNaN(_fa)?_tcHoyISO():_fa.getFullYear()+'-'+('0'+(_fa.getMonth()+1)).slice(-2)+'-'+('0'+_fa.getDate()).slice(-2);
           if(stEl){
-            var hhmm=new Date(d.fechaActualizacion).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+            var hhmm=_fa.toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
             stEl.textContent='live ✓ '+hhmm;
             stEl.style.color='var(--gr)';
+            stEl.title='A3500 mayorista en vivo (DolarAPI).';
           }
           go();
           try{if(_activeTab==='principal')renderPrincipal();}catch(e){}
@@ -10915,8 +10968,7 @@ function fetchLivePrecios(){
         }
       })
       .catch(function(e){
-        var stEl=document.getElementById('tc-spot-status');
-        if(stEl){ stEl.textContent='TC ✗'; stEl.style.color='var(--rd)'; }
+        if(!_tcSpotLive) _tcMarcarEstado('spot','error');
       });
     // ────────────────────────────────────────────────────────────────────
 
@@ -24354,6 +24406,14 @@ function buildExportHTML(){
     'var TC_SPOT='+TC_SPOT.toFixed(1)+', TC_SPOT_DISPLAY='+TC_SPOT_DISPLAY.toFixed(2)+';'
   );
 
+  // 2b. Fecha del A3500 y MEP con su fecha (el cartel «guardado DD/MM» sale de acá)
+  html=html.replace(/var TC_SPOT_FECHA='[^']*';/,"var TC_SPOT_FECHA='"+TC_SPOT_FECHA+"';");
+  if(TC_MEP>0){
+    html=html.replace(/var TC_MEP=[\d.]+;/,'var TC_MEP='+(Math.round(TC_MEP*100)/100)+';');
+    html=html.replace(/var TC_MEP_FECHA='[^']*';/,"var TC_MEP_FECHA='"+TC_MEP_FECHA+"';");
+    html=html.replace(/id="ct-mep-input" type="number" value="[^"]*"/,'id="ct-mep-input" type="number" value="'+TC_MEP.toFixed(0)+'"');
+  }
+
   // 3. Sliders defaults
   html=html.replace(
     /var H=\d+,M=\d+,tfSh=[\d.-]+,infM=[\d.]+,tamR=[\d.]+,devA=[\d.]+,cerSh=[\d.-]+,tamSh=[\d.-]+,dlSh=[\d.-]+,_preset='[^']+';/,
@@ -24525,6 +24585,7 @@ renderTamarCal();
 // Sincronizar TC_SPOT desde el value del input al cargar
 var tcInitInput=document.getElementById('tc-spot-input');
 if(tcInitInput) onTCSpotChange(tcInitInput.value);
+try{_tcInitEstado();}catch(e){}
 CER_HOY=calcCERhoyAuto();
 buildPriceGroups();
 syncPriceInputs();   // asegurar que inputs reflejen precios del array BONDS
