@@ -25419,9 +25419,11 @@ function _evFamSumHTML(snap){
       +'<em><span style="color:var(--gr)">▼'+r.k.bajan+'</span> <span style="color:'+(r.k.suben?'var(--rd)':'var(--mu)')+'">▲'+r.k.suben+'</span></em></div>'
       +'</div>';
   });
-  // Eje con las marcas en pb
-  var tk='', n=Math.round((hi-lo)/st), every=n>8?2:1;
-  for(var i=0;i<=n;i+=every){ var v=lo+i*st; tk+='<span style="left:'+X(v)+'%">'+(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v))+'</span>'; }
+  // Eje con las marcas en pb. Van todas; ya dibujado, _evFamEje deja visibles las que entran sin pisarse
+  // (en el celular, una de cada dos o menos). Hasta entonces, con más de 8 marcas se ve una de cada dos.
+  var tk='', n=Math.round((hi-lo)/st), i0=Math.round(-lo/st), every=n>8?2:1;
+  for(var i=0;i<=n;i++){ var v=lo+i*st;
+    tk+='<span data-k="'+(i-i0)+'" style="left:'+X(v)+'%'+((i-i0)%every?';visibility:hidden':'')+'">'+(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v))+'</span>'; }
   h+='<div class="evol-fam-r evol-fam-ax"><div></div><div class="evol-fam-trk">'+tk+'</div><div>pb</div></div>';
   return '<div class="evol-fam">'
     +'<div class="evol-fam-h"><span class="evol-fam-t">¿Cuánto se movió cada curva?</span>'
@@ -25429,6 +25431,26 @@ function _evFamSumHTML(snap){
     +(_evolElec?' · solo los que vencen antes de las elecciones ('+_evElecLbl()+')':'')+'.</span></div>'
     +'<div class="evol-fam-rows">'+h+'</div></div>';
 }
+// Marcas del eje de «¿Cuánto se movió cada curva?» que entran sin pisarse: se prueba con todas, después
+// una de cada dos, una de cada tres…, siempre contando desde el 0 (que queda visible). Solo cambia lo que se ve.
+function _evFamEje(){
+  var trk=document.querySelector('#tab-evolucion .evol-fam-ax .evol-fam-trk'); if(!trk||!trk.offsetWidth) return;
+  var sp=[].slice.call(trk.querySelectorAll('span[data-k]')); if(sp.length<2) return;
+  var r=sp.map(function(e){ var b=e.getBoundingClientRect(); return {k:+e.getAttribute('data-k'),l:b.left,r:b.right}; });
+  var salto=1;
+  for(;salto<sp.length;salto++){
+    var ok=true, prev=null;
+    for(var j=0;j<r.length;j++){
+      if(r[j].k%salto) continue;
+      if(prev&&r[j].l<prev.r+6){ ok=false; break; }
+      prev=r[j];
+    }
+    if(ok) break;
+  }
+  sp.forEach(function(e,j){ e.style.visibility=(r[j].k%salto)?'hidden':''; });
+}
+var _evFamEjeT=null;
+window.addEventListener('resize',function(){ clearTimeout(_evFamEjeT); _evFamEjeT=setTimeout(function(){ try{_evFamEje();}catch(e){} },120); });
 
 function renderEvolCharts(snap, _baseLabel){
   var baseLabel=(_baseLabel||'Base')+' ('+snap.fecha+')';
@@ -25659,6 +25681,7 @@ function renderEvolucion(){
 
 
   el.innerHTML = html2;
+  try{_evFamEje();}catch(e){}
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){
       renderEvolCharts(snap, _baseLbl);
