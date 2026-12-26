@@ -5036,6 +5036,21 @@ body.light-mode #tab-ipc{--mu:#283C4E;--txt:#132536}
 #tab-ipc .ipc-big small{font-size:28px}   /* el «%» del pronóstico no se achica con la regla general de div>small */
 #tab-ipc .ipc-dist-h{flex-wrap:wrap;justify-content:flex-start;gap:2px 10px}#tab-ipc .ipc-dist-h .ipc-eyebrow{white-space:nowrap}
 @media (min-width:1101px){.ipc-rbh,.ipc-rb summary,.ipc-rb-tot{grid-template-columns:minmax(150px,1fr) minmax(215px,1.35fr) 66px 84px 90px 98px minmax(140px,1fr) 22px}}
+
+/* ══ Celular (26/12): títulos arriba de su bajada y nombres solo donde entran ══ */
+.ipc-bk-seg.xs .tx{display:none}
+.ipc-bk-leg .ipc-bk-xs{display:block}
+.ipc-bk-xs:empty{display:none}
+.ipc-ladder div.nn span{display:none}
+@media (max-width:900px){
+  .ipc-mk>div,.ipc-mk>div:first-child{border-left:none;padding:8px 2px 6px}
+  .ipc-mk>div+div{border-top:1px solid var(--bd-soft)}
+  .ipc-mk .kb[style*="hidden"]{display:none}
+}
+@media (max-width:600px){
+  .ipc-sec{flex-wrap:wrap;align-items:center;gap:4px 10px;margin:24px 2px 10px}
+  .ipc-sec span{flex-basis:100%;padding-top:0;line-height:1.4}
+}
 </style>
 <style id="sb-polish">
 /* menú algo más ancho */
@@ -5237,15 +5252,15 @@ function renderIpc(){
   var chip=function(t,txt,tt){var T=IPC_TIPO[t]||IPC_TIPO.indicador;return '<span class="ipc-chip" style="--cc:'+T[1]+'" title="'+_ipcEsc(tt||T[2])+'"><i></i>'+_ipcEsc(txt)+'</span>';};
   var medTot=0; MED.forEach(function(m){medTot+=m.efecto_nacional||0;});
   // Bloques ordenados de mayor a menor peso. Etiqueta según el ancho: completa (≥8% del índice), compacta (4,5-8%)
-  // o ninguna (<4,5%: se listan debajo de la barra, así no se pisan los textos).
+  // o ninguna (<4,5%: se listan debajo de la barra, así no se pisan los textos). Ya dibujada, _ipcFit mide cada
+  // bloque y, si el nombre o el número no entran (celular), lo pasa a compacta o a ninguna y rehace la lista de abajo.
   var dvB=dv.slice().sort(function(a,b){return b.peso-a.peso;}), chicos=[];
   var segs=dvB.map(function(r){var cv=Math.round((r.cobertura||0)*100);
     var tier=r.peso>=8?'':r.peso>=4.5?' md':' xs'; if(tier===' xs') chicos.push(r);
-    return '<div class="ipc-bk-seg'+tier+'" style="flex:'+r.peso+'" title="'+_ipcEsc(r.nombre)+' · peso '+_ipcN(r.peso,1)+'% · '+cv+'% medido con datos del mes · variación '+_ipcP(r.variacion,2)+'">'
+    return '<div class="ipc-bk-seg'+tier+'" data-n="'+_ipcEsc(IPC_DIVC[r.division])+'" data-c="'+cv+'" style="flex:'+r.peso+'" title="'+_ipcEsc(r.nombre)+' · peso '+_ipcN(r.peso,1)+'% · '+cv+'% medido con datos del mes · variación '+_ipcP(r.variacion,2)+'">'
       +'<span class="pr"></span><span class="me" style="height:'+cv+'%"></span>'
-      +(tier===''?'<span class="tx"><b>'+IPC_DIVC[r.division]+'</b><em>'+cv+'%</em><small>medido</small></span>'
-        :tier===' md'?'<span class="tx"><b>'+IPC_DIVC[r.division]+'</b><em>'+cv+'%</em></span>':'')+'</div>';}).join('');
-  var chicosTx=chicos.length?'<span class="ipc-bk-xs">Rubros chicos (al final de la barra): '+chicos.map(function(r){return '<b>'+IPC_DIVC[r.division]+'</b> '+Math.round((r.cobertura||0)*100)+'%';}).join(' · ')+'</span>':'';
+      +'<span class="tx"><b>'+IPC_DIVC[r.division]+'</b><em>'+cv+'%</em><small>medido</small></span></div>';}).join('');
+  var chicosTx='<span class="ipc-bk-xs">'+_ipcChicosTx(chicos.map(function(r){return [IPC_DIVC[r.division],Math.round((r.cobertura||0)*100)];}))+'</span>';
   var kpi='<div class="ipc-mk">'
     +'<div class="hi"><small>Medido con datos del mes</small><b>'+_ipcN((D.cobertura||0)*100,0)+'%</b><span class="kb"><i style="width:'+_ipcN((D.cobertura||0)*100,0)+'%"></i></span><span>de la canasta tiene precios relevados o aumentos ya anunciados</span></div>'
     +'<div><small>Proyectado con la historia</small><b>'+_ipcN((1-(D.cobertura||0))*100,0)+'%</b><span class="kb pr"><i style="width:'+_ipcN((1-(D.cobertura||0))*100,0)+'%"></i></span><span>tendencia reciente y estacionalidad de cada rubro en cada región</span></div>'
@@ -5422,7 +5437,50 @@ function renderIpc(){
     +_ipcSec(6,'De dónde salen los precios','todo lo que releva el predictor, cada cuánto y cuánto junta')+fu
     +_ipcSec(7,'Contexto','la inflación reciente de INDEC')+infl+foot;
   _ipcDrawDist(D,sd); _ipcDrawWf(D); _ipcDrawMes(D); _ipcDrawBt(D,sel);
+  _ipcFit();
 }
+
+// Texto de los rubros sin nombre en la barra de la canasta ([[nombre, % medido], ...]); vacío si no hay ninguno.
+// Si también quedaron sin nombre rubros grandes (barra angosta, celular), se avisa que van de izquierda a derecha.
+function _ipcChicosTx(l,grandes){return l.length?(grandes?'Sin nombre en la barra, de izquierda a derecha: ':'Rubros chicos (al final de la barra): ')+l.map(function(x){return '<b>'+x[0]+'</b> '+x[1]+'%';}).join(' · '):'';}
+// Nombres solo donde entran: ya dibujada la solapa, mide la barra de la canasta y la franja de probabilidades.
+// Un bloque de la canasta cuyo nombre o número no entra pasa de etiqueta completa a compacta y, si tampoco,
+// a ninguna (y se suma a «Rubros chicos»). En la franja, el tramo cuyo rango no entra muestra solo la probabilidad
+// (el rango sigue en el tooltip). Nunca agranda una etiqueta respecto de la que le da su peso, así en la
+// computadora queda como antes. Se vuelve a medir al cambiar el ancho de la ventana.
+function _ipcFit(){
+  var root=document.getElementById('tab-ipc');
+  if(!root||!root.offsetWidth)return;
+  var bar=root.querySelector('.ipc-bk-bar');
+  if(bar){
+    var chicos=[],grandes=false;
+    [].forEach.call(bar.querySelectorAll('.ipc-bk-seg'),function(sg){
+      var t0=sg.getAttribute('data-t');
+      if(t0==null){t0=sg.classList.contains('xs')?'xs':sg.classList.contains('md')?'md':'';sg.setAttribute('data-t',t0);}
+      var orden=['','md','xs'],i=orden.indexOf(t0);
+      var pon=function(){sg.classList.remove('md','xs');if(orden[i])sg.classList.add(orden[i]);};
+      var entra=function(){var tx=sg.querySelector('.tx');if(!tx)return false;var b=tx.querySelector('b'),em=tx.querySelector('em');
+        return b.scrollWidth<=b.clientWidth+1&&em.offsetWidth<=tx.clientWidth+1;};
+      pon();
+      while(i<2&&!entra()){i++;pon();}
+      if(orden[i]==='xs'){chicos.push([sg.getAttribute('data-n'),sg.getAttribute('data-c')]);if(t0!=='xs')grandes=true;}
+    });
+    var xs=root.querySelector('.ipc-bk-xs');
+    if(xs)xs.innerHTML=_ipcChicosTx(chicos,grandes);
+  }
+  [].forEach.call(root.querySelectorAll('.ipc-ladder>div'),function(d){
+    d.classList.remove('nn');
+    var sp=d.querySelector('span');
+    if(sp&&sp.scrollWidth>sp.clientWidth+1)d.classList.add('nn');
+  });
+}
+(function(){
+  var tm=null;
+  window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){
+    if(typeof _activeTab!=='undefined'&&_activeTab==='ipc')_ipcFit();},150);});
+  // Con la letra definitiva (las fuentes web pueden llegar después del primer dibujo) se vuelve a medir
+  try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(typeof _activeTab!=='undefined'&&_activeTab==='ipc')_ipcFit();});}catch(e){}
+})();
 
 function _ipcBase(){
   var lt=_ipcLight();

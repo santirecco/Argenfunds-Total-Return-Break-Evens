@@ -28,24 +28,24 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **Predictor IPC en celular.** En 390 px los títulos de sección quedan apretados en una columna al lado de su bajada, y
-   los bloques de «Qué se mide y qué se proyecta» y de la probabilidad cortan los nombres. Título arriba y bajada abajo, y
-   nombres solo donde entran. No cambia ningún número.
-2. **Etiquetas de las curvas de Bonos USD.** En Soberanos se pisan PAY0 y GD46 (y en celular varios más), y en
+1. **Etiquetas de las curvas de Bonos USD.** En Soberanos se pisan PAY0 y GD46 (y en celular varios más), y en
    Sub-soberanos la mayoría de los puntos no tiene nombre. Usar la ubicación de rótulos de Curvas (`curve_lbl`: no pisa
    otros rótulos ni puntos). De paso, el «TC … (MEP implícito AL30)» que se corta en celular. No cambia ningún número.
-3. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
+2. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
    un punto muestre el dato en vez de sacarlo del ajuste (ver `cvTactil`). No cambia ningún número.
-4. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
+3. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
    Dejar «Dólar linked» en todo lo que se ve (página y PDF), sin tocar claves internas. No cambia ningún número.
-5. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
+4. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
    (100.69) y Principal con coma (100,685). Unificar lo que se muestra; los casilleros editables quedan como están. No
    cambia ningún número.
-6. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
+5. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
    Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
-7. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
+6. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
    se ve el último «✓ 46/46 · hora» de cuando se exportó la página, aunque al abrirla no se trajo nada en vivo. Mostrar
    «precios guardados» (con la fecha del archivo) hasta que se traigan los de data912. No cambia ningún número.
+7. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
+   columnas que no entran: se cortan los nombres («Restaurant…», «Ropa y calza…») y la columna de efecto queda afuera de la
+   tarjeta. En el celular, nombre y peso arriba y los números en una segunda línea. No cambia ningún número.
 
 ## En espera (decisión de Santi)
 
@@ -62,6 +62,13 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-26 · Predictor IPC en celular: títulos arriba y nombres solo donde entran.** En pantallas angostas el título
+  de cada sección va arriba y su bajada abajo (antes quedaban apretados en dos columnas). En la barra de la canasta de
+  «Qué se mide y qué se proyecta» cada bloque se mide ya dibujado: si el nombre o el número no entran, pasa a etiqueta
+  chica o a ninguna y se nombra debajo («Sin nombre en la barra, de izquierda a derecha: …»; antes se veía «Tr…», «Vi…»
+  y números montados). En la franja de probabilidades, el tramo cuyo rango no entra muestra solo el porcentaje (el rango
+  sigue en el tooltip). Las tres tarjetas de cobertura quedan alineadas una abajo de la otra y la lista de rubros chicos
+  ya no se desarma en columnas. En la computadora queda igual. No cambia ningún número.
 - **2026-12-25 · Evolución en celular: la escala de «¿Cuánto se movió cada curva?» ya no se pisa.** El eje arma
   todas las marcas y, ya dibujado, deja visibles solo las que entran sin encimarse (todas, una de cada dos, una de cada
   tres…, siempre con el 0); se recalcula al cambiar el ancho de la ventana. Hoy en 390 px se ve «0 · +1000 · +2000» en
