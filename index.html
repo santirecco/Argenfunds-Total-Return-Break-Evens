@@ -3208,7 +3208,7 @@ function _mcFmtISO(dn){ return new Date(dn*864e5).toISOString().slice(0,10); }
 //   · mensual desestacionalizada: EMAE s.e. del INDEC; el dinero, con un método propio (_mcSA);
 //   · trimestral con el PBI oficial: PBI a precios corrientes (P·Y exacto) y a precios de 2004 (Y). Ahí P es
 //     el índice de precios implícitos del PBI, no el IPC, y no hay nada estimado.
-// Monetización (k de Cambridge) = saldo promedio del mes / PBI nominal de los últimos 12 meses; velocidad = 1/k.
+// Monetización (k de Cambridge) = saldo promedio del mes / PBI de los últimos 12 meses a precios del mes; velocidad = 1/k.
 // El PBI nominal mensual se arma con EMAE × IPC, calibrado trimestre a trimestre contra el PBI a precios
 // corrientes (después del último trimestre publicado, con el promedio de los últimos cuatro factores).
 // M4 queda afuera: los FCI no se actualizan solos y cuentan dos veces los depósitos.
@@ -3246,10 +3246,14 @@ function _mcFisher(C){
     if(n===3){c[q]=Q[q].n/(s/3);cs.push(c[q]);}});
   var cFwd=cs.length?cs.slice(-4).reduce(function(s,x){return s+x;},0)/Math.min(4,cs.length):null;
   function cOf(mi){var q=mi-(mi%3);if(c[q]!=null)return c[q];return (lastQ!=null&&q>lastQ)?cFwd:null;}
-  var Y={},Yest={};
+  // Yr: PBI real mensual a ritmo anual (en pesos del período base del IPC)
+  var Yr={},Yest={};
   for(var mi=first;mi<=lastMi;mi++){var cc=cOf(mi);if(cc==null||E[mi]==null||ipc.L[mi]==null)continue;
-    Y[mi]=cc*E[mi]*ipc.L[mi];Yest[mi]=!!(Eest[mi]||ipc.est[mi]||(lastQ!=null&&mi>lastQ+2));}
-  function Y12(mi){var s=0,est=false;for(var k=0;k<12;k++){if(Y[mi-k]==null)return null;s+=Y[mi-k];if(Yest[mi-k])est=true;}return {v:s/12,est:est};}
+    Yr[mi]=cc*E[mi];Yest[mi]=!!(Eest[mi]||ipc.est[mi]||(lastQ!=null&&mi>lastQ+2));}
+  // PBI de los últimos 12 meses a precios del mes: PBI real de 12 meses × nivel de precios del mes. Sin este ajuste
+  // (sumar el PBI nominal de 12 meses) el denominador queda a precios viejos y, con inflación alta, la monetización
+  // sale inflada: en nov-23, con 161% de inflación, la exageraba 58%.
+  function Y12(mi){var s=0,est=!!ipc.est[mi];if(ipc.L[mi]==null)return null;for(var k=0;k<12;k++){if(Yr[mi-k]==null)return null;s+=Yr[mi-k];if(Yest[mi-k])est=true;}return {v:s/12*ipc.L[mi],est:est};}
   var out={E:E,Eest:Eest,lastE:lastE,lastQ:lastQ,Q:Q,k:{},dec:{yoy:{},mom:{},q:{}}};
   MC_FISH_AGG.forEach(function(ak){
     var S=C.S[ak];if(!S)return;
@@ -3352,7 +3356,7 @@ function _mcQtmHTML(C){
     +'<div class="ts-2" style="margin-top:16px">'
     +_tsCard('mcdes')+_bcHead('mcdes','Qué explica el crecimiento real del dinero','m − π = y − Δv, puntos log. '+per+'; tocá una barra para verla arriba')
       +_bcRef([[_mcQc('y'),'Actividad (y)'],[_mcQc('v'),'Más demanda de dinero (−Δv)'],[_tsBase().txt,'Dinero real (m − π)',1]])+_bcCv('mcdes',262,'Descomposición del crecimiento real del dinero')+'</div>'
-    +_tsCard('mcmon')+_bcHead('mcmon','Monetización',MC_STATE.kView==='v'?'velocidad: vueltas por año que da cada peso (PBI nominal / dinero)':'dinero en % del PBI nominal de los últimos 12 meses',_mcSeg('kView',MC_STATE.kView==='v'?'v':'k',[['k','% del PBI'],['v','Velocidad']],'Monetización o velocidad'))
+    +_tsCard('mcmon')+_bcHead('mcmon','Monetización',MC_STATE.kView==='v'?'velocidad: vueltas por año que da cada peso (PBI / dinero)':'dinero en % del PBI de los últimos 12 meses, a precios de cada mes',_mcSeg('kView',MC_STATE.kView==='v'?'v':'k',[['k','% del PBI'],['v','Velocidad']],'Monetización o velocidad'))
       +_bcRef(MC_FISH_AGG.filter(function(k){return F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),1];}))+_bcCv('mcmon',262,'Monetización de los agregados')+'</div></div>';
   // ── grilla ──
   var ks=_mcKs(D).slice(fq==='q'?-12:-13);
@@ -3624,7 +3628,7 @@ function renderMacro(){
       +(estM.length?' Para los meses sin dato se usa la inflación del escenario del modelo, que se edita en Variables y precios: '+estM.join(', ')+'. Los valores que dependen de esa estimación llevan <span class="mc-est">*</span>.':'')+'</p>':'<p>No se pudo leer el IPC: las variaciones reales no están disponibles.</p>')
     +'<p><b>Actividad y PBI:</b> EMAE (índice original y desestacionalizado, base 2004) de la planilla del INDEC '+(EMAE_INDEC.ultimo?'(último dato: '+_mcMonLbl(_mcKey(EMAE_INDEC.ultimo))+')':'')+', y PBI trimestral a precios corrientes y a precios de 2004 del informe de avance del nivel de actividad '+(PIB_INDEC.ultimo?'(último: '+_mcQLbl(_mcKey(PIB_INDEC.ultimo))+')':'')+'. Se guarda la serie completa de la última publicación, para no mezclar el desestacionalizado de informes distintos, y se actualiza en la tarea diaria (scripts/indec.py), porque el INDEC no deja leerlas desde la página. Para los meses sin EMAE publicado se repite la variación interanual del último dato (llevan <span class="mc-est">*</span>).</p>'
     +'<p><b>Ecuación cuantitativa:</b> M·V = P·Y en variaciones logarítmicas, para que la identidad sume exacta: m + Δv = π + y. m es la variación del saldo promedio de cada mes completo del agregado; la velocidad sale por diferencia. <b>Interanual:</b> IPC y EMAE original contra el mismo mes del año anterior. <b>Mensual s.e.:</b> contra el mes anterior, con el EMAE desestacionalizado del INDEC y el dinero desestacionalizado con un método propio (media móvil centrada de 12 meses y factor de cada mes calendario, mediana de los últimos 8 años); el IPC va tal cual. Es más ruidoso. <b>Trimestral con PBI:</b> el saldo promedio del trimestre contra el PBI a precios corrientes (P·Y exacto) y a precios de 2004 (Y); P es el índice de precios implícitos del PBI, no el IPC, y no hay nada estimado. Se usan M2, M3 y sus versiones privadas; M4 queda afuera porque los FCI no se actualizan solos y cuentan dos veces los depósitos.</p>'
-    +'<p><b>Monetización:</b> saldo promedio del mes / PBI nominal de los últimos 12 meses (la k de Cambridge; la velocidad es su inversa). El PBI nominal mensual se arma con EMAE × IPC, calibrado trimestre a trimestre contra el PBI a precios corrientes'+(F&&F.lastQ!=null?' (último trimestre publicado: '+_mcQLbl(F.lastQ)+'; después se usa el promedio de los últimos cuatro factores y el dato lleva <span class="mc-est">*</span>)':'')+'.</p>'
+    +'<p><b>Monetización:</b> saldo promedio del mes / PBI de los últimos 12 meses llevado a precios de ese mes (PBI real de 12 meses × nivel de precios del mes); es la k de Cambridge y la velocidad es su inversa. Si se usara el PBI nominal de 12 meses tal cual, el denominador quedaría a precios viejos y con inflación alta la monetización saldría inflada (en noviembre de 2023, con 161% de inflación, un 58%). El PBI mensual se arma con EMAE × IPC, calibrado trimestre a trimestre contra el PBI a precios corrientes'+(F&&F.lastQ!=null?' (último trimestre publicado: '+_mcQLbl(F.lastQ)+'; después se usa el promedio de los últimos cuatro factores y el dato lleva <span class="mc-est">*</span>)':'')+'.</p>'
     +'<p><b>M4</b> = M3 + patrimonio de la industria de FCI en pesos. Fuente: serie histórica de AUM de fonditos (datos CAFCI/CNV, todas las gestoras'+(_mcFciInfo&&_mcFciInfo.fondos?', '+_mcN(_mcFciInfo.fondos,0)+' fondos en el último dato':'')+'), cierre de cada semana desde '+(_mcFciInfo?_mcFmt(_mcDn(_mcFciInfo.desde)):'enero de 2022')+'; entre cierres se repite el último dato'+(_mcFciInfo?'. Último dato: '+_mcFmt(_mcDn(_mcFciInfo.fecha))+' (la serie se carga a mano)':'')+'. Se restan los fondos en dólares (money market y renta fija USD'+(_mcFciInfo&&_mcFciInfo.tot?', '+_mcN(_mcFciInfo.usd/_mcFciInfo.tot*100,0)+'% del patrimonio total':'')+'), que fonditos valúa en pesos al MEP, y se muestran aparte en «FCI en dólares (en $)». Los FCI que invierten en plazos fijos, cuentas remuneradas o cuotapartes de otros FCI ya están contados: el nivel de M4 tiene doble conteo.</p>'
     +'<p>Módulo de agregados, versión '+MC_VER+'.</p></div></details>';
 
@@ -3677,7 +3681,7 @@ function mcPng(id){
     mcpte:['Del dinero a la inflación: '+nm+', '+(mi!=null?_mcPerLargo(mi,fq):''),'Variación '+per+' en puntos logarítmicos · M·V = P·Y',[[_mcQc('m'),'Dinero',''],[_mcQc('v'),'Velocidad',''],[_mcQc('y'),'Actividad (se resta)',''],[_mcQc('pi'),'Inflación','']],'Del dinero a la inflacion',fte],
     mcnom:['Dinero contra economía nominal: '+nm,'Variación '+per+', %; el área entre las líneas es la velocidad',[[_mcQc('m'),nm,'ln'],[txt,'Economía nominal (P·Y)','ln'],[_mcQc('pi'),fq==='q'?'Precios (deflactor)':'Inflación (IPC)','ln']],'Dinero y economia nominal',fte],
     mcdes:['Qué explica el crecimiento real del '+nm,'m − π = y − Δv, puntos logarítmicos, variación '+per,[[_mcQc('y'),'Actividad',''],[_mcQc('v'),'Más demanda de dinero (−Δv)',''],[txt,'Dinero real (m − π)','ln']],'Crecimiento real del dinero',fte],
-    mcmon:[MC_STATE.kView==='v'?'Velocidad del dinero':'Monetización de la economía',MC_STATE.kView==='v'?'Vueltas por año: PBI nominal de los últimos 12 meses / saldo promedio del mes':'Saldo promedio del mes en % del PBI nominal de los últimos 12 meses',
+    mcmon:[MC_STATE.kView==='v'?'Velocidad del dinero':'Monetización de la economía',MC_STATE.kView==='v'?'Vueltas por año: PBI de los últimos 12 meses a precios del mes / saldo promedio del mes':'Saldo promedio del mes en % del PBI de los últimos 12 meses, a precios de cada mes',
       MC_FISH_AGG.filter(function(k){return F&&F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),'ln'];}),'Monetizacion',fte]}[id];
   if(!M)return;
   _tsImagen(id,{tit:M[0],sub:M[1],leg:M[2],lev:[],nombre:M[3],fte:M[4],dibujar:function(){_mcDraw(id,C);}});
