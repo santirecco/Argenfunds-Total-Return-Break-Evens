@@ -2644,19 +2644,16 @@ body.light-mode .mc-tbl tbody tr:hover td{background:rgba(28,111,194,.05)}
 .mc-lnk{all:unset;cursor:pointer;font-size:11px;font-weight:600;color:var(--bl);margin-left:8px}
 .mc-lnk:hover{text-decoration:underline}
 .mc-lnk:focus-visible{outline:2px solid var(--bl);outline-offset:2px;border-radius:3px}
-.mc-eq{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;margin:13px 18px 2px;border-top:1px solid var(--bd-soft);border-bottom:1px solid var(--bd-soft)}
-.mc-op{position:relative;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:var(--mu)}
-.mc-op:before{content:'';position:absolute;top:12px;bottom:12px;left:50%;border-left:1px solid var(--bd-soft)}
-.mc-op span{position:relative;background:var(--c1);padding:3px 0;line-height:1}
-.mc-eqt{padding:11px 4px 12px 2px;min-width:0}
-.mc-op+.mc-eqt{padding-left:10px}
-.mc-eqn{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--mu)}
-.mc-eqn i{width:8px;height:8px;border-radius:2px;flex:none}
-.mc-eqn em{font-style:normal;font-weight:700;opacity:.7;margin-left:auto;font-size:11px}
-.mc-eqv{font-size:23px;font-weight:700;letter-spacing:-.6px;color:var(--txt);margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mc-eqv small{font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--mu);margin-left:4px}
-.mc-eqd{font-size:11px;font-weight:500;color:var(--mu);margin-top:1px}
-.mc-eqd b{color:var(--txt);font-weight:700}
+.mc-fx{display:grid;grid-template-columns:repeat(3,auto minmax(26px,52px)) auto;justify-content:center;align-items:baseline;margin:16px 18px 4px;padding:16px 10px 14px;border-top:1px solid var(--bd-soft);border-bottom:1px solid var(--bd-soft);row-gap:2px}
+.mc-fx>div{text-align:center;min-width:0}
+.mc-fs span{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','Times New Roman',serif;font-style:italic;font-size:22px;color:var(--txt);border-bottom:2px solid var(--qc);padding:0 4px 1px;line-height:1.2}
+.mc-fn{font-size:34px;font-weight:600;letter-spacing:-1px;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15;padding:6px 6px 0}
+.mc-fo{font-size:28px;font-weight:300;color:var(--mu);align-self:center}
+.mc-fs+.mc-fo{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:20px;align-self:baseline}
+.mc-fo.e{visibility:hidden}
+.mc-fl{font-size:12px;font-weight:700;color:var(--txt);margin-top:6px;padding:0 6px}
+.mc-fd{font-size:11px;font-weight:500;color:var(--mu);padding:0 6px;white-space:nowrap}
+.mc-fd b{color:var(--txt);font-weight:700}
 .mc-lead{margin:10px 18px 4px;font-size:13px;line-height:1.65;font-weight:500;color:var(--mu);max-width:1050px}
 .mc-lead b{color:var(--txt);font-weight:700}
 .mc-estx{font-size:11px;margin-left:3px}
@@ -2680,8 +2677,8 @@ body.light-mode .mc-tbl tbody tr:hover td{background:rgba(28,111,194,.05)}
 .mc-qh th.sel .mc-thb{color:var(--txt);background:rgba(91,160,242,.18)}
 .mc-qh td.sel{box-shadow:inset 0 0 0 1.5px rgba(91,160,242,.55)}
 @media (max-width:1100px){.mc-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-h:nth-child(3){border-left:none}.mc-h:nth-child(n+3){border-top:1px solid var(--bd-soft)}}
-@media (max-width:900px){.mc-eq{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.mc-eq>.mc-op:nth-child(4){grid-column:1/-1;height:1px;background:var(--bd-soft)}.mc-eq>.mc-op:nth-child(4):before{display:none}.mc-eq>.mc-op:nth-child(4) span{padding:0 8px}.mc-eq>.mc-op:nth-child(4)+.mc-eqt{padding-left:2px}.mc-eqk{text-align:left;border-left:none;padding-left:0}.mc-how>div{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.mc-hero{grid-template-columns:minmax(0,1fr)}.mc-h+.mc-h{border-left:none;border-top:1px solid var(--bd-soft)}.mc-hv{font-size:24px}.mc-eqv{font-size:20px}.mc-eqh,.mc-eq{padding-left:14px;padding-right:14px}.mc-lead,.mc-cvn,.mc-how{margin-left:14px;margin-right:14px}.mc-lead{font-size:12.5px}.mc-eqk{text-align:left}}
+@media (max-width:900px){.mc-eqk{text-align:left;border-left:none;padding-left:0}.mc-how>div{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.mc-hero{grid-template-columns:minmax(0,1fr)}.mc-h+.mc-h{border-left:none;border-top:1px solid var(--bd-soft)}.mc-hv{font-size:24px}.mc-eqv{font-size:20px}.mc-eqh{padding-left:14px;padding-right:14px}.mc-fx{margin-left:10px;margin-right:10px;padding:12px 0;grid-template-columns:repeat(3,auto minmax(12px,1fr)) auto}.mc-fn{font-size:20px;letter-spacing:-.5px;padding:4px 2px 0}.mc-fs span{font-size:17px}.mc-fo{font-size:18px}.mc-fs+.mc-fo{font-size:15px}.mc-fl{font-size:11px;padding:0 2px}.mc-fd{font-size:10px;white-space:normal;padding:0 2px}.mc-lead,.mc-cvn,.mc-how{margin-left:14px;margin-right:14px}.mc-lead{font-size:12.5px}.mc-eqk{text-align:left}}
 </style>
 <div class="tab-content" id="tab-macro"><div id="mc-root"></div></div>
 <script id="mc-js">
@@ -3336,14 +3333,21 @@ function _mcQtmHTML(C){
   var h=_tsSec('Ecuación cuantitativa: MV = PY','cuánto del crecimiento del dinero fue inflación, cuánto actividad y cuánto demanda de dinero',_mcSecQtmCtl(F,fa,fq));
   // ── la identidad con los números del período ──
   if(d){
-    var tile=function(k,sim,t,s,v){return '<div class="mc-eqt"><div class="mc-eqn"><i style="background:'+_mcQc(k)+'"></i>'+t+'<em>'+sim+'</em></div><div class="mc-eqv">'+(_mcR(v,1)>0?'+':_mcR(v,1)<0?'−':'')+_mcN(Math.abs(v),1)+'<small>pts</small></div><div class="mc-eqd">'+s+' <b>'+_mcP(_mcPct(v),1)+'</b></div></div>';};
+    // la identidad escrita como ecuación: símbolos, números (negativos entre paréntesis), qué es y su variación en %
+    var T=[['m','m','Dinero',nm,d.m],['v','Δv','Velocidad','por diferencia',d.dv],['pi','π','Precios',(fq==='q'?'deflactor del PBI':'IPC')+(d.estP?' *':''),d.pi],['y','y','Actividad',(fq==='q'?'PBI real':'EMAE'+(fq==='mom'?' s.e.':''))+(d.estY?' *':''),d.y]];
+    var num=function(v,i){var r=_mcR(v,1),t=_mcN(Math.abs(v),1);return r<0?(i===0||i===2?'−'+t:'(−'+t+')'):t;};
+    var ops=['+','=','+'],fila=function(f,op){var o='';T.forEach(function(t,i){o+='<div class="'+f.c+'">'+f.h(t,i)+'</div>';if(i<3)o+='<div class="mc-fo'+(op?'':' e')+'">'+(op?ops[i]:'')+'</div>';});return o;};
+    var eq='<div class="mc-fx">'
+      +fila({c:'mc-fs',h:function(t){return '<span style="--qc:'+_mcQc(t[0])+'">'+t[1]+'</span>';}},true)
+      +fila({c:'mc-fn',h:function(t,i){return num(t[4],i);}},true)
+      +fila({c:'mc-fl',h:function(t){return t[2];}},false)
+      +fila({c:'mc-fd',h:function(t){return t[3]+' <b>'+_mcP(_mcPct(t[4]),1)+'</b>';}},false)+'</div>';
     var fx=fq==='mom'?'mensual desestacionalizada':fq==='q'?'interanual del trimestre':'interanual';
     var kv=F.k[fa]&&F.k[fa][fq==='q'?mi+2:mi],kk=fq==='q'?d.k:(kv?kv.v:null);
     h+='<div class="mc-card"><div class="mc-eqh"><div><span class="t">'+_mcCapi(_mcPerLargo(mi,fq))+(mi!==ult?' <button type="button" class="mc-lnk" onclick="mcSel(null)">volver al último</button>':'')+'</span>'
-      +'<span class="s">variación '+fx+'. Los números grandes son puntos logarítmicos, que suman exacto; abajo, la variación en %'+(d.est?' · <span class="mc-est">*</span> con datos estimados':'')+'</span></div>'
+      +'<span class="s">M·V = P·Y en variación '+fx+': dinero más velocidad es igual a precios más actividad. En puntos logarítmicos, que suman exacto; debajo de cada término, la variación en %'+(d.est?' · <span class="mc-est">*</span> con datos estimados':'')+'</span></div>'
       +(kk!=null?'<div class="mc-eqk"><span class="l">Monetización</span><b>'+_mcN(kk,1)+'%<small>del PBI</small></b><span>'+_mcN(100/kk,1)+' vueltas por año'+(fq==='q'?' · en el trimestre':kv&&kv.est?' · con PBI estimado':'')+'</span></div>':'')+'</div>'
-      +'<div class="mc-eq">'+tile('m','M','Dinero',nm+':',d.m)+'<div class="mc-op"><span>+</span></div>'+tile('v','V','Velocidad','por diferencia:',d.dv)+'<div class="mc-op"><span>=</span></div>'
-      +tile('pi','P','Precios',(fq==='q'?'deflactor del PBI':'IPC')+(d.estP?' *':'')+':',d.pi)+'<div class="mc-op"><span>+</span></div>'+tile('y','Y','Actividad',(fq==='q'?'PBI real':'EMAE'+(fq==='mom'?' s.e.':''))+(d.estY?' *':'')+':',d.y)+'</div>'
+      +eq
       +'<p class="mc-lead">'+_mcLectura(F,fa,fq,mi)+'</p>'
       +'<details class="mc-how"><summary>Cómo se lee la ecuación cuantitativa</summary><div>'
       +'<p><b>La identidad.</b> M·V = P·Y: el dinero (M) por la cantidad de veces que se usa cada peso en un año (V, la velocidad) es igual a los precios (P) por lo que se produce (Y). P·Y es el PBI nominal. Siempre se cumple, porque la velocidad no se mide: se calcula como PBI nominal / dinero.</p>'
