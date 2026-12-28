@@ -2614,20 +2614,24 @@ body.light-mode .mc-tbl tbody tr:hover td{background:rgba(28,111,194,.05)}
 #tab-macro .mc-def{font-size:10.5px}
 #tab-macro .mc-check{font-size:11px}
 #tab-macro .mc-chips{padding:12px 18px 0}
-.mc-kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.mc-kp{position:relative;border:1px solid var(--bd-soft);border-radius:12px;background:linear-gradient(165deg,color-mix(in srgb,var(--kc) 13%,transparent),transparent 58%),var(--c1);box-shadow:var(--shadow);padding:13px 15px 12px 17px;min-width:0;overflow:hidden}
-.mc-kp:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc)}
-.mc-kp .l{display:flex;align-items:baseline;gap:7px;font-size:12.5px;font-weight:700;color:var(--txt);flex-wrap:wrap}
-.mc-kp .l i{width:8px;height:8px;border-radius:2px;background:var(--kc);align-self:center}
-.mc-kp .l em{font-style:normal;font-size:11px;font-weight:500;color:var(--mu)}
-.mc-kp .v{font-size:27px;font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--txt);margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mc-kp .v small{font-size:14px;font-weight:600;letter-spacing:0;color:var(--mu);margin-right:4px}
-.mc-kp .v small.u{font-size:12px;margin:0 0 0 6px}
-.mc-kp .d{font-size:11px;font-weight:500;color:var(--mu)}
-.mc-kd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.mc-kd div{background:var(--ts-soft);border-radius:8px;padding:6px 8px 7px;min-width:0}
-.mc-kd b{display:block;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mc-kd span{display:block;font-size:10.5px;font-weight:500;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--bd-soft);border-radius:12px;overflow:hidden;background:var(--c1);box-shadow:var(--shadow)}
+.mc-h{padding:14px 18px 12px;min-width:0;display:flex;flex-direction:column}
+.mc-h+.mc-h{border-left:1px solid var(--bd-soft)}
+.mc-ht{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mc-eb{display:inline-flex;align-items:baseline;gap:7px;font-size:12px;font-weight:700;color:var(--txt);white-space:nowrap;min-width:0}
+.mc-eb i{width:8px;height:8px;border-radius:2px;flex:none;align-self:center}
+.mc-eb em{font-style:normal;font-weight:500;color:var(--mu);overflow:hidden;text-overflow:ellipsis}
+.mc-hk{font-size:11.5px;font-weight:500;color:var(--mu);white-space:nowrap}
+.mc-hk b{font-weight:700;color:var(--txt)}
+.mc-hv{font-size:26px;font-weight:700;letter-spacing:-.8px;line-height:1.15;color:var(--txt);margin:7px 0 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc-hv small{font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--mu);margin-left:6px}
+.mc-hd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--bd-soft);padding-top:9px}
+.mc-hd div{min-width:0;padding-right:8px}
+.mc-hd div+div{border-left:1px solid var(--bd-soft);padding-left:10px}
+.mc-hd span{display:block;font-size:11px;font-weight:500;color:var(--mu);white-space:nowrap}
+.mc-hd b{display:block;font-size:14.5px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:1px}
+.mc-hf{font-size:10.5px;font-weight:500;color:var(--mu);margin-top:9px;opacity:.85}
+.mc-selk{display:inline-block;width:10px;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1.5px rgba(91,160,242,.7);margin:0 6px -1px 0}
 .mc-eqc{background:radial-gradient(800px 260px at 0% 0%,rgba(91,160,242,.10),transparent 60%),var(--c1)}
 .mc-eqh{display:flex;align-items:flex-start;gap:10px 18px;padding:15px 18px 0;flex-wrap:wrap}
 .mc-eqh>div:first-child{flex:1 1 300px;min-width:0}
@@ -2672,9 +2676,9 @@ body.light-mode .mc-tbl tbody tr:hover td{background:rgba(28,111,194,.05)}
 .mc-thb:focus-visible{outline:2px solid var(--bl)}
 .mc-qh th.sel .mc-thb{color:var(--txt);background:rgba(91,160,242,.18)}
 .mc-qh td.sel{box-shadow:inset 0 0 0 1.5px rgba(91,160,242,.55)}
-@media (max-width:1100px){.mc-kps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.mc-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-h:nth-child(3){border-left:none}.mc-h:nth-child(n+3){border-top:1px solid var(--bd-soft)}}
 @media (max-width:900px){.mc-eq{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);row-gap:8px}.mc-eq>.mc-op:nth-child(4){grid-column:1/-1;height:16px}.mc-how>div{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.mc-kps{grid-template-columns:minmax(0,1fr)}.mc-kp .v{font-size:24px}.mc-eqv{font-size:20px}.mc-eqh,.mc-eq{padding-left:14px;padding-right:14px}.mc-lead,.mc-cvn,.mc-how{margin-left:14px;margin-right:14px}.mc-lead{font-size:12.5px}.mc-eqk{text-align:left}}
+@media (max-width:600px){.mc-hero{grid-template-columns:minmax(0,1fr)}.mc-h+.mc-h{border-left:none;border-top:1px solid var(--bd-soft)}.mc-hv{font-size:24px}.mc-eqv{font-size:20px}.mc-eqh,.mc-eq{padding-left:14px;padding-right:14px}.mc-lead,.mc-cvn,.mc-how{margin-left:14px;margin-right:14px}.mc-lead{font-size:12.5px}.mc-eqk{text-align:left}}
 </style>
 <div class="tab-content" id="tab-macro"><div id="mc-root"></div></div>
 <script id="mc-js">
@@ -3363,7 +3367,9 @@ function _mcQtmHTML(C){
     tb+='<tr class="mc-gap"><td colspan="'+(ks.length+1)+'"></td></tr><tr class="mc-ipc"><td class="l">Monetización (% PBI)</td>'+ks.map(function(k){var kv=fq==='q'?{v:D[k].k,est:false}:F.k[fa]&&F.k[fa][k];
       return kv&&kv.v!=null?'<td class="'+(kv.est?'est':'')+'">'+_mcN(kv.v,1)+(kv.est?'*':'')+'</td>':'<td class="na">—</td>';}).join('')+'</tr>';
     if(fq==='q')tb+='<tr class="mc-ipc"><td class="l">IPC del trimestre (π IPC)</td>'+ks.map(function(k){var v=D[k].ipc;return v!=null?'<td>'+_mcN(v,1)+'</td>':'<td class="na">—</td>';}).join('')+'</tr>';
-    h+='<div class="mc-card" style="margin-top:16px"><div class="bc-hd"><div class="tt"><span class="t">Los números, período por período</span><span class="s">'+nm+' · verde: aporta a que el dinero real crezca o la velocidad baje; rojo: al revés · <span class="mc-est">*</span> usa datos estimados</span></div></div>'
+    var selTxt=mi===ult?'el último con todos los datos oficiales'+(fq!=='q'&&F.lastE!=null&&ks[ks.length-1]>F.lastE?' (el EMAE llega a '+_mcMonLbl(F.lastE)+'; lo posterior usa una estimación)':''):'el que elegiste tocando una barra o un encabezado';
+    h+='<div class="mc-card" style="margin-top:16px"><div class="bc-hd"><div class="tt"><span class="t">Los números, período por período</span><span class="s">'+nm+' · verde: aporta a que el dinero real crezca o la velocidad baje; rojo: al revés · <span class="mc-est">*</span> usa datos estimados</span>'
+      +'<span class="s"><i class="mc-selk"></i>Destacado: '+_mcPerLbl(mi,fq)+', el período que se ve arriba, '+selTxt+'.</span></div></div>'
       +'<div class="mc-scroll"><table class="mc-heat mc-qh">'+th+tb+'</tbody></table></div></div>';
   }
   return h;
@@ -3483,15 +3489,17 @@ function renderMacro(){
 
   var ipc=C.ipc, src=real?C.R:C.S, medTxt=med==='ma30'?'promedio móvil de 30 días':'saldo del día';
 
-  // ── Cabecera: los cuatro agregados principales ──
-  var kp='<div class="mc-kps">'+[['m3','incluye plazos fijos'],['m2','efectivo y depósitos a la vista'],['m2p','la referencia del BCRA'],['base','la emisión del BCRA']].map(function(x){
-    var a=_mcAggOf(x[0]),S=C.S[x[0]];if(!S)return '';var dn=S.d1,lv=_mcAt(S,dn),col=_mcCol(a);
+  // ── Cabecera: los cuatro agregados principales, en un panel (mismo estilo que Tesoro Nacional) ──
+  var kp='<div class="mc-hero">'+[['m3','con plazos fijos'],['m2','efectivo y vista'],['m2p','referencia'],['base','emisión del BCRA']].map(function(x){
+    var a=_mcAggOf(x[0]),S=C.S[x[0]];if(!S)return '';var dn=S.d1,lv=_mcAt(S,dn);
     var yN=_mcChg(S,dn,med,'yoy'),yR=C.R[x[0]]?_mcChg(C.R[x[0]],dn,med,'yoy'):null,m30=_mcChgRef(S,dn,dn-30).v,kv=null;
     if(C.F&&C.F.k[x[0]]){var kk=_mcKs(C.F.k[x[0]]);if(kk.length)kv=C.F.k[x[0]][kk[kk.length-1]];}
-    var st=function(l,v,u){return '<div><b class="'+(v==null?'':_mcR(v,1)>0?'up':_mcR(v,1)<0?'dn':'')+'">'+(v==null?'—':_mcP(v,1))+'</b><span>'+l+'</span></div>';};
-    return '<div class="mc-kp" style="--kc:'+col+'"><div class="l"><i></i>'+a.name+'<em>'+x[1]+'</em></div><div class="v"><small>$</small>'+_mcN(lv/1e6,1)+'<small class="u">billones</small></div>'
-      +'<div class="d">al '+_mcFmt(dn)+(kv?' · '+_mcN(kv.v,1)+'% del PBI':'')+'</div>'
-      +'<div class="mc-kd">'+st('interanual',yN)+st('real',yR)+st('en 30 días',m30)+'</div></div>';
+    var st=function(l,v){var r=v==null?0:_mcR(v,1);return '<div><span>'+l+'</span><b class="'+(r>0?'up':r<0?'dn':'')+'">'+(v==null?'—':_mcP(v,1))+'</b></div>';};
+    return '<div class="mc-h"><div class="mc-ht"><span class="mc-eb"><i style="background:'+_mcCol(a)+'"></i>'+a.name+'<em>'+x[1]+'</em></span>'
+      +(kv?'<span class="mc-hk"><b>'+_mcN(kv.v,1)+'%</b> del PBI</span>':'')+'</div>'
+      +'<div class="mc-hv">$ '+_mcN(lv/1e6,1)+'<small>billones</small></div>'
+      +'<div class="mc-hd">'+st('Interanual',yN)+st('Real',yR)+st('30 días',m30)+'</div>'
+      +'<div class="mc-hf">saldo al '+_mcFmt(dn)+(med==='ma30'?' · variaciones sobre el promedio de 30 días':'')+'</div></div>';
   }).join('')+'</div>';
 
   // ── Tabla resumen ──
