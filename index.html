@@ -2606,8 +2606,77 @@ body.light-mode .mc-tbl tbody tr:hover td{background:rgba(28,111,194,.05)}
 @media (max-width:900px){#tab-macro{padding:14px 10px}.mc-canvas{height:260px}.mc-card-h .mc-push{margin-left:0}}
 @media (max-width:700px){.mc-def,.mc-sp{display:none}.mc-tbl{min-width:0}.mc-tbl th,.mc-tbl td{padding-left:8px;padding-right:8px}.mc-chg i{display:none}.mc-chg span{min-width:0}.mc-lvl small{display:block;margin-left:0}}
 @media (prefers-reduced-motion:reduce){.mc-chip,.mc-btn{transition:none}}
+
+/* ══ Agregados (r9): cabecera, ecuación cuantitativa y lectura ══ */
+#tab-macro .up{color:var(--ts-up)}#tab-macro .dn{color:var(--ts-dn)}
+#tab-macro .mc-tbl,#tab-macro .mc-heat{font-size:11.5px}
+#tab-macro .mc-tbl th,#tab-macro .mc-heat th{font-size:10.5px}
+#tab-macro .mc-def{font-size:10.5px}
+#tab-macro .mc-check{font-size:11px}
+#tab-macro .mc-chips{padding:12px 18px 0}
+.mc-kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mc-kp{position:relative;border:1px solid var(--bd-soft);border-radius:12px;background:linear-gradient(165deg,color-mix(in srgb,var(--kc) 13%,transparent),transparent 58%),var(--c1);box-shadow:var(--shadow);padding:13px 15px 12px 17px;min-width:0;overflow:hidden}
+.mc-kp:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--kc)}
+.mc-kp .l{display:flex;align-items:baseline;gap:7px;font-size:12.5px;font-weight:700;color:var(--txt);flex-wrap:wrap}
+.mc-kp .l i{width:8px;height:8px;border-radius:2px;background:var(--kc);align-self:center}
+.mc-kp .l em{font-style:normal;font-size:11px;font-weight:500;color:var(--mu)}
+.mc-kp .v{font-size:27px;font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--txt);margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc-kp .v small{font-size:14px;font-weight:600;letter-spacing:0;color:var(--mu);margin-right:4px}
+.mc-kp .v small.u{font-size:12px;margin:0 0 0 6px}
+.mc-kp .d{font-size:11px;font-weight:500;color:var(--mu)}
+.mc-kd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.mc-kd div{background:var(--ts-soft);border-radius:8px;padding:6px 8px 7px;min-width:0}
+.mc-kd b{display:block;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc-kd span{display:block;font-size:10.5px;font-weight:500;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-eqc{background:radial-gradient(800px 260px at 0% 0%,rgba(91,160,242,.10),transparent 60%),var(--c1)}
+.mc-eqh{display:flex;align-items:flex-start;gap:10px 18px;padding:15px 18px 0;flex-wrap:wrap}
+.mc-eqh>div:first-child{flex:1 1 300px;min-width:0}
+.mc-eqh .t{display:block;font-size:14px;font-weight:700;color:var(--txt)}
+.mc-eqh .s{display:block;font-size:11.5px;font-weight:500;color:var(--mu);margin-top:2px}
+.mc-eqk{text-align:right;max-width:320px}
+.mc-eqk b{display:block;font-size:20px;font-weight:700;letter-spacing:-.4px;color:var(--txt);font-variant-numeric:tabular-nums}
+.mc-eqk span{font-size:11px;font-weight:500;color:var(--mu)}
+.mc-lnk{all:unset;cursor:pointer;font-size:11px;font-weight:600;color:var(--bl);margin-left:8px}
+.mc-lnk:hover{text-decoration:underline}
+.mc-lnk:focus-visible{outline:2px solid var(--bl);outline-offset:2px;border-radius:3px}
+.mc-eq{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;padding:14px 18px 4px}
+.mc-op{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:300;color:var(--mu)}
+.mc-eqt{position:relative;border:1px solid var(--bd-soft);border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--qc) 14%,transparent),transparent 75%),var(--c2);padding:10px 12px;min-width:0;overflow:hidden}
+.mc-eqt:after{content:'';position:absolute;left:10px;right:10px;top:0;height:2px;border-radius:0 0 2px 2px;background:var(--qc)}
+.mc-eqs{position:absolute;right:11px;top:6px;font-size:21px;font-weight:800;color:var(--qc);opacity:.6}
+.mc-eqn{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--mu)}
+.mc-eqv{font-size:24px;font-weight:700;letter-spacing:-.6px;color:var(--txt);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc-eqd{font-size:11px;font-weight:500;color:var(--mu);margin-top:1px}
+.mc-eqv small{font-size:12px;font-weight:600;letter-spacing:0;color:var(--mu);margin-left:4px}
+.mc-eqd b{color:var(--txt);font-weight:700}
+.ts-leg i.mc-dash{height:0;width:18px;border-radius:0;background:none!important;border-top:2px dashed var(--lc)}
+.mc-lead{margin:10px 18px 4px;font-size:13px;line-height:1.65;font-weight:500;color:var(--mu);max-width:1050px}
+.mc-lead b{color:var(--txt);font-weight:700}
+.mc-estx{font-size:11px;margin-left:3px}
+.mc-how{margin:8px 18px 14px;border-top:1px solid var(--bd-soft);padding-top:9px}
+.mc-how summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--bl);list-style:none;display:inline-flex;align-items:center;gap:7px}
+.mc-how summary::-webkit-details-marker{display:none}
+.mc-how summary:before{content:'';width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .18s}
+.mc-how[open] summary:before{transform:rotate(45deg)}
+.mc-how summary:focus-visible{outline:2px solid var(--bl);outline-offset:3px;border-radius:4px}
+.mc-how>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px;margin-top:8px}
+.mc-how p{margin:0 0 6px;font-size:12px;line-height:1.65;color:var(--mu)}
+.mc-how p b{color:var(--txt);font-weight:700}
+.mc-cvn{margin:0 18px 14px;font-size:11.5px;line-height:1.55;font-weight:500;color:var(--mu)}
+.mc-cvn b{color:var(--txt);font-weight:700}
+.mc-sw2{display:inline-block;width:11px;height:9px;border-radius:2px;margin:0 5px -1px 0}
+.mc-sw2.up{background:color-mix(in srgb,var(--ts-up) 40%,transparent)}
+.mc-sw2.dn{background:color-mix(in srgb,var(--ts-dn) 40%,transparent);margin-left:12px}
+.mc-thb{all:unset;cursor:pointer;padding:2px 4px;border-radius:5px}
+.mc-thb:hover{color:var(--txt);background:var(--ts-soft)}
+.mc-thb:focus-visible{outline:2px solid var(--bl)}
+.mc-qh th.sel .mc-thb{color:var(--txt);background:rgba(91,160,242,.18)}
+.mc-qh td.sel{box-shadow:inset 0 0 0 1.5px rgba(91,160,242,.55)}
+@media (max-width:1100px){.mc-kps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.mc-eq{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);row-gap:8px}.mc-eq>.mc-op:nth-child(4){grid-column:1/-1;height:16px}.mc-how>div{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.mc-kps{grid-template-columns:minmax(0,1fr)}.mc-kp .v{font-size:24px}.mc-eqv{font-size:20px}.mc-eqh,.mc-eq{padding-left:14px;padding-right:14px}.mc-lead,.mc-cvn,.mc-how{margin-left:14px;margin-right:14px}.mc-lead{font-size:12.5px}.mc-eqk{text-align:left}}
 </style>
-<div class="tab-content" id="tab-macro"><div id="mc-root"><div class="pp-bar"><span class="pp-lbl">Medición</span><span class="pp-seg" role="group" aria-label="Medición"><button type="button" class="" aria-pressed="false" onclick="mcSet('med','ma30')">Promedio 30 días</button><button type="button" class="on" aria-pressed="true" onclick="mcSet('med','saldo')">Saldo del día</button></span><span class="pp-lbl">Variaciones</span><span class="pp-seg" role="group" aria-label="Variaciones"><button type="button" class="" aria-pressed="false" onclick="mcSet('expr','nom')">Nominales</button><button type="button" class="on" aria-pressed="true" onclick="mcSet('expr','real')">Reales</button></span><span class="pp-meta"><span class="pp-dot live"></span>BCRA, datos al 20/11/2026 · leídos el 26/11 a las 05:26 p. m.<button type="button" class="mc-btn" onclick="mcFetch(true);mcExtFetch(true)">Actualizar datos</button></span></div><div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">Agregados monetarios en pesos</span><span class="mc-card-s">Variaciones reales sobre el saldo del día</span></div><div class="mc-scroll"><table class="mc-tbl"><thead><tr><th class="l">Agregado</th><th>Saldo</th><th>Últimos 30 días real</th><th>En el mes real</th><th>En el año real</th><th>Interanual real</th><th class="c mc-sp">Interanual, último año</th></tr></thead><tbody><tr class=""><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#9FB4C8"></span>Base monetaria</div><div class="mc-def">Billetes y monedas en circulación más los depósitos de los bancos en cuenta corriente en el BCRA.</div></td><td><span class="mc-lvl">$ 47,1<small>billones</small></span><span class="mc-dt">al 20/11/2026</span></td><td><span class="mc-chg"><i style="width:19px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-1,7%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 21/10/2026</span></td><td><span class="mc-chg"><i style="width:7px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-1,5%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/10/2026</span></td><td><span class="mc-chg"><i style="width:13px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-13,7%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/12/2025</span></td><td><span class="mc-chg"><i style="width:10px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-12,7%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 20/11/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="13.2" y2="13.2" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 3.4L1.8 3.7L3.7 9.4L5.5 8.4L7.4 9.4L9.2 8.2L11.1 11.6L12.9 11.3L14.8 9.9L16.6 9.6L18.5 9.6L20.3 12.6L22.2 12.9L24.0 10.1L25.8 12.5L27.7 12.4L29.5 12.1L31.4 12.3L33.2 13.3L35.1 15.6L36.9 16.2L38.8 16.2L40.6 13.9L42.5 14.1L44.3 18.3L46.2 15.7L48.0 15.4L49.8 14.9L51.7 17.3L53.5 15.9L55.4 16.0L57.2 15.2L59.1 12.7L60.9 19.7L62.8 19.2L64.6 16.3L66.5 17.6L68.3 19.2L70.2 19.0L72.0 19.7L73.8 20.6L75.7 18.3L77.5 18.4L79.4 18.4L81.2 18.2L83.1 17.8L84.9 17.8L86.8 17.5L88.6 16.9L90.5 16.9L92.3 16.0L94.2 15.5L96.0 17.2" fill="none" stroke="#9FB4C8" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="17.2" r="2.2" fill="#9FB4C8"></circle></svg></td></tr><tr class=""><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#E7B33C"></span>M1</div><div class="mc-def">Efectivo en poder del público, cheques cancelatorios y cuentas corrientes en pesos (sector privado y público).</div></td><td><span class="mc-lvl">$ 65,8<small>billones</small></span><span class="mc-dt">al 20/11/2026</span></td><td><span class="mc-chg"><i style="width:27px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+2,4%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 21/10/2026</span></td><td><span class="mc-chg"><i style="width:23px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+4,8%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/10/2026</span></td><td><span class="mc-chg"><i style="width:15px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-16,4%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/12/2025</span></td><td><span class="mc-chg"><i style="width:3px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-3,5%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 20/11/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="4.6" y2="4.6" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 3.4L1.8 6.1L3.7 6.8L5.5 5.0L7.4 9.3L9.2 9.7L11.1 5.6L12.9 11.1L14.8 12.6L16.6 10.8L18.5 16.7L20.3 13.0L22.2 11.0L24.0 7.6L25.8 12.8L27.7 14.2L29.5 15.0L31.4 13.0L33.2 11.2L35.1 12.2L36.9 13.3L38.8 17.2L40.6 19.8L42.5 17.9L44.3 20.6L46.2 17.3L48.0 15.2L49.8 19.7L51.7 17.7L53.5 18.7L55.4 13.5L57.2 20.0L59.1 19.9L60.9 20.3L62.8 18.7L64.6 18.8L66.5 15.2L68.3 17.5L70.2 17.7L72.0 14.4L73.8 13.9L75.7 12.3L77.5 11.8L79.4 14.3L81.2 12.3L83.1 13.3L84.9 13.9L86.8 12.8L88.6 12.2L90.5 11.7L92.3 9.0L94.2 7.9L96.0 8.1" fill="none" stroke="#E7B33C" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="8.1" r="2.2" fill="#E7B33C"></circle></svg></td></tr><tr class=""><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#5BA0F2"></span>M2</div><div class="mc-def">M1 más las cajas de ahorro en pesos.</div></td><td><span class="mc-lvl">$ 95,9<small>billones</small></span><span class="mc-dt">al 20/11/2026</span></td><td><span class="mc-chg"><i style="width:29px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+2,6%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 21/10/2026</span></td><td><span class="mc-chg"><i style="width:8px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-1,7%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/10/2026</span></td><td><span class="mc-chg"><i style="width:19px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-20,2%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/12/2025</span></td><td><span class="mc-chg"><i style="width:4px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-5,2%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 20/11/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="8.3" y2="8.3" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 6.3L1.8 3.4L3.7 6.9L5.5 6.4L7.4 9.3L9.2 11.3L11.1 8.8L12.9 12.7L14.8 13.8L16.6 12.7L18.5 13.4L20.3 14.2L22.2 11.8L24.0 10.8L25.8 10.2L27.7 13.1L29.5 13.6L31.4 13.3L33.2 13.3L35.1 13.6L36.9 16.1L38.8 19.3L40.6 19.6L42.5 19.0L44.3 20.6L46.2 17.4L48.0 17.3L49.8 16.5L51.7 18.5L53.5 17.7L55.4 15.0L57.2 18.2L59.1 18.0L60.9 17.1L62.8 17.4L64.6 17.5L66.5 17.1L68.3 17.6L70.2 17.1L72.0 15.6L73.8 14.8L75.7 14.7L77.5 13.6L79.4 15.2L81.2 14.7L83.1 15.6L84.9 16.8L86.8 14.2L88.6 15.2L90.5 12.3L92.3 12.8L94.2 11.3L96.0 12.2" fill="none" stroke="#5BA0F2" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="12.2" r="2.2" fill="#5BA0F2"></circle></svg></td></tr><tr class="mc-sub"><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#1FD4B4"></span>M2 privado</div><div class="mc-def">Efectivo en poder del público más cuentas corrientes y cajas de ahorro en pesos del sector privado, incluida la vista remunerada.</div></td><td><span class="mc-lvl">$ 81,1<small>billones</small></span><span class="mc-dt">al 20/11/2026</span></td><td><span class="mc-chg"><i style="width:30px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+2,7%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 21/10/2026</span></td><td><span class="mc-chg"><i style="width:27px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-5,5%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/10/2026</span></td><td><span class="mc-chg"><i style="width:17px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-18,2%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/12/2025</span></td><td><span class="mc-chg"><i style="width:2px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-1,9%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 20/11/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="11.1" y2="11.1" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 8.8L1.8 3.4L3.7 6.9L5.5 7.2L7.4 9.5L9.2 12.0L11.1 11.5L12.9 13.0L14.8 14.1L16.6 13.5L18.5 11.9L20.3 14.5L22.2 12.8L24.0 13.7L25.8 10.7L27.7 14.5L29.5 13.3L31.4 14.7L33.2 15.7L35.1 15.8L36.9 18.3L38.8 20.6L40.6 19.9L42.5 19.6L44.3 20.2L46.2 18.1L48.0 19.2L49.8 14.8L51.7 17.5L53.5 15.7L55.4 15.2L57.2 16.5L59.1 15.8L60.9 14.6L62.8 15.9L64.6 16.0L66.5 16.5L68.3 16.2L70.2 14.9L72.0 14.9L73.8 13.5L75.7 14.3L77.5 13.2L79.4 14.4L81.2 14.1L83.1 15.3L84.9 16.3L86.8 14.1L88.6 14.8L90.5 10.9L92.3 11.9L94.2 10.1L96.0 12.2" fill="none" stroke="#1FD4B4" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="12.2" r="2.2" fill="#1FD4B4"></circle></svg></td></tr><tr class="mc-sub"><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#46BBD4"></span>M2 transaccional privado</div><div class="mc-def">M2 privado sin la vista remunerada de empresas. Es el M2 que muestra el Informe Monetario Diario.</div></td><td><span class="mc-lvl">$ 65,2<small>billones</small></span><span class="mc-dt">al 19/11/2026</span></td><td><span class="mc-chg"><i style="width:32px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+2,9%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 20/10/2026</span></td><td><span class="mc-chg"><i style="width:34px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-7,0%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/10/2026</span></td><td><span class="mc-chg"><i style="width:20px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-21,4%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/12/2025</span></td><td><span class="mc-chg"><i style="width:2px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-1,2%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 19/11/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="11.2" y2="11.2" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 7.0L1.8 3.4L3.7 7.7L5.5 7.7L7.4 10.0L9.2 11.2L11.1 10.7L12.9 12.4L14.8 15.6L16.6 16.0L18.5 13.7L20.3 15.2L22.2 16.3L24.0 15.5L25.8 14.2L27.7 17.2L29.5 18.2L31.4 20.1L33.2 19.4L35.1 20.2L36.9 20.4L38.8 20.6L40.6 20.3L42.5 18.0L44.3 19.7L46.2 18.2L48.0 18.2L49.8 16.3L51.7 17.3L53.5 18.5L55.4 17.8L57.2 17.2L59.1 16.6L60.9 16.0L62.8 17.6L64.6 19.0L66.5 17.9L68.3 17.6L70.2 16.8L72.0 17.4L73.8 16.5L75.7 15.3L77.5 16.9L79.4 15.8L81.2 16.7L83.1 16.7L84.9 18.3L86.8 18.3L88.6 17.4L90.5 11.2L92.3 11.8L94.2 9.1L96.0 12.2" fill="none" stroke="#46BBD4" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="12.2" r="2.2" fill="#46BBD4"></circle></svg></td></tr><tr class=""><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#A98BF0"></span>M3</div><div class="mc-def">M2 más plazos fijos y otros depósitos en pesos.</div></td><td><span class="mc-lvl">$ 200,4<small>billones</small></span><span class="mc-dt">al 20/11/2026</span></td><td><span class="mc-chg"><i style="width:20px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+1,8%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 21/10/2026</span></td><td><span class="mc-chg"><i style="width:2px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-0,1%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/10/2026</span></td><td><span class="mc-chg"><i style="width:2px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-2,5%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/12/2025</span></td><td><span class="mc-chg"><i style="width:2px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+1,5%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 20/11/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="13.3" y2="13.3" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 5.5L1.8 3.4L3.7 6.0L5.5 6.1L7.4 8.4L9.2 7.9L11.1 9.3L12.9 11.9L14.8 14.1L16.6 12.9L18.5 13.3L20.3 15.9L22.2 13.8L24.0 16.2L25.8 14.1L27.7 15.2L29.5 14.4L31.4 15.1L33.2 15.3L35.1 15.4L36.9 14.8L38.8 13.5L40.6 14.0L42.5 16.1L44.3 16.5L46.2 14.9L48.0 15.3L49.8 16.2L51.7 18.8L53.5 17.5L55.4 16.6L57.2 19.5L59.1 19.5L60.9 19.1L62.8 20.6L64.6 19.5L66.5 16.9L68.3 16.8L70.2 14.9L72.0 15.7L73.8 16.1L75.7 17.0L77.5 16.4L79.4 16.3L81.2 16.1L83.1 16.7L84.9 16.7L86.8 13.2L88.6 13.2L90.5 12.1L92.3 12.4L94.2 11.1L96.0 11.7" fill="none" stroke="#A98BF0" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="11.7" r="2.2" fill="#A98BF0"></circle></svg></td></tr><tr class="mc-sub"><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#E58BC6"></span>M3 privado</div><div class="mc-def">Efectivo en poder del público más todos los depósitos en pesos del sector privado.</div></td><td><span class="mc-lvl">$ 156,1<small>billones</small></span><span class="mc-dt">al 19/11/2026</span></td><td><span class="mc-chg"><i style="width:17px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+1,5%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 20/10/2026</span></td><td><span class="mc-chg"><i style="width:15px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-3,1%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/10/2026</span></td><td><span class="mc-chg"><i style="width:9px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-9,4%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 30/12/2025</span></td><td><span class="mc-chg"><i style="width:2px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+2,4%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 19/11/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="17.3" y2="17.3" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 5.1L1.8 3.4L3.7 6.0L5.5 7.3L7.4 10.4L9.2 11.3L11.1 9.3L12.9 11.9L14.8 13.8L16.6 13.8L18.5 11.4L20.3 14.8L22.2 15.2L24.0 17.8L25.8 15.2L27.7 15.7L29.5 16.6L31.4 17.2L33.2 17.7L35.1 19.9L36.9 18.3L38.8 18.2L40.6 17.0L42.5 19.0L44.3 18.0L46.2 18.1L48.0 18.4L49.8 16.3L51.7 18.3L53.5 18.6L55.4 18.5L57.2 17.7L59.1 18.5L60.9 19.1L62.8 20.0L64.6 19.1L66.5 19.0L68.3 18.9L70.2 16.9L72.0 18.0L73.8 17.2L75.7 17.8L77.5 18.4L79.4 18.8L81.2 18.2L83.1 20.6L84.9 19.5L86.8 15.8L88.6 16.8L90.5 13.9L92.3 14.5L94.2 12.0L96.0 14.4" fill="none" stroke="#E58BC6" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="14.4" r="2.2" fill="#E58BC6"></circle></svg></td></tr><tr class=""><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#F2A65A"></span>M4 (M3 + FCI en pesos)</div><div class="mc-def">M3 más el patrimonio de la industria de fondos comunes de inversión en pesos (fonditos, datos CAFCI/CNV). Quedan afuera los fondos en dólares, igual que M3 no incluye los depósitos en dólares. Cuenta doble los depósitos de los FCI: sirve para mirar variaciones, no el nivel.</div></td><td><span class="mc-lvl">$ 283,3<small>billones</small></span><span class="mc-dt">al 21/10/2026</span></td><td><span class="mc-chg"><i style="width:6px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-0,6%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 18/09/2026</span></td><td><span class="mc-chg"><i style="width:6px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-1,3%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 25/09/2026</span></td><td><span class="mc-chg"><i style="width:2px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-2,1%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 26/12/2025</span></td><td><span class="mc-chg"><i style="width:3px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+4,0%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 17/10/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="12.6" y2="12.6" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 3.4L1.8 7.3L3.7 4.7L5.5 5.7L7.4 4.9L9.2 4.3L11.1 5.2L12.9 5.4L14.8 7.9L16.6 8.8L18.5 8.5L20.3 12.6L22.2 14.0L24.0 17.6L25.8 16.5L27.7 18.9L29.5 17.5L31.4 20.5L33.2 20.6L35.1 19.0L36.9 16.6L38.8 16.5L40.6 16.8L42.5 17.8L44.3 15.9L46.2 14.0L48.0 12.7L49.8 13.8L51.7 14.5L53.5 14.1L55.4 15.8L57.2 15.5L59.1 17.6L60.9 16.6L62.8 14.8L64.6 15.7L66.5 17.0L68.3 17.0L70.2 18.3L72.0 17.9L73.8 15.5L75.7 14.5L77.5 10.9L79.4 9.8L81.2 8.7L83.1 8.4L84.9 8.0L86.8 9.7L88.6 8.5L90.5 13.0L92.3 13.2L94.2 8.2L96.0 6.6" fill="none" stroke="#F2A65A" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="6.6" r="2.2" fill="#F2A65A"></circle></svg></td></tr><tr class="mc-sub"><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#D9C27A"></span>FCI en pesos (industria)</div><div class="mc-def">Patrimonio de toda la industria de FCI según la serie histórica de fonditos (datos CAFCI/CNV), sin los fondos en dólares: money market, renta fija, variable, mixta, retorno total, pymes e infraestructura en pesos.</div></td><td><span class="mc-lvl">$ 89,7<small>billones</small></span><span class="mc-dt">al 21/10/2026</span></td><td><span class="mc-chg"><i style="width:34px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-3,1%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 18/09/2026</span></td><td><span class="mc-chg"><i style="width:14px;background:var(--rd);opacity:.8"></i><span style="color:var(--rd)">-2,8%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 25/09/2026</span></td><td><span class="mc-chg"><i style="width:3px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+2,7%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 26/12/2025</span></td><td><span class="mc-chg"><i style="width:11px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+14,0%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 17/10/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><line x1="0" x2="96" y1="13.3" y2="13.3" stroke="var(--bd)" stroke-dasharray="2 2"></line><path d="M0.0 14.7L1.8 16.9L3.7 14.1L5.5 13.8L7.4 13.1L9.2 12.7L11.1 12.7L12.9 12.2L14.8 13.6L16.6 14.0L18.5 13.8L20.3 15.3L22.2 15.2L24.0 19.1L25.8 18.3L27.7 18.3L29.5 17.5L31.4 19.2L33.2 20.6L35.1 18.0L36.9 17.1L38.8 16.6L40.6 16.3L42.5 15.9L44.3 15.5L46.2 14.0L48.0 12.8L49.8 12.4L51.7 12.4L53.5 11.3L55.4 14.7L57.2 14.2L59.1 15.0L60.9 13.6L62.8 12.6L64.6 12.3L66.5 12.1L68.3 11.3L70.2 12.2L72.0 12.1L73.8 10.2L75.7 11.4L77.5 8.8L79.4 5.6L81.2 5.8L83.1 4.3L84.9 3.4L86.8 6.0L88.6 5.4L90.5 9.8L92.3 9.7L94.2 6.5L96.0 5.7" fill="none" stroke="#D9C27A" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="5.7" r="2.2" fill="#D9C27A"></circle></svg></td></tr><tr class="mc-sub"><td class="l"><div class="mc-nm"><span class="mc-sw" style="background:#B9A27E"></span>FCI en dólares (en $)</div><div class="mc-def">Patrimonio de los fondos en dólares (money market y renta fija USD), valuado en pesos al dólar MEP de cada fecha. Se muestra aparte y no entra en M4: su variación en pesos refleja también el tipo de cambio.</div></td><td><span class="mc-lvl">$ 24,2<small>billones</small></span><span class="mc-dt">al 21/10/2026</span></td><td><span class="mc-chg"><i style="width:15px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+1,4%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 18/09/2026</span></td><td><span class="mc-chg"><i style="width:3px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+0,7%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 25/09/2026</span></td><td><span class="mc-chg"><i style="width:34px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+37,1%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 26/12/2025</span></td><td><span class="mc-chg"><i style="width:34px;background:var(--gr);opacity:.8"></i><span style="color:var(--gr)">+42,3%<span class="mc-est" title="Usa inflación estimada">*</span></span></span><span class="mc-dt">vs. 17/10/2025</span></td><td class="c mc-sp"><svg class="mc-spark" width="96" height="24" viewBox="-2 0 100 24" aria-hidden="true"><path d="M0.0 3.4L1.8 4.0L3.7 5.2L5.5 6.7L7.4 7.7L9.2 7.8L11.1 7.5L12.9 7.1L14.8 8.5L16.6 9.5L18.5 10.2L20.3 10.9L22.2 10.2L24.0 10.4L25.8 10.0L27.7 10.9L29.5 11.6L31.4 10.9L33.2 11.8L35.1 11.6L36.9 9.8L38.8 11.2L40.6 12.9L42.5 13.5L44.3 13.9L46.2 13.6L48.0 12.2L49.8 12.8L51.7 13.2L53.5 13.7L55.4 13.0L57.2 12.8L59.1 14.1L60.9 14.1L62.8 14.4L64.6 13.8L66.5 13.6L68.3 14.3L70.2 15.0L72.0 16.1L73.8 16.3L75.7 17.4L77.5 17.1L79.4 16.7L81.2 16.6L83.1 17.2L84.9 17.5L86.8 17.9L88.6 19.0L90.5 18.3L92.3 19.8L94.2 19.5L96.0 20.6" fill="none" stroke="#B9A27E" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="96.0" cy="20.6" r="2.2" fill="#B9A27E"></circle></svg></td></tr></tbody></table></div></div><div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">Evolución de la variación mensual real</span><span class="mc-card-s">Saldo del día, en %</span><span class="mc-push"><span class="pp-seg" role="group" aria-label="Variación del gráfico"><button type="button" class="on" aria-pressed="true" onclick="mcSet('chM','mom')">Mensual</button><button type="button" class="" aria-pressed="false" onclick="mcSet('chM','yoy')">Interanual</button></span></span><span class="pp-seg" role="group" aria-label="Rango del gráfico"><button type="button" class="" aria-pressed="false" onclick="mcSet('chR',182)">6 meses</button><button type="button" class="" aria-pressed="false" onclick="mcSet('chR',365)">1 año</button><button type="button" class="on" aria-pressed="true" onclick="mcSet('chR',730)">2 años</button><button type="button" class="" aria-pressed="false" onclick="mcSet('chR',1095)">3 años</button><button type="button" class="" aria-pressed="false" onclick="mcSet('chR',1825)">5 años</button></span></div><div class="mc-chips"><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#9FB4C8" onclick="mcToggle('base')"><i></i>Base monetaria</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#E7B33C" onclick="mcToggle('m1')"><i></i>M1</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#5BA0F2" onclick="mcToggle('m2')"><i></i>M2</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#1FD4B4" onclick="mcToggle('m2p')"><i></i>M2 privado</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#46BBD4" onclick="mcToggle('m2t')"><i></i>M2 transaccional privado</button><button type="button" class="mc-chip" aria-pressed="true" style="--sc:#A98BF0" onclick="mcToggle('m3')"><i></i>M3</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#E58BC6" onclick="mcToggle('m3p')"><i></i>M3 privado</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#F2A65A" onclick="mcToggle('m4')"><i></i>M4 (M3 + FCI en pesos)</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#D9C27A" onclick="mcToggle('fci')"><i></i>FCI en pesos (industria)</button><button type="button" class="mc-chip" aria-pressed="false" style="--sc:#B9A27E" onclick="mcToggle('fcid')"><i></i>FCI en dólares (en $)</button></div><div class="mc-canvas"><canvas id="mc-chart" role="img" aria-label="Gráfico de variaciones de los agregados monetarios" style="display: block; box-sizing: border-box; height: 314px; width: 1548px;" width="1548" height="314"></canvas></div></div><div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">Mes a mes, sobre el promedio de cada mes</span><span class="mc-card-s">Cada celda compara el saldo promedio del mes con el del mes anterior, descontada la inflación</span><span class="mc-push"><span class="pp-seg" role="group" aria-label="Variación de la grilla"><button type="button" class="on" aria-pressed="true" onclick="mcSet('grid','mom')">Mensual</button><button type="button" class="" aria-pressed="false" onclick="mcSet('grid','yoy')">Interanual</button></span></span></div><div class="mc-scroll"><table class="mc-heat"><thead><tr><th class="l">% mensual real</th><th class="">nov-25</th><th class="">dic-25</th><th class="">ene-26</th><th class="">feb-26</th><th class="">mar-26</th><th class="">abr-26</th><th class="">may-26</th><th class="">jun-26</th><th class="">jul-26</th><th class="">ago-26</th><th class="">sep-26</th><th class="part" title="Mes en curso: promedio de los días con dato">oct-26<br>parcial</th><th class="">nov-26</th></tr></thead><tbody><tr><td class="l"><span class="mc-sw" style="background:#9FB4C8"></span>Base monetaria</td><td style="background:rgba(242,85,113,0.125)">-1,3</td><td style="background:rgba(242,85,113,0.189)">-2,8</td><td style="background:rgba(47,214,140,0.195)">+2,9</td><td style="background:rgba(242,85,113,0.341)">-6,3</td><td style="background:rgba(242,85,113,0.288)">-5,0</td><td style="background:rgba(242,85,113,0.165)">-2,2</td><td style="background:rgba(242,85,113,0.135)">-1,5</td><td style="background:rgba(47,214,140,0.181)">+2,6</td><td style="background:rgba(47,214,140,0.210)">+3,3</td><td style="background:rgba(242,85,113,0.072)">0,0</td><td style="background:rgba(242,85,113,0.160)">-2,1</td><td style="background:rgba(242,85,113,0.129)">-1,4</td><td style="background:rgba(47,214,140,0.176)">+2,5<span class="mc-est">*</span></td></tr><tr><td class="l"><span class="mc-sw" style="background:#E7B33C"></span>M1</td><td style="background:rgba(242,85,113,0.091)">-0,5</td><td style="background:rgba(47,214,140,0.214)">+3,3</td><td style="background:rgba(242,85,113,0.200)">-3,0</td><td style="background:rgba(242,85,113,0.284)">-5,0</td><td style="background:rgba(242,85,113,0.160)">-2,1</td><td style="background:rgba(242,85,113,0.165)">-2,2</td><td style="background:rgba(47,214,140,0.090)">+0,5</td><td style="background:rgba(47,214,140,0.142)">+1,7</td><td style="background:rgba(242,85,113,0.108)">-0,9</td><td style="background:rgba(47,214,140,0.229)">+3,7</td><td style="background:rgba(242,85,113,0.133)">-1,5</td><td style="background:rgba(242,85,113,0.118)">-1,1</td><td style="background:rgba(47,214,140,0.134)">+1,5<span class="mc-est">*</span></td></tr><tr><td class="l"><span class="mc-sw" style="background:#5BA0F2"></span>M2</td><td style="background:rgba(242,85,113,0.124)">-1,2</td><td style="background:rgba(47,214,140,0.348)">+6,5</td><td style="background:rgba(242,85,113,0.320)">-5,8</td><td style="background:rgba(242,85,113,0.279)">-4,8</td><td style="background:rgba(242,85,113,0.162)">-2,1</td><td style="background:rgba(242,85,113,0.211)">-3,3</td><td style="background:rgba(47,214,140,0.125)">+1,3</td><td style="background:rgba(47,214,140,0.163)">+2,2</td><td style="background:rgba(47,214,140,0.161)">+2,1</td><td style="background:rgba(242,85,113,0.096)">-0,6</td><td style="background:rgba(242,85,113,0.135)">-1,5</td><td style="background:rgba(242,85,113,0.129)">-1,4</td><td style="background:rgba(47,214,140,0.141)">+1,7<span class="mc-est">*</span></td></tr><tr><td class="l"><span class="mc-sw" style="background:#1FD4B4"></span>M2 privado</td><td style="background:rgba(242,85,113,0.181)">-2,6</td><td style="background:rgba(47,214,140,0.490)">+9,7</td><td style="background:rgba(242,85,113,0.322)">-5,8</td><td style="background:rgba(242,85,113,0.260)">-4,4</td><td style="background:rgba(242,85,113,0.192)">-2,8</td><td style="background:rgba(242,85,113,0.236)">-3,8</td><td style="background:rgba(47,214,140,0.142)">+1,7</td><td style="background:rgba(47,214,140,0.312)">+5,6</td><td style="background:rgba(47,214,140,0.281)">+4,9</td><td style="background:rgba(242,85,113,0.240)">-3,9</td><td style="background:rgba(242,85,113,0.163)">-2,2</td><td style="background:rgba(242,85,113,0.146)">-1,8</td><td style="background:rgba(47,214,140,0.192)">+2,8<span class="mc-est">*</span></td></tr><tr><td class="l"><span class="mc-sw" style="background:#46BBD4"></span>M2 transaccional privado</td><td style="background:rgba(242,85,113,0.211)">-3,3</td><td style="background:rgba(47,214,140,0.431)">+8,4</td><td style="background:rgba(242,85,113,0.165)">-2,2</td><td style="background:rgba(242,85,113,0.298)">-5,3</td><td style="background:rgba(242,85,113,0.231)">-3,7</td><td style="background:rgba(242,85,113,0.174)">-2,4</td><td style="background:rgba(47,214,140,0.148)">+1,8</td><td style="background:rgba(47,214,140,0.210)">+3,2</td><td style="background:rgba(47,214,140,0.310)">+5,6</td><td style="background:rgba(242,85,113,0.242)">-4,0</td><td style="background:rgba(242,85,113,0.180)">-2,6</td><td style="background:rgba(242,85,113,0.143)">-1,7</td><td style="background:rgba(47,214,140,0.207)">+3,2<span class="mc-est">*</span></td></tr><tr><td class="l"><span class="mc-sw" style="background:#A98BF0"></span>M3</td><td style="background:rgba(242,85,113,0.108)">-0,9</td><td style="background:rgba(47,214,140,0.170)">+2,3</td><td style="background:rgba(242,85,113,0.213)">-3,3</td><td style="background:rgba(242,85,113,0.169)">-2,3</td><td style="background:rgba(242,85,113,0.131)">-1,4</td><td style="background:rgba(47,214,140,0.090)">+0,5</td><td style="background:rgba(47,214,140,0.122)">+1,2</td><td style="background:rgba(47,214,140,0.098)">+0,7</td><td style="background:rgba(47,214,140,0.089)">+0,4</td><td style="background:rgba(47,214,140,0.127)">+1,3</td><td style="background:rgba(47,214,140,0.072)">0,0</td><td style="background:rgba(47,214,140,0.082)">+0,3</td><td style="background:rgba(47,214,140,0.102)">+0,8<span class="mc-est">*</span></td></tr><tr><td class="l"><span class="mc-sw" style="background:#E58BC6"></span>M3 privado</td><td style="background:rgba(242,85,113,0.122)">-1,2</td><td style="background:rgba(47,214,140,0.285)">+5,0</td><td style="background:rgba(242,85,113,0.148)">-1,8</td><td style="background:rgba(242,85,113,0.166)">-2,2</td><td style="background:rgba(242,85,113,0.145)">-1,7</td><td style="background:rgba(242,85,113,0.082)">-0,3</td><td style="background:rgba(47,214,140,0.099)">+0,7</td><td style="background:rgba(47,214,140,0.156)">+2,0</td><td style="background:rgba(47,214,140,0.165)">+2,2</td><td style="background:rgba(242,85,113,0.156)">-2,0</td><td style="background:rgba(242,85,113,0.087)">-0,4</td><td style="background:rgba(242,85,113,0.098)">-0,7</td><td style="background:rgba(47,214,140,0.131)">+1,4<span class="mc-est">*</span></td></tr><tr><td class="l"><span class="mc-sw" style="background:#F2A65A"></span>M4 (M3 + FCI en pesos)</td><td style="background:rgba(47,214,140,0.099)">+0,7</td><td style="background:rgba(47,214,140,0.192)">+2,8</td><td style="background:rgba(242,85,113,0.232)">-3,7</td><td style="background:rgba(242,85,113,0.173)">-2,4</td><td style="background:rgba(242,85,113,0.072)">-0,1</td><td style="background:rgba(47,214,140,0.129)">+1,4</td><td style="background:rgba(47,214,140,0.121)">+1,2</td><td style="background:rgba(47,214,140,0.122)">+1,2</td><td style="background:rgba(47,214,140,0.104)">+0,8</td><td style="background:rgba(47,214,140,0.096)">+0,6</td><td style="background:rgba(47,214,140,0.091)">+0,5</td><td style="background:rgba(242,85,113,0.093)">-0,5</td><td class="na">—</td></tr><tr><td class="l"><span class="mc-sw" style="background:#D9C27A"></span>FCI en pesos (industria)</td><td style="background:rgba(47,214,140,0.261)">+4,4</td><td style="background:rgba(47,214,140,0.242)">+4,0</td><td style="background:rgba(242,85,113,0.274)">-4,7</td><td style="background:rgba(242,85,113,0.184)">-2,6</td><td style="background:rgba(47,214,140,0.202)">+3,1</td><td style="background:rgba(47,214,140,0.215)">+3,4</td><td style="background:rgba(47,214,140,0.120)">+1,2</td><td style="background:rgba(47,214,140,0.171)">+2,3</td><td style="background:rgba(47,214,140,0.136)">+1,5</td><td style="background:rgba(242,85,113,0.107)">-0,9</td><td style="background:rgba(47,214,140,0.133)">+1,5</td><td style="background:rgba(242,85,113,0.105)">-0,8</td><td class="na">—</td></tr><tr><td class="l"><span class="mc-sw" style="background:#B9A27E"></span>FCI en dólares (en $)</td><td style="background:rgba(47,214,140,0.137)">+1,6</td><td style="background:rgba(47,214,140,0.352)">+6,5</td><td style="background:rgba(47,214,140,0.231)">+3,7</td><td style="background:rgba(47,214,140,0.202)">+3,1</td><td style="background:rgba(47,214,140,0.163)">+2,2</td><td style="background:rgba(47,214,140,0.188)">+2,7</td><td style="background:rgba(47,214,140,0.224)">+3,6</td><td style="background:rgba(47,214,140,0.244)">+4,0</td><td style="background:rgba(47,214,140,0.455)">+8,9</td><td style="background:rgba(47,214,140,0.147)">+1,8</td><td style="background:rgba(47,214,140,0.153)">+1,9</td><td style="background:rgba(242,85,113,0.070)">0,0</td><td class="na">—</td></tr><tr class="mc-gap"><td colspan="14"></td></tr><tr class="mc-ipc"><td class="l">Inflación (IPC)</td><td class="">2,5</td><td class="">2,8</td><td class="">2,9</td><td class="">2,9</td><td class="">3,4</td><td class="">2,6</td><td class="">2,1</td><td class="">1,9</td><td class="">2,1</td><td class="">1,7</td><td class="">1,9</td><td class="">2,2</td><td class="est" title="Estimada con el escenario del modelo">1,7*</td></tr></tbody></table></div></div><div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">Ecuación cuantitativa · MV = PY</span><span class="mc-card-s">Cuánto de la brecha entre el crecimiento del dinero y la inflación es actividad y cuánto es demanda de dinero</span></div><div class="mc-card-h" style="margin-top:-4px"><span class="mc-card-s">Agregado</span><span class="pp-seg" role="group" aria-label="Agregado"><button type="button" class="" aria-pressed="false" onclick="mcSet('fAgg','m2')">M2</button><button type="button" class="on" aria-pressed="true" onclick="mcSet('fAgg','m3')">M3</button><button type="button" class="" aria-pressed="false" onclick="mcSet('fAgg','m4')">M4</button></span><span class="mc-card-s" style="margin-left:10px">Variación</span><span class="pp-seg" role="group" aria-label="Frecuencia"><button type="button" class="" aria-pressed="false" onclick="mcSet('fFreq','yoy')">Interanual</button><button type="button" class="on" aria-pressed="true" onclick="mcSet('fFreq','mom')">Mensual</button></span></div><div class="mc-ftiles"><div class="mc-ft"><div class="mc-ft-l">Crecimiento M3</div><div class="mc-ft-v" style="color:var(--txt)">+2,3%</div><div class="mc-ft-s">mensual s.e., oct-26</div></div><div class="mc-ft"><div class="mc-ft-l">Inflación</div><div class="mc-ft-v" style="color:var(--txt)">+2,2%</div><div class="mc-ft-s">IPC mensual</div></div><div class="mc-ft"><div class="mc-ft-l">Brecha m − π</div><div class="mc-ft-v" style="color:var(--gr)">+0,1%</div><div class="mc-ft-s">el dinero creció más que los precios</div></div><div class="mc-ft"><div class="mc-ft-l">Actividad (y)</div><div class="mc-ft-v" style="color:var(--txt)">+0,1%</div><div class="mc-ft-s">EMAE mensual s.e. *</div></div><div class="mc-ft"><div class="mc-ft-l">Velocidad (Δv)</div><div class="mc-ft-v" style="color:var(--txt)">0,0%</div><div class="mc-ft-s">sin cambios</div></div><div class="mc-ft"><div class="mc-ft-l">Monetización</div><div class="mc-ft-v" style="color:var(--txt)">17,7% PBI</div><div class="mc-ft-s">velocidad 5,65 vueltas/año *</div></div></div><div class="mc-fgrid"><div><div class="mc-fsub">Monetización: agregado / PBI de los últimos 12 meses</div><div class="mc-canvas" style="height:280px"><canvas id="mc-fish-k" role="img" aria-label="Monetización de M2, M3 y M4 en % del PBI" style="display: block; box-sizing: border-box; height: 264px; width: 755px;" width="755" height="264"></canvas></div></div><div><div class="mc-fsub">Brecha m − π = y − Δv (mensual, dinero y EMAE desestacionalizados, puntos log.)</div><div class="mc-canvas" style="height:280px"><canvas id="mc-fish-d" role="img" aria-label="Descomposición de la brecha entre dinero e inflación" style="display: block; box-sizing: border-box; height: 264px; width: 755px;" width="755" height="264"></canvas></div></div></div><div class="mc-scroll" style="margin-top:10px"><table class="mc-heat"><thead><tr><th class="l">Mensual s.e., en puntos log.</th><th>oct-25</th><th>nov-25</th><th>dic-25</th><th>ene-26</th><th>feb-26</th><th>mar-26</th><th>abr-26</th><th>may-26</th><th>jun-26</th><th>jul-26</th><th>ago-26</th><th>sep-26</th><th>oct-26</th></tr></thead><tbody><tr><td class="l">Crecimiento M3 (m)</td><td>+0,8</td><td>+2,2</td><td>+3,0</td><td>-1,6</td><td>+3,9</td><td>+3,1</td><td>+2,1</td><td>+2,5</td><td>+2,7</td><td>+0,5</td><td>+3,9</td><td>+2,8</td><td>+2,3</td></tr><tr><td class="l">Inflación (π)</td><td>+2,3</td><td>+2,5</td><td>+2,8</td><td>+2,9</td><td>+2,9</td><td>+3,3</td><td>+2,6</td><td>+2,1</td><td>+1,9</td><td>+2,1</td><td>+1,7</td><td>+1,9</td><td>+2,2</td></tr><tr><td class="l">Brecha m − π</td><td style="background:rgba(242,85,113,0.208)">-1,5</td><td style="background:rgba(242,85,113,0.094)">-0,3</td><td style="background:rgba(47,214,140,0.094)">+0,3</td><td style="background:rgba(242,85,113,0.490)">-4,4</td><td style="background:rgba(47,214,140,0.165)">+1,0</td><td style="background:rgba(242,85,113,0.096)">-0,3</td><td style="background:rgba(242,85,113,0.114)">-0,5</td><td style="background:rgba(47,214,140,0.107)">+0,4</td><td style="background:rgba(47,214,140,0.147)">+0,8</td><td style="background:rgba(242,85,113,0.220)">-1,6</td><td style="background:rgba(47,214,140,0.285)">+2,3</td><td style="background:rgba(47,214,140,0.153)">+0,9</td><td style="background:rgba(47,214,140,0.077)">+0,1</td></tr><tr><td class="l">Actividad (y)</td><td style="background:rgba(47,214,140,0.076)">+0,1</td><td style="background:rgba(242,85,113,0.089)">-0,2</td><td style="background:rgba(47,214,140,0.254)">+1,9</td><td style="background:rgba(47,214,140,0.070)">0,0</td><td style="background:rgba(242,85,113,0.279)">-2,2</td><td style="background:rgba(47,214,140,0.321)">+2,7</td><td style="background:rgba(242,85,113,0.198)">-1,3</td><td style="background:rgba(242,85,113,0.125)">-0,6</td><td style="background:rgba(47,214,140,0.095)">+0,3</td><td style="background:rgba(242,85,113,0.351)">-3,0</td><td style="background:rgba(47,214,140,0.088)">+0,2</td><td style="background:rgba(47,214,140,0.109)">+0,4<span class="mc-est">*</span></td><td style="background:rgba(47,214,140,0.076)">+0,1<span class="mc-est">*</span></td></tr><tr><td class="l">Velocidad (Δv)</td><td style="background:rgba(242,85,113,0.214)">+1,5</td><td style="background:rgba(242,85,113,0.076)">+0,1</td><td style="background:rgba(242,85,113,0.230)">+1,7</td><td style="background:rgba(242,85,113,0.490)">+4,4</td><td style="background:rgba(47,214,140,0.374)">-3,2</td><td style="background:rgba(242,85,113,0.347)">+2,9</td><td style="background:rgba(47,214,140,0.154)">-0,9</td><td style="background:rgba(47,214,140,0.163)">-1,0</td><td style="background:rgba(47,214,140,0.122)">-0,6</td><td style="background:rgba(47,214,140,0.202)">-1,4</td><td style="background:rgba(47,214,140,0.266)">-2,1</td><td style="background:rgba(47,214,140,0.114)">-0,5<span class="mc-est">*</span></td><td style="background:rgba(47,214,140,0.071)">0,0<span class="mc-est">*</span></td></tr><tr class="mc-gap"><td colspan="14"></td></tr><tr class="mc-ipc"><td class="l">Monetización (% PBI)</td><td class="">18,1</td><td class="">18,0</td><td class="">18,4</td><td class="est">17,9*</td><td class="est">17,6*</td><td class="est">17,4*</td><td class="est">17,4*</td><td class="est">17,5*</td><td class="est">17,4*</td><td class="est">17,5*</td><td class="est">17,7*</td><td class="est">17,6*</td><td class="est">17,7*</td></tr></tbody></table></div></div><details class="af-fold" data-key="mc-foot" data-af-l="1"><summary>Fuentes, notas y metodología</summary><div class="mc-foot"><p><b>Fuente:</b> API de estadísticas monetarias v4.0 del BCRA (series del Informe Monetario Diario). Saldos en billones de pesos (millones de millones). El BCRA publica con un rezago de uno a tres días hábiles.</p><p><b>Promedio 30 días:</b> promedio de los últimos 30 días corridos; fines de semana y feriados toman el último saldo informado. Es la convención de la variación del M2 privado que publica el BCRA, y la fila de control de la tabla lo verifica. La variación mensual compara contra el mismo día del mes anterior y la interanual contra el mismo día del año anterior. <b>Saldo del día</b> compara saldos puntuales, como la tabla de agregados del Informe Monetario Diario: contra 30 días antes, contra el último día del mes anterior, contra el último día del año anterior y contra el mismo día del año anterior. Debajo de cada variación figura la fecha del saldo con que se compara; si esa fecha cae en un día sin dato, se usa el último día hábil anterior. Es más ruidoso que el promedio (sueldos, fin de mes, feriados).</p><p><b>Reales:</b> se descuenta el IPC del INDEC (vía BCRA), interpolado día a día entre la mitad de cada mes. Último IPC publicado: oct-26 (2,2%). Para los meses sin dato se usa la inflación del escenario del modelo, que se edita en Variables y precios: nov-26 1,7%, dic-26 1,8%. Los valores que dependen de esa estimación llevan <span class="mc-est">*</span>.</p><p><b>Fuente de cada agregado</b> (se elige sola, la más actualizada): Base monetaria: código 15 (al 20/11/2026) · M1: código 1232 (al 20/11/2026) · M2: código 1233 (al 20/11/2026) · M2 privado: código 1239 (al 20/11/2026) · M2 transaccional privado: código 197 (al 19/11/2026) · M3: código 1234 (al 20/11/2026) · M3 privado: suma de los códigos 1239 + 1242 + 98 (al 19/11/2026) · M4 (M3 + FCI en pesos): M3 + FCI en pesos (al 21/10/2026) · FCI en pesos (industria): fonditos, serie histórica de AUM (al 21/10/2026) · FCI en dólares (en $): fonditos, serie histórica de AUM (al 21/10/2026).</p><p><b>M4</b> = M3 + patrimonio de la industria de FCI en pesos. Fuente: serie histórica de AUM de fonditos (datos CAFCI/CNV, todas las gestoras, 1.071 fondos en el último dato), cierre de cada semana desde 07/01/2022; entre cierres se repite el último dato. Último dato: 21/10/2026. Se restan los fondos en dólares (money market y renta fija USD, 21% del patrimonio total), que fonditos valúa en pesos al MEP: M3 no incluye depósitos en dólares y su variación en pesos mezclaría el tipo de cambio. Se ven aparte en «FCI en dólares (en $)». Los FCI que invierten en plazos fijos, cuentas remuneradas o cuotapartes de otros FCI ya están contados: el nivel de M4 tiene doble conteo.</p><p><b>Ecuación cuantitativa:</b> MV = PY en variaciones interanuales y en puntos logarítmicos, para que la identidad sume exacta: m + v = π + y, o sea m − π = y − Δv. m es la variación del saldo promedio del mes del agregado; π, la del IPC (el modelo usa el IPC como P, no el deflactor del PBI); y, la del EMAE original del INDEC. La velocidad se obtiene por diferencia: si cae, la gente demanda más dinero (o el agregado absorbe activos que antes estaban afuera). <b>Monetización</b> = saldo promedio del mes / PBI nominal de los últimos 12 meses (la k de Cambridge; la velocidad es su inversa). El PBI nominal mensual se arma con EMAE × IPC, calibrado trimestre a trimestre contra el PBI a precios corrientes del INDEC (último trimestre publicado: oct-25 a dic-25; después se extrapola). EMAE: serie original de datos.gob.ar completada con el último informe del INDEC (último dato ago-26); para los meses siguientes se repite su variación interanual. <b>Mensual:</b> variaciones contra el mes anterior; el EMAE va desestacionalizado por el INDEC; el saldo promedio del agregado se desestacionaliza con un método propio (media móvil centrada de 12 meses y factor estacional de cada mes calendario, mediana de los últimos 8 años); el IPC va tal cual. Es más ruidoso que la interanual. Los valores que dependen de estimaciones llevan <span class="mc-est">*</span>.</p><p>Módulo de agregados, versión 22/10/2026 r8 · FCI y M4 desde fonditos.</p></div></details></div></div>
+<div class="tab-content" id="tab-macro"><div id="mc-root"></div></div>
 <script id="mc-js">
 // ═══════════════════════════════════════════════════
 // SOLAPA MACRO · AGREGADOS MONETARIOS
@@ -2621,8 +2690,8 @@ body.light-mode .mc-tbl tbody tr:hover td{background:rgba(28,111,194,.05)}
 var MC_API='https://api.bcra.gob.ar/estadisticas/v4.0/monetarias';
 var MC_PROXY='/.netlify/functions/bcra';
 var MC_TTL_H=6;
-var MC_VER='22/10/2026 r8 · FCI y M4 desde fonditos';
-var MC_CACHE_KEY='mc-cache-v6', MC_STATE_KEY='mc-state-v1';
+var MC_VER='28/12/2026 r9 · M2 privado por componentes, EMAE y PBI del INDEC';
+var MC_CACHE_KEY='mc-cache-v7', MC_STATE_KEY='mc-state-v1';
 // Fuentes posibles para cada agregado, en orden de preferencia. El modelo lee el
 // catálogo de la API (que informa la última fecha de cada serie) y usa la fuente
 // más actualizada: el código directo del Informe Monetario Diario o la suma de
@@ -2638,10 +2707,10 @@ var MC_SRC={
   base:[{ids:[15]},{ids:[71]}],
   m1:  [{ids:[1232]},{ids:[67,69,85]}],
   m2:  [{ids:[1233]},{ids:[109]},{ids:[67,69,85,86]}],
-  m2p: [{ids:[1239]},{ids:[67,69,94,95]}],
+  m2p: [{ids:[67,69,94,95]}],   // no la 1239: desde mediados de 2026 se despegó de sus componentes y del dato oficial (serie 25)
   m2t: [{ids:[197]}],
   m3:  [{ids:[1234]},{ids:[67,69,91]}],
-  m3p: [{ids:[1239,1242,98]},{ids:[67,69,100]}]
+  m3p: [{ids:[67,69,100]}]
 };
 var MC_TOL=0.015; // diferencia máxima admitida entre una suma de componentes y el dato oficial
 var MC_AUX={ipc:27, yoy25:25};
@@ -2662,7 +2731,7 @@ var MC_STATE={med:'saldo',expr:'nom',chM:'yoy',chR:365,grid:'mom',hidden:{base:t
 try{var _mcs=JSON.parse(localStorage.getItem(MC_STATE_KEY)||'null');if(_mcs)for(var _k in _mcs)MC_STATE[_k]=_mcs[_k];}catch(e){}
 if(!MC_STATE.hidden)MC_STATE.hidden={}; if(MC_STATE.hidden.fci===undefined)MC_STATE.hidden.fci=true; if(MC_STATE.hidden.fcid===undefined)MC_STATE.hidden.fcid=true; if(!MC_STATE.fAgg)MC_STATE.fAgg='m3';
 var MC_DATA=null;      // {ts, via, raw:{id:[[iso,val],...]}, pick:{k:{ids,last}}, warns, cat}
-var MC_BUSY=false, MC_ERR=null, CH_MACRO=null, _mcCalc=null;
+var MC_BUSY=false, MC_ERR=null, _mcCalc=null;
 
 function _mcSave(){try{localStorage.setItem(MC_STATE_KEY,JSON.stringify(MC_STATE));}catch(e){}}
 function _mcLight(){return document.body.classList.contains('light-mode');}
@@ -2771,7 +2840,7 @@ function _mcValidate(raw,k,c){
 function mcFetch(force){
   if(MC_BUSY)return;
   MC_BUSY=true; MC_ERR=null; renderMacro();
-  var desdeD=_mcIsoMinus(365*6+60), desdeM=_mcIsoMinus(365*7+60), hasta=_mcIsoToday();
+  var desdeD=_mcIsoMinus(365*8+60), desdeM=_mcIsoMinus(365*9+60), hasta=_mcIsoToday();
   var raw={}, warns=[], tried={}, cat=null;
   // La API corta cada respuesta en una cantidad fija de filas. Si lo recibido no
   // llega hasta hoy, se vuelve a pedir desde el día siguiente al último dato.
@@ -2851,7 +2920,7 @@ function mcFetch(force){
 }
 function _mcLoadCache(){
   if(MC_DATA)return;
-  try{['mc-cache-v1','mc-cache-v2','mc-cache-v3','mc-cache-v4','mc-cache-v5'].forEach(function(k){localStorage.removeItem(k);});var c=JSON.parse(localStorage.getItem(MC_CACHE_KEY)||'null');if(c&&c.raw&&c.pick&&c.pick.m2)MC_DATA=c;}catch(e){}
+  try{['mc-cache-v1','mc-cache-v2','mc-cache-v3','mc-cache-v4','mc-cache-v5','mc-cache-v6','mc-ext-v3','mc-ext-v4'].forEach(function(k){localStorage.removeItem(k);});var c=JSON.parse(localStorage.getItem(MC_CACHE_KEY)||'null');if(c&&c.raw&&c.pick&&c.pick.m2)MC_DATA=c;}catch(e){}
 }
 
 // ── Series diarias (con arrastre del último saldo en fines de semana/feriados) ──
@@ -2947,19 +3016,18 @@ function _mcCompute(){
   var last=Math.max.apply(null,MC_AGG.map(function(a){return (!a.ext&&S[a.k])?S[a.k].d1:0;}));
   // M4 = M3 + patrimonio de la industria de FCI en pesos (serie semanal de fonditos;
   // los días entre dos cierres semanales toman el último dato)
-  _mcExtLoad();
   var _fr=_mcFciRows();
   if(_fr.pes.length){ S.fci=_mcSeries(_fr.pes); S.m4=S.m3?_mcSum([S.m3,S.fci]):null; }
   if(_fr.usd.length) S.fcid=_mcSeries(_fr.usd);
   var ipc=_mcIPC(raw[MC_AUX.ipc],_mcMi(last)+1), R={};
   MC_AGG.forEach(function(a){R[a.k]=_mcDeflate(S[a.k],ipc);});
-  var sig=[typeof infM!=='undefined'?infM:'',typeof INF_MODE!=='undefined'?INF_MODE:'',MC_DATA.ts,MC_EXT?MC_EXT.ts:0].join('|');
+  var sig=[typeof infM!=='undefined'?infM:'',typeof INF_MODE!=='undefined'?INF_MODE:'',MC_DATA.ts].join('|');
   var out={S:S,R:R,ipc:ipc,last:last,sig:sig};
   try{ out.F=_mcFisher(out); }catch(e){ out.F=null; if(window.console)console.error(e); }
   return out;
 }
 function _mcGetCalc(){
-  var sig=[typeof infM!=='undefined'?infM:'',typeof INF_MODE!=='undefined'?INF_MODE:'',MC_DATA.ts,MC_EXT?MC_EXT.ts:0].join('|');
+  var sig=[typeof infM!=='undefined'?infM:'',typeof INF_MODE!=='undefined'?INF_MODE:'',MC_DATA.ts].join('|');
   if(!_mcCalc||_mcCalc.sig!==sig||(typeof INF_MODE!=='undefined'&&INF_MODE==='manual'))_mcCalc=_mcCompute();
   return _mcCalc;
 }
@@ -2995,24 +3063,57 @@ function _mcSpark(pts,col){
 
 
 // ═══════════════════════════════════════════════════════════════════════════
-// DATOS EXTERNOS AL BCRA: FCI, EMAE y PBI nominal
+// DATOS EXTERNOS AL BCRA: EMAE, PBI y FCI (van embebidos en el archivo)
+//   · EMAE y PBI trimestral del INDEC: bloques EMAE_INDEC y PIB_INDEC, que escribe scripts/indec.py.
 //   · FCI: patrimonio de la industria, serie histórica de AUM de fonditos (datos CAFCI/CNV,
 //     todas las gestoras), cierre de cada semana. Va embebida en FCI_FONDITOS (abajo) porque
 //     fonditos se consulta por su conector, no desde el navegador. En millones de pesos.
-//   · EMAE original (INDEC, base 2004) y PBI a precios corrientes trimestral
-//     (INDEC, valores anualizados), de la API de series de datos.gob.ar.
-// Se guardan en el navegador como los datos del BCRA y se refrescan a las MC_TTL_H horas.
 // ═══════════════════════════════════════════════════════════════════════════
-// EMAE del último informe de prensa del INDEC (índice 2004=100): [original, desestacionalizado].
-// Completa los meses que datos.gob.ar no trae (feb-26 viene vacío) y aporta la serie
-// desestacionalizada oficial, que en la API dejó de actualizarse. Pisa a la API en esos meses.
-// Fuente: INDEC, EMAE julio 2026 (publicado el 24/09/2026), cuadro 2.
-var EMAE_INDEC={//@@EMAE_INDEC
-  '2025-07':[153.8,151.5],'2025-08':[150.4,152.5],'2025-09':[151.7,153.2],'2025-10':[152.8,153.3],
-  '2025-11':[148.0,153.0],'2025-12':[153.9,156.0],'2026-01':[149.5,156.0],'2026-02':[139.3,152.6],
-  '2026-03':[160.2,156.7],'2026-04':[162.3,154.6],'2026-05':[166.3,153.7],'2026-06':[161.7,154.1],
-  '2026-07':[151.6,149.6]
-};
+// EMAE y PBI trimestral del INDEC (planillas oficiales). Los escribe scripts/indec.py en la tarea diaria:
+// la página no puede leerlos en vivo (el INDEC no permite consultas desde otro sitio). Del EMAE se guarda la
+// serie entera de la última publicación, para no mezclar desestacionalizados de informes distintos.
+var EMAE_INDEC={//@@EMAE_INDEC (lo escribe scripts/indec.py: no editar a mano)
+  fuente:"INDEC, sh_emae_mensual_base2004.xls", ultimo:"2026-10",
+  // [mes, índice original, desestacionalizado] · base 2004=100
+  rows:[
+  ["2016-01", 134.746, 147.935],["2016-02", 134.232, 146.859],["2016-03", 150.088, 145.971],["2016-04", 153.251, 144.783],["2016-05", 163.514, 144.428],["2016-06", 153.662, 144.47],
+  ["2016-07", 143.731, 144.596],["2016-08", 143.674, 145.469],["2016-09", 142.008, 145.163],["2016-10", 141.137, 145.106],["2016-11", 144.938, 145.639],["2016-12", 142.59, 147.152],
+  ["2017-01", 136.633, 146.89],["2017-02", 132.159, 146.784],["2017-03", 152.621, 147.895],["2017-04", 151.946, 147.686],["2017-05", 168.389, 148.571],["2017-06", 161.036, 150.362],
+  ["2017-07", 150.306, 150.432],["2017-08", 149.255, 150.346],["2017-09", 146.387, 151.268],["2017-10", 149.386, 151.546],["2017-11", 151.926, 152.678],["2017-12", 146.783, 152.369],
+  ["2018-01", 142.741, 150.793],["2018-02", 138.818, 152.17],["2018-03", 155.857, 151.724],["2018-04", 151.525, 146.709],["2018-05", 159.567, 144.609],["2018-06", 151.126, 143.326],
+  ["2018-07", 145.964, 143.46],["2018-08", 146.766, 146.716],["2018-09", 137.747, 143.068],["2018-10", 142.843, 143.514],["2018-11", 140.592, 141.741],["2018-12", 136.252, 141.967],
+  ["2019-01", 134.536, 141.308],["2019-02", 132.268, 143.686],["2019-03", 144.963, 142.32],["2019-04", 149.916, 142.394],["2019-05", 164.136, 145.064],["2019-06", 150.859, 144.061],
+  ["2019-07", 146.777, 145.764],["2019-08", 141.277, 144.952],["2019-09", 134.877, 140.45],["2019-10", 141.639, 143.859],["2019-11", 137.772, 140.955],["2019-12", 135.765, 139.973],
+  ["2020-01", 133.891, 141.054],["2020-02", 128.974, 139.667],["2020-03", 128.211, 125.698],["2020-04", 113.295, 106.068],["2020-05", 131.03, 117.299],["2020-06", 132.522, 124.208],
+  ["2020-07", 127.464, 126.385],["2020-08", 125.184, 128.826],["2020-09", 127.175, 130.603],["2020-10", 131.346, 133.567],["2020-11", 132.069, 134.774],["2020-12", 133.854, 136.863],
+  ["2021-01", 131.522, 139.921],["2021-02", 126.239, 138.351],["2021-03", 145.957, 140.662],["2021-04", 147.281, 139.523],["2021-05", 151.169, 138.79],["2021-06", 148.98, 141.402],
+  ["2021-07", 142.426, 141.611],["2021-08", 140.975, 143.155],["2021-09", 141.296, 144.183],["2021-10", 139.515, 143.467],["2021-11", 143.752, 145.464],["2021-12", 147.23, 149.812],
+  ["2022-01", 139.638, 148.48],["2022-02", 137.85, 150.773],["2022-03", 153.931, 150.191],["2022-04", 157.662, 152.326],["2022-05", 164.689, 151.897],["2022-06", 161.455, 154.26],
+  ["2022-07", 152.445, 152.803],["2022-08", 151.466, 151.638],["2022-09", 149.174, 150.862],["2022-10", 146.554, 149.104],["2022-11", 148.03, 148.154],["2022-12", 146.181, 148.588],
+  ["2023-01", 143.035, 149.698],["2023-02", 137.266, 150.133],["2023-03", 155.065, 150.772],["2023-04", 150.06, 147.491],["2023-05", 153.811, 145.35],["2023-06", 152.595, 145.922],
+  ["2023-07", 150.203, 148.987],["2023-08", 151.922, 150.177],["2023-09", 148.412, 149.809],["2023-10", 147.514, 147.906],["2023-11", 146.366, 146.352],["2023-12", 139.343, 142.996],
+  ["2024-01", 137.373, 143.209],["2024-02", 133.465, 143.833],["2024-03", 142.396, 142.079],["2024-04", 147.257, 140.871],["2024-05", 156.769, 142.795],["2024-06", 147.357, 143.158],
+  ["2024-07", 149.652, 147.63],["2024-08", 147.281, 148.364],["2024-09", 144.797, 147.991],["2024-10", 148.104, 149.205],["2024-11", 148.179, 150.758],["2024-12", 148.678, 151.413],
+  ["2025-01", 146.497, 151.706],["2025-02", 141.405, 153.372],["2025-03", 150.61, 149.183],["2025-04", 158.939, 152.02],["2025-05", 165.075, 152.023],["2025-06", 156.789, 150.745],
+  ["2025-07", 153.771, 152.079],["2025-08", 150.376, 153.133],["2025-09", 151.704, 153.477],["2025-10", 152.833, 153.433],["2025-11", 147.97, 152.794],["2025-12", 153.853, 155.855],
+  ["2026-01", 149.387, 156.076],["2026-02", 139.351, 152.533],["2026-03", 160.329, 156.532],["2026-04", 162.261, 153.957],["2026-05", 166.17, 153.036],["2026-06", 161.631, 153.715],
+  ["2026-07", 151.772, 150.552],["2026-08", 148.114, 150.762],["2026-09", 150.033, 152.21],["2026-10", 150.018, 152.151]
+  ]
+};//@@EMAE_INDEC_FIN
+var PIB_INDEC={//@@PIB_INDEC (lo escribe scripts/indec.py: no editar a mano)
+  fuente:"INDEC, sh_oferta_demanda_12_26.xls", ultimo:"2026-07",
+  // [trimestre (primer mes), PBI a precios corrientes, a precios de 2004] · millones de $, ritmo anual
+  rows:[
+  ["2016-01", 7006645, 677652],["2016-04", 8414556, 760703],["2016-07", 8527629, 694382],["2016-10", 8963808, 693174],["2017-01", 9240878, 681445],["2017-04", 10558208, 778402],
+  ["2017-07", 11116422, 721120],["2017-10", 11725406, 724593],["2018-01", 12457790, 707324],["2018-04", 14431394, 747428],["2018-07", 15276276, 696102],["2018-10", 16813783, 678656],
+  ["2019-01", 17484109, 665849],["2019-04", 21233558, 751784],["2019-07", 22303884, 683901],["2019-10", 25212226, 671361],["2020-01", 24999988, 632389],["2020-04", 24025362, 609380],
+  ["2020-07", 27536380, 614192],["2020-10", 32277527, 642403],["2021-01", 36785110, 652832],["2021-04", 46340281, 723517],["2021-07", 47462529, 686756],["2021-10", 54288414, 696135],
+  ["2022-01", 60345325, 697625],["2022-04", 78676963, 782339],["2022-07", 87863364, 732662],["2022-10", 104354529, 712740],["2023-01", 122260811, 704009],["2023-04", 160137437, 738128],
+  ["2023-07", 208506894, 728542],["2023-10", 284879572, 700543],["2024-01", 431840978, 668220],["2024-04", 559535913, 729909],["2024-07", 637639916, 714299],["2024-10", 708491237, 719523],
+  ["2025-01", 729698211, 709095],["2025-04", 835447894, 777483],["2025-07", 888000914, 737135],["2025-10", 947812173, 735202],["2026-01", 977714352, 726163],["2026-04", 1126423535, 792454],
+  ["2026-07", 1164386485, 727541]
+  ]
+};//@@PIB_INDEC_FIN
 // Patrimonio de FCI: serie de fonditos (serie_aum, compresión semanal, todas las gestoras).
 // Cada fila es el cierre de la semana (viernes; la última, el último día con dato).
 // «usd» = subcategorías de fondos en dólares, que fonditos valúa en pesos al MEP de cada fecha
@@ -3067,18 +3168,8 @@ var FCI_FONDITOS={//@@FCI_FONDITOS
   ["2026-09-25",114320153,23649970,1063],["2026-10-02",115527001,23641900,1065],["2026-10-09",115231116,24216397,1067],["2026-10-16",114385734,24113785,1068],["2026-10-21",113948654,24233728,1071]
   ]
 };
-var MC_EXT_KEY='mc-ext-v4';
-var MC_EXT_SRC={
-  series:'https://apis.datos.gob.ar/series/api/series/?format=json&limit=1000&start_date=2015-01-01&ids=',
-  emae:'143.3_NO_PR_2004_A_21',   // EMAE original, índice 2004=100, mensual
-  emaeSA:'143.3_NO_PR_2004_A_31', // EMAE desestacionalizado (INDEC), puede venir atrasado
-  pib:'166.2_PPIB_0_0_3'          // PBI a precios corrientes, trimestral, millones de $ (anualizado)
-};
-var MC_EXT=null, MC_EXT_BUSY=false;
-function _mcExtLoad(){
-  if(MC_EXT) return;
-  try{ localStorage.removeItem('mc-ext-v3'); var c=JSON.parse(localStorage.getItem(MC_EXT_KEY)||'null'); if(c&&c.ts) MC_EXT=c; }catch(e){}
-}
+
+// Lectura de JSON de otras fuentes (la usan también Tesoro Nacional y Banco Central)
 function _mcExtJSON(url){
   var ctl=('AbortController' in window)?new AbortController():null;
   var to=ctl?setTimeout(function(){ctl.abort();},30000):null;
@@ -3089,27 +3180,6 @@ function _mcExtJSON(url){
 function _mcSeriesRows(j){ // datos.gob.ar → [[iso,val],...] sin nulos
   return ((j&&j.data)||[]).filter(function(r){return r&&r[1]!=null&&isFinite(r[1]);}).map(function(r){return [String(r[0]).slice(0,10),+r[1]];});
 }
-function mcExtFetch(force){
-  _mcExtLoad();
-  if(MC_EXT_BUSY) return;
-  if(!force&&MC_EXT&&(Date.now()-MC_EXT.ts)<MC_TTL_H*3600e3) return;
-  MC_EXT_BUSY=true;
-  var out={ts:Date.now(),err:{}}, old=MC_EXT||{};
-  var pS=_mcExtJSON(MC_EXT_SRC.series+MC_EXT_SRC.emaeSA).then(function(j){ out.emaeSA=_mcSeriesRows(j); })
-    .catch(function(e){ if(old.emaeSA) out.emaeSA=old.emaeSA; });
-  var pE=_mcExtJSON(MC_EXT_SRC.series+MC_EXT_SRC.emae).then(function(j){ out.emae=_mcSeriesRows(j); if(!out.emae.length) throw new Error('respuesta vacía'); })
-    .catch(function(e){ out.err.emae=e.message; if(old.emae) out.emae=old.emae; });
-  var pP=_mcExtJSON(MC_EXT_SRC.series+MC_EXT_SRC.pib).then(function(j){ out.pib=_mcSeriesRows(j); if(!out.pib.length) throw new Error('respuesta vacía'); })
-    .catch(function(e){ out.err.pib=e.message; if(old.pib) out.pib=old.pib; });
-  Promise.all([pE,pP,pS]).then(function(){
-    MC_EXT=out; _mcCalc=null;
-    try{ localStorage.setItem(MC_EXT_KEY,JSON.stringify(out)); }catch(e){}
-  }).then(function(){
-    MC_EXT_BUSY=false;
-    if(typeof _activeTab!=='undefined'&&_activeTab==='macro') renderMacro();
-  });
-}
-
 
 // ── Patrimonio de FCI (fonditos) ──────────────────────────────────────────
 // Devuelve dos series en millones de $: FCI en pesos (total − fondos en dólares) y
@@ -3124,77 +3194,80 @@ function _mcFciRows(){
 var _mcFciInfo=null;
 function _mcFmtISO(dn){ return new Date(dn*864e5).toISOString().slice(0,10); }
 
-// ── Fisher: MV = PY ────────────────────────────────────────────────────────
-// Todo mensual, sobre el saldo promedio de cada mes del agregado.
-//   P = IPC (nivel), Y = EMAE original. PBI nominal mensual anualizado = c · EMAE · IPC,
-//   con c calibrado trimestre a trimestre contra el PBI a precios corrientes del INDEC
-//   (después del último trimestre publicado se usa el promedio de los últimos 4 c).
-//   Monetización = M / PBI de los últimos 12 meses (k de Cambridge); velocidad = 1/k.
-//   Descomposición interanual en puntos logarítmicos (suma exacta):
-//     m + v = π + y   →   m − π = y − Δv
-var MC_FISH_AGG=['m2','m3','m4'];
+// ── Ecuación cuantitativa: MV = PY ────────────────────────────────────────
+// Identidad: dinero × velocidad = precios × actividad. En variaciones logarítmicas suma exacto:
+//   m + Δv = π + y   →   Δv = (π + y) − m
+// m: variación del saldo promedio del agregado (BCRA); π: inflación; y: actividad. La velocidad no se
+// mide: es lo que falta para que cierre la identidad. Si cae, la gente tiene más pesos en relación con
+// lo que gasta (sube la demanda de dinero). Tres versiones:
+//   · interanual: mes contra el mismo mes del año anterior, con el IPC y el EMAE original del INDEC;
+//   · mensual desestacionalizada: EMAE s.e. del INDEC; el dinero, con un método propio (_mcSA);
+//   · trimestral con el PBI oficial: PBI a precios corrientes (P·Y exacto) y a precios de 2004 (Y). Ahí P es
+//     el índice de precios implícitos del PBI, no el IPC, y no hay nada estimado.
+// Monetización (k de Cambridge) = saldo promedio del mes / PBI nominal de los últimos 12 meses; velocidad = 1/k.
+// El PBI nominal mensual se arma con EMAE × IPC, calibrado trimestre a trimestre contra el PBI a precios
+// corrientes (después del último trimestre publicado, con el promedio de los últimos cuatro factores).
+// M4 queda afuera: los FCI no se actualizan solos y cuentan dos veces los depósitos.
+var MC_FISH_AGG=['m3','m2','m2p','m3p'];
+var MC_FQ=[['yoy','Interanual'],['mom','Mensual s.e.'],['q','Trimestral con PBI']];
+// colores de cada término de la ecuación (los mismos en todos los gráficos de la sección)
+var MC_QC={m:['#5BA0F2','#1C6FC2'],pi:['#F2A65A','#B5650F'],y:['#2FD68C','#0C8A4A'],v:['#B78CF5','#6A4BC4']};
+function _mcQc(k){return _mcLight()?MC_QC[k][1]:MC_QC[k][0];}
+function _mcKey(k){var p=String(k).split('-');return (+p[0])*12+(+p[1])-1;}
+function _mcQLbl(mi){return ((mi%12)/3+1)+'T-'+String(Math.floor(mi/12)).slice(-2);}
+function _mcPerLbl(mi,fq){return fq==='q'?_mcQLbl(mi):_mcMonLbl(mi);}
+function _mcPerLargo(mi,fq){var y=Math.floor(mi/12);return fq==='q'?['primer','segundo','tercer','cuarto'][(mi%12)/3]+' trimestre de '+y:_TS_MES[mi%12]+' de '+y;}
+function _mcPct(lg){return (Math.exp(lg/100)-1)*100;}   // puntos logarítmicos → variación %
+function _mcDec(m,pi,y,estP,estY){m*=100;pi*=100;y*=100;return {m:m,pi:pi,y:y,py:pi+y,dv:pi+y-m,estP:estP,estY:estY,est:estP||estY};}
+function _mcQAvg(M,q){return (M[q]==null||M[q+1]==null||M[q+2]==null)?null:(M[q]+M[q+1]+M[q+2])/3;}
 function _mcFisher(C){
-  var X=MC_EXT; if(!X||!X.emae||!X.emae.length||!C.ipc) return null;
-  var ipc=C.ipc, E={}, Eest={}, first=null, lastE=null, SA={}, lastSA=null;
-  function miOf(k){ var p=k.split('-'); return (+p[0])*12+(+p[1])-1; }
-  X.emae.forEach(function(r){ var mi=_mcMi(_mcDn(r[0])); E[mi]=r[1]; });
-  (X.emaeSA||[]).forEach(function(r){ SA[_mcMi(_mcDn(r[0]))]=r[1]; });
-  Object.keys(EMAE_INDEC).forEach(function(k){ var mi=miOf(k), v=EMAE_INDEC[k]; if(v[0]>0) E[mi]=v[0]; if(v[1]>0) SA[mi]=v[1]; });
-  Object.keys(E).forEach(function(s){ var mi=+s; if(first===null||mi<first)first=mi; if(lastE===null||mi>lastE)lastE=mi; });
-  Object.keys(SA).forEach(function(s){ var mi=+s; if(lastSA===null||mi>lastSA)lastSA=mi; });
-  // huecos internos: interpolación geométrica
-  for(var m=first+1;m<lastE;m++) if(E[m]==null){ var a=m-1,b=m+1; while(E[b]==null&&b<lastE)b++; E[m]=E[a]*Math.pow(E[b]/E[a],1/(b-a)); Eest[m]=true; }
-  // meses sin EMAE publicado: mismo mes del año anterior × variación i.a. del último dato
-  var lastMi=_mcMi(C.last), g=(E[lastE-12]?E[lastE]/E[lastE-12]:1);
-  for(var m2=lastE+1;m2<=lastMi;m2++){ if(E[m2-12]!=null){ E[m2]=E[m2-12]*g; Eest[m2]=true; } }
-  // calibración contra el PBI nominal trimestral
-  var c={}, cs=[];
-  (X.pib||[]).forEach(function(r){
-    var q=_mcMi(_mcDn(r[0])), s=0, n=0;
-    for(var k=0;k<3;k++){ if(E[q+k]!=null&&ipc.L[q+k]!=null&&!ipc.est[q+k]){ s+=E[q+k]*ipc.L[q+k]; n++; } }
-    if(n===3){ c[q]=r[1]/(s/3); cs.push([q,c[q]]); }
-  });
-  cs.sort(function(a,b){return a[0]-b[0];});
-  var lastQ=cs.length?cs[cs.length-1][0]:null;
-  var cFwd=cs.length?cs.slice(-4).reduce(function(s,x){return s+x[1];},0)/Math.min(4,cs.length):null;
-  function cOf(mi){ var q=mi-(mi%12)%3; if(c[q]!=null) return c[q]; if(lastQ!=null&&q>lastQ) return cFwd; return null; }
-  var Y={}, Yest={};
-  for(var mi=first;mi<=lastMi;mi++){
-    var cc=cOf(mi); if(cc==null||E[mi]==null||ipc.L[mi]==null) continue;
-    Y[mi]=cc*E[mi]*ipc.L[mi]; Yest[mi]=!!(Eest[mi]||ipc.est[mi]||(lastQ!=null&&mi>lastQ+2));
+  var ipc=C.ipc,rows=(typeof EMAE_INDEC!=='undefined'&&EMAE_INDEC.rows)||[];
+  if(!ipc||rows.length<36)return null;
+  var E={},SA={},Eest={},first=null,lastE=null;
+  rows.forEach(function(r){var mi=_mcKey(r[0]);E[mi]=r[1];SA[mi]=r[2];if(first===null||mi<first)first=mi;if(lastE===null||mi>lastE)lastE=mi;});
+  var lastMi=_mcMi(C.last);
+  // meses sin EMAE publicado (quedan marcados con *): el original repite la variación interanual del último
+  // dato y el desestacionalizado queda igual al último (actividad sin cambios en la versión mensual)
+  for(var m=lastE+1;m<=lastMi;m++){
+    if(E[m-12]!=null&&E[lastE-12]){E[m]=E[m-12]*E[lastE]/E[lastE-12];Eest[m]=true;}
+    if(SA[m-1]!=null)SA[m]=SA[m-1];
   }
-  function Y12(mi){ var s=0,est=false; for(var k=0;k<12;k++){ if(Y[mi-k]==null) return null; s+=Y[mi-k]; if(Yest[mi-k]) est=true; } return {v:s/12,est:est}; }
-  // agregados: promedio mensual (solo meses completos)
-  var out={E:E,Eest:Eest,lastE:lastE,lastQ:lastQ,Y:Y,Y12:Y12,k:{},dec:{},decM:{},months:[]};
-  // Desestacionalizado: el oficial del INDEC; si falta, el propio (mismo método que el dinero).
-  // Meses sin dato (estimados): misma variación interanual que la serie original estimada.
-  var Esa={}, own=null, saSrc='indec';
-  if(lastSA!=null&&Object.keys(SA).length>=24){
-    Object.keys(SA).forEach(function(s){Esa[+s]=SA[+s];});
-    for(var m3=lastSA+1;m3<=lastMi;m3++){ if(Esa[m3-12]!=null&&E[m3]!=null&&E[m3-12]!=null) Esa[m3]=Esa[m3-12]*E[m3]/E[m3-12]; }
-  } else { Esa=_mcSA(E); saSrc='propio'; }
-  out.saSrc=saSrc; out.lastSA=lastSA;
+  // PBI trimestral oficial y calibración del PBI nominal mensual
+  var Q={},qs=[];
+  ((typeof PIB_INDEC!=='undefined'&&PIB_INDEC.rows)||[]).forEach(function(r){var q=_mcKey(r[0]);Q[q]={n:r[1],r:r[2]};qs.push(q);});
+  qs.sort(function(a,b){return a-b;});
+  var lastQ=qs.length?qs[qs.length-1]:null,c={},cs=[];
+  qs.forEach(function(q){var s=0,n=0;
+    for(var k=0;k<3;k++)if(E[q+k]!=null&&!Eest[q+k]&&ipc.L[q+k]!=null&&!ipc.est[q+k]){s+=E[q+k]*ipc.L[q+k];n++;}
+    if(n===3){c[q]=Q[q].n/(s/3);cs.push(c[q]);}});
+  var cFwd=cs.length?cs.slice(-4).reduce(function(s,x){return s+x;},0)/Math.min(4,cs.length):null;
+  function cOf(mi){var q=mi-(mi%3);if(c[q]!=null)return c[q];return (lastQ!=null&&q>lastQ)?cFwd:null;}
+  var Y={},Yest={};
+  for(var mi=first;mi<=lastMi;mi++){var cc=cOf(mi);if(cc==null||E[mi]==null||ipc.L[mi]==null)continue;
+    Y[mi]=cc*E[mi]*ipc.L[mi];Yest[mi]=!!(Eest[mi]||ipc.est[mi]||(lastQ!=null&&mi>lastQ+2));}
+  function Y12(mi){var s=0,est=false;for(var k=0;k<12;k++){if(Y[mi-k]==null)return null;s+=Y[mi-k];if(Yest[mi-k])est=true;}return {v:s/12,est:est};}
+  var out={E:E,Eest:Eest,lastE:lastE,lastQ:lastQ,Q:Q,k:{},dec:{yoy:{},mom:{},q:{}}};
   MC_FISH_AGG.forEach(function(ak){
-    var S=C.S[ak]; if(!S) return;
-    var M={}, kk={}, dd={};
-    for(var mi=_mcMi(S.d0);mi<=lastMi;mi++){ var A=_mcMonAvg(S,mi); if(A&&!A.part) M[mi]=A.v; }
-    Object.keys(M).forEach(function(s){ var mi=+s, y12=Y12(mi);
-      if(y12) kk[mi]={v:M[mi]/y12.v*100,est:y12.est};
+    var S=C.S[ak];if(!S)return;
+    var M={},kk={},dy={},dm={},dq={};
+    for(var mi=_mcMi(S.d0);mi<=lastMi;mi++){var A=_mcMonAvg(S,mi);if(A&&!A.part)M[mi]=A.v;}
+    Object.keys(M).forEach(function(s){var mi=+s,y12=Y12(mi);
+      if(y12)kk[mi]={v:M[mi]/y12.v*100,est:y12.est};
       if(M[mi-12]!=null&&ipc.L[mi]!=null&&ipc.L[mi-12]!=null&&E[mi]!=null&&E[mi-12]!=null){
-        var mm=Math.log(M[mi]/M[mi-12])*100, pi=Math.log(ipc.L[mi]/ipc.L[mi-12])*100, yy=Math.log(E[mi]/E[mi-12])*100;
-        var estY=!!(Eest[mi]||Eest[mi-12]), estP=false; for(var q=mi-11;q<=mi;q++) if(ipc.est[q]) estP=true;
-        dd[mi]={m:mm,pi:pi,y:yy,dv:pi+yy-mm,est:estY||estP,estY:estY,estP:estP};
-      }
-    });
-    // mensual: dinero y EMAE desestacionalizados (mismo método para los dos), IPC tal cual
-    var Msa=_mcSA(M), dm={};
-    Object.keys(Msa).forEach(function(s){ var mi=+s;
-      if(Msa[mi-1]==null||Esa[mi]==null||Esa[mi-1]==null||ipc.pi[mi]==null) return;
-      var mm=Math.log(Msa[mi]/Msa[mi-1])*100, pi=Math.log(1+ipc.pi[mi]/100)*100, yy=Math.log(Esa[mi]/Esa[mi-1])*100;
-      var estY=!!(Eest[mi]||Eest[mi-1]||(saSrc==='indec'&&mi>lastSA)), estP=!!ipc.est[mi];
-      dm[mi]={m:mm,pi:pi,y:yy,dv:pi+yy-mm,est:estY||estP,estY:estY,estP:estP};
-    });
-    out.k[ak]=kk; out.dec[ak]=dd; out.decM[ak]=dm;
+        var estP=false;for(var q=mi-11;q<=mi;q++)if(ipc.est[q])estP=true;
+        dy[mi]=_mcDec(Math.log(M[mi]/M[mi-12]),Math.log(ipc.L[mi]/ipc.L[mi-12]),Math.log(E[mi]/E[mi-12]),estP,!!(Eest[mi]||Eest[mi-12]));
+      }});
+    var Msa=_mcSA(M);
+    Object.keys(Msa).forEach(function(s){var mi=+s;
+      if(Msa[mi-1]==null||SA[mi]==null||SA[mi-1]==null||ipc.pi[mi]==null)return;
+      dm[mi]=_mcDec(Math.log(Msa[mi]/Msa[mi-1]),Math.log(1+ipc.pi[mi]/100),Math.log(SA[mi]/SA[mi-1]),!!ipc.est[mi],!!(Eest[mi]||Eest[mi-1]));});
+    qs.forEach(function(q){var q4=q-12;if(!Q[q4])return;
+      var a=_mcQAvg(M,q),b=_mcQAvg(M,q4);if(a==null||b==null)return;
+      var py=Math.log(Q[q].n/Q[q4].n),y=Math.log(Q[q].r/Q[q4].r),d=_mcDec(Math.log(a/b),py-y,y,false,false);
+      var la=(ipc.L[q]+ipc.L[q+1]+ipc.L[q+2])/3,lb=(ipc.L[q4]+ipc.L[q4+1]+ipc.L[q4+2])/3;
+      if(isFinite(la)&&isFinite(lb))d.ipc=Math.log(la/lb)*100;   // el IPC del mismo trimestre, para comparar con el deflactor
+      d.k=a/Q[q].n*100;dq[q]=d;});
+    out.k[ak]=kk;out.dec.yoy[ak]=dy;out.dec.mom[ak]=dm;out.dec.q[ak]=dq;
   });
   return out;
 }
@@ -3216,128 +3289,171 @@ function _mcSA(X){
   var out={}; ks.forEach(function(k){ out[k]=Math.exp(L[k]-f[((k%12)+12)%12]); });
   return out;
 }
-var CH_FISH_K=null, CH_FISH_D=null;
 function _mcAggOf(k){ for(var i=0;i<MC_AGG.length;i++) if(MC_AGG[i].k===k) return MC_AGG[i]; return null; }
-function _mcFisherHTML(C){
-  var F=C.F;
-  var hdr='<div class="mc-card-h"><span class="mc-card-t">Ecuación cuantitativa · MV = PY</span>'
-    +'<span class="mc-card-s">Cuánto de la brecha entre el crecimiento del dinero y la inflación es actividad y cuánto es demanda de dinero</span></div>';
-  if(!F){
-    var why=MC_EXT_BUSY?'Descargando EMAE y PBI nominal…':(MC_EXT&&MC_EXT.err&&MC_EXT.err.emae?'No se pudo leer el EMAE de datos.gob.ar ('+MC_EXT.err.emae+'). Tocá «Actualizar datos» para reintentar.':'Faltan datos de actividad (EMAE) o de inflación para armar este panel.');
-    return '<div class="mc-card">'+hdr+'<div class="mc-empty">'+why+'</div></div>';
-  }
-  var fa=MC_STATE.fAgg||'m3'; if(!F.dec[fa]) fa='m3';
-  var fq=MC_STATE.fFreq==='mom'?'mom':'yoy', FQ=fq==='mom'?'mensual':'interanual';
-  var aggSeg=_mcSeg('fAgg',fa,MC_FISH_AGG.filter(function(k){return F.dec[k];}).map(function(k){return [k,_mcAggOf(k).name.replace(/ \(.*\)/,'')];}),'Agregado');
-  var frqSeg=_mcSeg('fFreq',fq,[['yoy','Interanual'],['mom','Mensual']],'Frecuencia');
-  // último mes con descomposición
-  var D=(fq==='mom'?F.decM:F.dec)[fa]||{}, ks=Object.keys(D).map(Number).sort(function(a,b){return a-b;}), lm=ks[ks.length-1];
-  var kpi='';
-  if(lm!=null){
-    var d=D[lm], kv=F.k[fa][lm];
-    function tile(lbl,val,sub,col){ return '<div class="mc-ft"><div class="mc-ft-l">'+lbl+'</div><div class="mc-ft-v" style="color:'+(col||'var(--txt)')+'">'+val+'</div><div class="mc-ft-s">'+sub+'</div></div>'; }
-    var gap=d.m-d.pi;
-    kpi='<div class="mc-ftiles">'
-      +tile('Crecimiento '+_mcAggOf(fa).name.replace(/ \(.*\)/,''),_mcP(d.m,1),FQ+(fq==='mom'?' s.e.':'')+', '+_mcMonLbl(lm))
-      +tile('Inflación',_mcP(d.pi,1),'IPC '+FQ+(d.estP?' *':''))
-      +tile('Brecha m − π',_mcP(gap,1),gap>=0?'el dinero creció más que los precios':'los precios crecieron más que el dinero',gap>=0?'var(--gr)':'var(--rd)')
-      +tile('Actividad (y)',_mcP(d.y,1),'EMAE '+FQ+(fq==='mom'?' s.e.':'')+(d.estY?' *':''))
-      +tile('Velocidad (Δv)',_mcP(d.dv,1),Math.abs(d.dv)<0.05?'sin cambios':d.dv<0?'cae: sube la demanda de dinero':'sube: cae la demanda de dinero',Math.abs(d.dv)<0.05?'var(--txt)':d.dv<0?'var(--gr)':'var(--rd)')
-      +(kv?tile('Monetización',_mcN(kv.v,1)+'% PBI','velocidad '+_mcN(100/kv.v,2)+' vueltas/año'+(kv.est?' *':'')):'')
-      +'</div>';
-  }
-  // grilla de los últimos 13 meses
-  var months=[]; for(var i=12;i>=0;i--) if(lm!=null) months.push(lm-i);
-  function cell(v,est,mx,inv){ if(v==null) return '<td class="na">—</td>'; return '<td style="background:'+_mcHeat(inv?-v:v,mx)+'">'+(_mcR(v,1)>0?'+':'')+_mcN(v,1)+(est?'<span class="mc-est">*</span>':'')+'</td>'; }
-  var mxG=0; months.forEach(function(mi){var x=D[mi]; if(x){mxG=Math.max(mxG,Math.abs(x.m-x.pi),Math.abs(x.dv),Math.abs(x.y));}});
-  var nm=_mcAggOf(fa).name.replace(/ \(.*\)/,'');
-  var rowsG=[
-    ['Crecimiento '+nm+' (m)',function(x){return x.m;},false,true,function(x){return false;}],
-    ['Inflación (π)',function(x){return x.pi;},false,true,function(x){return x.estP;}],
-    ['Brecha m − π',function(x){return x.m-x.pi;},false,false,function(x){return x.estP;}],
-    ['Actividad (y)',function(x){return x.y;},false,false,function(x){return x.estY;}],
-    ['Velocidad (Δv)',function(x){return x.dv;},true,false,function(x){return x.est;}]
-  ];
-  var gth='<thead><tr><th class="l">'+(fq==='mom'?'Mensual s.e.':'Interanual')+', en puntos log.</th>'+months.map(function(mi){return '<th>'+_mcMonLbl(mi)+'</th>';}).join('')+'</tr></thead>';
-  var gtb='<tbody>'+rowsG.map(function(r){
-    return '<tr><td class="l">'+r[0]+'</td>'+months.map(function(mi){var x=D[mi]; if(!x) return '<td class="na">—</td>';
-      var v=r[1](x), est=r[4](x);
-      if(r[3]) return '<td>'+(_mcR(v,1)>0?'+':'')+_mcN(v,1)+(est?'<span class="mc-est">*</span>':'')+'</td>';
-      return cell(v,est,mxG,r[2]); }).join('')+'</tr>';
-  }).join('');
-  gtb+='<tr class="mc-gap"><td colspan="'+(months.length+1)+'"></td></tr><tr class="mc-ipc"><td class="l">Monetización (% PBI)</td>'+months.map(function(mi){var kv=F.k[fa][mi]; return kv?'<td class="'+(kv.est?'est':'')+'">'+_mcN(kv.v,1)+(kv.est?'*':'')+'</td>':'<td class="na">—</td>';}).join('')+'</tr></tbody>';
-  return '<div class="mc-card">'+hdr
-    +'<div class="mc-card-h" style="margin-top:-4px"><span class="mc-card-s">Agregado</span>'+aggSeg+'<span class="mc-card-s" style="margin-left:10px">Variación</span>'+frqSeg+'</div>'
-    +kpi
-    +'<div class="mc-fgrid"><div><div class="mc-fsub">Monetización: agregado / PBI de los últimos 12 meses</div><div class="mc-canvas" style="height:280px"><canvas id="mc-fish-k" role="img" aria-label="Monetización de M2, M3 y M4 en % del PBI"></canvas></div></div>'
-    +'<div><div class="mc-fsub">Brecha m − π = y − Δv ('+(fq==='mom'?'mensual, dinero y EMAE desestacionalizados':'interanual')+', puntos log.)</div><div class="mc-canvas" style="height:280px"><canvas id="mc-fish-d" role="img" aria-label="Descomposición de la brecha entre dinero e inflación"></canvas></div></div></div>'
-    +'<div class="mc-scroll" style="margin-top:10px"><table class="mc-heat">'+gth+gtb+'</table></div>'
-    +'</div>';
+function _mcAggNm(k){var a=_mcAggOf(k);return a?a.name.replace(/ \(.*\)/,''):k;}
+function _mcFa(F){var fa=MC_STATE.fAgg;return F&&F.dec.yoy[fa]?fa:'m3';}
+function _mcFq(){var f=MC_STATE.fFreq;return f==='mom'||f==='q'?f:'yoy';}
+function _mcKs(D){return Object.keys(D||{}).map(Number).sort(function(a,b){return a-b;});}
+function _mcUltOf(D){var ks=_mcKs(D);for(var i=ks.length-1;i>=0;i--)if(!D[ks[i]].est)return ks[i];return ks.length?ks[ks.length-1]:null;}
+// período que muestran el puente y las cifras: el elegido tocando una barra o el último sin estimaciones
+function _mcSelMi(F,fa,fq){var D=F.dec[fq][fa]||{},s=MC_STATE.fSel;return (s!=null&&D[s]&&MC_STATE.fSelFq===fq)?s:_mcUltOf(D);}
+function mcSel(mi){MC_STATE.fSel=mi;MC_STATE.fSelFq=_mcFq();_mcSave();renderMacro();}
+
+// Lectura en palabras del período elegido
+function _mcLectura(F,fa,fq,mi){
+  var d=(F.dec[fq][fa]||{})[mi];if(!d)return '';
+  var nm=_mcAggNm(fa),b=function(x){return '<b>'+_mcP(x,1)+'</b>';},ab=function(x){return '<b>'+_mcN(Math.abs(x),1)+'%</b>';};
+  var m=_mcPct(d.m),pi=_mcPct(d.pi),y=_mcPct(d.y),py=_mcPct(d.py),v=_mcPct(d.dv);
+  var per=fq==='mom'?'En '+_mcPerLargo(mi,fq)+', contra el mes anterior y sin estacionalidad,':fq==='q'?'En el '+_mcPerLargo(mi,'q')+', contra el mismo trimestre de un año antes,':'En los 12 meses a '+_mcPerLargo(mi,fq)+',';
+  var vb=function(x){return Math.abs(x)<0.05?'no cambió':(x>0?'creció ':'cayó ')+ab(x);};
+  var s=per+' el '+nm+' '+vb(m)+'. Los precios'+(fq==='q'?' (el deflactor del PBI)':'')+' subieron '+ab(pi)+' y la actividad '+vb(y)
+    +', así que la economía nominal (precios por cantidades) '+vb(py)+'. ';
+  if(Math.abs(d.dv)<0.3)s+='El dinero acompañó a la economía nominal: la velocidad casi no cambió.';
+  else if(d.dv<0)s+='El dinero creció más que la economía nominal, así que la <b>velocidad bajó '+_mcN(Math.abs(v),1)+'%</b>: cada peso circula menos porque la gente quiere tener más pesos en relación con lo que gasta (sube la demanda de dinero).';
+  else s+='La economía nominal creció más que el dinero, así que la <b>velocidad subió '+_mcN(v,1)+'%</b>: la gente quiere tener menos pesos y los usa más rápido (baja la demanda de dinero), algo que suele acompañar a la inflación.';
+  if(d.est)s+=' <span class="mc-est">*</span><span class="mc-estx">usa datos estimados</span>';
+  return s;
 }
-function _mcDrawFisher(C){
-  [CH_FISH_K,CH_FISH_D].forEach(function(ch){ if(ch){try{ch.destroy();}catch(e){}} }); CH_FISH_K=CH_FISH_D=null;
-  var F=C.F; if(!F||typeof Chart==='undefined') return;
-  var lt=_mcLight(), axis=lt?'#5A7488':'#7392AC', grid=lt?'rgba(30,60,100,.10)':'rgba(140,180,220,.10)', zero=lt?'rgba(30,60,100,.45)':'rgba(203,217,231,.35)';
-  var tip={backgroundColor:lt?'rgba(255,255,255,.96)':'rgba(7,15,26,.94)',titleColor:lt?'#1A2C3D':'#E8EEF4',bodyColor:lt?'#1A2C3D':'#E8EEF4',borderColor:lt?'rgba(140,180,220,.6)':'rgba(36,58,82,1)',borderWidth:1,padding:10,boxWidth:8,boxHeight:8};
-  var sc={x:{grid:{display:false},border:{display:false},ticks:{color:axis,font:{size:10,weight:'600'},maxRotation:0,autoSkip:true,maxTicksLimit:9}},
-          y:{border:{display:false},grid:{color:function(c){return c.tick&&c.tick.value===0?zero:grid;}},ticks:{color:axis,font:{size:10,weight:'600'},callback:function(v){return _mcN(v,0)+'%';}}}};
-  // Monetización
-  var cvK=document.getElementById('mc-fish-k');
-  if(cvK){
-    var all={}; MC_FISH_AGG.forEach(function(k){ Object.keys(F.k[k]||{}).forEach(function(mi){all[mi]=1;}); });
-    var mis=Object.keys(all).map(Number).sort(function(a,b){return a-b;});
-    var ds=MC_FISH_AGG.filter(function(k){return F.k[k]&&Object.keys(F.k[k]).length;}).map(function(k){
-      var a=_mcAggOf(k), col=_mcCol(a);
-      return {label:a.name.replace(/ \(.*\)/,''),data:mis.map(function(mi){var x=F.k[k][mi];return x?+x.v.toFixed(2):null;}),borderColor:col,backgroundColor:col,borderWidth:2,pointRadius:0,pointHoverRadius:3,tension:0,spanGaps:true};
-    });
-    var sK=JSON.parse(JSON.stringify(sc)); sK.y.ticks.callback=function(v){return _mcN(v,0)+'%';}; sK.y.grid.color=grid;
-    CH_FISH_K=new Chart(cvK.getContext('2d'),{type:'line',data:{labels:mis.map(_mcMonLbl),datasets:ds},
-      options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
-        plugins:{legend:{display:true,labels:{color:axis,font:{size:10,weight:'700'},boxWidth:10,boxHeight:3}},
-          tooltip:Object.assign({},tip,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+_mcN(c.raw,1)+'% del PBI · velocidad '+_mcN(100/c.raw,2);}}})},
-        scales:sK}});
+function _mcSecQtmCtl(F,fa,fq){
+  return _mcSeg('fAgg',fa,MC_FISH_AGG.filter(function(k){return F.dec.yoy[k];}).map(function(k){return [k,_mcAggNm(k)];}),'Agregado')
+    +_mcSeg('fFreq',fq,MC_FQ,'Frecuencia');
+}
+function _mcQtmHTML(C){
+  var F=C.F;
+  if(!F)return _tsSec('Ecuación cuantitativa: MV = PY','dinero × velocidad = precios × actividad')+'<div class="mc-card"><div class="mc-empty">Faltan datos de actividad (EMAE) o de inflación para armar esta sección.</div></div>';
+  var fa=_mcFa(F),fq=_mcFq(),D=F.dec[fq][fa]||{},mi=_mcSelMi(F,fa,fq),d=D[mi],nm=_mcAggNm(fa),ult=_mcUltOf(D);
+  var h=_tsSec('Ecuación cuantitativa: MV = PY','cuánto del crecimiento del dinero fue inflación, cuánto actividad y cuánto demanda de dinero',_mcSecQtmCtl(F,fa,fq));
+  // ── la identidad con los números del período ──
+  if(d){
+    var tile=function(k,sim,t,s,v){return '<div class="mc-eqt" style="--qc:'+_mcQc(k)+'"><div class="mc-eqs">'+sim+'</div><div class="mc-eqn">'+t+'</div><div class="mc-eqv">'+(_mcR(v,1)>0?'+':_mcR(v,1)<0?'−':'')+_mcN(Math.abs(v),1)+'<small>pts</small></div><div class="mc-eqd">'+s+': <b>'+_mcP(_mcPct(v),1)+'</b></div></div>';};
+    var fx=fq==='mom'?'mensual desestacionalizada':fq==='q'?'interanual del trimestre':'interanual';
+    var kv=F.k[fa]&&F.k[fa][fq==='q'?mi+2:mi],kk=fq==='q'?d.k:(kv?kv.v:null);
+    h+='<div class="mc-card mc-eqc"><div class="mc-eqh"><div><span class="t">'+_mcCapi(_mcPerLargo(mi,fq))+(mi!==ult?' <button type="button" class="mc-lnk" onclick="mcSel(null)">volver al último</button>':'')+'</span>'
+      +'<span class="s">variación '+fx+'. Los números grandes son puntos logarítmicos, que suman exacto; abajo, la variación en %'+(d.est?' · <span class="mc-est">*</span> con datos estimados':'')+'</span></div>'
+      +(kk!=null?'<div class="mc-eqk"><b>'+_mcN(kk,1)+'%'+(fq!=='q'&&kv&&kv.est?'<span class="mc-est">*</span>':'')+'</b><span>del PBI'+(fq==='q'?' en el trimestre':'')+' es el '+nm+' (da '+_mcN(100/kk,1)+' vueltas por año)</span></div>':'')+'</div>'
+      +'<div class="mc-eq">'+tile('m','M','Dinero',nm,d.m)+'<div class="mc-op">+</div>'+tile('v','V','Velocidad','por diferencia',d.dv)+'<div class="mc-op">=</div>'
+      +tile('pi','P','Precios',(fq==='q'?'deflactor del PBI':'IPC')+(d.estP?' *':''),d.pi)+'<div class="mc-op">+</div>'+tile('y','Y','Actividad',(fq==='q'?'PBI real':'EMAE'+(fq==='mom'?' s.e.':''))+(d.estY?' *':''),d.y)+'</div>'
+      +'<p class="mc-lead">'+_mcLectura(F,fa,fq,mi)+'</p>'
+      +'<details class="mc-how"><summary>Cómo se lee la ecuación cuantitativa</summary><div>'
+      +'<p><b>La identidad.</b> M·V = P·Y: el dinero (M) por la cantidad de veces que se usa cada peso en un año (V, la velocidad) es igual a los precios (P) por lo que se produce (Y). P·Y es el PBI nominal. Siempre se cumple, porque la velocidad no se mide: se calcula como PBI nominal / dinero.</p>'
+      +'<p><b>En variaciones.</b> m + Δv = π + y: lo que crece el dinero más lo que cambia la velocidad es igual a la inflación más el crecimiento de la actividad. Por eso, si el dinero crece más que la economía nominal, alguien tiene que querer tener esos pesos (baja la velocidad) o, más adelante, suben los precios.</p>'
+      +'<p><b>La teoría.</b> Si la velocidad fuera estable y la actividad creciera despacio, lo que crece el dinero terminaría en precios: es la idea de que la inflación es, a largo plazo, un fenómeno monetario. A corto plazo la velocidad se mueve mucho: con inflación alta la gente se saca los pesos de encima (sube), y cuando baja la inflación o la tasa real es positiva vuelve a tenerlos (baja: remonetización). La pregunta útil no es solo cuánto crece el dinero, sino si la demanda de dinero lo acompaña.</p>'
+      +'<p><b>Cuidados.</b> El dinero se adelanta a los precios con rezagos largos y variables (de 6 a 18 meses), así que un mes no prueba nada. M2 y M3 incluyen depósitos del sector público y M3 los plazos fijos, que responden a la tasa de interés. El IPC no es el deflactor del PBI: la versión trimestral usa el deflactor y el PBI real del INDEC, sin nada estimado. El EMAE se revisa en cada informe.</p></div></details></div>';
   }
-  // Descomposición
-  var cvD=document.getElementById('mc-fish-d');
-  if(cvD){
-    var fa=MC_STATE.fAgg||'m3'; if(!F.dec[fa]) fa='m3';
-    var D=(MC_STATE.fFreq==='mom'?F.decM:F.dec)[fa]||{}, ms=Object.keys(D).map(Number).sort(function(a,b){return a-b;}).slice(-36);
-    var gr=lt?'#0C8A4A':'#2FD68C', pu=lt?'#6A4BC4':'#A98BF0', ln=lt?'#1A2C3D':'#E8EEF4';
-    CH_FISH_D=new Chart(cvD.getContext('2d'),{type:'bar',
-      data:{labels:ms.map(_mcMonLbl),datasets:[
-        {type:'line',stack:'l',label:'Brecha m − π',data:ms.map(function(mi){return +(D[mi].m-D[mi].pi).toFixed(2);}),borderColor:ln,backgroundColor:ln,borderWidth:2,pointRadius:2,pointHoverRadius:4,tension:0,order:0},
-        {label:'Actividad (y)',data:ms.map(function(mi){return +D[mi].y.toFixed(2);}),backgroundColor:gr+'B3',borderWidth:0,stack:'s',order:1},
-        {label:'Demanda de dinero (−Δv)',data:ms.map(function(mi){return +(-D[mi].dv).toFixed(2);}),backgroundColor:pu+'B3',borderWidth:0,stack:'s',order:1}
-      ]},
-      options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
-        plugins:{legend:{display:true,labels:{color:axis,font:{size:10,weight:'700'},boxWidth:10,boxHeight:8}},
-          tooltip:Object.assign({},tip,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+_mcP(c.raw,1);}}})},
-        scales:{x:Object.assign({},sc.x,{stacked:true}),y:Object.assign({},sc.y,{stacked:true})}}});
+  var per=fq==='mom'?'mensual s.e.':fq==='q'?'interanual, por trimestre':'interanual';
+  h+='<div class="ts-2" style="margin-top:16px">'
+    +_tsCard('mcpte')+_bcHead('mcpte','Del dinero a la inflación',(d?_mcPerLargo(mi,fq)+', ':'')+'puntos logarítmicos'+(fq==='mom'?' por mes':''))+'<div class="ts-leg"><span><i class="ln mc-dash" style="--lc:'+_mcQc('pi')+'"></i>Inflación con la velocidad constante (m − y)</span></div>'+_bcCv('mcpte',286,'Puente del crecimiento del dinero a la inflación')+'<p class="mc-cvn">'+_mcPteNota(d,fq)+'</p></div>'
+    +_tsCard('mcnom')+_bcHead('mcnom','Dinero contra economía nominal','variación '+per+', %; el área entre las dos líneas es la velocidad',_mcSeg('nomR',MC_STATE.nomR==='24'?'24':'60',[['24','2 años'],['60','5 años']],'Período'))
+      +_bcRef([[_mcQc('m'),nm,1],[_tsBase().txt,'Economía nominal (P·Y)',1],[_mcQc('pi'),fq==='q'?'Precios (deflactor)':'Inflación (IPC)',1]])+_bcCv('mcnom',262,'Crecimiento del dinero y de la economía nominal')+'<p class="mc-cvn"><i class="mc-sw2 up"></i>el dinero crece más: baja la velocidad (más demanda de dinero) <i class="mc-sw2 dn"></i>la economía nominal crece más: sube la velocidad</p></div></div>'
+    +'<div class="ts-2" style="margin-top:16px">'
+    +_tsCard('mcdes')+_bcHead('mcdes','Qué explica el crecimiento real del dinero','m − π = y − Δv, puntos log. '+per+'; tocá una barra para verla arriba')
+      +_bcRef([[_mcQc('y'),'Actividad (y)'],[_mcQc('v'),'Más demanda de dinero (−Δv)'],[_tsBase().txt,'Dinero real (m − π)',1]])+_bcCv('mcdes',262,'Descomposición del crecimiento real del dinero')+'</div>'
+    +_tsCard('mcmon')+_bcHead('mcmon','Monetización',MC_STATE.kView==='v'?'velocidad: vueltas por año que da cada peso (PBI nominal / dinero)':'dinero en % del PBI nominal de los últimos 12 meses',_mcSeg('kView',MC_STATE.kView==='v'?'v':'k',[['k','% del PBI'],['v','Velocidad']],'Monetización o velocidad'))
+      +_bcRef(MC_FISH_AGG.filter(function(k){return F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),1];}))+_bcCv('mcmon',262,'Monetización de los agregados')+'</div></div>';
+  // ── grilla ──
+  var ks=_mcKs(D).slice(fq==='q'?-12:-13);
+  if(ks.length){
+    var mx=0;ks.forEach(function(k){var x=D[k];mx=Math.max(mx,Math.abs(x.m-x.pi),Math.abs(x.dv),Math.abs(x.y));});
+    var R=[['Dinero (m)','m',function(x){return x.m;},0,function(){return false;}],['Precios (π)','pi',function(x){return x.pi;},0,function(x){return x.estP;}],
+      ['Actividad (y)','y',function(x){return x.y;},1,function(x){return x.estY;}],['Economía nominal (π + y)','',function(x){return x.py;},0,function(x){return x.est;}],
+      ['Velocidad (Δv)','v',function(x){return x.dv;},-1,function(x){return x.est;}],['Dinero real (m − π)','',function(x){return x.m-x.pi;},1,function(x){return x.estP;}]];
+    var th='<thead><tr><th class="l">'+(fq==='mom'?'Mensual s.e.':'Interanual')+', puntos log.</th>'+ks.map(function(k){return '<th class="'+(k===mi?'sel':'')+'"><button type="button" class="mc-thb" onclick="mcSel('+k+')">'+_mcPerLbl(k,fq)+'</button></th>';}).join('')+'</tr></thead>';
+    var tb='<tbody>'+R.map(function(r){return '<tr><td class="l">'+(r[1]?'<span class="mc-sw" style="background:'+_mcQc(r[1])+'"></span>':'<span class="mc-sw" style="background:transparent"></span>')+r[0]+'</td>'+ks.map(function(k){var x=D[k],v=r[2](x),e=r[4](x);
+        return '<td class="'+(k===mi?'sel':'')+'"'+(r[3]?' style="background:'+_mcHeat(r[3]*v,mx)+'"':'')+'>'+(_mcR(v,1)>0?'+':'')+_mcN(v,1)+(e?'<span class="mc-est">*</span>':'')+'</td>';}).join('')+'</tr>';}).join('');
+    tb+='<tr class="mc-gap"><td colspan="'+(ks.length+1)+'"></td></tr><tr class="mc-ipc"><td class="l">Monetización (% PBI)</td>'+ks.map(function(k){var kv=fq==='q'?{v:D[k].k,est:false}:F.k[fa]&&F.k[fa][k];
+      return kv&&kv.v!=null?'<td class="'+(kv.est?'est':'')+'">'+_mcN(kv.v,1)+(kv.est?'*':'')+'</td>':'<td class="na">—</td>';}).join('')+'</tr>';
+    if(fq==='q')tb+='<tr class="mc-ipc"><td class="l">IPC del trimestre (π IPC)</td>'+ks.map(function(k){var v=D[k].ipc;return v!=null?'<td>'+_mcN(v,1)+'</td>':'<td class="na">—</td>';}).join('')+'</tr>';
+    h+='<div class="mc-card" style="margin-top:16px"><div class="bc-hd"><div class="tt"><span class="t">Los números, período por período</span><span class="s">'+nm+' · verde: aporta a que el dinero real crezca o la velocidad baje; rojo: al revés · <span class="mc-est">*</span> usa datos estimados</span></div></div>'
+      +'<div class="mc-scroll"><table class="mc-heat mc-qh">'+th+tb+'</tbody></table></div></div>';
+  }
+  return h;
+}
+function _mcCapi(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+function _mcPteNota(d,fq){
+  if(!d)return '';var c=d.m-d.y;
+  return 'Con la velocidad constante, este crecimiento del dinero y de la actividad sería compatible con una inflación de <b>'+_mcP(_mcPct(c),1)+'</b>'+(fq==='mom'?' mensual':'')+' ('+_mcN(c,1)+' puntos, la línea punteada). La inflación observada fue <b>'+_mcP(_mcPct(d.pi),1)+'</b>: la diferencia es el cambio de la velocidad.';
+}
+
+// ── Gráficos de la sección ──
+function _mcDrawQtm(id,C){
+  var F=C.F;if(!F)return;
+  var B=_tsBase(id),fa=_mcFa(F),fq=_mcFq(),D=F.dec[fq][fa]||{},mi=_mcSelMi(F,fa,fq),ch=_tsChico(),fmt=function(v){return (v>0?'+':v<0?'−':'')+_mcN(Math.abs(v),1);};
+  var lbl=function(k){return _mcPerLbl(k,fq);};
+  if(id==='mcpte'){
+    var d=D[mi];if(!d)return;
+    var P=[[ch?['Dinero']:['Crecimiento','del dinero'],d.m,_mcQc('m')],[ch?['Veloc.']:['Cambio de','la velocidad'],d.dv,_mcQc('v')],[ch?['Activ.']:['Actividad','(se resta)'],-d.y,_mcQc('y')]];
+    var S=[],V=[],L=[],K=[],a=0;P.forEach(function(p,i){var ini=i===0;S.push(ini?[0,p[1]]:[a,a+p[1]]);V.push(p[1]);L.push(p[0]);K.push(p[2]);a=ini?p[1]:a+p[1];});
+    S.push([0,d.pi]);V.push(d.pi);L.push(ch?['Inflación']:['Inflación',fq==='q'?'(deflactor)':'']);K.push(_mcQc('pi'));
+    var comp=d.m-d.y;
+    return _tsNew(id,{type:'bar',plugins:[{id:'mcPte',beforeDatasetsDraw:function(g){var c=g.ctx,y=g.scales.y,m=g.getDatasetMeta(0).data,ar=g.chartArea,yc=y.getPixelForValue(comp);
+        // inflación compatible con velocidad constante (debajo de barras y números)
+        c.save();c.strokeStyle=_mcQc('pi');c.lineWidth=1.5;c.setLineDash([5,4]);c.beginPath();c.moveTo(m[0].x-m[0].width/2,yc);c.lineTo(ar.right,yc);c.stroke();c.restore();},
+      afterDatasetsDraw:function(g){var c=g.ctx,x=g.scales.x,y=g.scales.y,m=g.getDatasetMeta(0).data,ar=g.chartArea;c.save();c.textAlign='center';
+        S.forEach(function(s,i){if(i<S.length-1){var q=y.getPixelForValue(s[1]);c.strokeStyle=B.zero;c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(m[i].x+m[i].width/2+1,q);c.lineTo(m[i+1].x-m[i+1].width/2-1,q);c.stroke();c.setLineDash([]);}
+          var up=s[1]>=s[0],yy=y.getPixelForValue(up?Math.max(s[0],s[1]):Math.min(s[0],s[1]));c.fillStyle=B.txt;c.font='700 '+(ch?10.5:12.5*B.z)+'px Inter, sans-serif';c.textBaseline=up?'bottom':'top';
+          c.fillText(i===0||i===S.length-1?_mcN(V[i],1):fmt(V[i]),m[i].x,yy+(up?-5:6));});
+        c.restore();}}],
+      data:{labels:L,datasets:[{data:S,backgroundColor:K.map(function(k,i){return i===0||i===K.length-1?k:_ipcRGB(k,.85);}),borderRadius:3,borderSkipped:false,categoryPercentage:.86,barPercentage:.72,maxBarThickness:B.z>1?120:80}]},
+      options:{plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return String(i[0].label).replace(',',' ');},label:function(c){return ' '+fmt(V[c.dataIndex])+' puntos';}}})},
+        scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:ch?9.5:11.5*B.z,weight:'500'},maxRotation:0,autoSkip:false}},y:Object.assign({grace:'16%'},_tsY(B,function(v){return _mcN(v,Math.abs(v%1)>1e-9?1:0);}))}}});
+  }
+  var ks=_mcKs(D);
+  if(id==='mcnom'){
+    var nr=MC_STATE.nomR==='24'?24:60;ks=ks.slice(fq==='q'?-Math.round(nr/3):-nr);
+    var pct=function(f){return ks.map(function(k){return +_mcPct(f(D[k])).toFixed(2);});},pm=pct(function(x){return x.m;}),pp=pct(function(x){return x.py;});
+    var up=_ipcRGB(_tsVar('--ts-up'),B.lt?.16:.20),dn=_ipcRGB(_tsVar('--ts-dn'),B.lt?.14:.18);
+    return _tsNew(id,{type:'line',data:{labels:ks.map(lbl),datasets:[
+        {label:'Economía nominal (P·Y)',data:pp,borderColor:B.txt,backgroundColor:B.txt,borderWidth:2,pointRadius:fq==='q'?2.5:0,pointHoverRadius:4,tension:0,order:1},
+        {label:_mcAggNm(fa),data:pm,borderColor:_mcQc('m'),backgroundColor:_mcQc('m'),borderWidth:2.2,pointRadius:fq==='q'?2.5:0,pointHoverRadius:4,tension:0,order:0,fill:{target:0,above:up,below:dn}},
+        {label:fq==='q'?'Precios (deflactor)':'Inflación (IPC)',data:pct(function(x){return x.pi;}),borderColor:_mcQc('pi'),backgroundColor:_mcQc('pi'),borderWidth:1.5,borderDash:[5,4],pointRadius:0,pointHoverRadius:3,tension:0,order:2}]},
+      options:{interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},argenfunds_logo:false,
+        tooltip:Object.assign({},B.tip,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+_mcP(c.raw,1);},
+          footer:function(it){var k=ks[it[0].dataIndex],x=D[k];return 'Velocidad: '+_mcP(_mcPct(x.dv),1)+(x.est?' (con estimaciones)':'');}}})},
+        scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:true,maxTicksLimit:ch?5:9}},y:_tsY(B,function(v){return _mcN(v,0)+'%';})}}});
+  }
+  if(id==='mcdes'){
+    ks=ks.slice(fq==='q'?-24:-36);var si=ks.indexOf(mi);
+    return _tsNew(id,{type:'bar',plugins:[_tsBanda(B,TES_EXP?-1:si)],data:{labels:ks.map(lbl),datasets:[
+        {type:'line',label:'Dinero real (m − π)',data:ks.map(function(k){return +(D[k].m-D[k].pi).toFixed(2);}),borderColor:B.txt,backgroundColor:B.txt,borderWidth:2,pointRadius:2.2,pointHoverRadius:4,pointBorderColor:B.sup,pointBorderWidth:1,tension:0,order:0},
+        {label:'Actividad (y)',stack:'s',data:ks.map(function(k){return +D[k].y.toFixed(2);}),backgroundColor:_ipcRGB(_mcQc('y'),.8),borderWidth:0,order:1,categoryPercentage:.8,barPercentage:.9},
+        {label:'Más demanda de dinero (−Δv)',stack:'s',data:ks.map(function(k){return +(-D[k].dv).toFixed(2);}),backgroundColor:_ipcRGB(_mcQc('v'),.8),borderWidth:0,order:1,categoryPercentage:.8,barPercentage:.9}]},
+      options:{interaction:{mode:'index',intersect:false},onClick:function(e,el){if(el.length)mcSel(ks[el[0].index]);},onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
+        plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+fmt(c.raw);},footer:function(it){var x=D[ks[it[0].dataIndex]];return x.est?'Con datos estimados':'';}}})},
+        scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:true,maxTicksLimit:ch?5:10}},y:Object.assign({stacked:true},_tsY(B,function(v){return _mcN(v,0);}))}}});
+  }
+  if(id==='mcmon'){
+    var vel=MC_STATE.kView==='v',all={};MC_FISH_AGG.forEach(function(k){Object.keys(F.k[k]||{}).forEach(function(x){all[x]=1;});});
+    var mis=Object.keys(all).map(Number).sort(function(a,b){return a-b;});
+    var ds=MC_FISH_AGG.filter(function(k){return F.k[k]&&Object.keys(F.k[k]).length;}).map(function(k){var a=_mcAggOf(k),col=_mcCol(a),on=k===fa;
+      return {label:_mcAggNm(k),data:mis.map(function(x){var v=F.k[k][x];return v?+(vel?100/v.v:v.v).toFixed(3):null;}),borderColor:on?col:_ipcRGB(col,.55),backgroundColor:col,borderWidth:on?2.6:1.5,pointRadius:0,pointHoverRadius:3,tension:0,spanGaps:true,order:on?0:1};});
+    return _tsNew(id,{type:'line',data:{labels:mis.map(_mcMonLbl),datasets:ds},
+      options:{interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},argenfunds_logo:false,
+        tooltip:Object.assign({},B.tip,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+(vel?_mcN(c.raw,2)+' vueltas por año':_mcN(c.raw,1)+'% del PBI');},
+          footer:function(it){var x=mis[it[0].dataIndex],v=F.k[fa]&&F.k[fa][x];return v&&v.est?'PBI del período en parte estimado':'';}}})},
+        scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:true,maxTicksLimit:ch?5:9}},y:_tsY(B,function(v){return vel?_mcN(v,1):_mcN(v,0)+'%';})}}});
   }
 }
 
 // ── Render ──────────────────────────────────────────────────────────────────
 function renderMacro(){
   var root=document.getElementById('mc-root'); if(!root)return;
-  _mcLoadCache(); _mcExtLoad(); mcExtFetch(false);
+  _mcLoadCache();
   var stale=!MC_DATA||(Date.now()-MC_DATA.ts)>MC_TTL_H*3600e3;
   if(stale&&!MC_BUSY&&!MC_ERR){ mcFetch(false); return; }
-
   var C=MC_DATA?_mcGetCalc():null;
-  var med=MC_STATE.med, real=MC_STATE.expr==='real'&&!!(C&&C.ipc);
+  var med=MC_STATE.med, real=MC_STATE.expr==='real'&&!!(C&&C.ipc), abierto=!!root.querySelector('.ts-src[open]'), howOpen=!!root.querySelector('.mc-how[open]');
 
   // Barra superior
   var meta;
   if(MC_BUSY) meta='<span class="pp-dot"></span>Consultando la API del BCRA…';
   else if(MC_DATA){
-    var hh=new Date(MC_DATA.ts).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
-    var dd=new Date(MC_DATA.ts).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
-    meta='<span class="pp-dot'+(MC_ERR?'':' live')+'"></span>BCRA, datos al '+_mcFmt(C.last)+' · leídos el '+dd+' a las '+hh+(MC_DATA.via==='proxy'?' vía proxy':'');
+    meta='<span class="pp-dot'+(MC_ERR?'':' live')+'"></span>BCRA al '+_mcFmt(C.last)+' · INDEC: EMAE a '+_mcMonLbl(_mcKey(EMAE_INDEC.ultimo||'2000-01'))+', PBI al '+_mcQLbl(_mcKey(PIB_INDEC.ultimo||'2000-01'))
+      +' · leído el '+new Date(MC_DATA.ts).toLocaleString('es-AR',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+(MC_DATA.via==='proxy'?' vía proxy':'');
   } else meta='<span class="pp-dot"></span>Sin datos todavía';
   var bar='<div class="pp-bar">'
     +'<span class="pp-lbl">Medición</span>'+_mcSeg('med',med,[['ma30','Promedio 30 días'],['saldo','Saldo del día']],'Medición')
     +'<span class="pp-lbl">Variaciones</span>'+_mcSeg('expr',MC_STATE.expr,[['nom','Nominales'],['real','Reales']],'Variaciones')
-    +'<span class="pp-meta">'+meta+'<button type="button" class="mc-btn" '+(MC_BUSY?'disabled':'')+' onclick="mcFetch(true);mcExtFetch(true)">'+(MC_BUSY?'Actualizando…':'Actualizar datos')+'</button></span>'
+    +'<span class="pp-meta">'+meta+'<button type="button" class="mc-btn" '+(MC_BUSY?'disabled':'')+' onclick="MC_ERR=null;mcFetch(true)">'+(MC_BUSY?'Actualizando…':'Actualizar datos')+'</button></span>'
     +'</div>';
 
   var note='';
@@ -3348,13 +3464,9 @@ function renderMacro(){
     note+=MC_DATA?'Se muestran los últimos datos guardados.':'Probá de nuevo con «Actualizar datos».';
     note+='</div>';
   }
-  if(MC_EXT&&MC_EXT.err&&Object.keys(MC_EXT.err).length){
-    var en={emae:'EMAE (datos.gob.ar)',pib:'PBI nominal (datos.gob.ar)'};
-    note+='<div class="mc-note"><b>No se pudieron leer algunas fuentes externas:</b> '+Object.keys(MC_EXT.err).map(function(k){return en[k]+' ('+String(MC_EXT.err[k]).replace(/</g,'&lt;')+')';}).join('; ')+'. '+(MC_EXT.emae||MC_EXT.pib?'Se usan los últimos datos guardados. ':'')+'Tocá «Actualizar datos» para reintentar.</div>';
-  }
   if(MC_DATA&&!MC_BUSY){
     var lastBy={}, fresh=0;
-    MC_AGG.forEach(function(a){var p=MC_DATA.pick&&MC_DATA.pick[a.k];if(p&&p.last){lastBy[a.k]=_mcDn(p.last);fresh=Math.max(fresh,lastBy[a.k]);}});
+    MC_AGG.forEach(function(a){if(a.ext)return;var p=MC_DATA.pick&&MC_DATA.pick[a.k];if(p&&p.last){lastBy[a.k]=_mcDn(p.last);fresh=Math.max(fresh,lastBy[a.k]);}});
     var behind=MC_AGG.filter(function(a){return lastBy[a.k]&&fresh-lastBy[a.k]>15;});
     var w=(MC_DATA.warns||[]);
     if(behind.length||w.length){
@@ -3369,9 +3481,18 @@ function renderMacro(){
     return;
   }
 
-  var ipc=C.ipc, useR=real;
-  var src=useR?C.R:C.S;
-  var medTxt=med==='ma30'?'promedio móvil de 30 días':'saldo del día';
+  var ipc=C.ipc, src=real?C.R:C.S, medTxt=med==='ma30'?'promedio móvil de 30 días':'saldo del día';
+
+  // ── Cabecera: los cuatro agregados principales ──
+  var kp='<div class="mc-kps">'+[['m3','incluye plazos fijos'],['m2','efectivo y depósitos a la vista'],['m2p','la referencia del BCRA'],['base','la emisión del BCRA']].map(function(x){
+    var a=_mcAggOf(x[0]),S=C.S[x[0]];if(!S)return '';var dn=S.d1,lv=_mcAt(S,dn),col=_mcCol(a);
+    var yN=_mcChg(S,dn,med,'yoy'),yR=C.R[x[0]]?_mcChg(C.R[x[0]],dn,med,'yoy'):null,m30=_mcChgRef(S,dn,dn-30).v,kv=null;
+    if(C.F&&C.F.k[x[0]]){var kk=_mcKs(C.F.k[x[0]]);if(kk.length)kv=C.F.k[x[0]][kk[kk.length-1]];}
+    var st=function(l,v,u){return '<div><b class="'+(v==null?'':_mcR(v,1)>0?'up':_mcR(v,1)<0?'dn':'')+'">'+(v==null?'—':_mcP(v,1))+'</b><span>'+l+'</span></div>';};
+    return '<div class="mc-kp" style="--kc:'+col+'"><div class="l"><i></i>'+a.name+'<em>'+x[1]+'</em></div><div class="v"><small>$</small>'+_mcN(lv/1e6,1)+'<small class="u">billones</small></div>'
+      +'<div class="d">al '+_mcFmt(dn)+(kv?' · '+_mcN(kv.v,1)+'% del PBI':'')+'</div>'
+      +'<div class="mc-kd">'+st('interanual',yN)+st('real',yR)+st('en 30 días',m30)+'</div></div>';
+  }).join('')+'</div>';
 
   // ── Tabla resumen ──
   var dates={}; MC_AGG.forEach(function(a){var s=C.S[a.k];if(s)dates[s.d1]=1;});
@@ -3380,7 +3501,7 @@ function renderMacro(){
     var S=C.S[a.k], X=src[a.k]; if(!S)return null;
     var dn=S.d1, sp=[];
     for(var w=52;w>=0;w--){sp.push(_mcChg(X,dn-w*7,med,'yoy'));}
-    var row={a:a,S:S,dn:dn,lvl:_mcAt(S,dn),est:useR&&ipc.usesEst(dn),sp:sp};
+    var row={a:a,S:S,dn:dn,lvl:_mcAt(S,dn),est:real&&ipc.usesEst(dn),sp:sp};
     if(med==='saldo'){
       // Mismas comparaciones que la tabla de agregados del Informe Monetario Diario
       var y=_mcYMD(dn).y;
@@ -3408,57 +3529,56 @@ function renderMacro(){
       +r.cols.map(function(c,i){return '<td>'+chg(c,mx[i],r.est)+'</td>';}).join('')
       +'<td class="c mc-sp">'+_mcSpark(r.sp,col)+'</td></tr>';
   }).join('')+'</tbody>';
-
-  // Control contra el dato oficial (variación i.a. del promedio 30 días del M2 privado, ID 25)
+  // Control contra el dato oficial: variación interanual del promedio de 30 días del M2 privado (serie 25 del BCRA)
   var chk='';
   var off=MC_DATA.raw[MC_AUX.yoy25];
-  if(off&&off.length&&(C.S.m2p||C.S.m2t)){
-    var o=off[off.length-1], odn=_mcDn(o[0]), cand=[['M2 privado',_mcChg(C.S.m2p,odn,'ma30','yoy')],['M2 transaccional',C.S.m2t?_mcChg(C.S.m2t,odn,'ma30','yoy'):null]].filter(function(x){return x[1]!=null;});
-    cand.sort(function(a,b){return Math.abs(a[1]-o[1])-Math.abs(b[1]-o[1]);});
-    var mine=cand.length?cand[0][1]:null, which=cand.length?cand[0][0]:'M2 privado';
+  if(off&&off.length&&C.S.m2p){
+    var o=off[off.length-1], odn=Math.min(_mcDn(o[0]),C.S.m2p.d1), oo=null;
+    off.forEach(function(r){if(_mcDn(r[0])<=odn)oo=r;});
+    var mine=oo?_mcChg(C.S.m2p,_mcDn(oo[0]),'ma30','yoy'):null;
     if(mine!=null){
-      var diff=Math.abs(mine-o[1]), ok=diff<=0.3;
-      chk='<div class="mc-check"><span class="'+(ok?'mc-ok':'mc-warn')+'">'+(ok?'✓ Coincide con el BCRA':'⚠ Difiere del BCRA')+'</span>'
-        +'<span>Variación interanual del '+which+' (promedio 30 días) al '+_mcFmt(odn)+': calculada <b>'+_mcP(mine,1)+'</b>, publicada <b>'+_mcP(o[1],1)+'</b>'+(ok?'':' ('+_mcN(diff,1)+' pp de diferencia)')+'.</span></div>';
+      // la suma de componentes reproduce la serie oficial con un error típico de ±0,5 pp (450 días desde oct-25)
+      var diff=Math.abs(mine-oo[1]), ok=diff<=1;
+      chk='<div class="mc-check"><span class="'+(ok?'mc-ok':'mc-warn')+'">'+(diff<=0.5?'✓ Coincide con el BCRA':ok?'✓ En línea con el BCRA':'⚠ Difiere del BCRA')+'</span>'
+        +'<span>Variación interanual del M2 privado (promedio 30 días) al '+_mcFmt(_mcDn(oo[0]))+': calculada <b>'+_mcP(mine,1)+'</b>, publicada por el BCRA <b>'+_mcP(oo[1],1)+'</b>'+(diff>=0.05?' ('+_mcN(diff,1)+' pp de diferencia; el error típico de la reconstrucción es de medio punto)':'')+'.</span></div>';
     }
   }
-  var tbl='<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">Agregados monetarios en pesos</span>'
-    +'<span class="mc-card-s">Variaciones '+(real?'reales':'nominales')+' sobre el '+medTxt+(oneDate?' · datos al '+_mcFmt(rows[0].dn):'')+'</span></div>'
+  var tbl='<div class="mc-card" style="margin-top:16px"><div class="bc-hd"><div class="tt"><span class="t">Todos los agregados</span>'
+    +'<span class="s">variaciones '+(real?'reales':'nominales')+' sobre el '+medTxt+(oneDate?' · datos al '+_mcFmt(rows[0].dn):'')+'</span></div></div>'
     +'<div class="mc-scroll"><table class="mc-tbl">'+th+tb+'</table></div>'+chk+'</div>';
 
-  // ── Gráfico ──
+  // ── Gráfico de evolución ──
   var chips=MC_AGG.map(function(a){
     var on=!MC_STATE.hidden[a.k];
     return '<button type="button" class="mc-chip" aria-pressed="'+on+'" style="--sc:'+_mcCol(a)+'" onclick="mcToggle(\''+a.k+'\')"><i></i>'+a.name+'</button>';
   }).join('');
   if(!real&&ipc){ var onI=!MC_STATE.hidden.ipc; chips+='<button type="button" class="mc-chip" aria-pressed="'+onI+'" style="--sc:var(--mu)" onclick="mcToggle(\'ipc\')"><i class="dash"></i>Inflación (IPC)</button>'; }
-  var chart='<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">Evolución de la variación '+(MC_STATE.chM==='yoy'?'interanual':'mensual')+(real?' real':'')+'</span>'
-    +'<span class="mc-card-s">'+medTxt.charAt(0).toUpperCase()+medTxt.slice(1)+', en %</span>'
-    +'<span class="mc-push">'+_mcSeg('chM',MC_STATE.chM,[['mom','Mensual'],['yoy','Interanual']],'Variación del gráfico')+'</span>'
-    +_mcSeg('chR',MC_STATE.chR,[[182,'6 meses'],[365,'1 año'],[730,'2 años'],[1095,'3 años'],[1825,'5 años']],'Rango del gráfico')+'</div>'
-    +'<div class="mc-chips">'+chips+'</div><div class="mc-canvas"><canvas id="mc-chart" role="img" aria-label="Gráfico de variaciones de los agregados monetarios"></canvas></div></div>';
+  var cEvo=_mcSeg('chM',MC_STATE.chM,[['mom','Mensual'],['yoy','Interanual']],'Variación del gráfico')+_mcSeg('chR',MC_STATE.chR,[[182,'6 meses'],[365,'1 año'],[730,'2 años'],[1095,'3 años'],[1825,'5 años']],'Rango del gráfico');
+  var chart=_tsCard('mcevo')+_bcHead('mcevo','Variación '+(MC_STATE.chM==='yoy'?'interanual':'mensual')+(real?' real':''),medTxt.charAt(0).toUpperCase()+medTxt.slice(1)+', en %',cEvo)
+    +'<div class="mc-chips">'+chips+'</div>'+_bcCv('mcevo',320,'Variación de los agregados monetarios')+'</div>';
 
   // ── Grilla de meses ──
   var gm=MC_STATE.grid, lastMi=_mcMi(C.last), months=[]; for(var i=12;i>=0;i--)months.push(lastMi-i);
+  var curPart=C.last<_mcMonEnd(lastMi)?lastMi:null;
   var grows=MC_AGG.map(function(a){
     var S=C.S[a.k]; if(!S)return null;
     var cells=months.map(function(mi){
       var A=_mcMonAvg(S,mi), B=_mcMonAvg(S,gm==='mom'?mi-1:mi-12);
-      if(!A||!B)return {v:null};
+      // un mes a medias solo se muestra si es el mes en curso (no si la serie quedó atrasada)
+      if(!A||!B||(A.part&&mi!==curPart))return {v:null};
       var nom=(A.v/B.v-1)*100, v=nom, est=false;
       if(real&&ipc){
         var f; if(gm==='mom'){f=1+ipc.pi[mi]/100;est=!!ipc.est[mi];}
         else {f=(ipc.L[mi]!=null&&ipc.L[mi-12]!=null)?ipc.L[mi]/ipc.L[mi-12]:null; for(var q=mi-11;q<=mi;q++)if(ipc.est[q])est=true;}
         v=f?((1+nom/100)/f-1)*100:null;
       }
-      return {v:v,part:A.part,est:est};
+      return {v:v,est:est};
     });
     return {a:a,cells:cells};
   }).filter(Boolean);
   var gmx=0; grows.forEach(function(r){r.cells.forEach(function(c){if(c.v!=null)gmx=Math.max(gmx,Math.abs(c.v));});});
-  var partMi=null; grows.forEach(function(r){r.cells.forEach(function(c,i){if(c.part)partMi=months[i];});});
   var gth='<thead><tr><th class="l">% '+(gm==='mom'?'mensual':'interanual')+(real?' real':'')+'</th>'+months.map(function(mi){
-    return '<th class="'+(mi===partMi?'part':'')+'"'+(mi===partMi?' title="Mes en curso: promedio de los días con dato"':'')+'>'+_mcMonLbl(mi)+(mi===partMi?'<br>parcial':'')+'</th>';}).join('')+'</tr></thead>';
+    return '<th class="'+(mi===curPart?'part':'')+'"'+(mi===curPart?' title="Mes en curso: promedio de los días con dato"':'')+'>'+_mcMonLbl(mi)+(mi===curPart?'<br>parcial':'')+'</th>';}).join('')+'</tr></thead>';
   var gtb='<tbody>'+grows.map(function(r){
     return '<tr><td class="l"><span class="mc-sw" style="background:'+_mcCol(r.a)+'"></span>'+r.a.name+'</td>'+r.cells.map(function(c){
       if(c.v==null)return '<td class="na">—</td>';
@@ -3475,80 +3595,84 @@ function renderMacro(){
     }).join('')+'</tr>';
   }
   gtb+='</tbody>';
-  var grid='<div class="mc-card"><div class="mc-card-h"><span class="mc-card-t">Mes a mes, sobre el promedio de cada mes</span>'
-    +'<span class="mc-card-s">Cada celda compara el saldo promedio del mes '+(gm==='mom'?'con el del mes anterior':'con el del mismo mes del año anterior')+(real?', descontada la inflación':'')+'</span>'
-    +'<span class="mc-push">'+_mcSeg('grid',gm,[['mom','Mensual'],['yoy','Interanual']],'Variación de la grilla')+'</span></div>'
+  var grid='<div class="mc-card" style="margin-top:16px"><div class="bc-hd"><div class="tt"><span class="t">Mes a mes, sobre el promedio de cada mes</span>'
+    +'<span class="s">cada celda compara el saldo promedio del mes '+(gm==='mom'?'con el del mes anterior':'con el del mismo mes del año anterior')+(real?', descontada la inflación':'')+'</span></div>'
+    +'<div class="ct"><span class="sg">'+_mcSeg('grid',gm,[['mom','Mensual'],['yoy','Interanual']],'Variación de la grilla')+'</span></div></div>'
     +'<div class="mc-scroll"><table class="mc-heat">'+gth+gtb+'</table></div></div>';
 
-  // ── Notas ──
+  // ── Fuentes y metodología ──
   var estM=[]; if(ipc)for(var m=ipc.lastOff+1;m<=lastMi+1;m++)if(ipc.est[m])estM.push(_mcMonLbl(m)+' '+_mcN(ipc.pi[m],1)+'%');
-  var foot='<div class="mc-foot">'
-    +'<p><b>Fuente:</b> API de estadísticas monetarias v4.0 del BCRA (series del Informe Monetario Diario). Saldos en billones de pesos (millones de millones). El BCRA publica con un rezago de uno a tres días hábiles.</p>'
-    +'<p><b>Promedio 30 días:</b> promedio de los últimos 30 días corridos; fines de semana y feriados toman el último saldo informado. Es la convención de la variación del M2 privado que publica el BCRA, y la fila de control de la tabla lo verifica. La variación mensual compara contra el mismo día del mes anterior y la interanual contra el mismo día del año anterior. <b>Saldo del día</b> compara saldos puntuales, como la tabla de agregados del Informe Monetario Diario: contra 30 días antes, contra el último día del mes anterior, contra el último día del año anterior y contra el mismo día del año anterior. Debajo de cada variación figura la fecha del saldo con que se compara; si esa fecha cae en un día sin dato, se usa el último día hábil anterior. Es más ruidoso que el promedio (sueldos, fin de mes, feriados).</p>'
-    +(ipc?'<p><b>Reales:</b> se descuenta el IPC del INDEC (vía BCRA), interpolado día a día entre la mitad de cada mes. Último IPC publicado: '+_mcMonLbl(ipc.lastOff)+' ('+_mcN(ipc.pi[ipc.lastOff],1)+'%).'
-      +(estM.length?' Para los meses sin dato se usa la inflación del escenario del modelo, que se edita en Variables y precios: '+estM.join(', ')+'. Los valores que dependen de esa estimación llevan <span class="mc-est">*</span>.':'')+'</p>':'<p>No se pudo leer el IPC: las variaciones reales no están disponibles.</p>')
-    +'<p><b>Fuente de cada agregado</b> (se elige sola, la más actualizada): '+MC_AGG.map(function(a){
+  var F=C.F;
+  var foot='<details class="ts-src"'+(abierto?' open':'')+'><summary>Fuentes y metodología</summary><div>'
+    +'<p><b>Agregados:</b> API de estadísticas monetarias v4.0 del BCRA (series del Informe Monetario Diario), con uno a tres días hábiles de demora. Saldos en billones de pesos (millones de millones). Fuente de cada uno (se elige sola, la más actualizada): '+MC_AGG.map(function(a){
         if(a.ext) return a.name+': '+(a.k==='m4'?'M3 + FCI en pesos':'fonditos, serie histórica de AUM')+(C.S[a.k]?' (al '+_mcFmt(C.S[a.k].d1)+')':', sin datos');
         var p=MC_DATA.pick&&MC_DATA.pick[a.k]; if(!p)return a.name+': sin datos';
         return a.name+': '+(p.ids.length===1?'código '+p.ids[0]:'suma de los códigos '+p.ids.join(' + '))+' (al '+_mcFmt(_mcDn(p.last))+')'
           +(p.chk?', validada contra el código '+p.chk.ref.join(' + ')+' con '+_mcN(Math.abs(p.chk.diff)*100,2)+'% de diferencia al '+_mcFmt(p.chk.at):'');
       }).join(' · ')+'.</p>'
-    +'<p><b>M4</b> = M3 + patrimonio de la industria de FCI en pesos. Fuente: serie histórica de AUM de fonditos (datos CAFCI/CNV, todas las gestoras'+(_mcFciInfo&&_mcFciInfo.fondos?', '+_mcN(_mcFciInfo.fondos,0)+' fondos en el último dato':'')+'), cierre de cada semana desde '+(_mcFciInfo?_mcFmt(_mcDn(_mcFciInfo.desde)):'enero de 2022')+'; entre cierres se repite el último dato'+(_mcFciInfo?'. Último dato: '+_mcFmt(_mcDn(_mcFciInfo.fecha)):'')+'. Se restan los fondos en dólares (money market y renta fija USD'+(_mcFciInfo&&_mcFciInfo.tot?', '+_mcN(_mcFciInfo.usd/_mcFciInfo.tot*100,0)+'% del patrimonio total':'')+'), que fonditos valúa en pesos al MEP: M3 no incluye depósitos en dólares y su variación en pesos mezclaría el tipo de cambio. Se ven aparte en «FCI en dólares (en $)». Los FCI que invierten en plazos fijos, cuentas remuneradas o cuotapartes de otros FCI ya están contados: el nivel de M4 tiene doble conteo.</p>'
-    +'<p><b>Ecuación cuantitativa:</b> MV = PY en variaciones interanuales y en puntos logarítmicos, para que la identidad sume exacta: m + v = π + y, o sea m − π = y − Δv. m es la variación del saldo promedio del mes del agregado; π, la del IPC (el modelo usa el IPC como P, no el deflactor del PBI); y, la del EMAE original del INDEC. La velocidad se obtiene por diferencia: si cae, la gente demanda más dinero (o el agregado absorbe activos que antes estaban afuera). <b>Monetización</b> = saldo promedio del mes / PBI nominal de los últimos 12 meses (la k de Cambridge; la velocidad es su inversa). El PBI nominal mensual se arma con EMAE × IPC, calibrado trimestre a trimestre contra el PBI a precios corrientes del INDEC'
-      +(C.F&&C.F.lastQ!=null?' (último trimestre publicado: '+_mcMonLbl(C.F.lastQ)+' a '+_mcMonLbl(C.F.lastQ+2)+'; después se extrapola)':'')
-      +(C.F?'. EMAE: serie original de datos.gob.ar completada con el último informe del INDEC (último dato '+_mcMonLbl(C.F.lastE)+'); para los meses siguientes se repite su variación interanual':'')
-      +'. <b>Mensual:</b> variaciones contra el mes anterior; el EMAE va desestacionalizado por el INDEC'+(C.F&&C.F.saSrc==='propio'?' (no disponible: se usa el método propio)':'')+'; el saldo promedio del agregado se desestacionaliza con un método propio (media móvil centrada de 12 meses y factor estacional de cada mes calendario, mediana de los últimos 8 años); el IPC va tal cual. Es más ruidoso que la interanual. Los valores que dependen de estimaciones llevan <span class="mc-est">*</span>.</p>'
-    +'<p>Módulo de agregados, versión '+MC_VER+'.</p></div>';
+    +'<p><b>M2 privado:</b> efectivo en poder del público, cheques cancelatorios y cuentas corrientes y cajas de ahorro en pesos del sector privado (códigos 67 + 69 + 94 + 95). Es la definición con la que el BCRA publica su variación interanual (serie 25) y la fila de control de la tabla lo verifica. No se usa la serie 1239 del Informe Monetario Diario: desde mediados de 2026 da unos 4 billones más que sus componentes y llegó a crecer 3 a 4 puntos más por año que el dato oficial. Por lo mismo, el M3 privado es efectivo + cheques + todos los depósitos privados en pesos (67 + 69 + 100).</p>'
+    +'<p><b>Promedio 30 días:</b> promedio de los últimos 30 días corridos; fines de semana y feriados toman el último saldo informado. La variación mensual compara contra el mismo día del mes anterior y la interanual contra el mismo día del año anterior. <b>Saldo del día</b> compara saldos puntuales, como la tabla del Informe Monetario Diario: contra 30 días antes, contra el último día del mes anterior, contra el último día del año anterior y contra el mismo día del año anterior (si esa fecha no tiene dato, el día hábil anterior). Es más ruidoso que el promedio (sueldos, fin de mes, feriados).</p>'
+    +(ipc?'<p><b>Inflación:</b> IPC del INDEC (vía BCRA), interpolado día a día entre la mitad de cada mes para las variaciones reales. Último IPC publicado: '+_mcMonLbl(ipc.lastOff)+' ('+_mcN(ipc.pi[ipc.lastOff],1)+'%).'
+      +(estM.length?' Para los meses sin dato se usa la inflación del escenario del modelo, que se edita en Variables y precios: '+estM.join(', ')+'. Los valores que dependen de esa estimación llevan <span class="mc-est">*</span>.':'')+'</p>':'<p>No se pudo leer el IPC: las variaciones reales no están disponibles.</p>')
+    +'<p><b>Actividad y PBI:</b> EMAE (índice original y desestacionalizado, base 2004) de la planilla del INDEC '+(EMAE_INDEC.ultimo?'(último dato: '+_mcMonLbl(_mcKey(EMAE_INDEC.ultimo))+')':'')+', y PBI trimestral a precios corrientes y a precios de 2004 del informe de avance del nivel de actividad '+(PIB_INDEC.ultimo?'(último: '+_mcQLbl(_mcKey(PIB_INDEC.ultimo))+')':'')+'. Se guarda la serie completa de la última publicación, para no mezclar el desestacionalizado de informes distintos, y se actualiza en la tarea diaria (scripts/indec.py), porque el INDEC no deja leerlas desde la página. Para los meses sin EMAE publicado se repite la variación interanual del último dato (llevan <span class="mc-est">*</span>).</p>'
+    +'<p><b>Ecuación cuantitativa:</b> M·V = P·Y en variaciones logarítmicas, para que la identidad sume exacta: m + Δv = π + y. m es la variación del saldo promedio de cada mes completo del agregado; la velocidad sale por diferencia. <b>Interanual:</b> IPC y EMAE original contra el mismo mes del año anterior. <b>Mensual s.e.:</b> contra el mes anterior, con el EMAE desestacionalizado del INDEC y el dinero desestacionalizado con un método propio (media móvil centrada de 12 meses y factor de cada mes calendario, mediana de los últimos 8 años); el IPC va tal cual. Es más ruidoso. <b>Trimestral con PBI:</b> el saldo promedio del trimestre contra el PBI a precios corrientes (P·Y exacto) y a precios de 2004 (Y); P es el índice de precios implícitos del PBI, no el IPC, y no hay nada estimado. Se usan M2, M3 y sus versiones privadas; M4 queda afuera porque los FCI no se actualizan solos y cuentan dos veces los depósitos.</p>'
+    +'<p><b>Monetización:</b> saldo promedio del mes / PBI nominal de los últimos 12 meses (la k de Cambridge; la velocidad es su inversa). El PBI nominal mensual se arma con EMAE × IPC, calibrado trimestre a trimestre contra el PBI a precios corrientes'+(F&&F.lastQ!=null?' (último trimestre publicado: '+_mcQLbl(F.lastQ)+'; después se usa el promedio de los últimos cuatro factores y el dato lleva <span class="mc-est">*</span>)':'')+'.</p>'
+    +'<p><b>M4</b> = M3 + patrimonio de la industria de FCI en pesos. Fuente: serie histórica de AUM de fonditos (datos CAFCI/CNV, todas las gestoras'+(_mcFciInfo&&_mcFciInfo.fondos?', '+_mcN(_mcFciInfo.fondos,0)+' fondos en el último dato':'')+'), cierre de cada semana desde '+(_mcFciInfo?_mcFmt(_mcDn(_mcFciInfo.desde)):'enero de 2022')+'; entre cierres se repite el último dato'+(_mcFciInfo?'. Último dato: '+_mcFmt(_mcDn(_mcFciInfo.fecha))+' (la serie se carga a mano)':'')+'. Se restan los fondos en dólares (money market y renta fija USD'+(_mcFciInfo&&_mcFciInfo.tot?', '+_mcN(_mcFciInfo.usd/_mcFciInfo.tot*100,0)+'% del patrimonio total':'')+'), que fonditos valúa en pesos al MEP, y se muestran aparte en «FCI en dólares (en $)». Los FCI que invierten en plazos fijos, cuentas remuneradas o cuotapartes de otros FCI ya están contados: el nivel de M4 tiene doble conteo.</p>'
+    +'<p>Módulo de agregados, versión '+MC_VER+'.</p></div></details>';
 
-  root.innerHTML=bar+note+tbl+chart+grid+_mcFisherHTML(C)+foot;
-  _mcDrawChart(C);
-  _mcDrawFisher(C);
+  var h=bar+note+_tsSec('Los agregados hoy','saldos en billones de pesos; variaciones sobre el '+medTxt)+kp+tbl
+    +_tsSec('Evolución','cómo vienen creciendo los agregados'+(real?', descontada la inflación':''))+chart+grid
+    +_mcQtmHTML(C)+foot;
+  if(TES_MAX)h+='<div class="ts-bd" onclick="tesMax(null)"></div>';
+  var sc=root.querySelector('.ts-max'),st=sc?sc.scrollTop:0;
+  root.innerHTML=h;
+  sc=root.querySelector('.ts-max');if(sc)sc.scrollTop=st;
+  if(howOpen){var hw=root.querySelector('.mc-how');if(hw)hw.open=true;}
+  ['mcevo','mcpte','mcnom','mcdes','mcmon'].forEach(function(id){try{_mcDraw(id,C);}catch(e){if(window.console)console.error(e);}});
 }
-
-function _mcDrawChart(C){
-  if(CH_MACRO){try{CH_MACRO.destroy();}catch(e){}CH_MACRO=null;}
-  var cv=document.getElementById('mc-chart'); if(!cv||typeof Chart==='undefined')return;
-  var med=MC_STATE.med, real=MC_STATE.expr==='real'&&C.ipc, kind=MC_STATE.chM, src=real?C.R:C.S;
-  var end=C.last, start=end-MC_STATE.chR, lbl=[], dns=[];
-  for(var d=start;d<=end;d++){dns.push(d);lbl.push(_mcFmt(d));}
-  var lt=_mcLight(), axis=lt?'#5A7488':'#7392AC', grid=lt?'rgba(30,60,100,.10)':'rgba(140,180,220,.10)', zero=lt?'rgba(30,60,100,.45)':'rgba(203,217,231,.35)';
+function _mcDraw(id,C){
+  C=C||(MC_DATA?_mcGetCalc():null);if(!C)return;
+  if(id==='mcevo')return _mcDrawEvo(C);
+  return _mcDrawQtm(id,C);
+}
+function _mcDrawEvo(C){
+  var B=_tsBase('mcevo'),med=MC_STATE.med,real=MC_STATE.expr==='real'&&C.ipc,kind=MC_STATE.chM,src=real?C.R:C.S;
+  var end=C.last,start=end-MC_STATE.chR,dns=[];for(var d=start;d<=end;d++)dns.push(d);
   var ds=MC_AGG.filter(function(a){return !MC_STATE.hidden[a.k]&&src[a.k];}).map(function(a){
     var col=_mcCol(a);
-    return {label:a.name,data:dns.map(function(dn){var v=_mcChg(src[a.k],dn,med,kind);return v==null?null:+v.toFixed(3);}),
-      borderColor:col,backgroundColor:col,borderWidth:a.sub?1.6:2,pointRadius:0,pointHoverRadius:3,tension:0,spanGaps:true};
+    return {label:a.name,data:dns.map(function(dn){var v=_mcChg(src[a.k],dn,med,kind);return {x:dn,y:v==null?null:+v.toFixed(3)};}),
+      borderColor:col,backgroundColor:col,borderWidth:a.sub?1.5:2,pointRadius:0,pointHoverRadius:3,tension:0,spanGaps:true};
   });
   if(!real&&C.ipc&&!MC_STATE.hidden.ipc){
-    ds.push({label:'Inflación (IPC)',data:dns.map(function(dn){var p=C.ipc.P(dn),q=C.ipc.P(_mcAddM(dn,kind==='mom'?-1:-12));return (p&&q)?+((p/q-1)*100).toFixed(3):null;}),
-      borderColor:axis,backgroundColor:axis,borderWidth:1.6,borderDash:[5,4],pointRadius:0,pointHoverRadius:3,tension:0,spanGaps:true});
+    ds.push({label:'Inflación (IPC)',data:dns.map(function(dn){var p=C.ipc.P(dn),q=C.ipc.P(_mcAddM(dn,kind==='mom'?-1:-12));return {x:dn,y:(p&&q)?+((p/q-1)*100).toFixed(3):null};}),
+      borderColor:B.axis,backgroundColor:B.axis,borderWidth:1.6,borderDash:[5,4],pointRadius:0,pointHoverRadius:3,tension:0,spanGaps:true});
   }
-  var firstOfMonth=dns.map(function(dn){return _mcYMD(dn).d===1;});
-  var every=MC_STATE.chR>1500?6:MC_STATE.chR>900?3:MC_STATE.chR>400?2:1;
-  CH_MACRO=new Chart(cv.getContext('2d'),{
-    type:'line',
-    data:{labels:lbl,datasets:ds},
-    options:{
-      responsive:true,maintainAspectRatio:false,animation:false,
-      interaction:{mode:'index',intersect:false},
-      layout:{padding:{top:8,right:6}},
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          backgroundColor:lt?'rgba(255,255,255,.96)':'rgba(7,15,26,.94)',titleColor:lt?'#1A2C3D':'#E8EEF4',bodyColor:lt?'#1A2C3D':'#E8EEF4',
-          borderColor:lt?'rgba(140,180,220,.6)':'rgba(36,58,82,1)',borderWidth:1,padding:10,boxWidth:8,boxHeight:8,
-          itemSort:function(a,b){return (b.raw==null?-1e9:b.raw)-(a.raw==null?-1e9:a.raw);},
-          callbacks:{label:function(c){return ' '+c.dataset.label+': '+_mcP(c.raw,1);}}
-        }
-      },
-      scales:{
-        x:{grid:{display:false},border:{display:false},
-          ticks:{autoSkip:false,maxRotation:0,color:axis,font:{size:10,weight:'600'},
-            callback:function(v,i){ if(!firstOfMonth[i])return ''; var mi=_mcMi(dns[i]); return (mi%every===0)?_mcMonLbl(mi):''; }}},
-        y:{border:{display:false},
-          grid:{color:function(c){return c.tick&&c.tick.value===0?zero:grid;},lineWidth:function(c){return c.tick&&c.tick.value===0?1.4:1;}},
-          ticks:{color:axis,font:{size:10,weight:'600'},callback:function(v){return _mcN(v,0)+'%';}}}
-      }
-    }
-  });
+  var m0=_mcMi(start),n=Math.max(1,Math.ceil((_mcMi(end)-m0)/(_tsChico()?4:9)));
+  return _tsNew('mcevo',{type:'line',data:{datasets:ds},
+    options:{interaction:{mode:'index',intersect:false},layout:{padding:{top:10,right:6}},
+      plugins:{legend:{display:false},argenfunds_logo:false,
+        tooltip:Object.assign({},B.tip,{itemSort:function(a,b){return (b.raw&&b.raw.y!=null?b.raw.y:-1e9)-(a.raw&&a.raw.y!=null?a.raw.y:-1e9);},
+          callbacks:{title:function(i){return i.length?_mcFmt(i[0].parsed.x):'';},label:function(c){return ' '+c.dataset.label+': '+_mcP(c.parsed.y,1);}}})},
+      scales:{x:{type:'linear',min:start,max:end,grid:{display:false},border:{display:false},
+          afterBuildTicks:function(ax){var t=[];for(var m=m0+1;m<=_mcMi(end);m+=n)t.push({value:_mcMonStart(m)});ax.ticks=t;},
+          ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:false,callback:function(v){return _mcMonLbl(_mcMi(v));}}},
+        y:_tsY(B,function(v){return _mcN(v,0)+'%';})}}});
+}
+// Descarga como imagen (mismo formato que Tesoro y Banco Central)
+function mcPng(id){
+  if(!MC_DATA)return;var C=_mcGetCalc(),F=C.F,fa=F?_mcFa(F):'m3',fq=_mcFq(),nm=_mcAggNm(fa),D=F?F.dec[fq][fa]||{}:{},mi=F?_mcSelMi(F,fa,fq):null;
+  var per=fq==='mom'?'mensual desestacionalizada':fq==='q'?'interanual por trimestre':'interanual',txt=_tsBase().txt;
+  var fte='Fuente: BCRA e INDEC. Agregados al '+_mcFmt(C.last)+', EMAE a '+_mcMonLbl(_mcKey(EMAE_INDEC.ultimo||'2000-01'))+', PBI al '+_mcQLbl(_mcKey(PIB_INDEC.ultimo||'2000-01'))+'.';
+  var M={
+    mcevo:['Agregados monetarios: variación '+(MC_STATE.chM==='yoy'?'interanual':'mensual')+(MC_STATE.expr==='real'?' real':''),(MC_STATE.med==='ma30'?'Promedio móvil de 30 días':'Saldo del día')+', en %',
+      MC_AGG.filter(function(a){return !MC_STATE.hidden[a.k]&&C.S[a.k];}).map(function(a){return [_mcCol(a),a.name,'ln'];}),'Agregados monetarios','Fuente: BCRA. Último dato: '+_mcFmt(C.last)+'.'],
+    mcpte:['Del dinero a la inflación: '+nm+', '+(mi!=null?_mcPerLargo(mi,fq):''),'Variación '+per+' en puntos logarítmicos · M·V = P·Y',[[_mcQc('m'),'Dinero',''],[_mcQc('v'),'Velocidad',''],[_mcQc('y'),'Actividad (se resta)',''],[_mcQc('pi'),'Inflación','']],'Del dinero a la inflacion',fte],
+    mcnom:['Dinero contra economía nominal: '+nm,'Variación '+per+', %; el área entre las líneas es la velocidad',[[_mcQc('m'),nm,'ln'],[txt,'Economía nominal (P·Y)','ln'],[_mcQc('pi'),fq==='q'?'Precios (deflactor)':'Inflación (IPC)','ln']],'Dinero y economia nominal',fte],
+    mcdes:['Qué explica el crecimiento real del '+nm,'m − π = y − Δv, puntos logarítmicos, variación '+per,[[_mcQc('y'),'Actividad',''],[_mcQc('v'),'Más demanda de dinero (−Δv)',''],[txt,'Dinero real (m − π)','ln']],'Crecimiento real del dinero',fte],
+    mcmon:[MC_STATE.kView==='v'?'Velocidad del dinero':'Monetización de la economía',MC_STATE.kView==='v'?'Vueltas por año: PBI nominal de los últimos 12 meses / saldo promedio del mes':'Saldo promedio del mes en % del PBI nominal de los últimos 12 meses',
+      MC_FISH_AGG.filter(function(k){return F&&F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),'ln'];}),'Monetizacion',fte]}[id];
+  if(!M)return;
+  _tsImagen(id,{tit:M[0],sub:M[1],leg:M[2],lev:[],nombre:M[3],fte:M[4],dibujar:function(){_mcDraw(id,C);}});
 }
 // Si cambia el tema claro/oscuro, redibujar con la paleta correcta
 (function(){
@@ -3566,11 +3690,11 @@ function _mcDrawChart(C){
 
 <!-- ══════════════ SOLAPA: Macro · Tesoro Nacional (depósitos, resultado fiscal y vencimientos) ══════════════ -->
 <style id="tesoro-css">
-:is(#tab-tesoro,#tab-bcra){padding:18px 20px 16px;--mu:#A6BCD0;--txt:#E3ECF5;--ts-b:#4A8BDB;--ts-k:#9FB6CD;--ts-g:#2BA38D;--ts-gr:#6F8499;--ts-up:#2FD68C;--ts-dn:#FF8A8A;--ts-soft:rgba(140,180,220,.09);--ts-hatch:rgba(166,188,208,.30)}
-body.light-mode :is(#tab-tesoro,#tab-bcra){--mu:#33495D;--txt:#132536;--ts-b:#1F5FA8;--ts-k:#7C9CBD;--ts-g:#0E8272;--ts-gr:#8494A5;--ts-up:#0A7040;--ts-dn:#B3282D;--ts-soft:rgba(40,90,150,.07);--ts-hatch:rgba(60,90,120,.28);--ta:#A65F00}
-:is(#tab-tesoro,#tab-bcra) .pp-meta,:is(#tab-tesoro,#tab-bcra) .pp-lbl{font-size:11.5px;font-weight:600}
-:is(#tab-tesoro,#tab-bcra) .mc-card{box-shadow:var(--shadow);border-radius:12px;margin-bottom:0;border-color:var(--bd-soft)}
-:is(#tab-tesoro,#tab-bcra) .mc-note{font-size:12px}
+:is(#tab-tesoro,#tab-bcra,#tab-macro){padding:18px 20px 16px;--mu:#A6BCD0;--txt:#E3ECF5;--ts-b:#4A8BDB;--ts-k:#9FB6CD;--ts-g:#2BA38D;--ts-gr:#6F8499;--ts-up:#2FD68C;--ts-dn:#FF8A8A;--ts-soft:rgba(140,180,220,.09);--ts-hatch:rgba(166,188,208,.30)}
+body.light-mode :is(#tab-tesoro,#tab-bcra,#tab-macro){--mu:#33495D;--txt:#132536;--ts-b:#1F5FA8;--ts-k:#7C9CBD;--ts-g:#0E8272;--ts-gr:#8494A5;--ts-up:#0A7040;--ts-dn:#B3282D;--ts-soft:rgba(40,90,150,.07);--ts-hatch:rgba(60,90,120,.28);--ta:#A65F00}
+:is(#tab-tesoro,#tab-bcra,#tab-macro) .pp-meta,:is(#tab-tesoro,#tab-bcra,#tab-macro) .pp-lbl{font-size:11.5px;font-weight:600}
+:is(#tab-tesoro,#tab-bcra,#tab-macro) .mc-card{box-shadow:var(--shadow);border-radius:12px;margin-bottom:0;border-color:var(--bd-soft)}
+:is(#tab-tesoro,#tab-bcra,#tab-macro) .mc-note{font-size:12px}
 /* cabecera */
 .ts-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--c1);box-shadow:var(--shadow)}
 .ts-h{padding:13px 18px 14px;min-width:0}
@@ -3640,7 +3764,7 @@ body.light-mode :is(#tab-tesoro,#tab-bcra){--mu:#33495D;--txt:#132536;--ts-b:#1F
 .ts-mxc{display:none;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
 .ts-bd{position:fixed;inset:0;z-index:9400;background:rgba(3,8,16,.74);backdrop-filter:blur(2px)}
 body.light-mode .ts-bd{background:rgba(30,50,80,.45)}
-:is(#tab-tesoro,#tab-bcra) .mc-card.ts-max{position:fixed;z-index:9500;top:3vh;left:3vw;width:94vw;height:94vh;height:94dvh;display:flex;flex-direction:column;overflow:auto;border-color:var(--bd);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+:is(#tab-tesoro,#tab-bcra,#tab-macro) .mc-card.ts-max{position:fixed;z-index:9500;top:3vh;left:3vw;width:94vw;height:94vh;height:94dvh;display:flex;flex-direction:column;overflow:auto;border-color:var(--bd);box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .ts-max .ts-mxc{display:flex}
 .ts-max .ts-cv{flex:1 1 auto;height:auto!important;min-height:46vh}
 .ts-max .ts-hd .t{font-size:16px}.ts-max .ts-hd .s{font-size:12.5px}.ts-max .ts-hd .r b{font-size:21px}
@@ -3702,9 +3826,9 @@ body.light-mode .ts-tr i{background:#1F5FA8}
 .ts-src div{padding:0 18px 14px;font-size:12px;line-height:1.7;color:var(--mu);max-width:1100px}
 .ts-src p{margin:0 0 8px}.ts-src p b{color:var(--txt);font-weight:700}
 @media (max-width:1250px){.ts-ag{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){:is(#tab-tesoro,#tab-bcra){padding:14px 10px}.ts-hero,.ts-2,.ts-ys{grid-template-columns:minmax(0,1fr)}.ts-h+.ts-h,.ts-y+.ts-y{border-left:none;border-top:1px solid var(--bd-soft)}.ts-sec .mc-push{margin-left:0}.ts-sec{margin-top:26px}.ts-cv{padding:6px 8px 10px}
+@media (max-width:900px){:is(#tab-tesoro,#tab-bcra,#tab-macro){padding:14px 10px}.ts-hero,.ts-2,.ts-ys{grid-template-columns:minmax(0,1fr)}.ts-h+.ts-h,.ts-y+.ts-y{border-left:none;border-top:1px solid var(--bd-soft)}.ts-sec .mc-push{margin-left:0}.ts-sec{margin-top:26px}.ts-cv{padding:6px 8px 10px}
   .ts-ag{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:-4px}.ts-a{flex:0 0 172px;scroll-snap-align:start}}
-@media (max-width:600px){.ts-hm{display:none}.ts-h{padding-left:14px;padding-right:14px}.ts-ht{gap:6px}.ts-eb,.ts-var{font-size:11px}.ts-hd,.ts-leg,.ts-cob,.ts-mxc{padding-left:14px;padding-right:14px}.ts-logo{margin-right:14px;height:13px}:is(#tab-tesoro,#tab-bcra) .mc-card.ts-max{top:0;left:0;width:100vw;height:100vh;height:100dvh;border-radius:0}.ts-det{margin-left:14px;margin-right:14px}.ts-sec span.d{flex-basis:100%}.ts-tb td.w{width:52px}}
+@media (max-width:600px){.ts-hm{display:none}.ts-h{padding-left:14px;padding-right:14px}.ts-ht{gap:6px}.ts-eb,.ts-var{font-size:11px}.ts-hd,.ts-leg,.ts-cob,.ts-mxc{padding-left:14px;padding-right:14px}.ts-logo{margin-right:14px;height:13px}:is(#tab-tesoro,#tab-bcra,#tab-macro) .mc-card.ts-max{top:0;left:0;width:100vw;height:100vh;height:100dvh;border-radius:0}.ts-det{margin-left:14px;margin-right:14px}.ts-sec span.d{flex-basis:100%}.ts-tb td.w{width:52px}}
 @media (prefers-reduced-motion:reduce){.ts-leg button,.ts-src summary:before{transition:none}}
 </style>
 <div class="tab-content" id="tab-tesoro"><div id="ts-root"></div></div>
@@ -3881,7 +4005,7 @@ function _tsHead(id,t,s,r,rs){return '<div class="ts-hd"><div><span class="t">'+
 function tesMax(id){
   var y=window.pageYOffset;TES_MAX=id&&id!==TES_MAX?id:null;
   document.body.classList.toggle('cv-max-open',!!TES_MAX);
-  if(_activeTab==='tesoro')renderTesoro();else if(_activeTab==='bcra')renderBcra();else return;
+  if(_activeTab==='tesoro')renderTesoro();else if(_activeTab==='bcra')renderBcra();else if(_activeTab==='macro')renderMacro();else return;
   window.scrollTo(0,y);
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&TES_MAX)tesMax(null);});
@@ -4136,6 +4260,7 @@ function _tsDrawFis(F,real,acu){
 // ── Descargar un gráfico como imagen (2.400 × 1.350, con título, referencias, fuente y logo) ──
 function tesPng(id){
   if(id.slice(0,2)==='bc')return bcPng(id);
+  if(id.slice(0,2)==='mc')return mcPng(id);
   var V=_tsVtos(),F=_tsFiscal(),on=function(r){return !TES_STATE.off[r.g+'.'+r.k];},g=id==='vpes'||id==='cp'?'pes':'usd';
   var acu=TES_STATE.fis==='acu',real=TES_STATE.fisE==='real'&&F.f,tit,sub,fte,leg=[],lev=[];
   var hoy=_tsFe(_tsIso(_tsHoy()));
@@ -14812,7 +14937,7 @@ var TAB_CTX={
   licitacion:{name:'Licitaciones',           c:'#5BA0F2', d:'Análisis de las licitaciones del Tesoro y comparación de los instrumentos con el mercado secundario. Elegí la licitación en el desplegable.'},
   sobusd:    {name:'Soberanos USD',          c:'#5BA0F2', d:'Bonares y Globales con datos de 1816: precio, TIR, duration y volumen, curva por legislación, spread ley local contra Nueva York y su historia.'},
   provusd:   {name:'Sub-soberanos USD',      c:'#1FD4B4', d:'Bonos provinciales en dólares con datos de 1816 y su spread contra la curva soberana de Globales a igual duration.'},
-  macro:     {name:'Agregados monetarios',   c:'#1FD4B4', d:'M1, M2, M3, M4 y base monetaria del BCRA, leídos en vivo de su API: saldos y variaciones mensuales e interanuales, nominales o reales.'},
+  macro:     {name:'Agregados monetarios',   c:'#1FD4B4', d:'Base monetaria, M1, M2, M3 y M4 del BCRA en vivo, y la ecuación cuantitativa (MV = PY) con el EMAE y el PBI del INDEC: cuánto del crecimiento del dinero fue inflación, cuánto actividad y cuánto demanda de dinero.'},
   tesoro:    {name:'Tesoro Nacional',        c:'#5BA0F2', d:'La caja del Tesoro en el Banco Central y en bancos, el resultado fiscal primario y financiero, y los próximos vencimientos de deuda en pesos y en dólares.'},
   bcra:      {name:'Banco Central',          c:'#2BA38D', d:'Reservas brutas y netas, compras de divisas del BCRA día a día, y el balance cambiario mensual: de dónde vienen y a dónde van los dólares.'},
   ipc:       {name:'Predictor IPC',          c:'#F0A53E', d:'Pronóstico del IPC de INDEC del mes en curso, leído del predictor (se actualiza solo todos los días): estimación y rango, aporte por rubro y región, qué datos lo movieron y su precisión histórica.'},

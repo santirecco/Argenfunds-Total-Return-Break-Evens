@@ -19,8 +19,10 @@ en vivo (sale del pedido de Santi del 22/12/2026 de ir puliendo lo que quedó pe
 sección). Va en el **mismo push único** de la corrida:
 
 1. `pip install --break-system-packages openpyxl xlrd`
-2. `python3 scripts/tesoro.py` (vencimientos y resultado fiscal) y `python3 scripts/bancocentral.py` (balance cambiario,
-   sectores y deuda con organismos). Cada uno controla sus datos y solo escribe su bloque de index.html.
+2. `python3 scripts/tesoro.py` (vencimientos y resultado fiscal), `python3 scripts/bancocentral.py` (balance cambiario,
+   sectores y deuda con organismos) y `python3 scripts/indec.py` (EMAE y PBI trimestral del INDEC para la ecuación
+   cuantitativa de Agregados; pedido de Santi del 28/12/2026). Cada uno controla sus datos y solo escribe su bloque de
+   index.html.
 3. Si un script termina con error, descartar lo que haya cambiado ese script, seguir con el resto y contarlo en el resumen.
 4. Si index.html cambió: `scripts/verificar.py` y commit local aparte, «Datos de Macro al <fecha>».
 5. Los repos del BCRA con bancos se cargan a mano (`BC_REPO` en index.html). Si el BCRA anunció uno nuevo, o una
@@ -55,11 +57,23 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
   dependería de la CDN (sin conexión no hay gráfico).
   *21/12: Santi dijo que por ahora quede como está.*
 
+- **FCI y M4 congelados al 21/10/2026.** El bloque `FCI_FONDITOS` se carga a mano con la serie de patrimonio de
+  fonditos (`serie_aum`), que no está en el conector que usa la tarea diaria. Hace falta esa herramienta (o otra
+  fuente de patrimonio de FCI) para que se actualice sola. M4 ya no entra en la ecuación cuantitativa.
+
 - **Plazo fijo contra LECAP.** Comparar la tasa de plazo fijo por banco (API del BCRA) con las letras cortas. Idea del
   22/12, Santi no la pidió todavía.
 
 ## Hechas
 
+- **2026-12-28 · Agregados monetarios: datos corregidos y ecuación cuantitativa rehecha** (pedido de Santi). M2 privado
+  y M3 privado se arman con sus componentes (la serie 1239 del BCRA se despegó del dato oficial: daba 24,2 % contra
+  21,1 %); EMAE y PBI salen de las planillas oficiales del INDEC con `scripts/indec.py` (antes: datos.gob.ar atrasado
+  y desestacionalizado de dos informes mezclados). La solapa tiene el diseño de Banco Central: cabecera con los
+  cuatro agregados, gráficos ampliables y descargables, y la ecuación MV = PY con la identidad en números, una lectura
+  en palabras, el puente del dinero a la inflación, dinero contra economía nominal, qué explica el dinero real,
+  monetización o velocidad, y una versión trimestral exacta con el PBI oficial. M3 total es el agregado principal; M4
+  queda afuera de la ecuación.
 - **2026-12-28 · Curva Única: rótulos como en Curvas y toque en el celular.** Los nombres de los papeles se ubican como en
   Curvas: primero del lado opuesto a la curva fair y, si pisan otro nombre, un punto, la curva o el texto «±1σ», a un
   costado o en diagonal (antes iban siempre arriba y tapaban puntos vecinos). En el celular el primer toque muestra el dato
