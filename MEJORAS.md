@@ -28,21 +28,22 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **Curva Única: rótulos y pantallas táctiles.** Usar la misma ubicación de rótulos que Curvas y, en el celular, que tocar
-   un punto muestre el dato en vez de sacarlo del ajuste (ver `cvTactil`). No cambia ningún número.
-2. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
+1. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
    Dejar «Dólar linked» en todo lo que se ve (página y PDF), sin tocar claves internas. No cambia ningún número.
-3. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
+2. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
    (100.69) y Principal con coma (100,685). Unificar lo que se muestra; los casilleros editables quedan como están. No
    cambia ningún número.
-4. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
+3. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
    Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
-5. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
+4. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
    se ve el último «✓ 46/46 · hora» de cuando se exportó la página, aunque al abrirla no se trajo nada en vivo. Mostrar
    «precios guardados» (con la fecha del archivo) hasta que se traigan los de data912. No cambia ningún número.
-6. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
+5. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
    columnas que no entran: se cortan los nombres («Restaurant…», «Ropa y calza…») y la columna de efecto queda afuera de la
    tarjeta. En el celular, nombre y peso arriba y los números en una segunda línea. No cambia ningún número.
+6. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
+   apenas termina el toque y a veces el cartel se cierra enseguida. Hacer como en Curva Única: en pantallas táctiles el
+   gráfico no escucha «mouseout» y el cartel se cierra al tocar otro lado o mover la página. No cambia ningún número.
 
 ## En espera (decisión de Santi)
 
@@ -59,6 +60,12 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-28 · Curva Única: rótulos como en Curvas y toque en el celular.** Los nombres de los papeles se ubican como en
+  Curvas: primero del lado opuesto a la curva fair y, si pisan otro nombre, un punto, la curva o el texto «±1σ», a un
+  costado o en diagonal (antes iban siempre arriba y tapaban puntos vecinos). En el celular el primer toque muestra el dato
+  y el segundo saca el papel del ajuste (o lo vuelve a usar); el cartel ya no se borra solo al terminar el toque y avisa
+  qué hace el próximo toque. El pie «Desvío en precio» del cartel se ve siempre (antes desaparecía si se había pasado por
+  Curvas). No cambia ningún número.
 - **2026-12-27 · Etiquetas de las curvas de Bonos USD sin pisarse.** Los nombres de los bonos en «Curva soberana en
   dólares» y «Provinciales sobre la curva soberana» se ubican como en Curvas: primero arriba o abajo del punto y, si pisa
   otro nombre, otro punto o la curva ajustada, a un costado o en diagonal; si no entra en ningún lado se omite (queda en el

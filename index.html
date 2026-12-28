@@ -6226,7 +6226,7 @@ TZXM7	239.95"></textarea>
         <b style="color:var(--txt)">La curva fair.</b> Una sola regresión <i>a + b·ln(días)</i> sobre toda la nube, no una por familia. Es la tasa en pesos que el mercado paga en promedio para cada plazo, mezclando los cuatro tipos.<br>
         <b style="color:var(--txt)">El desvío.</b> Un punto por encima de la curva rinde más que el promedio del mercado a ese plazo <i>bajo tu escenario</i>: barato. Por debajo: caro. Los KPI promedian el desvío de cada familia, así que responden cuál conviene hoy en pesos si tus proyecciones se cumplen.<br>
         <b style="color:var(--txt)">Ojo con la lectura.</b> El desvío mezcla valor relativo con riesgo de escenario: un CER que aparece barato lo está solo si la inflación proyectada se cumple. El ejercicio útil es mover un supuesto y ver qué familia se da vuelta — si un papel queda barato en todos los escenarios razonables, ahí sí hay valor relativo.<br>
-        <b style="color:var(--txt)">Interacción.</b> Clic en un punto para excluirlo del ajuste (queda hueco). Los botones de tipo sacan la familia entera del gráfico y de la regresión. «Vencen antes de las elecciones» hace zoom en los papeles que vencen antes del 1/11/2027: la curva fair sigue ajustada con todos, así el desvío de cada papel es el mismo en las dos vistas.
+        <b style="color:var(--txt)">Interacción.</b> Clic en un punto para excluirlo del ajuste (queda hueco); en el celular, el primer toque muestra el dato y el segundo lo excluye. Los botones de tipo sacan la familia entera del gráfico y de la regresión. «Vencen antes de las elecciones» hace zoom en los papeles que vencen antes del 1/11/2027: la curva fair sigue ajustada con todos, así el desvío de cada papel es el mismo en las dos vistas.
       </div>
     </div>
     <div class="bei-chart-wrap"><canvas id="ch-uni" height="570" style="box-sizing: border-box; cursor: default; display: block; height: 570px; width: 1536px;" width="1536"></canvas></div>
@@ -12916,8 +12916,8 @@ function renderUniBtns(){
 }
 
 // Rótulos de ticker con anticolisión: con ~50 papeles en un solo panel no entran
-// todos, así que se dibujan por prioridad (el hovereado primero, después los más
-// desviados de la curva) y se descarta el que choque con uno ya dibujado.
+// todos, así que se ubican por prioridad (el hovereado primero, después los más
+// desviados de la curva) con el mismo criterio que Curvas; el que no entra, se omite.
 var uniLabelPlugin={id:'uniLabel',
 beforeDatasetsDraw:function(c){
   var idx=-1; c.data.datasets.forEach(function(d,i){if(d._uniPts)idx=i;}); if(idx<0)return;
@@ -12951,8 +12951,12 @@ beforeDatasetsDraw:function(c){
   });
 },
 afterDatasetsDraw:function(c){
+  // Misma ubicación que los rótulos de Curvas (curve_lbl): primero del lado opuesto a la curva
+  // (arriba si el papel rinde más que la curva, abajo si rinde menos), si no, del otro lado, a los
+  // costados o en diagonal. Un rótulo no pisa otro rótulo ni un punto y, en la primera vuelta,
+  // tampoco la curva fair. Si no entra en ningún lado se omite (el nombre queda en el tooltip).
   var idx=-1; c.data.datasets.forEach(function(d,i){if(d._uniPts)idx=i;}); if(idx<0)return;
-  var meta=c.getDatasetMeta(idx),ctx=c.ctx,a=c.chartArea;
+  var meta=c.getDatasetMeta(idx),ctx=c.ctx,a=c.chartArea,ys=c.scales.y,xs=c.scales.x,st=c.$uni;
   var light=document.body.classList.contains('light-mode');
   var txtCol=light?'#16283A':'#EAF3FC';
   var dimCol=light?'rgba(74,99,119,.7)':'rgba(130,160,187,.7)';
@@ -12961,24 +12965,45 @@ afterDatasetsDraw:function(c){
   var order=data.map(function(pt,i){
     return {i:i,pr:(i===hov)?1e9:(pt.dev==null?0:Math.abs(pt.dev))};
   }).sort(function(p,q){return q.pr-p.pr;});
-  var boxes=[];
-  ctx.save();ctx.textAlign='center';ctx.textBaseline='bottom';
+  var placed=[],draw=[],h=12,g=8,rp=6;
+  // el texto «±1σ (dispersión normal)» de la banda (beforeDatasetsDraw) también ocupa lugar
+  if(st&&st.a!=null&&st.sd>0){
+    var spx=xs.right-6, spy=ys.getPixelForValue(st.a+st.b*Math.log(Math.max(1,xs.getValueForPixel(spx)))+st.sd)-3;
+    ctx.save();ctx.font='600 8.5px Inter,sans-serif';var sw=ctx.measureText('±1σ (dispersión normal)').width;ctx.restore();
+    placed.push({x:spx-sw,y:spy-11,w:sw,h:11});
+  }
+  var pisa=function(r,w,i){return placed.some(function(q){return !(r.x+w<=q.x||q.x+q.w<=r.x||r.y+h<=q.y||q.y+q.h<=r.y);})
+    ||meta.data.some(function(e,k){return k!==i&&e.x>r.x-rp&&e.x<r.x+w+rp&&e.y>r.y-rp&&e.y<r.y+h+rp;});};
+  var sobreCurva=function(r,w){if(!st||st.a==null)return false;return [r.x,r.x+w/2,r.x+w].some(function(x){
+    var y=ys.getPixelForValue(st.a+st.b*Math.log(Math.max(1,xs.getValueForPixel(x))));return y>r.y-2&&y<r.y+h+2;});};
+  ctx.save();
   order.forEach(function(o){
     var pt=data[o.i], el=meta.data[o.i]; if(!el)return;
     var isHov=(o.i===hov);
     ctx.font=(isHov?'800 11px':'700 9.5px')+' Inter,sans-serif';
-    var w=ctx.measureText(pt.id).width+5, h=12;
-    var x=el.x, y=el.y-8;
-    var box={l:x-w/2,r:x+w/2,t:y-h,b:y};
-    if(box.l<a.left-6||box.r>a.right+6) return;
-    var hit=boxes.some(function(bx){
-      return !(box.r<bx.l||box.l>bx.r||box.b<bx.t||box.t>bx.b);
-    });
-    if(hit&&!isHov)return;
-    boxes.push(box);
-    ctx.fillStyle=pt.incl?txtCol:dimCol;
-    ctx.globalAlpha=pt.incl?1:.6;
-    ctx.fillText(pt.id,x,y);
+    var w=ctx.measureText(pt.id).width+5, best=null;
+    var ar={x:el.x-w/2,y:el.y-g-h}, ab={x:el.x-w/2,y:el.y+g}, cand=pt.dev!=null&&pt.dev<0?[ab,ar]:[ar,ab];
+    cand.push({x:el.x+g,y:el.y-h/2},{x:el.x-g-w,y:el.y-h/2},{x:el.x+g*.5,y:el.y-g*.6-h},{x:el.x-g*.5-w,y:el.y-g*.6-h},{x:el.x+g*.5,y:el.y+g*.6},{x:el.x-g*.5-w,y:el.y+g*.6});
+    [0,1].forEach(function(vuelta){cand.forEach(function(q){
+      if(best)return;
+      var r={x:Math.min(Math.max(q.x,a.left),a.right-w),y:q.y};
+      if(r.y<a.top-2||r.y+h>a.bottom+2)return;
+      if(pisa(r,w,o.i)&&!(isHov&&vuelta))return;
+      if(!vuelta&&sobreCurva(r,w))return;
+      best=r;
+    });});
+    if(!best)return;
+    placed.push({x:best.x,y:best.y,w:w,h:h});
+    draw.push({id:pt.id,cx:best.x+w/2,y:best.y,hov:isHov,incl:pt.incl});
+  });
+  // borde del color del fondo, para que el nombre se lea sobre las líneas (como en Curvas)
+  ctx.textAlign='center';ctx.textBaseline='top';ctx.lineJoin='round';ctx.lineWidth=3;
+  ctx.strokeStyle=light?'rgba(255,255,255,.9)':'rgba(15,28,43,.88)';
+  draw.forEach(function(d){
+    ctx.font=(d.hov?'800 11px':'700 9.5px')+' Inter,sans-serif';
+    ctx.fillStyle=d.incl?txtCol:dimCol;
+    ctx.globalAlpha=d.incl?1:.6;
+    ctx.strokeText(d.id,d.cx,d.y);ctx.fillText(d.id,d.cx,d.y);
     ctx.globalAlpha=1;
   });
   ctx.restore();
@@ -13001,13 +13026,15 @@ function uniExternalTip(ctx){
   }
   rows+='<div class="at-row"><span class="at-k">Precio mkt</span><span class="at-v">'+arbFmtP(p.P)+'</span></div>';
   if(p.priceCurve!=null)rows+='<div class="at-row"><span class="at-k">Precio curva</span><span class="at-v">'+arbFmtP(p.priceCurve)+'</span></div>';
-  if(!p.incl)rows+='<div class="at-row"><span class="at-k">Ajuste</span><span class="at-v">excluido · clic para reincluir</span></div>';
+  if(!p.incl)rows+='<div class="at-row"><span class="at-k">Ajuste</span><span class="at-v">excluido · '+(cvTactil()?'tocalo otra vez para reincluir':'clic para reincluir')+'</span></div>';
   tip.querySelector('.at-bd').innerHTML=rows;
-  var fv=tip.querySelector('.at-ft-v'), fs=tip.querySelector('.at-ft-s');
+  var fv=tip.querySelector('.at-ft-v'), fs=tip.querySelector('.at-ft-s'), ft=tip.querySelector('.at-ft'), fl=tip.querySelector('.at-ft-l');
+  // el mismo cartel lo usa Curvas, que oculta el pie o le cambia el rótulo: acá se fija siempre
+  if(ft)ft.style.display=''; if(fl)fl.textContent='Desvío en precio';
   if(p.pnlPct!=null){
     fv.textContent=(p.pnlPct>=0?'+':'')+p.pnlPct.toFixed(2)+'%';
     fv.style.color=p.pnlPct>0.01?'var(--gr)':p.pnlPct<-0.01?'var(--rd)':'var(--txt)';
-    fs.textContent=(p.pnlPct>=0?'subiría':'bajaría')+' si converge a la curva única';
+    fs.textContent=(p.pnlPct>=0?'subiría':'bajaría')+' si converge a la curva única'+(p.incl&&cvTactil()?' · tocalo otra vez para sacarlo del ajuste':'');
   }else{fv.textContent='—';fv.style.color='var(--mu)';fs.textContent='';}
   var r=ctx.chart.canvas.getBoundingClientRect();
   tip.classList.add('on');
@@ -13037,8 +13064,14 @@ function ensureUniChart(){
     var t=cand.filter(function(v){return v>=axis.min&&v<=axis.max;});
     if(t.length) axis.ticks=t.map(function(v){return {value:v};});
   };
+  // En pantallas táctiles el navegador manda un «mouseout» apenas termina el toque y el dato se
+  // borraba enseguida: ahí el tooltip queda hasta tocar otro lado o mover la página.
+  var tactil=cvTactil();
+  if(tactil&&!window._uniTipScroll){ window._uniTipScroll=true;
+    window.addEventListener('scroll',function(){ if(CH_UNI&&CH_UNI._uniTap!=null){ CH_UNI._uniTap=null; arbTipEl().classList.remove('on'); } },{passive:true}); }
   CH_UNI=new Chart(cv.getContext('2d'),{type:'scatter',plugins:[uniLabelPlugin],data:{datasets:[]},options:{
     responsive:true,maintainAspectRatio:false,animation:{duration:200},
+    events:tactil?['mousemove','click','touchstart','touchmove']:['mousemove','mouseout','click','touchstart','touchmove'],
     layout:{padding:{top:22,right:20,bottom:22,left:4}},
     interaction:{mode:'nearest',intersect:true},
     onHover:function(evt,active,c){
@@ -13049,10 +13082,15 @@ function ensureUniChart(){
     },
     onClick:function(evt,active,c){
       var k=_uniPtsDsIdx(c);
-      if(!active||!active.length||active[0].datasetIndex!==k) return;
+      if(!active||!active.length||active[0].datasetIndex!==k){ c._uniTap=null; return; }
       var pt=c.data.datasets[k].data[active[0].index]; if(!pt||!pt.id) return;
+      // En pantallas táctiles el primer toque muestra el dato; el segundo sobre el mismo punto lo saca (o lo vuelve a usar)
+      if(cvTactil()&&c._uniTap!==pt.id){ c._uniTap=pt.id; return; }
       if(_uniExcl[pt.id]) delete _uniExcl[pt.id]; else _uniExcl[pt.id]=true;
+      var i=active[0].index;
       renderUni();
+      // el dato queda a la vista, ya con «excluido» o sin él (otro toque/clic lo revierte)
+      try{ var el=c.getDatasetMeta(k).data[i]; if(el){ c.tooltip.setActiveElements([],{x:0,y:0}); c.tooltip.setActiveElements([{datasetIndex:k,index:i}],{x:el.x,y:el.y}); c.update('none'); } }catch(e){}
     },
     plugins:{legend:{display:false},tooltip:{enabled:false,external:uniExternalTip}},
     scales:{
