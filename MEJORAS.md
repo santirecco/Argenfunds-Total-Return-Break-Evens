@@ -30,20 +30,18 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **Un solo nombre para dólar linked.** Conviven «Dollar-Linked», «Dólar-Linked», «Dólar Linked» y «Dólar linked».
-   Dejar «Dólar linked» en todo lo que se ve (página y PDF), sin tocar claves internas. No cambia ningún número.
-2. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
+1. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
    (100.69) y Principal con coma (100,685). Unificar lo que se muestra; los casilleros editables quedan como están. No
    cambia ningún número.
-3. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
+2. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
    Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
-4. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
+3. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
    se ve el último «✓ 46/46 · hora» de cuando se exportó la página, aunque al abrirla no se trajo nada en vivo. Mostrar
    «precios guardados» (con la fecha del archivo) hasta que se traigan los de data912. No cambia ningún número.
-5. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
+4. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
    columnas que no entran: se cortan los nombres («Restaurant…», «Ropa y calza…») y la columna de efecto queda afuera de la
    tarjeta. En el celular, nombre y peso arriba y los números en una segunda línea. No cambia ningún número.
-6. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
+5. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
    apenas termina el toque y a veces el cartel se cierra enseguida. Hacer como en Curva Única: en pantallas táctiles el
    gráfico no escucha «mouseout» y el cartel se cierra al tocar otro lado o mover la página. No cambia ningún número.
 
@@ -66,6 +64,10 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-29 · Un solo nombre para dólar linked.** Convivían «Dollar-Linked», «Dólar-Linked», «Dólar Linked»,
+  «Dólar-linked» y «dollar-linked»; ahora todo lo que se ve (solapas, leyendas, títulos de gráficos, Licitaciones,
+  Evolución y el PDF) dice «Dólar linked» («dólar linked» en medio de una frase, «DÓLAR LINKED» en los títulos en
+  mayúsculas). Las claves internas (DL) no cambian. No cambia ningún número.
 - **2026-12-28 · Agregados monetarios: datos corregidos y ecuación cuantitativa rehecha** (pedido de Santi). M2 privado
   y M3 privado se arman con sus componentes (la serie 1239 del BCRA se despegó del dato oficial: daba 24,2 % contra
   21,1 %); EMAE y PBI salen de las planillas oficiales del INDEC con `scripts/indec.py` (antes: datos.gob.ar atrasado
