@@ -3304,6 +3304,9 @@ function _mcAggOf(k){ for(var i=0;i<MC_AGG.length;i++) if(MC_AGG[i].k===k) retur
 function _mcAggNm(k){var a=_mcAggOf(k);return a?a.name.replace(/ \(.*\)/,''):k;}
 function _mcFa(F){var fa=MC_STATE.fAgg;return F&&F.dec.yoy[fa]?fa:'m3';}
 function _mcFq(){var f=MC_STATE.fFreq;return f==='mom'||f==='q'?f:'yoy';}
+// «Qué explica el crecimiento real del dinero»: por defecto mes contra mes anterior (desestacionalizado); «Interanual» sigue a la sección
+function _mcDesFq(){return MC_STATE.desF==='sec'?_mcFq():'mom';}
+function _mcDesSub(fq){var dq=_mcDesFq();return dq==='mom'?'cada mes contra el anterior, desestacionalizado':dq==='q'?'cada trimestre contra el mismo del año anterior':'cada mes contra el mismo del año anterior';}
 function _mcKs(D){return Object.keys(D||{}).map(Number).sort(function(a,b){return a-b;});}
 function _mcUltOf(D){var ks=_mcKs(D);for(var i=ks.length-1;i>=0;i--)if(!D[ks[i]].est)return ks[i];return ks.length?ks[ks.length-1]:null;}
 // período que muestran el puente y las cifras: el elegido tocando una barra o el último sin estimaciones
@@ -3364,7 +3367,7 @@ function _mcQtmHTML(C){
     +_tsCard('mcnom')+_bcHead('mcnom','Dinero contra economía nominal','variación '+per+', %; el área entre las dos líneas es la velocidad',_mcSeg('nomR',MC_STATE.nomR==='24'?'24':'60',[['24','2 años'],['60','5 años']],'Período'))
       +_bcRef([[_mcQc('m'),nm,1],[_tsBase().txt,'Economía nominal (P·Y)',1],[_mcQc('pi'),fq==='q'?'Precios (deflactor)':'Inflación (IPC)',1]])+_bcCv('mcnom',262,'Crecimiento del dinero y de la economía nominal')+'<p class="mc-cvn"><i class="mc-sw2 up"></i>el dinero crece más: baja la velocidad (más demanda de dinero) <i class="mc-sw2 dn"></i>la economía nominal crece más: sube la velocidad</p></div></div>'
     +'<div class="ts-2" style="margin-top:16px">'
-    +_tsCard('mcdes')+_bcHead('mcdes','Qué explica el crecimiento real del dinero','m − π = y − Δv, puntos log. '+per+'; tocá una barra para verla arriba')
+    +_tsCard('mcdes')+_bcHead('mcdes','Qué explica el crecimiento real del dinero','m − π = y − Δv, puntos log.; '+_mcDesSub(fq)+'. Tocá una barra para verla arriba',_mcSeg('desF',MC_STATE.desF==='sec'?'sec':'mom',[['mom','Mensual'],['sec','Interanual']],'Comparación'))
       +_bcRef([[_mcQc('y'),'Actividad (y)'],[_mcQc('v'),'Más demanda de dinero (−Δv)'],[_tsBase().txt,'Dinero real (m − π)',1]])+_bcCv('mcdes',262,'Descomposición del crecimiento real del dinero')+'</div>'
     +_tsCard('mcmon')+_bcHead('mcmon','Monetización',MC_STATE.kView==='v'?'velocidad: vueltas por año que da cada peso (PBI / dinero)':'dinero en % del PBI de los últimos 12 meses, a precios de cada mes',_mcSeg('kView',MC_STATE.kView==='v'?'v':'k',[['k','% del PBI'],['v','Velocidad']],'Monetización o velocidad'))
       +_bcRef(MC_FISH_AGG.filter(function(k){return F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),1];}))+_bcCv('mcmon',262,'Monetización de los agregados')+'</div></div>';
@@ -3455,12 +3458,13 @@ function _mcDrawQtm(id,C){
         scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:true,maxTicksLimit:ch?5:9}},y:_tsY(B,function(v){return _mcN(v,0)+'%';})}}});
   }
   if(id==='mcdes'){
-    ks=ks.slice(fq==='q'?-24:-36);var si=ks.indexOf(mi);
+    var dq=_mcDesFq(),Dd=F.dec[dq][fa]||{},kd=_mcKs(Dd).slice(dq==='q'?-24:-36),si=dq===fq?kd.indexOf(mi):-1;
+    ks=kd;D=Dd;lbl=function(k){return _mcPerLbl(k,dq);};
     return _tsNew(id,{type:'bar',plugins:[_tsBanda(B,TES_EXP?-1:si)],data:{labels:ks.map(lbl),datasets:[
         {type:'line',label:'Dinero real (m − π)',data:ks.map(function(k){return +(D[k].m-D[k].pi).toFixed(2);}),borderColor:B.txt,backgroundColor:B.txt,borderWidth:2,pointRadius:2.2,pointHoverRadius:4,pointBorderColor:B.sup,pointBorderWidth:1,tension:0,order:0},
         {label:'Actividad (y)',stack:'s',data:ks.map(function(k){return +D[k].y.toFixed(2);}),backgroundColor:_ipcRGB(_mcQc('y'),.8),borderWidth:0,order:1,categoryPercentage:.8,barPercentage:.9},
         {label:'Más demanda de dinero (−Δv)',stack:'s',data:ks.map(function(k){return +(-D[k].dv).toFixed(2);}),backgroundColor:_ipcRGB(_mcQc('v'),.8),borderWidth:0,order:1,categoryPercentage:.8,barPercentage:.9}]},
-      options:{interaction:{mode:'index',intersect:false},onClick:function(e,el){if(el.length)mcSel(ks[el[0].index]);},onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
+      options:{interaction:{mode:'index',intersect:false},onClick:function(e,el){if(!el.length)return;if(dq!==fq)MC_STATE.fFreq=dq;mcSel(ks[el[0].index]);},onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
         plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+fmt(c.raw);},footer:function(it){var x=D[ks[it[0].dataIndex]];return x.est?'Con datos estimados':'';}}})},
         scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:true,maxTicksLimit:ch?5:10}},y:Object.assign({stacked:true},_tsY(B,function(v){return _mcN(v,0);}))}}});
   }
@@ -3750,7 +3754,7 @@ function mcPng(id){
       MC_AGG.filter(function(a){return !MC_STATE.hidden[a.k]&&C.S[a.k];}).map(function(a){return [_mcCol(a),a.name,'ln'];}),'Agregados monetarios','Fuente: BCRA. Último dato: '+_mcFmt(C.last)+'.'],
     mcpte:['Del dinero a la inflación: '+nm+', '+(mi!=null?_mcPerLargo(mi,fq):''),'Variación '+per+' en puntos logarítmicos · M·V = P·Y',[[_mcQc('m'),'Dinero',''],[_mcQc('v'),'Velocidad',''],[_mcQc('y'),'Actividad (se resta)',''],[_mcQc('pi'),'Inflación','']],'Del dinero a la inflacion',fte],
     mcnom:['Dinero contra economía nominal: '+nm,'Variación '+per+', %; el área entre las líneas es la velocidad',[[_mcQc('m'),nm,'ln'],[txt,'Economía nominal (P·Y)','ln'],[_mcQc('pi'),fq==='q'?'Precios (deflactor)':'Inflación (IPC)','ln']],'Dinero y economia nominal',fte],
-    mcdes:['Qué explica el crecimiento real del '+nm,'m − π = y − Δv, puntos logarítmicos, variación '+per,[[_mcQc('y'),'Actividad',''],[_mcQc('v'),'Más demanda de dinero (−Δv)',''],[txt,'Dinero real (m − π)','ln']],'Crecimiento real del dinero',fte],
+    mcdes:['Qué explica el crecimiento real del '+nm,'m − π = y − Δv, puntos logarítmicos; '+_mcDesSub(fq),[[_mcQc('y'),'Actividad',''],[_mcQc('v'),'Más demanda de dinero (−Δv)',''],[txt,'Dinero real (m − π)','ln']],'Crecimiento real del dinero',fte],
     mcdem:['Demanda de dinero: '+nm+' en % del PBI',nm+' desestacionalizado sobre el PBI de los últimos 12 meses a precios de cada mes; arriba, el cambio de cada año',[[_mcQc('v'),'Demanda de dinero','ln'],[_ipcRGB(_tsVar('--ts-up'),.75),'Subió en el mes',''],[_ipcRGB(_tsVar('--ts-dn'),.75),'Bajó en el mes','']],'Demanda de dinero',fte],
     mcmon:[MC_STATE.kView==='v'?'Velocidad del dinero':'Monetización de la economía',MC_STATE.kView==='v'?'Vueltas por año: PBI de los últimos 12 meses a precios del mes / saldo promedio del mes':'Saldo promedio del mes en % del PBI de los últimos 12 meses, a precios de cada mes',
       MC_FISH_AGG.filter(function(k){return F&&F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),'ln'];}),'Monetizacion',fte]}[id];

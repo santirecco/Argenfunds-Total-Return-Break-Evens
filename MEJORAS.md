@@ -64,6 +64,10 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-29 · «Qué explica el crecimiento real del dinero» en mensual** (pedido de Santi). El gráfico arranca
+  comparando cada mes contra el anterior (desestacionalizado), así la remonetización de 2024 se ve con barras violetas
+  para arriba; con «Interanual» vuelve a la comparación contra el mismo período del año anterior. Tocar una barra
+  mensual pasa la ecuación de arriba a «Mensual s.e.» en ese mes. No cambia ningún número.
 - **2026-12-29 · Agregados: gráfico «Demanda de dinero»** (pedido de Santi). Debajo de «Qué explica el crecimiento real
   del dinero» (que queda igual), el agregado elegido desestacionalizado en % del PBI de los últimos 12 meses a precios de
   cada mes, con el cambio de cada año arriba (2023 −32 %, 2024 +20 %, 2025 +3 %), barras del cambio de cada mes y una
