@@ -3254,7 +3254,7 @@ function _mcFisher(C){
   // (sumar el PBI nominal de 12 meses) el denominador queda a precios viejos y, con inflación alta, la monetización
   // sale inflada: en nov-23, con 161% de inflación, la exageraba 58%.
   function Y12(mi){var s=0,est=!!ipc.est[mi];if(ipc.L[mi]==null)return null;for(var k=0;k<12;k++){if(Yr[mi-k]==null)return null;s+=Yr[mi-k];if(Yest[mi-k])est=true;}return {v:s/12*ipc.L[mi],est:est};}
-  var out={E:E,Eest:Eest,lastE:lastE,lastQ:lastQ,Q:Q,k:{},dec:{yoy:{},mom:{},q:{}}};
+  var out={E:E,Eest:Eest,lastE:lastE,lastQ:lastQ,Q:Q,k:{},ks:{},dec:{yoy:{},mom:{},q:{}}};
   MC_FISH_AGG.forEach(function(ak){
     var S=C.S[ak];if(!S)return;
     var M={},kk={},dy={},dm={},dq={};
@@ -3265,7 +3265,10 @@ function _mcFisher(C){
         var estP=false;for(var q=mi-11;q<=mi;q++)if(ipc.est[q])estP=true;
         dy[mi]=_mcDec(Math.log(M[mi]/M[mi-12]),Math.log(ipc.L[mi]/ipc.L[mi-12]),Math.log(E[mi]/E[mi-12]),estP,!!(Eest[mi]||Eest[mi-12]));
       }});
-    var Msa=_mcSA(M);
+    var Msa=_mcSA(M),ksa={};
+    // demanda de dinero: saldo promedio desestacionalizado en % del PBI de 12 meses a precios del mes (sin el salto de diciembre)
+    Object.keys(Msa).forEach(function(s){var mi=+s,y12=Y12(mi);if(y12)ksa[mi]={v:Msa[mi]/y12.v*100,est:y12.est};});
+    out.ks[ak]=ksa;
     Object.keys(Msa).forEach(function(s){var mi=+s;
       if(Msa[mi-1]==null||SA[mi]==null||SA[mi-1]==null||ipc.pi[mi]==null)return;
       dm[mi]=_mcDec(Math.log(Msa[mi]/Msa[mi-1]),Math.log(1+ipc.pi[mi]/100),Math.log(SA[mi]/SA[mi-1]),!!ipc.est[mi],!!(Eest[mi]||Eest[mi-1]));});
@@ -3365,6 +3368,12 @@ function _mcQtmHTML(C){
       +_bcRef([[_mcQc('y'),'Actividad (y)'],[_mcQc('v'),'Más demanda de dinero (−Δv)'],[_tsBase().txt,'Dinero real (m − π)',1]])+_bcCv('mcdes',262,'Descomposición del crecimiento real del dinero')+'</div>'
     +_tsCard('mcmon')+_bcHead('mcmon','Monetización',MC_STATE.kView==='v'?'velocidad: vueltas por año que da cada peso (PBI / dinero)':'dinero en % del PBI de los últimos 12 meses, a precios de cada mes',_mcSeg('kView',MC_STATE.kView==='v'?'v':'k',[['k','% del PBI'],['v','Velocidad']],'Monetización o velocidad'))
       +_bcRef(MC_FISH_AGG.filter(function(k){return F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),1];}))+_bcCv('mcmon',262,'Monetización de los agregados')+'</div></div>';
+  if(F.ks&&F.ks[fa]&&_mcKs(F.ks[fa]).length){
+    var dUp=_tsVar('--ts-up'),dDn=_tsVar('--ts-dn');
+    h+='<div style="margin-top:16px">'+_tsCard('mcdem')+_bcHead('mcdem','Demanda de dinero',nm+' desestacionalizado, en % del PBI de los últimos 12 meses a precios de cada mes; arriba, cuánto cambió en cada año',_mcSeg('demR',MC_STATE.demR==='all'?'all':'4',[['4','4 años'],['all','Todo']],'Período'))
+      +_bcRef([[_mcQc('v'),'Demanda de dinero ('+nm+' / PBI)',1],[_ipcRGB(dUp,.75),'Subió en el mes'],[_ipcRGB(dDn,.75),'Bajó en el mes']])+_bcCv('mcdem',330,'Demanda de dinero')
+      +'<p class="mc-cvn">'+_mcDemNota(F,fa)+'</p></div></div>';
+  }
   // ── grilla ──
   var ks=_mcKs(D).slice(fq==='q'?-12:-13);
   if(ks.length){
@@ -3386,6 +3395,23 @@ function _mcQtmHTML(C){
   return h;
 }
 function _mcCapi(t){return t.charAt(0).toUpperCase()+t.slice(1);}
+// Demanda de dinero: tramos por año calendario de la ventana y su cambio (último mes del año contra diciembre anterior)
+function _mcDemAnios(K,kk){
+  var Ys=[];kk.forEach(function(k,i){var y=Math.floor(k/12),g=Ys[Ys.length-1];if(!g||g.y!==y)Ys.push({y:y,i0:i,i1:i});else g.i1=i;});
+  Ys.forEach(function(g){var a=K[g.y*12-1],b=K[kk[g.i1]];g.mes=kk[g.i1];g.parc=g.mes%12!==11;g.c=a&&b?(b.v/a.v-1)*100:null;});
+  return Ys;
+}
+function _mcDemKs(K){var kk=_mcKs(K);if(!kk.length)return kk;var y0=Math.floor(kk[kk.length-1]/12);return MC_STATE.demR==='all'?kk:kk.filter(function(k){return k>=(y0-3)*12;});}
+function _mcDemNota(F,fa){
+  var K=F.ks[fa]||{},kk=_mcDemKs(K);if(!kk.length)return '';
+  var u=kk[kk.length-1],lo=kk[0],hi=null;kk.forEach(function(k){if(K[k].v<K[lo].v)lo=k;});kk.forEach(function(k){if(k>lo&&(hi==null||K[k].v>K[hi].v))hi=k;});
+  var pc=function(v){return _mcN(v,1)+' %';},sg=function(v){return (v>0?'+':v<0?'−':'')+_mcN(Math.abs(v),1)+' %';};
+  var t='En '+_mcMonLbl(u)+', <b>'+pc(K[u].v)+'</b> del PBI'+(K[u].est?' (con PBI en parte estimado)':'')+'.';
+  if(lo!==u)t+=' El piso de este período fue <b>'+pc(K[lo].v)+'</b> en '+_mcMonLbl(lo)+(hi!=null&&hi!==u?' y el máximo posterior, <b>'+pc(K[hi].v)+'</b> en '+_mcMonLbl(hi):'')+'.';
+  var Ys=_mcDemAnios(K,kk).filter(function(g){return g.c!=null;});
+  if(Ys.length)t+=' Cambio en cada año: '+Ys.map(function(g){return g.y+(g.parc?' (a '+_mcMonLbl(g.mes).slice(0,3)+')':'')+' <b class="'+(g.c>=0?'up':'dn')+'">'+sg(g.c)+'</b>';}).join(' · ')+'.';
+  return t+' Cuando sube, la gente quiere tener más pesos en relación con lo que gasta (baja la velocidad); cuando baja, se los saca de encima.';
+}
 function _mcPteNota(d,fq){
   if(!d)return '';var c=d.m-d.y;
   return 'Con la velocidad constante, este crecimiento del dinero y de la actividad sería compatible con una inflación de <b>'+_mcP(_mcPct(c),1)+'</b>'+(fq==='mom'?' mensual':'')+' ('+_mcN(c,1)+' puntos, la línea punteada). La inflación observada fue <b>'+_mcP(_mcPct(d.pi),1)+'</b>: la diferencia es el cambio de la velocidad.';
@@ -3437,6 +3463,43 @@ function _mcDrawQtm(id,C){
       options:{interaction:{mode:'index',intersect:false},onClick:function(e,el){if(el.length)mcSel(ks[el[0].index]);},onHover:function(e,el){if(e.native&&e.native.target)e.native.target.style.cursor=el.length?'pointer':'default';},
         plugins:{legend:{display:false},argenfunds_logo:false,tooltip:Object.assign({},B.tip,{callbacks:{label:function(c){return ' '+c.dataset.label+': '+fmt(c.raw);},footer:function(it){var x=D[ks[it[0].dataIndex]];return x.est?'Con datos estimados':'';}}})},
         scales:{x:{stacked:true,grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:true,maxTicksLimit:ch?5:10}},y:Object.assign({stacked:true},_tsY(B,function(v){return _mcN(v,0);}))}}});
+  }
+  if(id==='mcdem'){
+    var K=F.ks&&F.ks[fa]||{},kd=_mcDemKs(K);if(!kd.length)return;
+    var dUp=_tsVar('--ts-up'),dDn=_tsVar('--ts-dn'),Ys=_mcDemAnios(K,kd);
+    var val=kd.map(function(k){return +K[k].v.toFixed(3);}),chg=kd.map(function(k){var p=K[k-1];return p?+((K[k].v/p.v-1)*100).toFixed(2):null;});
+    var anios={id:'mcDemAnios',beforeDatasetsDraw:function(c0){var c=c0.ctx,x=c0.scales.x,a=c0.chartArea,st=x.width/kd.length,fs=ch?10:11.5*B.z;
+      c.save();c.textBaseline='bottom';c.textAlign='center';
+      // rótulos de cada año: con el año si entran todos; si no, ninguno lo lleva (parejo en el celular)
+      var R=Ys.map(function(g){var x0=Math.max(a.left,x.getPixelForValue(g.i0)-st/2),x1=Math.min(a.right,x.getPixelForValue(g.i1)+st/2);
+        return {g:g,x0:x0,x1:x1,w:x1-x0-6,cv:g.c==null?'':(g.c>0?'+':g.c<0?'−':'')+_mcN(Math.abs(g.c),1)+'%',
+          op:[g.y+(g.parc?' a '+_mcMonLbl(g.mes).slice(0,3):'')+' ',g.y+(g.parc?'*':'')+' ','’'+String(g.y).slice(2)+(g.parc?'*':'')+' ','']};});
+      var wid=function(t,b){c.font=(b?'800 ':'500 ')+fs+'px Inter, sans-serif';return c.measureText(t).width;},niv=0;
+      for(niv=0;niv<3;niv++){if(R.every(function(r){return !r.cv||wid(r.cv,1)+wid(r.op[niv])<=r.w;}))break;}
+      R.forEach(function(r,j){var g=r.g;
+        if(j%2===0){c.fillStyle=B.lt?'rgba(30,60,100,.05)':'rgba(140,180,220,.055)';c.fillRect(r.x0,a.top-24,r.x1-r.x0,a.bottom-a.top+24);}
+        if(!r.cv)return;var wc=wid(r.cv,1),yr=r.op[niv],wy=wid(yr);if(wc+wy>r.w)return;
+        var x2=(r.x0+r.x1)/2-(wc+wy)/2,yy=a.top-8;c.textAlign='left';
+        if(yr){c.font='500 '+fs+'px Inter, sans-serif';c.fillStyle=B.axis;c.fillText(yr,x2,yy);}
+        c.font='800 '+fs+'px Inter, sans-serif';c.fillStyle=g.c>=0?dUp:dDn;c.fillText(r.cv,x2+wy,yy);});
+      c.restore();},
+      afterDatasetsDraw:function(c0){var c=c0.ctx,x=c0.scales.x,y=c0.scales.y2;c.save();c.font='700 '+(ch?9.5:10.5*B.z)+'px Inter, sans-serif';c.textBaseline='middle';
+        chg.forEach(function(v,i){if(v==null||Math.abs(v)<=lim)return;var px=x.getPixelForValue(i),py=y.getPixelForValue(v<0?-lim:lim);
+          c.fillStyle=v<0?dDn:dUp;c.textAlign=px>x.right-40?'right':'left';c.fillText((v>0?'+':'−')+_mcN(Math.abs(v),0)+'%',px+(c.textAlign==='left'?7:-7),py+(v<0?-6:6));});
+        c.restore();}};
+    var yA=_tsY(B,function(v){return _mcN(v,0)+'%';}),yB=_tsY(B,function(v){return (v>0?'+':v<0?'−':'')+_mcN(Math.abs(v),0)+'%';});
+    yA.stack='d';yA.stackWeight=2.6;yA.grace='6%';yA.beginAtZero=false;yB.stack='d';yB.stackWeight=1.4;yB.offset=true;yB.ticks.maxTicksLimit=5;
+    // escala de las barras: sin dejarse aplastar por un mes extremo (dic-23); el que no entra se corta y lleva su número
+    var ab=chg.filter(function(v){return v!=null;}).map(Math.abs).sort(function(a,b){return a-b;}),lim=ab.length?Math.max(2,Math.ceil(ab[Math.floor(ab.length*.95)]*1.15)):5;
+    yB.min=-lim;yB.max=lim;yB.ticks.stepSize=lim>=8?Math.ceil(lim/2):lim>=4?Math.ceil(lim/2):1;
+    return _tsNew(id,{type:'bar',plugins:[anios],data:{labels:kd.map(_mcMonLbl),datasets:[
+        {type:'line',label:'Demanda de dinero',yAxisID:'y',data:val,borderColor:_mcQc('v'),backgroundColor:_ipcRGB(_mcQc('v'),B.lt?.10:.13),fill:'start',borderWidth:2.4,pointRadius:0,pointHoverRadius:4,tension:0,order:0},
+        {label:'Cambio en el mes',yAxisID:'y2',data:chg,backgroundColor:chg.map(function(v){return _ipcRGB(v!=null&&v<0?dDn:dUp,.75);}),borderWidth:0,order:1,categoryPercentage:.86,barPercentage:.9}]},
+      options:{layout:{padding:{top:30,right:6}},interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},argenfunds_logo:false,
+        tooltip:Object.assign({},B.tip,{callbacks:{title:function(i){return _mcCapi(_mcPerLargo(kd[i[0].dataIndex],'mom'));},
+          label:function(c){return c.datasetIndex===0?' Demanda de dinero: '+_mcN(c.raw,1)+'% del PBI':' Cambio en el mes: '+(c.raw>0?'+':c.raw<0?'−':'')+_mcN(Math.abs(c.raw),1)+'%';},
+          footer:function(it){var k=kd[it[0].dataIndex],a=K[k-12],t=a?'Contra 12 meses antes: '+((K[k].v/a.v-1)>=0?'+':'−')+_mcN(Math.abs(K[k].v/a.v-1)*100,1)+'%':'';return K[k].est?(t?t+'\n':'')+'PBI del período en parte estimado':t;}}})},
+        scales:{x:{grid:{display:false},border:{display:false},ticks:{color:B.axis,font:{size:11*B.z,weight:'500'},maxRotation:0,autoSkip:true,maxTicksLimit:ch?5:10}},y2:yB,y:yA}}});
   }
   if(id==='mcmon'){
     var vel=MC_STATE.kView==='v',all={};MC_FISH_AGG.forEach(function(k){Object.keys(F.k[k]||{}).forEach(function(x){all[x]=1;});});
@@ -3647,7 +3710,7 @@ function renderMacro(){
   root.innerHTML=h;
   sc=root.querySelector('.ts-max');if(sc)sc.scrollTop=st;
   if(howOpen){var hw=root.querySelector('.mc-how');if(hw)hw.open=true;}
-  ['mcevo','mcpte','mcnom','mcdes','mcmon'].forEach(function(id){try{_mcDraw(id,C);}catch(e){if(window.console)console.error(e);}});
+  ['mcevo','mcpte','mcnom','mcdes','mcmon','mcdem'].forEach(function(id){try{_mcDraw(id,C);}catch(e){if(window.console)console.error(e);}});
 }
 function _mcDraw(id,C){
   C=C||(MC_DATA?_mcGetCalc():null);if(!C)return;
@@ -3688,6 +3751,7 @@ function mcPng(id){
     mcpte:['Del dinero a la inflación: '+nm+', '+(mi!=null?_mcPerLargo(mi,fq):''),'Variación '+per+' en puntos logarítmicos · M·V = P·Y',[[_mcQc('m'),'Dinero',''],[_mcQc('v'),'Velocidad',''],[_mcQc('y'),'Actividad (se resta)',''],[_mcQc('pi'),'Inflación','']],'Del dinero a la inflacion',fte],
     mcnom:['Dinero contra economía nominal: '+nm,'Variación '+per+', %; el área entre las líneas es la velocidad',[[_mcQc('m'),nm,'ln'],[txt,'Economía nominal (P·Y)','ln'],[_mcQc('pi'),fq==='q'?'Precios (deflactor)':'Inflación (IPC)','ln']],'Dinero y economia nominal',fte],
     mcdes:['Qué explica el crecimiento real del '+nm,'m − π = y − Δv, puntos logarítmicos, variación '+per,[[_mcQc('y'),'Actividad',''],[_mcQc('v'),'Más demanda de dinero (−Δv)',''],[txt,'Dinero real (m − π)','ln']],'Crecimiento real del dinero',fte],
+    mcdem:['Demanda de dinero: '+nm+' en % del PBI',nm+' desestacionalizado sobre el PBI de los últimos 12 meses a precios de cada mes; arriba, el cambio de cada año',[[_mcQc('v'),'Demanda de dinero','ln'],[_ipcRGB(_tsVar('--ts-up'),.75),'Subió en el mes',''],[_ipcRGB(_tsVar('--ts-dn'),.75),'Bajó en el mes','']],'Demanda de dinero',fte],
     mcmon:[MC_STATE.kView==='v'?'Velocidad del dinero':'Monetización de la economía',MC_STATE.kView==='v'?'Vueltas por año: PBI de los últimos 12 meses a precios del mes / saldo promedio del mes':'Saldo promedio del mes en % del PBI de los últimos 12 meses, a precios de cada mes',
       MC_FISH_AGG.filter(function(k){return F&&F.k[k];}).map(function(k){return [_mcCol(_mcAggOf(k)),_mcAggNm(k),'ln'];}),'Monetizacion',fte]}[id];
   if(!M)return;

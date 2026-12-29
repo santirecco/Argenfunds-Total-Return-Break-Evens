@@ -64,6 +64,10 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-29 · Agregados: gráfico «Demanda de dinero»** (pedido de Santi). Debajo de «Qué explica el crecimiento real
+  del dinero» (que queda igual), el agregado elegido desestacionalizado en % del PBI de los últimos 12 meses a precios de
+  cada mes, con el cambio de cada año arriba (2023 −32 %, 2024 +20 %, 2025 +3 %), barras del cambio de cada mes y una
+  lectura con el piso y el máximo. Vista de 4 años o todo; se descarga como imagen. No cambia ningún número.
 - **2026-12-29 · Un solo nombre para dólar linked.** Convivían «Dollar-Linked», «Dólar-Linked», «Dólar Linked»,
   «Dólar-linked» y «dollar-linked»; ahora todo lo que se ve (solapas, leyendas, títulos de gráficos, Licitaciones,
   Evolución y el PDF) dice «Dólar linked» («dólar linked» en medio de una frase, «DÓLAR LINKED» en los títulos en
