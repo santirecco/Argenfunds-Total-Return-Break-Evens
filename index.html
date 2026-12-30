@@ -9699,7 +9699,7 @@ function calcCERhoyAuto(){
   var detEl=document.getElementById('cer-hoy-detail');
   var t1str=t1.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
   var d10str=d10.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
-  if(dispEl) dispEl.textContent=cer!=null?cer.toFixed(4):'--';
+  if(dispEl) dispEl.textContent=cer!=null?fpAR(cer,4):'--';
   if(detEl) detEl.textContent='t+1='+t1str+' · ref='+d10str;
   return cer;
 }
@@ -10473,6 +10473,8 @@ function _fwdAnchor(arr,j,key){
 }
 function fmk(v){return '$'+(v>=0?'':'-')+Math.abs(v).toLocaleString('es-AR',{maximumFractionDigits:0});}
 function fp(v,d){d=d==null?3:d;return v==null?'--':v>9999?v.toLocaleString('es-AR',{maximumFractionDigits:0}):v.toFixed(d);}
+// Precio para mostrar, con coma decimal como en Principal (100,685). fp queda para los casilleros editables.
+function fpAR(v,d){d=d==null?3:d;if(v==null||!isFinite(v))return '--';return v>9999?Math.round(v).toLocaleString('es-AR'):v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});}
 function clr(v){return v==null?'var(--mu)':v>=0?'var(--gr)':'var(--rd)';}
 function avg(a){if(!a.length)return null;var s=0;for(var i=0;i<a.length;i++)s+=a[i];return s/a.length;}
 function ann(r,h){return(Math.pow(1+r/100,365/h)-1)*100;}
@@ -11783,8 +11785,8 @@ function renderCarryTrade(){
       +'<td style="padding:7px 10px;font-weight:800;color:var(--txt)">'+r.b.id+'</td>'
       +'<td style="padding:7px 10px;text-align:right;color:var(--mu);font-size:10px">'+mlbl(r.mat)+'</td>'
       +'<td style="padding:7px 10px;text-align:right;color:var(--mu)">'+r.d+'d</td>'
-      +'<td style="padding:7px 10px;text-align:right;color:var(--bl)">'+r.b.P.toFixed(3)+'</td>'
-      +'<td style="padding:7px 10px;text-align:right;color:var(--mu)">'+r.pUSD.toFixed(4)+'</td>'
+      +'<td style="padding:7px 10px;text-align:right;color:var(--bl)">'+fpAR(r.b.P,3)+'</td>'
+      +'<td style="padding:7px 10px;text-align:right;color:var(--mu)">'+fpAR(r.pUSD,4)+'</td>'
       +'<td style="padding:7px 10px;text-align:right;color:var(--txt)">+'+r.retARS.toFixed(2)+'%</td>'
       +'<td style="padding:7px 10px;text-align:right;color:var(--bl)">+'+r.tnaARS.toFixed(2)+'%</td>'
       +'<td style="padding:7px 10px;text-align:right;font-weight:800;font-size:12.5px;color:'+c+'">'+money(r.beTc)+'</td>'
@@ -12701,8 +12703,8 @@ function initCurveLabels(){
     if(ft){ft.style.display=p.pct==null?'none':'';
       if(p.pct!=null){var fl=ft.querySelector('.at-ft-l'),fv=ft.querySelector('.at-ft-v');if(fl)fl.textContent='Desvío en precio';fv.textContent=cvPct(p.pct);fv.style.color=p.pct>.005?'var(--gr)':p.pct<-.005?'var(--rd)':'var(--txt)';
         ft.querySelector('.at-ft-s').textContent=p.incl?(p.pct>=0?'subiría':'bajaría')+' si converge a la curva'+(cvTactil()?'':' · clic: sacarlo del ajuste'):'fuera del ajuste'+(cvTactil()?'':' · clic: volver a usarlo');}}
-    if(p.precio!=null)rows+='<div class="at-row"><span class="at-k">Precio</span><span class="at-v">'+(p.precio>999?Math.round(p.precio).toLocaleString('es-AR'):p.precio.toFixed(3))+'</span></div>';
-    if(p.precioCurva!=null)rows+='<div class="at-row"><span class="at-k">Precio según la curva</span><span class="at-v">'+(p.precioCurva>999?Math.round(p.precioCurva).toLocaleString('es-AR'):p.precioCurva.toFixed(3))+'</span></div>';
+    if(p.precio!=null)rows+='<div class="at-row"><span class="at-k">Precio</span><span class="at-v">'+(p.precio>999?Math.round(p.precio).toLocaleString('es-AR'):fpAR(p.precio,3))+'</span></div>';
+    if(p.precioCurva!=null)rows+='<div class="at-row"><span class="at-k">Precio según la curva</span><span class="at-v">'+(p.precioCurva>999?Math.round(p.precioCurva).toLocaleString('es-AR'):fpAR(p.precioCurva,3))+'</span></div>';
     tip.querySelector('.at-bd').innerHTML=rows;
     var r=ctx.chart.canvas.getBoundingClientRect();
     tip.classList.add('on');
@@ -12858,7 +12860,7 @@ function marginPrice(info,d,m,conv,tnaConv){
   return info.vf/Math.pow(1+teaB,d/365);
 }
 function bondMetricRate(b,d,conv,base,tnaConv){ var info=arbRateInfo(b,d,base); if(!info)return null; if(info.isMargin) return marginRate(info,conv,d,tnaConv); return arbConvFromTea(info.tea,conv,b.type,d,tnaConv); }
-function arbFmtP(v){return v>=1000?Math.round(v).toLocaleString('es-AR'):v.toFixed(2);}
+function arbFmtP(v){return v>=1000?Math.round(v).toLocaleString('es-AR'):fpAR(v,2);}
 function arbTipEl(){
   var e=document.getElementById('arb-tip');
   if(!e){e=document.createElement('div');e.id='arb-tip';
@@ -13600,11 +13602,11 @@ function renderDetailTables(){
     var d=daysTo(b.mat),r=getR(b),ret=r.ret,mat=r.mat,pr=ret!=null?M*ret/100:null,retA=annByType(b,d);
     var tnaI=d>0?(b.vtMat/b.P-1)/d*365*100:null,bep=d>H?(b.vtMat/b.P-1)*365*H*10000/(d*(d-H)):null,dm=d>0&&tnaI!=null?(d/365)/(1+tnaI/100*d/365):null;
     var rc=ret==null?'mu':ret<0?'rd':ret>0?'gr':'mu';
-    html+='<tr><td>'+b.id+(mat?' *':'')+'</td><td class="mu">'+d+'</td><td class="bl">'+fp(b.P)+'</td><td class="gd">'+fp(b.vtMat)+'</td>'
+    html+='<tr><td>'+b.id+(mat?' *':'')+'</td><td class="mu">'+d+'</td><td class="bl">'+fpAR(b.P)+'</td><td class="gd">'+fpAR(b.vtMat)+'</td>'
       +'<td class="bl">'+f2(tnaI)+'</td><td class="'+rc+'">'+f2(ret)+'</td><td class="'+rc+'">'+(pr!=null?fmk(pr):'--')+'</td>'
       +'<td class="mu">'+f2(retA)+'</td>'
       +'<td class="'+(bep==null?'gd':bep<100?'rd':bep<300?'gd':'gr')+'" title="'+(bep!=null?'Suba de tasa que soporta al horizonte: '+Math.round(bep)+' pb':'Vence antes del horizonte')+'">'+(bep==null?'*':bep>2000?'> 2000 pb':Math.round(bep)+' pb')+'</td>'
-      +'<td class="mu">'+(dm!=null?dm.toFixed(2)+' a':'--')+'</td></tr>';
+      +'<td class="mu">'+(dm!=null?fpAR(dm,2)+' a':'--')+'</td></tr>';
   });
   document.getElementById('tbl-TF').innerHTML=html;
 
@@ -13626,11 +13628,11 @@ function renderDetailTables(){
     var tnaR=tnaCER(b,d);
     var rc=ret==null?'mu':ret<0?'rd':ret>0?'hi':'mu';
     var tnaRc=tnaR==null?'mu':tnaR>=0?'gr':'rd';
-    html+='<tr><td>'+b.id+(mat?' *':'')+'</td><td class="mu">'+d+'</td><td style="color:var(--cer)">'+fp(b.P)+'</td>'
-      +'<td class="mu">'+(co!=null?co.toFixed(4):'--')+'</td>'
+    html+='<tr><td>'+b.id+(mat?' *':'')+'</td><td class="mu">'+d+'</td><td style="color:var(--cer)">'+fpAR(b.P)+'</td>'
+      +'<td class="mu">'+(co!=null?fpAR(co,4):'--')+'</td>'
       +'<td style="color:var(--cer);'+(isProy?'opacity:0.75':'')+'">'
-        +(cerMatVal!=null?cerMatVal.toFixed(4):'--')+(isProy?' *':'')+'</td>'
-      +'<td style="color:var(--cer)">'+(vtMat!=null?vtMat.toFixed(4):'--')+(isProy?' *':'')+'</td>'
+        +(cerMatVal!=null?fpAR(cerMatVal,4):'--')+(isProy?' *':'')+'</td>'
+      +'<td style="color:var(--cer)">'+(vtMat!=null?fpAR(vtMat,4):'--')+(isProy?' *':'')+'</td>'
       +'<td class="'+tnaRc+'">'+(tnaR!=null?f2(tnaR):'--')+'</td>'
       +'<td class="'+rc+'">'+f2(ret)+'</td><td class="'+rc+'">'+(pr!=null?fmk(pr):'--')+'</td>'
       +'<td class="mu">'+f2(retA)+'</td></tr>';
@@ -13645,8 +13647,8 @@ function renderDetailTables(){
     var tnaEff=tnaTamarReal(b),spread=tnaEff!=null?tnaEff-tamarUltima():null;
     var vpvProy=getVpvTamar(b);
     var rc=ret==null?'mu':ret<0?'rd':ret>0?'ta':'mu';
-    html+='<tr><td>'+b.id+(mat?' *':'')+'</td><td class="mu">'+d+'</td><td style="color:var(--ta)">'+fp(b.P)+'</td>'
-      +'<td class="mu">'+(vpvProy!=null?fp(vpvProy,2):'--')+'</td>'
+    html+='<tr><td>'+b.id+(mat?' *':'')+'</td><td class="mu">'+d+'</td><td style="color:var(--ta)">'+fpAR(b.P)+'</td>'
+      +'<td class="mu">'+(vpvProy!=null?fpAR(vpvProy,2):'--')+'</td>'
       +'<td style="color:var(--ta)">'+f2(tnaEff)+'</td>'
       +'<td class="'+(spread>=0?'gr':'rd')+'">'+(spread!=null?(spread>=0?'+':'')+spread.toFixed(2)+'pp':'--')+'</td>'
       +'<td class="'+rc+'">'+f2(ret)+'</td><td class="'+rc+'">'+(pr!=null?fmk(pr):'--')+'</td>'
@@ -13664,7 +13666,7 @@ function renderDetailTables(){
     var devNec=peUSD>0?(Math.pow(b.P/peUSD,365/Math.min(H,d))-1)*100:null;
     var rc=ret==null?'mu':ret<0?'rd':ret>0?'gr':'mu';
     html+='<tr><td>'+b.id+(mat?' *':'')+'</td><td class="mu">'+d+'</td><td style="color:var(--gr)">$'+Math.round(b.P).toLocaleString('es-AR')+'</td>'
-      +'<td class="mu">USD '+fp(priceUSD,2)+'</td><td class="bl">'+f2(tnaUSD)+'</td>'
+      +'<td class="mu">USD '+fpAR(priceUSD,2)+'</td><td class="bl">'+f2(tnaUSD)+'</td>'
       +'<td class="'+(devNec!=null&&devNec<devA?'gr':'rd')+'">'+f2(devNec)+'</td>'
       +'<td class="'+rc+'">'+f2(ret)+'</td><td class="'+rc+'">'+(pr!=null?fmk(pr):'--')+'</td>'
       +'<td class="mu">'+f2(retA)+'</td></tr>';
@@ -22961,7 +22963,7 @@ function lic9LecapTEMcard(tem,vtoISO){
   var temCurva=(cf&&tCap>0)?(Math.pow(cf.f,1/tCap)-1)*100:null;
   var tirOf=tireaOficial(vtMat,1000,d3036);
   return licRow('TEM de corte',tem.toFixed(2)+'% m.','var(--bl)')
-    +licRow('VtMat por VNO $1.000','$'+vtMat.toFixed(4),'var(--txt)')
+    +licRow('VtMat por VNO $1.000','$'+fpAR(vtMat,4),'var(--txt)')
     +(tirOf!=null?licRow('TIREA (convención comunicado)',tirOf.toFixed(2)+'%','var(--bl)'):'')
     +licRow('TNA simple (desde emisión '+LIC9_LIQ_LBL+')',tnaSimple.toFixed(2)+'%','var(--bl)')
     +licRow('TEA efectiva (desde emisión '+LIC9_LIQ_LBL+')',tea.toFixed(2)+'%','var(--bl)')
@@ -22989,14 +22991,14 @@ function lic9CERcard(p1000,vtoISO,baseISO,bondId){
   var pMod=(bMod&&bMod.P)?bMod.P*10:null;
   var diff=(pMod!=null&&pMod>0)?(p1000-pMod)/pMod*100:null;
   var tirOf=(vtLiq100!=null&&p100>0)?tireaOficial(vtLiq100,p100,dias30360(LIC9_LIQ,vtoISO)):null;
-  return licRow('Precio de corte','$'+p1000.toFixed(2)+' / VNO 1.000  ($'+p100.toFixed(3)+'/VNO 100)','var(--txt)')
+  return licRow('Precio de corte','$'+fpAR(p1000,2)+' / VNO 1.000  ($'+fpAR(p100,3)+'/VNO 100)','var(--txt)')
     +(tirOf!=null?licRow('TIREA real (convención comunicado)',tirOf.toFixed(2)+'%','var(--cer)'):'')
     +(tea!=null?licRow('TEA 365 real (efectiva)',tea.toFixed(2)+'%','var(--cer)'):'')
-    +(vtLiq1000!=null?licRow('Valor técnico a liq. '+LIC9_LIQ_LBL,'$'+vtLiq1000.toFixed(2)+' / VNO 1.000','var(--mu)'):'')
+    +(vtLiq1000!=null?licRow('Valor técnico a liq. '+LIC9_LIQ_LBL,'$'+fpAR(vtLiq1000,2)+' / VNO 1.000','var(--mu)'):'')
     +(tnaLin!=null?licRow('TNA real lineal (s/ CER)',tnaLin.toFixed(2)+'%','var(--mu)'):'')
     +(tirNom!=null?licRow('TIREA nominal (proy. infl. '+infMode+')',tirNom.toFixed(2)+'%','var(--cer)'):'')
     +(curva!=null?licRow('TNA real curva modelo (interp., s/ este bono)',curva.toFixed(2)+'%','var(--mu)'):'')
-    +(diff!=null?licRow('vs precio modelo T+1 ($'+pMod.toFixed(2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):'')
+    +(diff!=null?licRow('vs precio modelo T+1 ($'+fpAR(pMod,2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):'')
     +licRow('Base CER','emisión original '+baseISO+' (ref. -10 hábiles)','var(--mu)')
     +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',d+'d / '+vtoISO,'var(--mu)');
 }
@@ -23066,7 +23068,7 @@ function lic9DualCERTAMcard(p,vtoISO,emisionISO,sp,bondId,fechaEm){
   var diff=(pMod!=null&&pMod>0)?(p-pMod)/pMod*100:null;
   var infMode=INF_MODE==='rem'?'REM':INF_MODE==='avg'?'manual constante':'manual';
   var tamMode=TAM_MODE==='rem'?'REM':TAM_MODE==='avg'?'manual constante':'manual';
-  return licRow('Precio de corte','$'+p.toFixed(2)+' / VNO $1.000','var(--txt)')
+  return licRow('Precio de corte','$'+fpAR(p,2)+' / VNO $1.000','var(--txt)')
     +licRow('TIR pata TAMAR+'+sp+'% (proy. '+tamMode+')',tirTAM.toFixed(2)+'%','var(--ta)')
     +licRow('TNA 32/365 pata TAMAR+'+sp+'% (convención TAMAR)',((Math.pow(vtTAM/p,32/d)-1)*(365/32)*100).toFixed(2)+'%','var(--ta)')
     +licRow('TIR pata CER (proy. infl. '+infMode+')',tirCER.toFixed(2)+'%','var(--cer)')
@@ -23076,7 +23078,7 @@ function lic9DualCERTAMcard(p,vtoISO,emisionISO,sp,bondId,fechaEm){
     +licRow('Retorno a '+H+'d (proyectado)',(ret>=0?'+':'')+ret.toFixed(2)+'%',ret>2?'var(--gr)':ret>0?'var(--gd)':'var(--rd)')
     +(curvaT!=null?licRow('TEA curva TAMAR modelo (interp., s/ este bono)',curvaT.toFixed(2)+'%','var(--mu)'):'')
     +(curvaC!=null?licRow('TNA real curva CER modelo (interp.)',curvaC.toFixed(2)+'%','var(--mu)'):'')
-    +(diff!=null?licRow('vs precio modelo T+1 ($'+pMod.toFixed(2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):'')
+    +(diff!=null?licRow('vs precio modelo T+1 ($'+fpAR(pMod,2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):'')
     +licRow('Emisión original',fechaEm+' (CER ref. -10 hábiles)','var(--mu)')
     +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',d+'d / '+vtoISO,'var(--mu)');
 }
@@ -23092,13 +23094,13 @@ function lic9DLcard(p,vtoISO,bondId,exclId){
   var pMod=(bMod&&bMod.P&&TC_SPOT_DISPLAY>0)?bMod.P/TC_SPOT_DISPLAY*10:null;
   var diff=(pMod!=null&&pMod>0)?(p-pMod)/pMod*100:null;
   var tirOf=(p>0)?tireaOficial(1000,p,dias30360(LIC9_LIQ,vtoISO)):null;
-  return licRow('Precio USD de corte','USD '+p.toFixed(2)+' / VNO USD 1.000','var(--txt)')
+  return licRow('Precio USD de corte','USD '+fpAR(p,2)+' / VNO USD 1.000','var(--txt)')
     +(tirOf!=null?licRow('TIREA USD (convención comunicado)',tirOf.toFixed(2)+'%','var(--gr)'):'')
     +(tea!=null?licRow('TEA 365 USD (efectiva)',tea.toFixed(2)+'%','var(--gr)'):'')
     +(tnaLin!=null?licRow('TNA USD lineal',tnaLin.toFixed(2)+'%','var(--mu)'):'')
     +(curva!=null?licRow('TNA USD curva modelo (interp., s/ este bono)',curva.toFixed(2)+'%','var(--mu)'):'')
-    +(diff!=null?licRow('vs precio modelo T+1 (USD '+pMod.toFixed(2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):licRow('Precio de secundario','sin cotización (instrumento nuevo)','var(--mu)'))
-    +licRow(_lic9TcTxt(),'$'+tcSus.toFixed(4),'var(--mu)')
+    +(diff!=null?licRow('vs precio modelo T+1 (USD '+fpAR(pMod,2)+')',(diff>=0?'+':'')+diff.toFixed(2)+'%',diff<=0?'var(--gr)':'var(--rd)'):licRow('Precio de secundario','sin cotización (instrumento nuevo)','var(--mu)'))
+    +licRow(_lic9TcTxt(),'$'+fpAR(tcSus,4),'var(--mu)')
     +licRow('Suscripción aprox. en ARS / VNO USD 1.000','$'+Math.round(pARS).toLocaleString('es-AR'),'var(--mu)')
     +licRow('Días al vto (desde liq. '+LIC9_LIQ_LBL+')',d+'d / '+vtoISO,'var(--mu)');
 }
@@ -23124,7 +23126,7 @@ function _lic9Inst(key){
 function _lic9Ok(o,v){ return isFinite(v)&&v>0; }
 function _lic9Fmt(o,v){
   if(o.tipo==='TFN') return v.toFixed(2)+'%';
-  return (o.tipo==='DL'?'USD ':'$')+v.toFixed(2);
+  return (o.tipo==='DL'?'USD ':'$')+fpAR(v,2);
 }
 var _lic9FairCache={};
 function lic9RefreshFair(){
@@ -23468,8 +23470,8 @@ function lic9RenderResultado(){
     var premioPr=(pRef>0&&pCorte>0)?(pRef-pCorte)/pCorte*100:null;
     var premioBps=(tirCorte!=null&&tirRef!=null)?(tirCorte-tirRef)*100:null;
     var usd=(r.tipo==='DL');
-    var corteTxt=(r.tipo==='TFN')?('TEM '+r.corte.toFixed(2).replace('.',',')+'%'):(usd?('USD '+r.corte.toFixed(2)):('$'+r.corte.toFixed(2)));
-    var refTxt=(pRef>0)?((usd?'USD ':'$')+pRef.toFixed(2)):'—';
+    var corteTxt=(r.tipo==='TFN')?('TEM '+r.corte.toFixed(2).replace('.',',')+'%'):(usd?('USD '+fpAR(r.corte,2)):('$'+fpAR(r.corte,2)));
+    var refTxt=(pRef>0)?((usd?'USD ':'$')+fpAR(pRef,2)):'—';
     if(refCurva) refTxt+='<span style="font-size:8px;font-weight:800;color:var(--mu);background:var(--c2);padding:1px 5px;border-radius:20px;margin-left:5px" title="'+(r.refCurva?'El precio del secundario no es representativo: la referencia sale de la curva del modelo sin el propio bono':'No cotiza en el secundario: la referencia sale de la curva del modelo (fair value)')+'">CURVA</span>';
     var un=usd?'USD ':'$';
     rows+='<tr style="border-bottom:1px solid var(--bd)">'
@@ -23502,7 +23504,7 @@ function lic9RenderResultado(){
      +chip('VE ofertado','$'+(T.veOfertado/1e6).toFixed(2)+' bn')
      +chip('VE adjudicado','$'+(T.veAdjudicado/1e6).toFixed(2)+' bn','#F0B93C')
      +(ratio!=null?chip('Ratio adjudicado / ofertado',ratio.toFixed(1)+'%'):'')
-     +chip('TC A3500 (10/dic)','$'+(T.tcA3500||lic9TcSus()).toFixed(4))
+     +chip('TC A3500 (10/dic)','$'+fpAR(T.tcA3500||lic9TcSus(),4))
    +'</div>'
    +'<div style="overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--c1)">'
    +'<table style="width:100%;border-collapse:collapse;font-size:10.5px;font-family:\'Inter\',sans-serif;min-width:1060px">'

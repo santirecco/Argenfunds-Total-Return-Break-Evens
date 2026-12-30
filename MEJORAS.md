@@ -30,20 +30,20 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **Decimales con coma en todos los precios.** Curvas, Carry Trade, Variables y Licitaciones muestran precios con punto
-   (100.69) y Principal con coma (100,685). Unificar lo que se muestra; los casilleros editables quedan como están. No
-   cambia ningún número.
-2. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
+1. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
    Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
-3. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
+2. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
    se ve el último «✓ 46/46 · hora» de cuando se exportó la página, aunque al abrirla no se trajo nada en vivo. Mostrar
    «precios guardados» (con la fecha del archivo) hasta que se traigan los de data912. No cambia ningún número.
-4. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
+3. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
    columnas que no entran: se cortan los nombres («Restaurant…», «Ropa y calza…») y la columna de efecto queda afuera de la
    tarjeta. En el celular, nombre y peso arriba y los números en una segunda línea. No cambia ningún número.
-5. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
+4. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
    apenas termina el toque y a veces el cartel se cierra enseguida. Hacer como en Curva Única: en pantallas táctiles el
    gráfico no escucha «mouseout» y el cartel se cierra al tocar otro lado o mover la página. No cambia ningún número.
+5. **Licitaciones anteriores: precios con coma.** La del 11/12 ya los muestra con coma decimal (como Principal); las
+   ocho anteriores (26/11 hacia atrás) tienen su propio código (lic2…lic8) y siguen con punto en precio de corte, VtMat,
+   valor técnico, «vs precio modelo» y TC A3500. Usar `fpAR` igual que en la del 11/12. No cambia ningún número.
 
 ## En espera (decisión de Santi)
 
@@ -64,6 +64,11 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-30 · Precios con coma decimal en Curvas, Carry Trade, Variables y la licitación vigente.** Nueva función
+  `fpAR` (como Principal: 100,685; arriba de 9.999 sin decimales). La usan la tabla y el cartel de desvíos de Curvas, las
+  columnas de precio y precio en USD de Carry Trade, las tablas de Variables (precio, VtMat, valor proyectado, CER de
+  origen y de pago, duración y CER de hoy) y las tarjetas y el resultado de la licitación del 11/12. Los casilleros
+  editables siguen con punto. Las licitaciones anteriores quedan como pendiente aparte. No cambia ningún número.
 - **2026-12-29 · «Qué explica el crecimiento real del dinero» en mensual** (pedido de Santi). El gráfico arranca
   comparando cada mes contra el anterior (desestacionalizado), así la remonetización de 2024 se ve con barras violetas
   para arriba; con «Interanual» vuelve a la comparación contra el mismo período del año anterior. Tocar una barra
