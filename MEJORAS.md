@@ -30,18 +30,13 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **Evolución: la base «Anual» todavía no tiene un año.** Compara contra el 07/05/2026, el cierre más viejo guardado.
-   Mientras no haya un cierre de un año atrás, que el botón lo diga («Desde mayo»). No cambia ningún número.
-2. **Estado de precios «✓ 46/46 · 05:10 p. m.» guardado en el archivo.** Arriba de cada solapa y en el Editor de precios
-   se ve el último «✓ 46/46 · hora» de cuando se exportó la página, aunque al abrirla no se trajo nada en vivo. Mostrar
-   «precios guardados» (con la fecha del archivo) hasta que se traigan los de data912. No cambia ningún número.
-3. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
+1. **Predictor IPC en celular: «Rubro por rubro».** En 390 px cada fila de la lista (Alimentos, Transporte…) arma seis
    columnas que no entran: se cortan los nombres («Restaurant…», «Ropa y calza…») y la columna de efecto queda afuera de la
    tarjeta. En el celular, nombre y peso arriba y los números en una segunda línea. No cambia ningún número.
-4. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
+2. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
    apenas termina el toque y a veces el cartel se cierra enseguida. Hacer como en Curva Única: en pantallas táctiles el
    gráfico no escucha «mouseout» y el cartel se cierra al tocar otro lado o mover la página. No cambia ningún número.
-5. **Licitaciones anteriores: precios con coma.** La del 11/12 ya los muestra con coma decimal (como Principal); las
+3. **Licitaciones anteriores: precios con coma.** La del 11/12 ya los muestra con coma decimal (como Principal); las
    ocho anteriores (26/11 hacia atrás) tienen su propio código (lic2…lic8) y siguen con punto en precio de corte, VtMat,
    valor técnico, «vs precio modelo» y TC A3500. Usar `fpAR` igual que en la del 11/12. No cambia ningún número.
 
@@ -64,6 +59,11 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2026-12-31 · Estado de precios guardado: «Precios guardados · DD/MM» hasta traer los de data912.** Arriba de cada
+  solapa y en el Editor de precios ya no queda el «✓ 46/46 · 05:10 p. m.» de la última exportación: al abrir dice
+  «Precios guardados · 01/12» (gris, con la fecha completa al pasar el mouse) y pasa al «✓ …» cuando llegan los precios
+  en vivo. Nueva variable `PX_FECHA` (como `TC_SPOT_FECHA`): pasa al día de hoy al traer precios de data912 o pegarlos,
+  y se guarda al exportar. No cambia ningún número.
 - **2026-12-30 · Precios con coma decimal en Curvas, Carry Trade, Variables y la licitación vigente.** Nueva función
   `fpAR` (como Principal: 100,685; arriba de 9.999 sin decimales). La usan la tabla y el cartel de desvíos de Curvas, las
   columnas de precio y precio en USD de Carry Trade, las tablas de Variables (precio, VtMat, valor proyectado, CER de
@@ -259,3 +259,9 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
   Evolución se pasan a TNA de tasa fija. Hoy aplica a TTD26. Duales con CER o tipo de cambio quedan afuera.
 
 ## Descartadas
+
+- **Evolución: la base «Anual» todavía no tiene un año** (descartada el 31/12/2026 por la tarea diaria). «Anual» está
+  definida como el último cierre del año pasado (lo dice el cartel de «Bases automáticas»), no como un año atrás.
+  Comparaba contra el 07/05/2026 solo porque no había cierres de 2025; desde el 01/01/2027 pasa sola al último cierre
+  de 2026, así que el rótulo «Desde mayo» ya no hace falta. Si Santi prefiere que «Anual» sea «un año atrás», es un
+  ítem nuevo.

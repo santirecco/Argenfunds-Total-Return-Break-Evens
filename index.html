@@ -1490,7 +1490,7 @@ table td{font-size:11.5px}
   <div class="tb-actions">
     <div class="tb-data">
       <button id="fetch-prices-btn-hdr" class="h-btn acc-gr" onclick="fetchLivePrecios()" title="Trae los últimos precios del mercado y recalcula todas las solapas del modelo">↻ Precios en vivo</button>
-      <div class="tb-fresh"><span class="tb-hint">Actualiza precios y recalcula todo el modelo</span><span id="price-status-tb" style="color: rgb(47, 214, 140);">✓ 46/46 · 05:10 p. m. · 17 vencidos omitidos</span><span class="tb-date" id="hdr-date">martes, 01 de diciembre de 2026</span></div>
+      <div class="tb-fresh"><span class="tb-hint">Actualiza precios y recalcula todo el modelo</span><span id="price-status-tb" style="color: var(--mu);">Precios guardados · 01/12</span><span class="tb-date" id="hdr-date">martes, 01 de diciembre de 2026</span></div>
     </div>
     <div class="tb-sep"></div>
     <button class="h-btn acc-gr" onclick="exportHTML()" title="Descargar HTML con los datos actuales">↓ HTML</button>
@@ -5836,7 +5836,7 @@ function _ipcDrawBt(D,sel){
   <div class="pe-hdr">
     <div class="pe-ttl"><span class="ttl">Editor de precios</span><span class="pe-sub">Cotizaciones de data912.com (pueden tener demora) · cada precio se puede pisar a mano o pegando desde Excel</span></div>
     <div class="pe-actions">
-      <span class="price-status" id="price-status" style="color: rgb(47, 214, 140);">✓ 46/46 · 05:10 p. m. · 17 vencidos omitidos</span>
+      <span class="price-status" id="price-status" style="color: var(--mu);">Precios guardados · 01/12</span>
       <label class="pe-auto" title="Trae los precios en vivo solo al abrir la página, sin que tengas que apretar el botón"><input type="checkbox" id="autolive-chk" onchange="setAutoLive(this.checked)" style="width:11px;height:11px;accent-color:#2FD68C;cursor:pointer">Traer al abrir</label>
       <button id="reset-base-btn" onclick="resetPrecioBase()" style="font-size:9px;font-weight:700;padding:3px 10px;border-radius:4px;cursor:pointer;background:rgba(91,160,242,.12);border:1px solid rgba(91,160,242,.3);color:var(--bl);font-family:'Inter',sans-serif" title="Fija los precios actuales como base para calcular variaciones">Fijar base</button>
       <button class="reset-btn" onclick="resetDefaults()">Restaurar defaults</button>
@@ -6111,7 +6111,7 @@ TZXM7	239.95"></textarea>
     </div>
     <div class="cd-mid" style="display:none"><button id="fetch-prices-btn-hdr" onclick="fetchLivePrecios()" style="background:rgba(47,214,140,.15);border:1px solid rgba(47,214,140,.5);border-radius:5px;color:#2FD68C;font-size:10px;font-weight:700;padding:4px 16px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.2px">↻ Actualizar Precios en Vivo</button>
       <span class="vars-fetch-note">Tocá <b>Precios en vivo</b> para traer las cotizaciones del mercado: se recalculan todas las variables y solapas del modelo.</span>
-      <span id="price-status-hdr" style="font-size: 8.5px; color: rgb(47, 214, 140);">✓ 46/46 · 05:10 p. m. · 17 vencidos omitidos</span></div>
+      <span id="price-status-hdr" style="font-size: 8.5px; color: var(--mu);">Precios guardados · 01/12</span></div>
   </div>
 
 </div>
@@ -9732,6 +9732,11 @@ var TC_MEP=1452; // TC MEP (actualizado con precios en vivo)
 // ↑ GitHub) se guardan el valor y su fecha: la del dato en vivo o, si se escribió a mano, la del día.
 var TC_SPOT_FECHA='2026-12-01'; // A3500 mayorista de DolarAPI del 01/12/2026
 var TC_MEP_FECHA='2026-06-04';  // MEP 1452: valor del archivo desde el 04/06/2026
+// Lo mismo con los precios de los bonos: mientras no se traigan los de data912, arriba de cada solapa y en el
+// Editor de precios dice «Precios guardados · DD/MM» (antes quedaba el «✓ 46/46 · hora» de la última
+// exportación, aunque no se hubiera traído nada). Al traerlos en vivo o pegarlos pasa al día de hoy; al
+// exportar se guarda la fecha.
+var PX_FECHA='2026-12-01'; // precios de data912 del 01/12/2026 (última exportación)
 var _tcSpotLive=false, _tcMepLive=false;
 function _tcHoyISO(){
   var d=new Date();
@@ -9760,6 +9765,15 @@ function _tcMarcarEstado(cual,estado){
     el.textContent='guardado '+_tcFechaCorta(f); el.style.color='var(--mu)';
     el.title='Valor guardado en el archivo ('+_tcFechaCorta(f,true)+'). Se reemplaza por el dato en vivo al traer los precios.';
   }
+}
+// Estado de precios al abrir: «Precios guardados · DD/MM» hasta que lleguen los de data912
+function _pxMarcarGuardado(){
+  var txt='Precios guardados · '+_tcFechaCorta(PX_FECHA);
+  var tit='Precios guardados en el archivo ('+_tcFechaCorta(PX_FECHA,true)+'). Se reemplazan por los de data912 con «↻ Precios en vivo».';
+  ['price-status','price-status-hdr','price-status-tb'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.textContent=txt; el.style.color='var(--mu)'; el.title=tit;
+  });
 }
 function _tcInitEstado(){
   var mi=document.getElementById('ct-mep-input');
@@ -11268,6 +11282,8 @@ function fetchLivePrecios(){
     syncPriceInputs();
     var now=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
     if(hits>0){
+      PX_FECHA=_tcHoyISO();
+      [status,statusHdr].forEach(function(x){ if(x) x.title='Precios de data912 de hoy'+(miss.length?' (sin dato: '+miss.join(' ')+')':''); });
       var vivos=hits+miss.length;
       var msg='✓ '+hits+'/'+vivos+' · '+now;
       if(miss.length>0) msg+=' · Sin: '+miss.slice(0,4).join(' ')+(miss.length>4?' +'+(miss.length-4):'');
@@ -12361,6 +12377,7 @@ function applyPaste(){
   if(hasTab){lines.forEach(function(l){var pts=l.split(/\t/),k=norm(pts[0]),v=parseFloat((pts[1]||'').replace(',','.'));if(k&&v>0)map[k]=v;});}
   else{var idx=0;ordenEditorPrecios().forEach(function(b){if(idx>=lines.length)return;var v=parseFloat(lines[idx].replace(',','.'));if(!isNaN(v)&&v>0){map[b.id]=v;idx++;}});}
   var hits=0;BONDS.forEach(function(b){if(map[norm(b.id)]){b.P=map[norm(b.id)];hits++;}});
+  if(hits>0) PX_FECHA=_tcHoyISO();
   syncPriceInputs();
   var now=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
   setEl('price-status','Pegado '+now+' · '+hits+' bonos',null);
@@ -15116,7 +15133,7 @@ function go(){
 var _PRESET_LBL={opt:'Optimista',base:'Base',pes:'Pesimista',custom:'Personalizado'};
 function syncHdrCtx(){
   try{ var s=document.getElementById('price-status'); var t=document.getElementById('price-status-tb');
-    if(s&&t){t.textContent=s.textContent; t.style.color=s.style.color||'';} }catch(e){}
+    if(s&&t){t.textContent=s.textContent; t.style.color=s.style.color||''; t.title=s.title||'';} }catch(e){}
   try{ var c=TAB_CTX[_activeTab]; if(c){setEl('tb-name',c.name); setEl('tb-desc',c.d);} }catch(e){}
   return _syncHdrCtxRest();
 }
@@ -24739,6 +24756,7 @@ function buildExportHTML(){
 
   // 2b. Fecha del A3500 y MEP con su fecha (el cartel «guardado DD/MM» sale de acá)
   html=html.replace(/var TC_SPOT_FECHA='[^']*';/,"var TC_SPOT_FECHA='"+TC_SPOT_FECHA+"';");
+  html=html.replace(/var PX_FECHA='[^']*';/,"var PX_FECHA='"+PX_FECHA+"';");
   if(TC_MEP>0){
     html=html.replace(/var TC_MEP=[\d.]+;/,'var TC_MEP='+(Math.round(TC_MEP*100)/100)+';');
     html=html.replace(/var TC_MEP_FECHA='[^']*';/,"var TC_MEP_FECHA='"+TC_MEP_FECHA+"';");
@@ -24917,6 +24935,7 @@ renderTamarCal();
 var tcInitInput=document.getElementById('tc-spot-input');
 if(tcInitInput) onTCSpotChange(tcInitInput.value);
 try{_tcInitEstado();}catch(e){}
+try{_pxMarcarGuardado();}catch(e){}
 CER_HOY=calcCERhoyAuto();
 buildPriceGroups();
 syncPriceInputs();   // asegurar que inputs reflejen precios del array BONDS
