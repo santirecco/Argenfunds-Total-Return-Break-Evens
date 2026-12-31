@@ -163,7 +163,9 @@ def tabla(filas):
     for r in filas:
         v = [x for x in r if x is not None]
         if cab is None:
-            if len(v) > 5 and all(isinstance(x, (dt.datetime, int, float)) for x in v[:5]):
+            # el encabezado son fechas (meses) o años; en la planilla de septiembre la hoja mensual
+            # del año en curso trae solo oct-dic + el total del año (4 columnas)
+            if len(v) >= 3 and all(isinstance(x, (dt.datetime, int, float)) for x in v[:5]):
                 cab = [(i, x) for i, x in enumerate(r) if x is not None]
             continue
         nom = next((x.strip() for x in r if isinstance(x, str) and x.strip()), None)
