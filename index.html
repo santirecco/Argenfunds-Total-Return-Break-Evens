@@ -5283,6 +5283,22 @@ body.light-mode #tab-ipc{--mu:#283C4E;--txt:#132536}
 @media (max-width:600px){
   .ipc-sec{flex-wrap:wrap;align-items:center;gap:4px 10px;margin:24px 2px 10px}
   .ipc-sec span{flex-basis:100%;padding-top:0;line-height:1.4}
+  /* Rubro por rubro (01/01): las seis columnas no entran. Nombre y peso arriba (con la flechita), historia, relevado,
+     efecto y pronóstico en una segunda línea con sus títulos, y lo medido del mes abajo */
+  #tab-ipc .ipc-rbh,#tab-ipc .ipc-rb summary,#tab-ipc .ipc-rb-tot{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 6px;padding-left:6px;padding-right:6px}
+  #tab-ipc .ipc-rbh{display:grid;font-size:10px;letter-spacing:0;text-transform:none}
+  #tab-ipc .ipc-rbh>span:first-child,#tab-ipc .ipc-rbh>span:last-child{display:none}
+  #tab-ipc .ipc-rbh span.r{flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+  #tab-ipc .ipc-rbh i{width:14px;height:14px;font-size:8.5px;margin-right:0}
+  #tab-ipc .ipc-rb .n,#tab-ipc .ipc-rb-tot .n{grid-column:1/4;grid-row:1}
+  #tab-ipc .ipc-rb .ch{grid-column:4;grid-row:1;justify-self:end}
+  #tab-ipc .ipc-rb .hs,#tab-ipc .ipc-rb-tot .hs{grid-column:1;grid-row:2}
+  #tab-ipc .ipc-rb .rl,#tab-ipc .ipc-rb-tot .rl{grid-column:2;grid-row:2}
+  #tab-ipc .ipc-rb .ef,#tab-ipc .ipc-rb-tot .ef{grid-column:3;grid-row:2}
+  #tab-ipc .ipc-rb .v,#tab-ipc .ipc-rb-tot .v{grid-column:4;grid-row:2}
+  #tab-ipc .ipc-rb .m,#tab-ipc .ipc-rb-tot .m{grid-column:1/-1;grid-row:3;margin-top:1px}
+  #tab-ipc .ipc-rb .ef .ipc-pp,#tab-ipc .ipc-rb-tot .ef .ipc-pp{font-size:11px}
+  #tab-ipc .ipc-rb .rl small,#tab-ipc .ipc-rb-tot .rl small{white-space:normal;text-align:right}
 }
 </style>
 <style id="sb-polish">
