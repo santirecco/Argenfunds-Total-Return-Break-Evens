@@ -30,17 +30,18 @@ sección). Va en el **mismo push único** de la corrida:
 
 ## Pendientes
 
-1. **Curvas en el celular: que el dato del toque no se borre solo.** Al tocar un punto, el navegador manda un «mouseout»
-   apenas termina el toque y a veces el cartel se cierra enseguida. Hacer como en Curva Única: en pantallas táctiles el
-   gráfico no escucha «mouseout» y el cartel se cierra al tocar otro lado o mover la página. No cambia ningún número.
-2. **Licitaciones anteriores: precios con coma.** La del 11/12 ya los muestra con coma decimal (como Principal); las
+1. **Licitaciones anteriores: precios con coma.** La del 11/12 ya los muestra con coma decimal (como Principal); las
    ocho anteriores (26/11 hacia atrás) tienen su propio código (lic2…lic8) y siguen con punto en precio de corte, VtMat,
    valor técnico, «vs precio modelo» y TC A3500. Usar `fpAR` igual que en la del 11/12. No cambia ningún número.
-3. **Predictor IPC en celular: el detalle de cada rubro se corta.** Al tocar un rubro en «Rubro por rubro», la tabla
+2. **Predictor IPC en celular: el detalle de cada rubro se corta.** Al tocar un rubro en «Rubro por rubro», la tabla
    de datos del mes (Qué se mide, Fuente, Qué dice el dato, Estimación, Efecto, Regiones) es mucho más ancha que la
    pantalla de 390 px y queda cortada después de «Fuente», sin forma de ver el efecto de cada dato. En el celular, una
    tarjetita por dato (nombre arriba; fuente, estimación y efecto abajo) o la tabla dentro de un recuadro con scroll
    horizontal. No cambia ningún número.
+3. **Curva Única en el celular: cerrar el dato al tocar otro lado de la página.** Hoy el cartel del toque solo se cierra
+   al mover la página o tocar dentro del gráfico; al tocar fuera (o en los ejes) queda abierto y, si el gráfico se
+   redibuja, puede volver a aparecer con el dato viejo. Hacer como en Curvas (`cvCerrarTip`): limpiar el dato activo del
+   gráfico (y `_uniTap`) al tocar fuera del área de datos. No cambia ningún número.
 
 ## En espera (decisión de Santi)
 
@@ -61,6 +62,10 @@ La tarea diaria no toma estos ítems. Cuando Santi decida, se pasan a «Pendient
 
 ## Hechas
 
+- **2027-01-02 · Curvas en el celular: el dato del toque ya no se borra solo.** En pantallas táctiles los cuatro gráficos
+  de Curvas dejan de escuchar el «mouseout» que manda el navegador al terminar el toque (antes el cartel se cerraba en el
+  acto): el dato queda a la vista hasta tocar un espacio vacío del gráfico, sus ejes u otro lado de la página, o mover la
+  página (nueva `cvCerrarTip`, que también limpia el punto resaltado). En la compu sigue igual. No cambia ningún número.
 - **2027-01-01 · Predictor IPC en celular: «Rubro por rubro» con los números en otra línea.** Debajo de 600 px cada rubro muestra
   nombre y peso arriba (completos, sin «Restaurant…») con la flechita a la derecha; historia, relevado, efecto y
   pronóstico en una segunda línea, con sus títulos numerados arriba de la lista (antes no había encabezado en el

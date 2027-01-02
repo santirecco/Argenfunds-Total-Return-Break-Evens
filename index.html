@@ -12755,6 +12755,7 @@ function initCurveLabels(){
       animation:{duration:200},
       layout:{padding:{top:14,right:14,bottom:2,left:2}},
       interaction:{mode:'nearest',intersect:true},
+      events:cvTactil()?['mousemove','click','touchstart','touchmove']:['mousemove','mouseout','click','touchstart','touchmove'],
       onClick:function(evt,active,c){
         var a=active&&active[0],d=a&&c.data.datasets[a.datasetIndex];if(!d||!d._cvPts)return;
         if(cvTactil())return; // en pantallas táctiles el toque muestra el desvío; para excluir está la tabla
@@ -12782,6 +12783,7 @@ function initCurveLabels(){
     };
   }
 
+  if(cvTactil()) cvTipTactil();
   if(CH_CURVE_TF){CH_CURVE_TF.destroy();CH_CURVE_TF=null;}
   if(CH_CURVE_CER){CH_CURVE_CER.destroy();CH_CURVE_CER=null;}
   if(CH_CURVE_TAM){CH_CURVE_TAM.destroy();CH_CURVE_TAM=null;}
@@ -12913,6 +12915,33 @@ function cvPrecioCurva(p,rate){
 }
 function cvPct(v,d){return (v>=0?'+':'−')+Math.abs(v).toLocaleString('es-AR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})+'%';}
 function cvTactil(){return !!(window.matchMedia&&matchMedia('(hover: none)').matches);}
+// En pantallas táctiles los gráficos de Curvas no escuchan «mouseout» (el navegador lo manda apenas termina el
+// toque y el dato se borraba solo): el cartel queda hasta tocar otro lado del gráfico o de la página, o mover la página.
+function cvCerrarTip(excepto){
+  var abierto=false;
+  [CH_CURVE_TF,CH_CURVE_CER,CH_CURVE_TAM,CH_CURVE_DL].forEach(function(c){
+    if(!c||c.canvas===excepto||!c.tooltip||!c.tooltip.getActiveElements().length) return;
+    abierto=true;
+    try{ c.tooltip.setActiveElements([],{x:0,y:0}); c._cvHoverIdx=-1; c.update('none'); }catch(e){}
+  });
+  if(abierto) arbTipEl().classList.remove('on');
+}
+function cvTipTactil(){
+  if(window._cvTipEv) return; window._cvTipEv=true;
+  window.addEventListener('scroll',function(){ cvCerrarTip(); },{passive:true});
+  document.addEventListener('touchstart',function(e){
+    var t=e.target;
+    if(t&&t.closest&&t.closest('#arb-tip')) return;
+    // dentro del área de datos del propio gráfico decide Chart.js (otro punto o espacio vacío) y se cierran los de
+    // los otros gráficos; en los ejes Chart.js deja el cartel como estaba, así que ahí se cierra también el suyo
+    var ex=null;
+    if(t&&t.id&&t.id.indexOf('ch-curve-')===0){
+      var c=Chart.getChart(t), a=c&&c.chartArea, r=t.getBoundingClientRect(), to=e.touches&&e.touches[0];
+      if(a&&to){ var x=to.clientX-r.left, y=to.clientY-r.top; if(x>=a.left&&x<=a.right&&y>=a.top&&y<=a.bottom) ex=t; }
+    }
+    cvCerrarTip(ex);
+  },{passive:true,capture:true});
+}
 function cvExcluir(id){_cvExcl[id]=!_cvExcl[id];drawCurve();}
 function cvRestablecer(key){(_cvRes[key]||[]).forEach(function(p){delete _cvExcl[p.id];});drawCurve();}
 function setCvTipo(t){_cvTipo=t;renderCurvasTabla();}
